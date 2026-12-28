@@ -29,9 +29,9 @@ classifiers = [
 ]
 dependencies = []
 
-# The CLI can validate and export tasks without the Modal SDK.
+# Local Docker runs do not require the Modal SDK.
 [project.optional-dependencies]
-modal = ["modal>=1.4.3,<2"]
+modal = ["harbor[modal]==0.25.0", "modal==1.6.3"]
 
 [project.urls]
 Homepage = "https://the-climb-bench.ai/"
@@ -47,6 +47,10 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = ["pyyaml", "numpy", "scipy"]
+runner = ["harbor==0.25.0"]
+
+[tool.uv]
+default-groups = ["dev", "runner"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/climb_bench"]

@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_ladder
 from metadata import load_metadata
 
 
@@ -58,8 +59,10 @@ def reward_for(metric: float, grader_dir: Path = GRADER_DIR) -> dict:
         raise EvaluationError("invalid_horizon")
     segment = lambda a, b: max(0.0, min(1.0, (metric - a) / (b - a)))
     progress = sum(segment(a, b) for a, b in zip(values, values[1:]))
-    clear = [metric >= value - tau for value in values[1:]]
-    distance = max(0.0, min(1.0, (metric - values[-1]) / (horizon - values[-1])))
-    index = distance**gamma if clear[-1] else 0.0
-    return {"reward": progress + index, "ladder_progress": progress, "horizon_index": index,
-            "l1_clear": clear[0], "l2_clear": clear[1], "l3_clear": clear[2], "status": "ok"}
+    return {
+        **score_ladder(
+            "molecular_activity_prediction", metric, tuple(values[1:]),
+            valid=True, eligible=True, ceiling=horizon, gamma=gamma, progress=progress,
+        ),
+        "status": "ok",
+    }

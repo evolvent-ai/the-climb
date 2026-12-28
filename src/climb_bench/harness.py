@@ -1,14 +1,8 @@
-"""Jailed harbor agent classes for co-resident The Climb tasks.
+"""Jailed Harbor agents for The Climb.
 
-Instead of patching harbor's site-packages (the retired infra/harbor_patch/
-approach), we plug subclasses in through harbor's official agent plugin
-mechanism:
-
-    harbor run -p <task> --agent-import-path climb_bench.harness:JailedTerminus2 ...
-
-(``JailedCodex``, ``JailedClaudeCode``, ``JailedDSH`` and ``JailedKimiCli`` work the same
-way. Install alongside harbor so its interpreter can import us:
-``uv tool install harbor --with climb-bench``.)
+From the repository root, run ``uv sync`` and ``source .venv/bin/activate``.
+The profiles in infra/ select the execution environment. Harbor runs the task verifier.
+See docs/running.md for Docker and Modal examples.
 
 Each Jailed class launches the agent's MAIN process through
 ``/usr/local/bin/bwrap_launch.sh`` (baked into task images; the source of
@@ -42,8 +36,8 @@ try:
     _harbor_version = importlib.metadata.version("harbor")
 except importlib.metadata.PackageNotFoundError:
     raise ImportError(
-        "climb_bench.harness requires harbor (not installed in this "
-        "environment). Install with: uv tool install harbor --with climb-bench"
+        "Run uv sync from The Climb repository root, then source .venv/bin/activate "
+        "to use Harbor with climb_bench.harness."
     ) from None
 if _harbor_version != _HARBOR_PIN:
     raise ImportError(

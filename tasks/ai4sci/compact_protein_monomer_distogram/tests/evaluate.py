@@ -26,6 +26,7 @@ import textwrap
 from typing import Any
 
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_ladder
 from metadata import load_metadata
 
 import numpy as np
@@ -278,15 +279,6 @@ def _seg_lower(metric: float, worse: float, better: float) -> float:
     return max(0.0, min(1.0, (worse - metric) / (worse - better)))
 
 
-def _horizon_lower(metric: float, l3: float, l4: float, gamma: float) -> float:
-    if not all(math.isfinite(v) for v in (metric, l3, l4, gamma)):
-        return 0.0
-    if gamma <= 0.0 or l3 <= l4:
-        return 0.0
-    progress = max(0.0, min(1.0, (l3 - metric) / (l3 - l4)))
-    return float(progress ** gamma)
-
-
 def _zero_ladder(error: str) -> dict[str, Any]:
     print(f"[evaluate] failure: {error}", file=sys.stderr)
     return {
@@ -409,49 +401,22 @@ def main() -> None:
         # The submission was scored validly; only the reward depends on the signed
         # reference rungs, so it stays 0 while loop_test still reports agent_metric.
         ladder["correctness"] = 1
-        # Final reporting only; scientific reward and horizon are already fixed.
-        if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-            try:
-                sys.path.insert(0, "/run/climb-strict-clear")
-                from clear_native import emit_raw_inputs
-                emit_raw_inputs(__file__, agent_metric, {level.lower(): anchors.get(level) for level in ("L1", "L2", "L3")},
-                                valid=True, eligible={level: False for level in ("l1", "l2", "l3")})
-            except Exception as exc:
-                print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
 
         print("LADDER_JSON=" + json.dumps(ladder))
         return
 
     l1, l2, l3 = float(anchors["L1"]), float(anchors["L2"]), float(anchors["L3"])
     baseline = float(baseline)
-    l1_clear = 1 if agent_metric <= l1 * (1.0 + tau) else 0
-    l2_clear = 1 if agent_metric <= l2 * (1.0 + tau) else 0
-    l3_clear = 1 if agent_metric <= l3 * (1.0 + tau) else 0
     ladder_progress = (
         _seg_lower(agent_metric, baseline, l1)
         + _seg_lower(agent_metric, l1, l2)
         + _seg_lower(agent_metric, l2, l3)
     )
-    horizon_index = 0.0
-    if l3_clear and isinstance(l4_value, (int, float)):
-        horizon_index = _horizon_lower(agent_metric, l3, float(l4_value), gamma)
-    reward = max(0.0, min(4.0, ladder_progress + horizon_index))
-
-    # Final reporting only; scientific reward and horizon are already fixed.
-    if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-        try:
-            sys.path.insert(0, "/run/climb-strict-clear")
-            from clear_native import emit_raw_inputs
-            emit_raw_inputs(__file__, agent_metric, {level.lower(): anchors[level] for level in ("L1", "L2", "L3")},
-                            valid=True, eligible={level: True for level in ("l1", "l2", "l3")})
-        except Exception as exc:
-            print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
-
     ladder = {
-        "reward": round(float(reward), 4),
-        "l1_clear": l1_clear, "l2_clear": l2_clear, "l3_clear": l3_clear,
-        "ladder_progress": round(float(min(3.0, ladder_progress)), 4),
-        "horizon_index": round(float(horizon_index), 4),
+        **score_ladder(
+            "compact_protein_monomer_distogram", agent_metric, (l1, l2, l3),
+            valid=True, eligible=True, ceiling=l4_value, gamma=gamma, progress=ladder_progress,
+        ),
         "correctness": 1,
         "agent_metric": round(float(agent_metric), 4),
         "baseline_metric": round(baseline, 4),

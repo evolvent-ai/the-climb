@@ -20,6 +20,7 @@ TESTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS_DIR))
 sys.path.insert(0, "/opt/task_infra")
 
+from ladder_scoring import score_detail
 from pipeline.ladder_reward import compute_reward
 from pipeline.step_3_scorer import empty_scores, score_submission
 
@@ -124,7 +125,7 @@ def main() -> int:
         stop.set()
         heartbeat.join(timeout=1)
         detail["verifier_wall_sec"] = time.monotonic() - started
-        _atomic_json(logs / "reward_detail.json", detail)
+        _atomic_json(logs / "reward_detail.json", score_detail(detail))
         _atomic_json(logs / "reward.json", {"reward": detail["reward"]})
     print(json.dumps(detail, allow_nan=False), flush=True)
     return 0

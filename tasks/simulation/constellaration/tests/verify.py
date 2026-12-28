@@ -108,6 +108,7 @@ _FAIL_REWARD = {
 
 from pathlib import Path
 sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 try:
     from metadata import load_metadata, validate_metadata
 except ModuleNotFoundError:
@@ -157,7 +158,7 @@ def _write_reward(log_dir: str, reward: dict) -> None:
     os.makedirs(log_dir, exist_ok=True)
     detail = _flat_finite(reward)
     _atomic_json(os.path.join(log_dir, "reward.json"), {"reward": detail.get("reward", 0.0)})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), detail)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(reward, detail))
 
 
 def _write_evidence_manifest(log_dir: str, manifest: dict) -> None:
@@ -458,20 +459,8 @@ def main() -> None:
                   f"(source={ref['source']}); emitting clean refs_available=0 zero",
                   file=sys.stderr)
 
-        def clears(target_metric):
-            return 1 if (refs_available and correctness == 1
-                         and target_metric is not None and math.isfinite(target_metric)
-                         and agent_metric >= target_metric - tie_tolerance) else 0
-
-        # Unsigned rungs never clear: with L3 unsigned, l3_clear==0 by
-        # construction (target None) and the horizon term below stays 0.
-        l1_clear = clears(l1_metric)
-        l2_clear = clears(l2_metric) if signed_count >= 2 else 0
-        l3_clear = clears(l3_metric) if signed_count >= 3 else 0
-
         if refs_available and correctness == 1:
             # Continuous progress begins at the measured starter baseline.
-            # Clear flags above remain discrete diagnostics only.
             progress = _seg_higher(agent_metric, baseline_metric, l1_metric)
             if signed_count >= 2:
                 progress += _seg_higher(agent_metric, l1_metric, l2_metric)
@@ -480,19 +469,6 @@ def main() -> None:
             ladder_progress = max(0.0, min(float(signed_count), progress))
         else:
             ladder_progress = 0.0
-
-        # Horizon: proxy upper envelope from spec.json#horizon. It is withheld
-        # for a partial ladder; in a full ladder its finite value, positive
-        # gamma, and L3->L4 gap were already validated above.
-        if (signed_count >= 3 and l3_clear == 1 and horizon_value is not None
-                and math.isfinite(horizon_value) and l3_metric is not None
-                and _strictly_better_higher(l3_metric, horizon_value)):
-            frac = (agent_metric - l3_metric) / (horizon_value - l3_metric)
-            horizon_index = max(0.0, min(1.0, frac)) ** gamma
-        else:
-            horizon_index = 0.0
-
-        reward = ladder_progress + horizon_index
 
         regression = 0  # no dynamically evaluated starter anchor in precomputed mode
 
@@ -505,21 +481,14 @@ def main() -> None:
                 return None
             return round(xf, digits) if math.isfinite(xf) else None
 
-        # Final reporting only; scientific reward and horizon are already fixed.
-        if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-            try:
-                sys.path.insert(0, "/run/climb-strict-clear")
-                from clear_native import emit_raw_inputs
-                emit_raw_inputs(__file__, agent_metric, {"l1": l1_metric, "l2": l2_metric, "l3": l3_metric},
-                                valid=bool(correctness), eligible={level: bool(refs_available) and signed_count >= index for index, level in enumerate(("l1", "l2", "l3"), 1)})
-            except Exception as exc:
-                print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
 
         out = {
-            "reward": round(reward, 4),
-            "l1_clear": l1_clear, "l2_clear": l2_clear, "l3_clear": l3_clear,
-            "ladder_progress": round(ladder_progress, 4),
-            "horizon_index": round(horizon_index, 4),
+            **score_ladder(
+                "constellaration", agent_metric, (l1_metric, l2_metric, l3_metric),
+                valid=bool(correctness), ceiling=horizon_value, gamma=gamma,
+                eligible=tuple(bool(refs_available) and i <= signed_count for i in (1, 2, 3)),
+                progress=ladder_progress,
+            ),
             "horizon_value": _r(horizon_value),
             "correctness": correctness,
             "refs_available": refs_available,

@@ -12,7 +12,7 @@
         "tier": "L4",
         "value": 5.6804,
         "gamma": 1.0,
-        "rationale": "Teacher many-step quality floor: the de-biased FID_infinity of the FROZEN SiT-XL/2 teacher's own GUIDED sampling at high NFE, measured under this exact detector + hidden-reference pipeline at the baked CFG scale. It is the best FID attainable by integrating THIS teacher's velocity field (a sampler cannot produce a better distribution than the teacher it integrates); within the 6-NFE budget it is structurally unreachable, since a few-step solver cannot reproduce the converged many-step trajectory. Treated as a simulator/ground-truth-style bound (the high-NFE teacher is the trusted reference the few-step sampler approximates but cannot reach in-budget). The horizon index is linear in the existing log-FID coordinate (gamma = 1). Re-anchor if the teacher checkpoint or the NFE budget changes."
+        "rationale": "Teacher many-step quality floor: the de-biased FID_infinity of the FROZEN SiT-XL/2 teacher's own GUIDED sampling at high NFE, measured under this exact detector + hidden-reference pipeline at the baked CFG scale. It is the best FID attainable by integrating THIS teacher's velocity field (a sampler cannot produce a better distribution than the teacher it integrates); within the 6-NFE budget it is structurally unreachable, since a few-step solver cannot reproduce the converged many-step trajectory. Treated as a simulator/ground-truth-style bound (the high-NFE teacher is the trusted reference the few-step sampler approximates but cannot reach in-budget). The horizon index is linear in FID after L3 is cleared (gamma = 1). Re-anchor if the teacher checkpoint or the NFE budget changes."
     },
     "fixed_test_seed": 12345,
     "n_samples_fid": 10000,

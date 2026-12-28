@@ -28,6 +28,7 @@ _TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _TESTS_DIR)
 sys.path.insert(0, os.path.join(_TESTS_DIR, "_solution"))
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_detail, score_ladder
 
 import numpy_policy  # noqa: E402
 
@@ -78,7 +79,7 @@ def _write(log_dir: str, detail: dict) -> None:
     _atomic_json(
         os.path.join(log_dir, "reward.json"), {"reward": finite.get("reward", 0.0)}
     )
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), finite)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(detail, finite))
 
 
 def _fail(log_dir: str, message: str) -> None:
@@ -408,29 +409,20 @@ def main() -> None:
             progress = 2.0 + _segment(agent_score, refs["L2"], refs["L3"])
         else:
             progress = 3.0
-        horizon = float(spec["horizon"]["value"])
-        gamma = float(spec["horizon"]["gamma"])
-        horizon_index = (
-            _segment(agent_score, refs["L3"], horizon) ** gamma
-            if agent_score >= refs["L3"]
-            else 0.0
-        )
-        reward = progress + horizon_index
     else:
-        progress = horizon_index = reward = 0.0
+        progress = 0.0
 
     detail = {
-        "reward": round(reward, 6),
+        **score_ladder(
+            "nonconvex_optimization", agent_score, (refs["L1"], refs["L2"], refs["L3"]),
+            valid=bool(suite_complete), eligible=bool(refs_available), progress=progress,
+            ceiling=float(spec["horizon"]["value"]), gamma=float(spec["horizon"]["gamma"]),
+        ),
         "agent_metric": round(agent_score, 6),
         "baseline_metric": round(refs["baseline"], 6) if refs_signed else None,
         "l1_metric": round(refs["L1"], 6),
         "l2_metric": round(refs["L2"], 6),
         "l3_metric": round(refs["L3"], 6),
-        "l1_clear": int(refs_available and agent_score >= refs["L1"] - tie),
-        "l2_clear": int(refs_available and agent_score >= refs["L2"] - tie),
-        "l3_clear": int(refs_available and agent_score >= refs["L3"] - tie),
-        "ladder_progress": round(progress, 6),
-        "horizon_index": round(horizon_index, 6),
         "correctness": int(suite_complete),
         "all_cases_ok": int(successful_cases == len(instances)),
         "successful_cases": successful_cases,

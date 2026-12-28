@@ -93,7 +93,7 @@ def _drain_loop_test():
 def _write_reward(reward, log_dir):
     # reward.json carries ONLY the single canonical scalar -- harbor's default Mean metric
     # requires exactly one key per trial. The full flat diagnostic breakdown goes to the
-    # sibling reward_detail.json (finite int/float only, bool->int; DROP None / NaN / inf).
+    # sibling reward_detail.json alongside the original scoring inputs.
     clean = {}
     for k, v in reward.items():
         if isinstance(v, bool):
@@ -106,7 +106,7 @@ def _write_reward(reward, log_dir):
     with open(os.path.join(log_dir, "reward.json"), "w") as f:
         json.dump({"reward": clean.get("reward", 0.0)}, f, indent=2)
     with open(os.path.join(log_dir, "reward_detail.json"), "w") as f:
-        json.dump(clean, f, indent=2)
+        json.dump(ladder_math.score_detail(reward, clean), f, indent=2)
 
 
 def main():

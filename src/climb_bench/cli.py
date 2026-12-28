@@ -15,6 +15,7 @@ import tomllib
 from pathlib import Path
 
 from .aggregate import load_rewards, search_lift, summarize
+from .clear_policy import POLICY_VERSION
 from .image_names import IMAGE_NAMESPACE, image_repository, source_args
 from .reference_evidence import MANIFEST, load_reference_evidence, token_from_build_secrets
 from .validate import empty_submodules, validate_task
@@ -60,8 +61,7 @@ def _cmd_validate(args: argparse.Namespace) -> int:
 
 def _cmd_aggregate(args: argparse.Namespace) -> int:
     def selected_summary(path: str):
-        options = {"clear_version": args.clear_version, "cohort_id": args.cohort_id}
-        return summarize(load_rewards(path, **options), **options)
+        return summarize(load_rewards(path, cohort_id=args.cohort_id))
 
     if args.search_on:
         off = selected_summary(args.jobs_dir)
@@ -91,7 +91,7 @@ def _cmd_export_clear_results(args: argparse.Namespace) -> int:
         result = export_clear_results(
             args.manifest,
             args.output,
-            expected_policy_version=args.clear_version,
+            expected_policy_version=POLICY_VERSION,
             expected_policy_sha256=args.policy_sha256 or policy_binding()["sha256"],
         )
     except (OSError, ValueError) as exc:
@@ -104,62 +104,6 @@ def _cmd_export_clear_results(args: argparse.Namespace) -> int:
         "records": len(result["records"]),
         "content_sha256": result["content_sha256"],
     }, indent=2))
-    return 0
-
-
-def _cmd_export_task(args: argparse.Namespace) -> int:
-    from .clear_materialization import materialize_reporting_tests
-    from .clear_policy import POLICY_VERSION, get_task_policy, load_policy_registry
-
-    source, output = Path(args.path).resolve(), Path(args.output).resolve()
-    if output.exists() or output.is_relative_to(source):
-        print("error: export destination must be new and outside the source task", file=sys.stderr)
-        return 2
-    if args.clear_version != POLICY_VERSION:
-        print(f"error: installed clear policy is {POLICY_VERSION}", file=sys.stderr)
-        return 2
-    try:
-        repo = _find_repo_root(source)
-        if repo is None:
-            raise ValueError("task export needs its shared source build runtime")
-        if not source.is_dir():
-            raise ValueError("task export source must be a directory")
-        tasks = [source] if (source / "task.toml").is_file() else sorted(
-            repo / task for task in load_policy_registry()["tasks"]
-            if (repo / task).is_relative_to(source)
-        )
-        if not tasks:
-            raise ValueError("no registered tasks found in the requested source")
-        runtime = output / "infra/coresident"
-        _copy_export_tree(repo / "infra/coresident", runtime, repo, _CORESIDENT_EXCLUDE)
-        for name in ("harbor.local.yaml", "harbor.modal.yaml", "harbor.egateway-modal.yaml",
-                     "harbor.cpu-and-single-gpu.yaml", "docker-compose.local.yaml"):
-            if (repo / "infra" / name).is_file():
-                shutil.copy2(repo / "infra" / name, output / "infra" / name)
-        exports = []
-        for task_source in tasks:
-            config = tomllib.loads((task_source / "task.toml").read_text())
-            task = config["task"]["name"].rsplit("/", 1)[-1]
-            canonical = Path(get_task_policy(task)["original_spec"]["path"]).parents[2]
-            if canonical.is_absolute() or ".." in canonical.parts:
-                raise ValueError("policy task path must be canonical and relative")
-            if task_source != repo / canonical:
-                raise ValueError("task source must use its canonical catalog path")
-            task_output = output / canonical
-            _copy_export_tree(task_source, task_output, repo)
-            manifest = materialize_reporting_tests(task_output, task)
-            exports.append({"task": manifest["task"], "path": canonical.as_posix(),
-                            "clear_policy": manifest["clear_policy"],
-                            "clear_policy_sha256": manifest["clear_policy_sha256"]})
-        index = {"schema_version": "climb.task-export/v1", "clear_policy": POLICY_VERSION,
-                 "tasks": exports}
-        (output / "clear-export.json").write_text(json.dumps(index, indent=2) + "\n")
-    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
-        if output.exists():
-            shutil.rmtree(output)
-        print(f"error: {exc}", file=sys.stderr)
-        return 2
-    print(json.dumps({"path": str(output), **index}, indent=2))
     return 0
 
 
@@ -190,38 +134,6 @@ def _find_repo_root(start: Path) -> Path | None:
         if parent == cur:
             return None
         cur = parent
-
-
-def _copy_export_tree(
-    source: Path, destination: Path, repo: Path, exclude: frozenset[str] = frozenset(),
-) -> None:
-    """Copy current tracked source bytes; exported archives need no Git metadata."""
-    ignored = {".git", "__pycache__", "_task", *exclude}
-    if not (repo / ".git").exists():
-        shutil.copytree(source, destination, symlinks=True,
-                        ignore=shutil.ignore_patterns(*ignored, "*.pyc"))
-        return
-    listing = subprocess.run(
-        ["git", "-C", str(repo), "ls-files", "--recurse-submodules", "-z", "--",
-         source.relative_to(repo).as_posix()],
-        check=True, capture_output=True,
-    ).stdout
-    destination.mkdir(parents=True)
-    for name in listing.split(b"\0"):
-        if not name:
-            continue
-        original = repo / os.fsdecode(name)
-        relative = original.relative_to(source)
-        if any(part in ignored for part in relative.parts) or relative.suffix == ".pyc":
-            continue
-        target = destination / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if original.is_symlink():
-            target.symlink_to(os.readlink(original))
-        elif original.is_dir():
-            target.mkdir(exist_ok=True)
-        else:
-            shutil.copy2(original, target)
 
 
 def _pin_docker_image(task_toml: Path, digest_ref: str) -> bool:
@@ -316,23 +228,16 @@ def _stage_context(
             "__pycache__", "*.pyc", *sorted(_CORESIDENT_EXCLUDE)
         ),
     )
-    shutil.copy2(
-        Path(__file__).with_name("metadata.py"), ctx / "_task" / "coresident" / "metadata.py",
-    )
+    # The protected runtime ships a single scoring policy for every task.
+    for name in ("metadata.py", "clear_policy.py", "clear_policy.json", "ladder_scoring.py"):
+        shutil.copy2(Path(__file__).with_name(name), ctx / "_task" / "coresident" / name)
 
-    # 3) Build the scientific tests view before giving it the Dockerfile's
-    #    _task/grader name. Reporting test.sh is an upload entry, not the
-    #    fingerprinted scientific shell to install in the image.
-    from .clear_materialization import restore_scientific_tests
-
-    staged_tests = ctx / "_task" / "tests"
+    # 3) Install the same verifier that the task uses when invoked by Harbor.
     shutil.copytree(
         task_dir / "tests",
-        staged_tests,
+        ctx / "_task" / "grader",
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
     )
-    restore_scientific_tests(ctx / "_task", runtime_dir=ctx / "task_runtime")
-    staged_tests.rename(ctx / "_task" / "grader")
 
     # Release calibration is trusted grader code. If a task provides a runner
     # outside tests/, freeze it into the same immutable grader image rather
@@ -793,10 +698,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     v.set_defaults(func=_cmd_validate)
 
-    a = sub.add_parser(
-        "aggregate", help="roll Harbor jobs/ reward.json files into LADDER metrics"
-    )
-    a.add_argument("jobs_dir", help="a Harbor jobs/ tree (Search-Off run)")
+    a = sub.add_parser("aggregate", help="summarize task results across runs")
+    a.add_argument("jobs_dir", metavar="results", help="exported results JSON or Harbor jobs directory")
     a.add_argument(
         "--search-on",
         metavar="JOBS_DIR",
@@ -804,32 +707,19 @@ def main(argv: list[str] | None = None) -> int:
         help="a second jobs/ tree (Search-On run); prints Search Lift",
     )
     a.add_argument("--json", action="store_true", help="emit JSON")
-    a.add_argument("--clear-version", default="legacy",
-                   help="legacy jobs, or the exact policy version of a clear-results JSON export")
     a.add_argument("--cohort-id", default=None,
                    help="require this cohort identity when selecting a versioned export")
     a.set_defaults(func=_cmd_aggregate)
 
     clear_export = sub.add_parser(
         "export-clear-results",
-        help="derive a versioned clear-results JSON from an immutable receipt manifest",
+        help="export task results from a receipt manifest",
     )
     clear_export.add_argument("manifest", help="climb.clear-inputs/v1 receipt manifest")
     clear_export.add_argument("output", help="new JSON file outside the source input directories")
-    clear_export.add_argument("--clear-version", required=True,
-                              help="exact installed policy version selected for this export")
     clear_export.add_argument("--policy-sha256", default=None,
                               help="require this policy digest; default: the installed policy digest")
     clear_export.set_defaults(func=_cmd_export_clear_results)
-
-    task_export = sub.add_parser(
-        "export-task", help="prepare a self-contained strict-clear task for native Harbor",
-    )
-    task_export.add_argument("path", help="source task or directory containing registered tasks")
-    task_export.add_argument("output", help="new release root with tasks/ and shared build runtime")
-    task_export.add_argument("--clear-version", required=True,
-                             help="exact installed clear policy version for the native task")
-    task_export.set_defaults(func=_cmd_export_task)
 
     evidence = sub.add_parser(
         "stage-evidence", help="verify and materialize a task's selected private archive objects",
@@ -902,7 +792,11 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=_cmd_peek)
 
     args = parser.parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

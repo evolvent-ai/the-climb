@@ -45,6 +45,7 @@ _reexec_venv()
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS))
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_detail, score_ladder
 
 import rerun_ladder  # noqa: E402
 
@@ -154,7 +155,7 @@ def _write(log_dir: Path, detail: dict, receipt: dict | None = None) -> None:
     log_dir.mkdir(parents=True, exist_ok=True)
     finite = _finite(detail)
     _atomic(log_dir / "reward.json", {"reward": float(finite.get("reward", 0.0))})
-    _atomic(log_dir / "reward_detail.json", finite)
+    _atomic(log_dir / "reward_detail.json", score_detail(detail, finite))
     if receipt is not None:
         _atomic(log_dir / "evaluation_receipt.json", receipt)
 
@@ -527,12 +528,8 @@ def main() -> None:
             references["L3"],
             tie,
         )
-        horizon_index = _segment(metric, references["L3"], horizon) ** float(
-            spec["horizon"]["gamma"]
-        )
-        reward = progress + horizon_index
     else:
-        progress = horizon_index = reward = 0.0
+        progress = 0.0
 
     f5_non_generalizing = int(
         float(public_score.get("metric", 0.0)) > 0.0
@@ -540,17 +537,16 @@ def main() -> None:
     )
 
     detail = {
-        "reward": round(reward, 6),
+        **score_ladder(
+            "subgraph_discovery", metric, (references["L1"], references["L2"], references["L3"]),
+            valid=bool(all_ok), eligible=bool(refs_available), progress=progress,
+            ceiling=float(spec["horizon"]["value"]), gamma=float(spec["horizon"]["gamma"]),
+        ),
         "agent_metric": round(metric, 9),
         "baseline_metric": round(baseline, 9),
         "l1_metric": round(references["L1"], 9),
         "l2_metric": round(references["L2"], 9),
         "l3_metric": round(references["L3"], 9),
-        "l1_clear": int(refs_available and metric >= references["L1"] - tie),
-        "l2_clear": int(refs_available and metric >= references["L2"] - tie),
-        "l3_clear": int(refs_available and metric >= references["L3"] - tie),
-        "ladder_progress": round(progress, 6),
-        "horizon_index": round(horizon_index, 6),
         "correctness": int(all_ok),
         "refs_available": int(refs_available),
         "refs_monotonic": int(monotonic),

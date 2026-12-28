@@ -48,7 +48,7 @@
   },
   "historical_installation_binding": {
     "file": "ladder/current_installation_binding.json",
-    "sha256": "3187edad0463038d878919077290b212128120c347bc62b6458c317744171c92"
+    "sha256": "4561c611c57c66b6ad1bc5fc26acb7b028e54e76033f149ab6632101c4a4123c"
   },
   "horizon": {
     "class": 3,

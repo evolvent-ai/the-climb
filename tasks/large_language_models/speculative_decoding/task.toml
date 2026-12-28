@@ -43,8 +43,11 @@ timeout_sec = 21600
 network_mode = "public"
 environment_mode = "shared"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/speculative-decoding@sha256:f8da7e59a4f478d6a882a588c76e6b2dbc1be6086270e8b1714e4d1784461a69"
+docker_image = "ghcr.io/evolvent-ai/the-climb/speculative-decoding@sha256:85231eb20fd09ea9f01796d5ea962a910dc1832f8ff794b337197313f6e0cdeb"
 gpus = 8
 gpu_types = ["H200"]
 cpus = 32

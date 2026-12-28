@@ -34,6 +34,16 @@ def computational_ast(raw):
     return ast.dump(tree, include_attributes=False)
 
 
+def ladder_inputs_ast(raw):
+    """Keep the complete metric, reference and validity checks before scoring."""
+    tree = ast.parse(raw.decode())
+    ladder, = (node for node in tree.body
+               if isinstance(node, ast.FunctionDef) and node.name == "compute_ladder")
+    end = max(i for i, node in enumerate(ladder.body) if isinstance(node, ast.Assign)
+              and any(isinstance(t, ast.Name) and t.id == "correct" for t in node.targets))
+    return ast.dump(ast.Module(body=ladder.body[:end + 1], type_ignores=[]))
+
+
 def source_retention_ast(raw):
     """Remove the sealed final-source diagnostic addition from the measurement driver."""
     tree = ast.parse(raw.decode())
@@ -134,6 +144,17 @@ def verify_installation(tests_dir, infra_dir):
             # The reader itself is bound to actual bytes, independently of the
             # historical reader. Its scientific consumers are checked above.
             equal = relative == "tests/pipeline/reference_scores.py"
+        elif comparison == "ladder_scoring":
+            # Both versions are hash-bound. The mapping from metrics to points
+            # changed, while the measured inputs and validity checks must agree.
+            equal = (relative == "tests/pipeline/ladder_math.py"
+                     and ladder_inputs_ast(namespace_source(original, transform))
+                     == ladder_inputs_ast(current))
+        elif comparison == "score_detail":
+            call = b"ladder_math.score_detail(reward, clean)"
+            equal = (relative == "tests/verify.py" and current.count(call) == 1
+                     and computational_ast(namespace_source(original, transform))
+                     == computational_ast(current.replace(call, b"clean")))
         elif comparison == "feedback_adapter":
             # This sealed successor changes error reporting, not scene selection,
             # execution, or scoring. Keep the exact shared measurement call.

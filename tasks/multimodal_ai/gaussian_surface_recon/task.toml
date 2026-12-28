@@ -39,10 +39,13 @@ timeout_sec = 14400              # 4h shared wall for the complete final evaluat
 environment_mode = "shared"      # co-resident in the agent container against /opt/task_grader + /app
 network_mode = "public"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
 # Published source image; installed files, readers, and candidate isolation checked.
 # Accepted narrow runtime: scene initialization, rendering and loss/backward.
-docker_image = "ghcr.io/evolvent-ai/the-climb/gaussian-surface-recon@sha256:38dfd19be997caa6d47cf1ff657ca08ade3664c48ed4503aeeea17eb9a58ebb1"
+docker_image = "ghcr.io/evolvent-ai/the-climb/gaussian-surface-recon@sha256:59d7f13b6ed465a16ff6ace84b34b7816e9d502de4af3502ab1c3512cdf628e0"
 gpus = 4
 gpu_types = ["H100!"]            # strict H100 selection: Modal's plain H100 may upgrade to H200
 cpus = 32                        # 8 per concurrent scene worker (GPU training + CPU-heavy mesh eval)

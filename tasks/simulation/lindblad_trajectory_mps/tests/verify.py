@@ -51,6 +51,7 @@ sys.path.insert(0, _TESTS_DIR)
 
 from pathlib import Path
 sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 try:
     from metadata import load_metadata, validate_metadata
 except ModuleNotFoundError:
@@ -164,7 +165,7 @@ def _write_reward(log_dir: str, reward: dict) -> None:
     detail = _flat_finite(reward)
     _atomic_json(os.path.join(log_dir, "reward.json"),
                  {"reward": detail.get("reward", 0.0)})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), detail)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(reward, detail))
 
 
 def _fail(log_dir: str, msg: str) -> None:
@@ -253,6 +254,7 @@ def _ladder_outcome(agent_metric, means, *, refs_available, correctness,
     horizon progress toward ``horizon_value``.
     """
     zero = {
+        "reward": 0.0,
         "l1_clear": 0,
         "l2_clear": 0,
         "l3_clear": 0,
@@ -274,9 +276,6 @@ def _ladder_outcome(agent_metric, means, *, refs_available, correctness,
     if not (starter > l1_mean):
         return zero
 
-    l1_clear = int(agent_metric <= l1_mean)
-    l2_clear = int(agent_metric <= l2_mean)
-    l3_clear = int(agent_metric <= l3_mean)
     ladder_progress = max(
         0.0,
         min(
@@ -286,18 +285,11 @@ def _ladder_outcome(agent_metric, means, *, refs_available, correctness,
             + _seg_lower(agent_metric, l2_mean, l3_mean),
         ),
     )
-    horizon_index = 0.0
-    if (l3_clear and horizon_value is not None
-            and math.isfinite(horizon_value) and l3_mean > horizon_value):
-        frac = (l3_mean - agent_metric) / (l3_mean - horizon_value)
-        horizon_index = max(0.0, min(1.0, frac)) ** float(gamma)
-    return {
-        "l1_clear": l1_clear,
-        "l2_clear": l2_clear,
-        "l3_clear": l3_clear,
-        "ladder_progress": ladder_progress,
-        "horizon_index": horizon_index,
-    }
+    return score_ladder(
+        "lindblad_trajectory_mps", agent_metric, (l1_mean, l2_mean, l3_mean),
+        valid=correctness, eligible=refs_available, ceiling=horizon_value,
+        gamma=float(gamma), progress=ladder_progress,
+    )
 
 
 def _clear_config(cfg):
@@ -691,11 +683,6 @@ def main() -> None:
         gamma=gamma,
         starter_metric=starter_metric,
     )
-    l1_clear = outcome["l1_clear"]
-    l2_clear = outcome["l2_clear"]
-    l3_clear = outcome["l3_clear"]
-    ladder_progress = outcome["ladder_progress"]
-    horizon_index = outcome["horizon_index"]
     q95_ready = bool(refs_available and correctness)
     l1_q95_equiv = int(q95_ready and agent_metric <= l1_target)
     l2_q95_equiv = int(q95_ready and agent_metric <= l2_target)
@@ -710,21 +697,9 @@ def main() -> None:
             return None
         return round(xf, 6) if math.isfinite(xf) else None
 
-    # Final reporting only; scientific reward and horizon are already fixed.
-    if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-        try:
-            sys.path.insert(0, "/run/climb-strict-clear")
-            from clear_native import emit_raw_inputs
-            emit_raw_inputs(__file__, agent_metric, {level.lower(): ref["means"][level] for level in ("L1", "L2", "L3")},
-                            valid=bool(correctness) and bool(valid) and not bool(over_budget), eligible={level: bool(refs_available) for level in ("l1", "l2", "l3")})
-        except Exception as exc:
-            print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
 
     out = {
-        "reward": round(ladder_progress + horizon_index, 4),
-        "l1_clear": l1_clear, "l2_clear": l2_clear, "l3_clear": l3_clear,
-        "ladder_progress": round(ladder_progress, 4),
-        "horizon_index": round(horizon_index, 4),
+        **outcome,
         "horizon_value": _r(horizon_value),
         "dynamics_train_wall_sec": 0.0,
         "dynamics_steps": 0,

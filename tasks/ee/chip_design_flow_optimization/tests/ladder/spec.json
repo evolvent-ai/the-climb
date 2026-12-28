@@ -28,7 +28,7 @@
     "value": 344744.8676107604
   },
   "identity_rebinding": {
-    "current_evaluation_sha256": "f96e5f62e8a051cec16fa505fa8ed474786721a3336cc80ce2d60ae4dd085767",
+    "current_evaluation_sha256": "320c89cfcc8c8c82d2b33aee174d5b927cbdef6f96a98f72c7bef09ce1df692d",
     "reference_evaluation_sha256": "d819b1848cba90f4e263e6ec5869cc322391eab90ffdf25174e365e4b26b35d6",
     "record": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371",
     "collection": {

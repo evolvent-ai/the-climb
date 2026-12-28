@@ -9,6 +9,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 import math
 
+from ladder_scoring import score_ladder
+
 from .calibration import sha256_string
 from .step_3_scorer import SCORE_UPPER_BOUND
 
@@ -81,7 +83,7 @@ def approved_ladder(spec: dict, metadata: dict, *, calibration_sha256: str,
                         horizon_value=horizon.get('value'), horizon_gamma=horizon.get('gamma'))
 
 
-def reward(score: float, references: SignedLadder) -> dict:
+def reward(score: float, references: SignedLadder, *, valid: bool) -> dict:
     if (type(score) not in (int, float) or not math.isfinite(score)
             or not 0 <= score <= SCORE_UPPER_BOUND):
         raise ValueError('Expected a valid Q3 score in [0,27]')
@@ -90,12 +92,13 @@ def reward(score: float, references: SignedLadder) -> dict:
         anchors += (references.l3,)
     progress = sum(max(0.0, min(1.0, (score - low) / (high - low)))
                    for low, high in zip(anchors, anchors[1:]))
-    horizon = (max(0.0, min(1.0, (score - references.l3)
-                            / (references.horizon_value - references.l3))) ** references.horizon_gamma
-               if references.l3 is not None else 0.0)
-    return {'reward': progress + horizon, 'ladder_progress': progress, 'horizon_index': horizon,
-            'l1_clear': int(score >= references.l1 - references.tolerance),
-            'l2_clear': int(score >= references.l2 - references.tolerance),
-            'l3_clear': int(references.l3 is not None
-                            and score >= references.l3 - references.tolerance),
-            'l3_established': references.l3 is not None, 'score': score}
+    return {
+        **score_ladder(
+            "chip_design_microarchitecture_optimization", score,
+            (references.l1, references.l2, references.l3), valid=valid,
+            eligible=(True, True, references.l3 is not None),
+            ceiling=references.horizon_value, gamma=references.horizon_gamma, progress=progress,
+        ),
+        "l3_established": references.l3 is not None,
+        "score": score,
+    }

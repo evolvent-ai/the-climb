@@ -38,7 +38,7 @@ network_mode = "public"
 TESTS_DIR = "/opt/task_grader"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/conformal-selection@sha256:2a58b2981c3d25703677a8cfaa67e50b150a629ec05302b0b719d6e44887b36e"
+docker_image = "ghcr.io/evolvent-ai/the-climb/conformal-selection@sha256:c7098bbdc23b557b223adddd95c7894a0cd16c86e9baeae71ba83114900ee910"
 gpus = 0
 gpu_types = []
 cpus = 16

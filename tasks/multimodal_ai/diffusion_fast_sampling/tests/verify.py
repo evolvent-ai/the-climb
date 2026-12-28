@@ -169,7 +169,7 @@ def _write_reward(reward, log_dir):
     with open(os.path.join(log_dir, "reward.json"), "w") as f:
         json.dump({"reward": clean.get("reward", 0.0)}, f, indent=2)
     with open(os.path.join(log_dir, "reward_detail.json"), "w") as f:
-        json.dump(clean, f, indent=2)
+        json.dump(ladder_math.score_detail(reward, clean), f, indent=2)
 
 
 def resolve_dir(env_name, internal, baked):

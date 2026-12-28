@@ -15,15 +15,17 @@ Task ID: `the-climb-bench/chip-design-microarchitecture-optimization`.
 
 ## Run with Harbor
 
-Follow the [shared Harbor setup](../../../README.md#one-time-private-ghcr-setup)
-and run from the exported catalog. [Task configuration](task.toml) pins the
-private GHCR image and requests a Modal VM with 48 CPUs and 256 GiB of memory.
+Follow the [shared setup](../../../docs/running.md#prepare-a-run) and
+[Modal instructions](../../../docs/running.md#modal), then run from the
+repository root. The [task configuration](task.toml) pins the private GHCR
+image and requests a Modal VM with 48 CPUs and 256 GiB of memory.
 
 ```bash
-harbor run --config infra/harbor.modal.yaml \
-  -p tasks/ee/chip_design_microarchitecture_optimization \
-  --agent-import-path climb_bench.harness:JailedTerminus2 \
-  -m openai/<model-id>
+harbor run -p tasks/ee/chip_design_microarchitecture_optimization \
+  --config infra/harbor.modal.yaml \
+  --env-file .env \
+  --agent climb_bench.harness:JailedTerminus2 \
+  --model "$MODEL"
 ```
 
 On E-Gateway, use `infra/harbor.egateway-modal.yaml` and the shared registry

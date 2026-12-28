@@ -64,7 +64,7 @@
   },
   "historical_installation_binding": {
     "file": "ladder/current_installation_binding.json",
-    "sha256": "f493428b782af96ac61954c1f9042c7e18ae9620bc1cd0ab7aa7845e14165701"
+    "sha256": "8646056678491a8a089296456ef3b25b5dd8e673ff01ed2384ff75c4d6a637bf"
   },
   "historical_release_anchors": {
     "baseline": {

@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import math
 from collections.abc import Mapping
+import sys
+
+sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_ladder as score_progress
 
 
 def score_ladder(metric: float, references: Mapping[str, float], *,
-                 tolerance: float, horizon: float = 1.0, gamma: float = 1.0) -> dict[str, float | int]:
+                 tolerance: float, horizon: float = 1.0, gamma: float = 1.0) -> dict:
     values = [float(references[name]) for name in ("baseline", "L1", "L2", "L3")]
     metric, tolerance, horizon, gamma = map(float, (metric, tolerance, horizon, gamma))
     if not all(math.isfinite(value) for value in [metric, tolerance, horizon, gamma, *values]):
@@ -19,8 +23,7 @@ def score_ladder(metric: float, references: Mapping[str, float], *,
 
     progress = sum(min(1.0, max(0.0, (metric - lo) / (hi - lo)))
                    for lo, hi in zip(values, values[1:]))
-    clears = {f"l{i}_clear": int(metric >= values[i] - tolerance) for i in (1, 2, 3)}
-    horizon_index = (min(1.0, max(0.0, (metric - values[-1]) / (horizon - values[-1]))) ** gamma
-                     if clears["l3_clear"] else 0.0)
-    return {"reward": progress + horizon_index, "ladder_progress": progress,
-            "horizon_index": horizon_index, **clears}
+    return score_progress(
+        "sparse_linear_programming", metric, tuple(values[1:]), valid=True, eligible=True,
+        ceiling=horizon, gamma=gamma, progress=progress,
+    )

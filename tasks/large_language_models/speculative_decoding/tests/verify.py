@@ -15,7 +15,7 @@ Design-B path — rebuild, then grade (re-run, never trust):
           and map tau_macro onto the precomputed ladder.
 
 Ladder mapping (tests/ladder/spec.json, direction="higher"): a rung is beaten
-when tau >= rung_value - tie_tolerance; rungs count only when value +
+when tau exceeds the reference plus the margin. Rungs count only when value +
 signature_sha256 + source_sha256 are present and L1 < L2 < L3 beyond the
 tolerance. horizon_index interpolates L3 -> L4 once L3 is beaten.
     reward = l1_clear + l2_clear + l3_clear + horizon_index  in [0, 4]
@@ -39,6 +39,8 @@ import traceback
 
 _TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _TESTS_DIR)
+sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
@@ -252,7 +254,7 @@ def _write_reward(log_dir: str, detail: dict) -> None:
     if isinstance(detail.get("reason"), str) and detail["reason"]:
         out["reason"] = detail["reason"][:64]
     _atomic_json(os.path.join(log_dir, "reward.json"), {"reward": float(out.get("reward", 0.0))})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), out)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(detail, out))
 
 
 def _fail(log_dir: str, reason: str, **extra) -> None:
@@ -282,7 +284,7 @@ def _load_rungs(tests_dir: str) -> dict:
 
 
 def _ladder_reward(tau: float, spec: dict, rungs: dict) -> dict:
-    """direction="higher": beat a rung when tau >= rung_value - tie_tolerance."""
+    """Score the original measurement against the signed references."""
     tol_raw = spec.get("tie_tolerance")
     tol = float(tol_raw) if isinstance(tol_raw, (int, float)) and math.isfinite(float(tol_raw)) and float(tol_raw) >= 0 else None
     direction_ok = spec.get("direction") == "higher"
@@ -292,25 +294,17 @@ def _ladder_reward(tau: float, spec: dict, rungs: dict) -> dict:
     refs_available = bool(signed3 and tol is not None and monotonic and direction_ok
                           and not spec.get("release_blocked", False))
 
-    def _clear(v):
-        return 1 if (refs_available and tau >= v - tol) else 0
-
-    l1c, l2c, l3c = (_clear(l1), _clear(l2), _clear(l3)) if refs_available else (0, 0, 0)
-    ladder_progress = float(l1c + l2c + l3c)
-    horizon_index = 0.0
-    if l3c and l4 is not None and l3 is not None and l4 > l3:
-        gamma_raw = (spec.get("horizon") or {}).get("gamma")
-        gamma = float(gamma_raw) if isinstance(gamma_raw, (int, float)) and float(gamma_raw) > 0 else 1.0
-        frac = (tau - l3) / (l4 - l3)
-        horizon_index = max(0.0, min(1.0, frac)) ** gamma
-    reward = ladder_progress + horizon_index
-
     def _r(x):
         return round(float(x), 5) if isinstance(x, (int, float)) and math.isfinite(float(x)) else None
 
-    out = {"reward": round(reward, 4), "l1_clear": l1c, "l2_clear": l2c, "l3_clear": l3c,
-           "ladder_progress": round(ladder_progress, 4), "horizon_index": round(horizon_index, 4),
-           "refs_available": int(refs_available), "refs_monotonic": int(monotonic)}
+    out = score_ladder(
+        "speculative_decoding", tau, (l1, l2, l3), valid=True, eligible=refs_available,
+        ceiling=l4, gamma=spec["horizon"].get("gamma", 1.0),
+    )
+    out.update({
+        "refs_available": int(refs_available),
+        "refs_monotonic": int(monotonic),
+    })
     for key, val in (("l1_metric", l1), ("l2_metric", l2), ("l3_metric", l3), ("l4_metric", l4), ("tie_tolerance", tol)):
         r = _r(val)
         if r is not None:

@@ -1,5 +1,4 @@
-# Run from the release root produced by `climb export-task tasks OUTPUT
-# --clear-version strict-clear-v1`.
+# Run from the repository root.
 n_concurrent_trials: 22
 n_attempts: 1
 retry:

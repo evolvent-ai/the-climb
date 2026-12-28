@@ -27,7 +27,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/lindblad-trajectory-mps@sha256:96ffeca6bf273b61f2891dbb6cce83531f270d8b54353e1209d9036b718e8300"
+docker_image = "ghcr.io/evolvent-ai/the-climb/lindblad-trajectory-mps@sha256:85edc4b3f9897b6ea4ad609b04ae3cf396d8602acb38f01b96daf54f1163caa4"
 gpus = 0
 gpu_types = []
 cpus = 64

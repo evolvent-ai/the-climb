@@ -30,7 +30,7 @@
   "held_out_confidentiality": "fixed_private_versioned_panel_root_parameters_pairing_and_truth",
   "historical_installation_binding": {
     "file": "ladder/current_installation_binding.json",
-    "sha256": "5750a3f5c2a1c6315a94fe0b1466f664fc7dcd433a34b9452b9106b392ca8e7e"
+    "sha256": "4dc39255f0b2af7f2b38437d7ce47dabe954507854f06fbae16755f1383f709a"
   },
   "horizon": {
     "class": 1,

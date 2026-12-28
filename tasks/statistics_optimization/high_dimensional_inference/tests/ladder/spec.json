@@ -40,7 +40,7 @@
   "held_out_confidentiality": "fixed_versioned_private_roots_and_grader_only_truth",
   "historical_installation_binding": {
     "file": "ladder/current_installation_binding.json",
-    "sha256": "ea8fc0f2894e78a2c7d15236f683afa85bc962ed0af34a6031b0fe72f6f5fcfd"
+    "sha256": "b9e286859a0d41b18277285397a624c6df54b859b3a863ab4c16ce6dfa2168af"
   },
   "horizon": {
     "class": 5,

@@ -40,8 +40,8 @@
     "scope_adoption_sha256": "cad5bb62c194e11ba83204fdc566638d3da75a07a5e89fc4d0c3a283e490a06e"
   },
   "reference_binding": {
-    "evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f",
-    "calibration_sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0",
+    "evaluation_sha256": "4fe5a243ac8499f35a90aaa57e12330f44380012caf177070b86d44e67363015",
+    "calibration_sha256": "f0e67ae53a83176ecdac76cd19e4032354cbccb469b21381518e18d30bc48e71",
     "historical_evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f",
     "historical_calibration_sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0"
   },

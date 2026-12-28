@@ -13,6 +13,8 @@ from pathlib import Path
 
 TESTS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS_DIR))
+sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 from pipeline import step_1_submission as submission  # noqa: E402
 from pipeline import step_2_runner as runner  # noqa: E402
 from pipeline import step_3_scorer as scorer  # noqa: E402
@@ -50,7 +52,7 @@ def write_reward(log_dir: Path, detail: dict) -> None:
         if isinstance(value, int) or (isinstance(value, float) and math.isfinite(value))
     }
     write_json(log_dir / "reward.json", {"reward": float(finite.get("reward", 0.0))})
-    write_json(log_dir / "reward_detail.json", finite)
+    write_json(log_dir / "reward_detail.json", score_detail(detail, finite))
 
 
 def fail(log_dir: Path, message: str, started: float) -> None:
@@ -67,7 +69,7 @@ def warn(message: str) -> None:
 
 
 def progress(score: float, anchors: tuple[float, float, float, float], tie: float) -> float:
-    """Rungs cleared, fractional inside the current interval: 0 at the baseline (+tie), 1 at L1, 2 at L2, 3 at L3.
+    """Continuous progress between measured anchors: 0 at the baseline (+tie), 1 at L1, 2 at L2, 3 at L3.
 
     Each interval adds the clamped fraction of its width the score has covered, formed with the same
     arithmetic the piecewise ladder position always used, so strictly increasing rungs score
@@ -162,7 +164,7 @@ def main() -> None:
         # (owner decision 2026-09-16, recorded in tests/ladder/spec.json under
         # `verifier_contract_2026_09_16`). The candidate-side detectors above -- correctness,
         # quality, memo, stress, benchmark rows -- are unchanged and still fail closed; a blocked
-        # ladder still measures, pays 0.0 below and keeps the would-be reward as `ungated_reward`.
+        # ladder still measures, pays 0.0 below and records its position as `ungated_progress`.
         blocked = bool(spec.get("release_blocked"))
         refs_monotonic = int(l1 > 1.0 + tie_for(1.0) and l2 > l1 + tie_for(l1) and l3 > l2 + tie_for(l2))
         if not refs_monotonic:
@@ -179,19 +181,13 @@ def main() -> None:
             )
         grouped = scorer.grouped(rows, candidate.name, workloads)
         ladder_progress = max(0.0, min(3.0, progress(score, (1.0, l1, l2, l3), tie_for(1.0))))
-        l1_clear = int(score + tie_for(l1) >= l1)
-        l2_clear = int(score + tie_for(l2) >= l2)
-        l3_clear = int(score + tie_for(l3) >= l3)
-        strict_l3_clear = int(score >= l3 + tie_for(l3))
-        horizon_linear = max(0.0, min(1.0, (score - l3) / (l4 - l3))) if l4 is not None and strict_l3_clear and horizon_above else 0.0
-        horizon_index = horizon_linear ** float(spec["horizon"]["gamma"])
         detail = {
-            "reward": ladder_progress + horizon_index,
-            "l1_clear": l1_clear,
-            "l2_clear": l2_clear,
-            "l3_clear": l3_clear,
-            "ladder_progress": ladder_progress,
-            "horizon_index": horizon_index,
+            **score_ladder(
+                "sparse_paged_attention", score, (l1, l2, l3),
+                valid=grouped["correctness"] == 1, eligible=not blocked,
+                ceiling=l4 if horizon_above else None, gamma=float(spec["horizon"]["gamma"]),
+                progress=ladder_progress,
+            ),
             "correctness": grouped["correctness"],
             "refs_available": 1,
             "refs_monotonic": refs_monotonic,
@@ -217,8 +213,7 @@ def main() -> None:
         # An unsigned ladder pays no reward; the metrics stay in the detail for calibration.
         if blocked:
             detail["release_blocked"] = 1
-            detail["ungated_reward"] = detail["reward"]
-            detail["reward"] = 0.0
+            detail["ungated_progress"] = ladder_progress
         write_reward(log_dir, detail)
         print(json.dumps(detail, sort_keys=True))
     except SystemExit:

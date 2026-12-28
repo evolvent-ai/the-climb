@@ -39,6 +39,7 @@ import tempfile
 import time
 
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_detail, score_ladder
 
 _TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _TESTS_DIR)
@@ -92,7 +93,7 @@ def _write_reward(log_dir: str, reward: dict) -> None:
     os.makedirs(log_dir, exist_ok=True)
     detail = _flat_finite(reward)
     _atomic_json(os.path.join(log_dir, "reward.json"), {"reward": detail.get("reward", 0.0)})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), detail)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(reward, detail))
 
 
 def _keep_log(log_dir: str, name: str, text) -> None:
@@ -444,11 +445,6 @@ def main() -> None:
                   file=sys.stderr)
         refs_available = 1 if (refs_ok and refs_monotonic) else 0
 
-        def clears(target):
-            return 1 if (refs_available and target is not None and math.isfinite(target)
-                         and eps >= target - tie) else 0
-
-        l1_clear, l2_clear, l3_clear = clears(l1), clears(l2), clears(l3)
         if refs_available:
             lo = base if base is not None else 0.0
             ladder_progress = max(0.0, min(3.0, _seg_higher(eps, lo, l1) + _seg_higher(eps, l1, l2)
@@ -461,16 +457,13 @@ def main() -> None:
             hv = float(raw_h) if raw_h is not None else None
         except (TypeError, ValueError):
             hv = None
-        if l3_clear and hv is not None and math.isfinite(hv) and l3 is not None and hv > l3:
-            horizon_index = max(0.0, min(1.0, (eps - l3) / (hv - l3))) ** gamma
-        else:
-            horizon_index = 0.0
 
         out = {
-            "reward": round(ladder_progress + horizon_index, 4),
-            "l1_clear": l1_clear, "l2_clear": l2_clear, "l3_clear": l3_clear,
-            "ladder_progress": round(ladder_progress, 4),
-            "horizon_index": round(horizon_index, 4),
+            **score_ladder(
+                "phase_space_sampling", eps, (l1, l2, l3),
+                valid=bool(correctness), eligible=bool(refs_available),
+                ceiling=hv, gamma=gamma, progress=ladder_progress,
+            ),
             "horizon_value": hv if hv is not None else 0.0,
             "correctness": correctness,
             "refs_available": refs_available, "refs_monotonic": refs_monotonic,

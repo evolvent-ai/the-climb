@@ -49,8 +49,11 @@ timeout_sec = 21600
 network_mode = "public"
 environment_mode = "shared"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/mlp@sha256:e9b60aea80f5fe0a439fdc01fedfbe3dad8a382600c9dda7f7e6601bafbde7cb"
+docker_image = "ghcr.io/evolvent-ai/the-climb/mlp@sha256:28e7ab43afde72610d1fd417067360e1d3e8a107524caaf39f3960cd7ce8dd37"
 gpus = 8
 # Selected methods retain their seed-1 H200 evidence, with separate clean
 # evaluation receipts. Active scores remain unsigned pending current-image

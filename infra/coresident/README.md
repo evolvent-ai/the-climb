@@ -191,7 +191,7 @@ that build. Compilation and removal of newly added build dependencies happen
 in the same Dockerfile `RUN`, preserving tools already present in the base
 image. Version, checksum and build options are owned by `install.sh`.
 
-- **Install**: `uv tool install harbor --with climb-bench`.
+- From the repository root, run `uv sync` for Docker or `uv sync --extra modal` for Modal, then `source .venv/bin/activate`.
 - **Build the task image**: `climb build-image <task_dir>` stages the
   task's `environment/` plus a fresh `_task/` (this dir → `_task/coresident/`, the
   task's `tests/` → `_task/grader/`) into a temp docker build context and runs
@@ -200,13 +200,10 @@ image. Version, checksum and build options are owned by `install.sh`.
   image and writes its digest into the task.toml `[environment].docker_image`
   field — harbor 0.25.0 (docker and modal backends alike) pulls a pinned image
   instead of building.
-- **Run (jailed)**:
-  `harbor run -p <task_dir> --agent-import-path climb_bench.harness:JailedTerminus2 -m <model> --env modal|docker`
-  (likewise `JailedCodex`, `JailedClaudeCode`, `JailedKimiCli`).
-  On the local docker backend this requires the repo-level
-  `--extra-docker-compose infra/docker-compose.local.yaml` security_opt
-  override and a host kernel that allows unprivileged user namespaces (see
-  "How a task opts in", step 5); Modal needs neither.
+- To run a jailed agent, follow the [Harbor examples](../../docs/running.md)
+  with the matching profile. Harbor runs each task’s verifier in its pinned image.
+  The Docker profile also loads the local Compose overlay. The same profiles
+  work with `JailedTerminus2`, `JailedCodex`, `JailedClaudeCode` and `JailedKimiCli`.
 - **Run (unjailed)**: plain `--agent terminus-2` without climb
   installed also works — same task, but the agent's main process is not behind
   the bwrap mask. Weak-isolation semantics are unchanged either way (see

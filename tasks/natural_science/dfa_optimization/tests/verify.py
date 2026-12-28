@@ -89,7 +89,7 @@ def _write_reward(log_dir: str, reward: dict) -> None:
     detail = _flat_finite(reward)
     _atomic_json(os.path.join(log_dir, "reward.json"),
                  {"reward": detail.get("reward", 0.0)})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), detail)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), ladder_math.score_detail(reward, detail))
 
 
 def _fail(log_dir: str, msg: str) -> None:

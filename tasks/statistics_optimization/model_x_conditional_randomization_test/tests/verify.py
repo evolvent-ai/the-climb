@@ -15,6 +15,7 @@ from pathlib import Path
 
 
 sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 try:
     from metadata import load_metadata, validate_metadata, write_metadata
 except ModuleNotFoundError:
@@ -81,7 +82,7 @@ def _write(log_dir: str, detail: dict) -> None:
         os.path.join(log_dir, "reward.json"),
         {"reward": float(finite.get("reward", 0.0))},
     )
-    _atomic(os.path.join(log_dir, "reward_detail.json"), finite)
+    _atomic(os.path.join(log_dir, "reward_detail.json"), score_detail(detail, finite))
 
 
 def _fail(log_dir: str, message: str) -> None:
@@ -438,39 +439,22 @@ def main() -> None:
             progress = 2.0 + _segment(agent_metric, refs["L2"], refs["L3"])
         else:
             progress = 3.0
-        horizon_index = (
-            _segment(agent_metric, refs["L3"], float(spec["horizon"]["value"]))
-            ** float(spec["horizon"]["gamma"])
-            if agent_metric >= refs["L3"]
-            else 0.0
-        )
-        reward = progress + horizon_index
     else:
-        progress = horizon_index = reward = 0.0
+        progress = 0.0
 
     score = agent_detail["score"]
-    # Final reporting only; scientific reward and horizon are already fixed.
-    if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-        try:
-            sys.path.insert(0, "/run/climb-strict-clear")
-            from clear_native import emit_raw_inputs
-            emit_raw_inputs(__file__, agent_metric, {"l1": refs["L1"], "l2": refs["L2"], "l3": refs["L3"]},
-                            valid=bool(all_ok), eligible={level: bool(refs_available) for level in ("l1", "l2", "l3")})
-        except Exception as exc:
-            print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
 
     detail = {
-        "reward": round(reward, 6),
+        **score_ladder(
+            "model_x_conditional_randomization_test", agent_metric, (refs["L1"], refs["L2"], refs["L3"]),
+            valid=bool(all_ok), eligible=bool(refs_available), progress=progress,
+            ceiling=float(spec["horizon"]["value"]), gamma=float(spec["horizon"]["gamma"]),
+        ),
         "agent_metric": round(agent_metric, 6),
         "baseline_metric": round(baseline, 6),
         "l1_metric": round(refs["L1"], 6),
         "l2_metric": round(refs["L2"], 6),
         "l3_metric": round(refs["L3"], 6),
-        "l1_clear": int(refs_available and agent_metric >= refs["L1"] - tie),
-        "l2_clear": int(refs_available and agent_metric >= refs["L2"] - tie),
-        "l3_clear": int(refs_available and agent_metric >= refs["L3"] - tie),
-        "ladder_progress": round(progress, 6),
-        "horizon_index": round(horizon_index, 6),
         "correctness": int(all_ok),
         "refs_available": int(refs_available),
         "refs_monotonic": int(monotonic),

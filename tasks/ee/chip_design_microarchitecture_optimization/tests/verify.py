@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail
 from metadata import load_metadata
 from pipeline.configuration import load_configuration
 from pipeline.entry import CALIBRATION, CONFIGURATION, TASK, run_installed, sanitize_environment
@@ -55,7 +56,7 @@ def main() -> int:
             raise ValueError('References and evaluation use different private assets')
         feedback = result['feedback']
         host_timeout = not feedback['testbench_ok'] and feedback['failure_class'] == 'timeout'
-        detail.update(reward(feedback['score'], references),
+        detail.update(reward(feedback['score'], references, valid=not host_timeout),
                       evaluation_completed=not host_timeout, host_timeout=host_timeout,
                       feedback=feedback, diagnostics=evaluation_diagnostics(result))
     except (subprocess.TimeoutExpired, TimeoutError) as error:
@@ -64,7 +65,7 @@ def main() -> int:
     except Exception as error:
         detail.update(reward=0.0, error=f'{type(error).__name__}: {error}')
         print(detail['error'], file=sys.stderr)
-    write_json(directory / 'reward_detail.json', detail)
+    write_json(directory / 'reward_detail.json', score_detail(detail))
     write_json(directory / 'reward.json', {'reward': detail['reward']})
     return 0
 

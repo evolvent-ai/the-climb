@@ -23,7 +23,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/fast-hadamard-transform@sha256:b4c6c3ceb98cf54c8970e732bb829a93de70508d1defe58ae3b362d9bd579761"
+docker_image = "ghcr.io/evolvent-ai/the-climb/fast-hadamard-transform@sha256:a6ff3009912da87b824c9b40c583a576fafc8fdc54892428f80ce7513467c099"
 gpus = 1
 gpu_types = ["B200"]
 cpus = 16

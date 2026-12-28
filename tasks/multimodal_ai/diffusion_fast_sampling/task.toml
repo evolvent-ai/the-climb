@@ -35,13 +35,14 @@ environment_mode = "shared"      # co-resident in the agent container; grader ba
 network_mode = "public"          # shared reuses the agent container's public network
 
 [verifier.env]
+TESTS_DIR = "/opt/task_grader"
 PATH = "/opt/diffusion-grader-venv/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
 PYTHONSAFEPATH = "1"
 PYTHONNOUSERSITE = "1"
 PYTHONPATH = ""
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/diffusion-fast-sampling@sha256:598c7e004f34351cddfc9c463aaf4167ef319644e45b6128a7f50c5dcde48aef"
+docker_image = "ghcr.io/evolvent-ai/the-climb/diffusion-fast-sampling@sha256:5bdf2b4ad33d96617c5d00fd29e7c73c52fe6e41f34898236b6d245b3fca5d12"
 gpus = 1
 gpu_types = ["H100", "H200"]     # H100-class keeps the bench on one GPU family; H200 = substitute
 cpus = 8

@@ -12,6 +12,8 @@ from pathlib import Path
 
 _TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _TESTS_DIR)
+sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 
 import time
 from evaluator import TESTS, evaluate_candidate, summary, atomic_json
@@ -24,7 +26,7 @@ def segment(value: float, left: float, right: float) -> float:
     return max(0.0, min(1.0, (value - left) / (right - left)))
 
 
-def reward_curve(metric: float, references: dict, spec: dict) -> tuple[float, float]:
+def reward_curve(metric: float, references: dict, spec: dict) -> dict:
     baseline, l1, l2, l3 = (references[rung] for rung in ("baseline", "L1", "L2", "L3"))
     if metric < l1:
         progress = segment(metric, baseline, l1)
@@ -34,8 +36,10 @@ def reward_curve(metric: float, references: dict, spec: dict) -> tuple[float, fl
         progress = 2 + segment(metric, l2, l3)
     else:
         progress = 3.0
-    horizon = segment(metric, l3, spec["horizon"]["value"]) ** spec["horizon"]["gamma"]
-    return progress, horizon
+    return score_ladder(
+        "conformal_selection", metric, (l1, l2, l3), valid=True, eligible=True,
+        ceiling=spec["horizon"]["value"], gamma=spec["horizon"]["gamma"], progress=progress,
+    )
 
 
 def write_result(directory: Path, detail: dict, receipt=None, groups: dict | None = None):
@@ -51,7 +55,7 @@ def write_result(directory: Path, detail: dict, receipt=None, groups: dict | Non
             for cell, value in sorted(groups.items())
         }
     atomic_json(directory / "reward.json", {"reward": payload.get("reward", 0.0)}, private=False)
-    atomic_json(directory / "reward_detail.json", payload, private=False)
+    atomic_json(directory / "reward_detail.json", score_detail(detail, payload), private=False)
     if receipt is not None:
         atomic_json(directory / "evaluation_receipt.json", receipt, private=False)
 
@@ -91,15 +95,13 @@ def main() -> None:
         references = release["scores"]
         if summary(result)["input_fingerprint_sha256"] != release["formal_input_fingerprint_sha256"]:
             raise RuntimeError("candidate inputs differ from the signed reference panel")
-        progress, horizon = reward_curve(metric, references, spec)
-        detail.update({"reward": round(progress + horizon, 6),
-                       "baseline_metric": references["baseline"], "l1_metric": references["L1"],
-                       "l2_metric": references["L2"], "l3_metric": references["L3"],
-                       "ladder_progress": progress, "horizon_index": horizon,
-                       "refs_available": 1, "refs_monotonic": 1, "reference_failed": 0,
-                       "release_blocked": 0,
-                       **{f"{rung.lower()}_clear": int(metric > references[rung] + spec["tie_tolerance"])
-                          for rung in ("L1", "L2", "L3")}})
+        detail.update(reward_curve(metric, references, spec))
+        detail.update({
+            "baseline_metric": references["baseline"], "l1_metric": references["L1"],
+            "l2_metric": references["L2"], "l3_metric": references["L3"],
+            "refs_available": 1, "refs_monotonic": 1, "reference_failed": 0,
+            "release_blocked": 0,
+        })
         write_result(log, detail, result["receipt"], groups=score.get("groups"))
         atomic_json(log / "ladder_receipt.json", {"mode": "precomputed", "scores": references,
                     "signature_sha256": spec["signing"]["sha256"]}, private=False)

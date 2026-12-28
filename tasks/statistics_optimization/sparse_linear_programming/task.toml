@@ -30,6 +30,9 @@ timeout_sec = 7200
 environment_mode = "shared"
 network_mode = "public"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
 gpus = 1
 gpu_types = ["H100!"]
@@ -38,7 +41,7 @@ memory_mb = 65536
 storage_mb = 65536
 build_timeout_sec = 3600
 network_mode = "public"
-docker_image = "ghcr.io/evolvent-ai/the-climb/sparse-linear-programming@sha256:e311c9638d087083b4a4ee7dce6a3a986e19e7c6ad0a61a9b1f00400f53762e8"
+docker_image = "ghcr.io/evolvent-ai/the-climb/sparse-linear-programming@sha256:c11c9e2ec4eb85fddf55f54184eed34bf0637f275338ad1e53ebde4800e240ae"
 
 [environment.healthcheck]
 command = "/usr/local/bin/task_healthcheck.sh"

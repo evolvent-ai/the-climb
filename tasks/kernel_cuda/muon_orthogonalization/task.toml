@@ -23,7 +23,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/muon-orthogonalization@sha256:ddbca43252813b7dd250c1c8b86a3446d0130236c6ed56a2db95393c0dfbf6a2"
+docker_image = "ghcr.io/evolvent-ai/the-climb/muon-orthogonalization@sha256:6fb38c1831d9a17effc4c5c82ea697c3ad175b824bd198ec3064a97e1005fe41"
 gpus = 1
 gpu_types = ["B200"]
 cpus = 16

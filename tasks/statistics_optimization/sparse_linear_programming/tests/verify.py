@@ -12,19 +12,21 @@ from pathlib import Path
 TESTS = Path(os.environ.get("TESTS_DIR", Path(__file__).resolve().parent)).resolve()
 sys.path.insert(0, "/opt/task-tools")
 sys.path.insert(0, str(TESTS))
+sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail
 
 from ladder_score import score_ladder  # noqa: E402
 from rerun_references import ReferenceFailure, evaluate_with_references  # noqa: E402
 from runtime_evidence import require_h100  # noqa: E402
 
 
-def _write(log_dir: Path, detail: dict[str, int | float]) -> None:
+def _write(log_dir: Path, detail: dict) -> None:
     log_dir.mkdir(parents=True, exist_ok=True)
     (log_dir / "reward.json").write_text(
         json.dumps({"reward": float(detail.get("reward", 0.0))}, indent=2) + "\n"
     )
     (log_dir / "reward_detail.json").write_text(
-        json.dumps(detail, indent=2, sort_keys=True) + "\n"
+        json.dumps(score_detail(detail), indent=2, sort_keys=True) + "\n"
     )
 
 
@@ -60,7 +62,7 @@ def main() -> int:
         if not math.isfinite(metric) or not 0.0 <= metric <= 1.0:
             raise ValueError("aggregate metric is invalid")
         (log_dir / "evaluation.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
-        detail: dict[str, int | float] = {
+        detail: dict = {
             **score_ladder(metric, references, tolerance=spec["tie_tolerance"],
                            horizon=spec["horizon"]["value"], gamma=spec["horizon"].get("gamma", 1.0)),
             "correctness": 1,

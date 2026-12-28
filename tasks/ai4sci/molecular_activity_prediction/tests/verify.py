@@ -5,6 +5,8 @@ import sys
 
 GRADER = Path(__file__).resolve().parent
 sys.path.insert(0, str(GRADER))
+sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail
 
 from common import EvaluationError, json_write
 from ladder_reward import reward_for
@@ -22,15 +24,10 @@ def main(*, logs: Path = Path("/logs/verifier")) -> int:
         result = evaluate(Path("/app"), mode="final", grader_dir=GRADER, receipt_path=receipt)
         reward = reward_for(result["metrics"]["r2"], GRADER)
         json_write(GRADER / "last_reward_details.json", reward)
-        json_write(logs / "reward.json", {
-            "reward": reward["reward"],
-            "r2": result["metrics"]["r2"],
-            "ladder_progress": reward["ladder_progress"],
-            "horizon_index": reward["horizon_index"],
-            "l1_clear": int(reward["l1_clear"]),
-            "l2_clear": int(reward["l2_clear"]),
-            "l3_clear": int(reward["l3_clear"]),
+        json_write(logs / "reward_detail.json", {
+            **reward, "r2": result["metrics"]["r2"], "correctness": 1,
         })
+        json_write(logs / "reward.json", {"reward": reward["reward"]})
         print(f"[ionizable_tp] final status: {reward['status']}")
         return 0
     except EvaluationError as exc:
@@ -41,6 +38,7 @@ def main(*, logs: Path = Path("/logs/verifier")) -> int:
         receipt.unlink(missing_ok=True)
         json_write(GRADER / "last_failure.json", {"status": "verification_error"})
         print("[ionizable_tp] verification_error", file=sys.stderr)
+    json_write(logs / "reward_detail.json", score_detail({"reward": 0.0, "correctness": 0}))
     return 0
 
 

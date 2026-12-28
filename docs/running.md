@@ -1,105 +1,91 @@
 # Running The Climb
 
-[Quickstart](../README.md#quickstart) · [Local Docker](#local-docker) · [Modal](#modal) · [The Climb Lite](#the-climb-lite) · [Results](#results) · [Building images](#building-images)
+[Run one task](../README.md#run-one-task) · [Local Docker](#local-docker) · [Modal](#modal) · [The Climb Lite](#the-climb-lite) · [Results](#results) · [Building images](#building-images)
 
-The quickstart checks the repository and prints a job configuration. The commands below start real trials. A trial can use up to 12 hours of agent time, followed by final verification. Model and cloud compute charges depend on your providers.
+A trial can use up to 12 hours of agent time, followed by final verification. Add `--print-config` to a Harbor command to inspect the job without starting it.
 
 ## Prepare a run
 
-Start in the repository root with the virtual environment from the [quickstart](../README.md#quickstart) active. These examples use Harbor 0.25.0 and Modal 1.6.3.
-
-1. Install the runner with `uv pip install 'harbor[modal]==0.25.0' 'modal==1.6.3'`.
-2. Copy [`.env.example`](../.env.example) to `.env` if you do not have one. Set `OPENAI_API_KEY` and, for a custom endpoint, `OPENAI_API_BASE`. Keep this file in the repository root and out of Git.
-3. Set `MODEL` in your shell to a model your endpoint serves, using Harbor’s `openai/<model-id>` format. The `openai/example-model` value in the quickstart is only for inspecting the configuration.
-4. Check that your GitHub account can read the task’s private package in [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry). For a classic personal access token, use the `read:packages` scope.
-
-The 31 private task images live under `ghcr.io/evolvent-ai/the-climb/`. Each task pins an image by digest in `task.toml`. Harbor pulls that exact version when a trial starts.
-
-The example below uses [Conditional Independence Testing](../tasks/statistics_optimization/conditional_independence_testing/instruction.md). Its [task configuration](../tasks/statistics_optimization/conditional_independence_testing/task.toml) requests 4 CPUs, 16 GiB of memory and 8 GiB of storage. To try another task, change `task` before exporting.
+Install [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/). If you already have a checkout, run `git submodule update --init --recursive` from its root and skip the clone.
 
 ```bash
-repo="$PWD"
-task=tasks/statistics_optimization/conditional_independence_testing
-release="$repo/../climb-release"
-climb export-task "$task" "$release" --clear-version strict-clear-v1
+git clone --recurse-submodules https://github.com/evolvent-ai/the-climb.git
+cd the-climb
 ```
 
-Each export needs a new destination. It includes the task, the shared runtime and the Harbor profiles. The versioned verifier reports L1–L3 passes alongside the task’s original measurements. The source files and image pins in this checkout stay unchanged.
+Install the project and activate its environment. For Modal, use `uv sync --extra modal` in the first line.
+
+```bash
+uv sync
+source .venv/bin/activate
+```
+
+You can now run `climb validate tasks` to check all 31 tasks without a GPU or model credentials.
+
+1. Copy [`.env.example`](../.env.example) to `.env` if needed. Set `OPENAI_API_KEY` and, for a custom endpoint, `OPENAI_API_BASE`.
+2. In your shell, run `export MODEL="openai/<model-id>"` with `<model-id>` replaced by a model your endpoint serves.
+3. For local Docker, run `docker login ghcr.io` with a GitHub account that can read the private images under `ghcr.io/evolvent-ai/the-climb/`. Enter a token with `read:packages` at the password prompt. For Modal, use the [registry secret](#modal).
+
+Run these commands from the repository root. The profiles configure the execution environment. Harbor pulls the pinned image from each task’s `task.toml` and runs the task’s own verifier.
 
 ## Local Docker
 
-Use a Linux host with Docker and Compose. For a GPU task, match the GPU count and type in its `task.toml`. Log in to GHCR with your GitHub username and enter your package token at the password prompt.
+Use a dedicated Linux host with Docker Compose. [Conditional Independence Testing](../tasks/statistics_optimization/conditional_independence_testing/instruction.md) requests four CPUs, 16 GiB of memory and 8 GiB of storage. To run another task, change the path after `-p` and check that your machine meets the hardware requirements in its `task.toml`.
 
 ```bash
-docker login ghcr.io
-(
-  cd "$release" || exit 1
-  harbor run --config infra/harbor.local.yaml \
-    --env-file "$repo/.env" \
-    -p "$task" --agent climb_bench.harness:JailedTerminus2 \
-    -m "${MODEL:?Set MODEL to your provider/model-id}"
-)
+harbor run -p tasks/statistics_optimization/conditional_independence_testing \
+  --config infra/harbor.local.yaml \
+  --env-file .env \
+  --agent climb_bench.harness:JailedTerminus2 \
+  --model "$MODEL"
 ```
 
-The local profile loads the [Compose configuration](../infra/docker-compose.local.yaml) for the nested Bubblewrap sandbox. Run it on a dedicated evaluation host. The agent and the evaluator share the machine, so a mid-run `loop-test` call uses the resources already allocated to this trial.
+The local profile loads the [Compose configuration](../infra/docker-compose.local.yaml) for the nested Bubblewrap sandbox. The agent and grader share the machine, so a mid-run `loop-test` call uses the resources already allocated to the trial.
 
 ## Modal
 
-Use an authenticated Modal workspace. Create a Modal secret named `task-ghcr` with the fields `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for your GitHub username and package token. The [Modal profile](../infra/harbor.modal.yaml) reads this secret when it pulls the pinned image. If your Modal endpoint supports ephemeral registry credentials, see the [E-Gateway profile](../infra/harbor.egateway-modal.yaml).
+Install the Modal dependencies with `uv sync --extra modal` and authenticate your Modal workspace. Create a Modal secret named `task-ghcr` with the fields `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for your GitHub username and package token. The [Modal profile](../infra/harbor.modal.yaml) reads this secret when it pulls the image. If your endpoint supports ephemeral registry credentials, see the [E-Gateway profile](../infra/harbor.egateway-modal.yaml).
 
 ```bash
-(
-  cd "$release" || exit 1
-  harbor run --config infra/harbor.modal.yaml \
-    --env-file "$repo/.env" \
-    -p "$task" --agent climb_bench.harness:JailedTerminus2 \
-    -m "${MODEL:?Set MODEL to your provider/model-id}"
-)
+harbor run -p tasks/statistics_optimization/conditional_independence_testing \
+  --config infra/harbor.modal.yaml \
+  --env-file .env \
+  --agent climb_bench.harness:JailedTerminus2 \
+  --model "$MODEL"
 ```
-
-To inspect a job before spending compute, add `--print-config` to the Harbor command. Use `--dry-run` to run Harbor’s preflight checks on a host configured for your backend.
 
 ## The Climb Lite
 
-The [Lite profile](../infra/harbor.cpu-and-single-gpu.yaml) lists 11 CPU tasks and 11 single-GPU tasks. It allows **22 concurrent trials** with one attempt each. Check your resource limits before launching the batch.
-
-From the repository root, export the full catalog so the profile can resolve every task path. The profile selects only the 22 Lite tasks.
+The [Lite profile](../infra/harbor.cpu-and-single-gpu.yaml) runs 11 CPU tasks and 11 single-GPU tasks on Modal. It allows **22 concurrent trials** with one attempt each. Complete the [Modal setup](#modal) and check your resource limits before launching the batch.
 
 ```bash
-catalog="$repo/../climb-catalog"
-climb export-task tasks "$catalog" --clear-version strict-clear-v1
-(
-  cd "$catalog" || exit 1
-  harbor run --print-config --config infra/harbor.cpu-and-single-gpu.yaml \
-    --env-file "$repo/.env" \
-    --agent climb_bench.harness:JailedTerminus2 \
-    -m "${MODEL:?Set MODEL to your provider/model-id}"
-)
+harbor run --config infra/harbor.cpu-and-single-gpu.yaml \
+  --env-file .env \
+  --agent climb_bench.harness:JailedTerminus2 \
+  --model "$MODEL" \
+  --print-config
 ```
 
-Remove `--print-config` to launch the batch. To run a single multi-GPU task from Full, use its path in the single-task example and request the hardware specified by that task.
+Remove `--print-config` to launch the batch.
 
 ## Results
 
-Harbor writes results under `jobs/<job-name>/` in the exported directory. The agent can use intermediate scores to select a method. The leaderboard uses the final verifier’s measurements.
+Harbor writes a trial’s scalar reward to `verifier/reward.json`. Open `verifier/reward_detail.json` for its final measurements, L1–L3 decisions and Horizon Index. Each level requires an improvement strictly greater than the [task’s margin](../src/climb_bench/clear_policy.json). The Horizon Index is zero unless the agent clears L3.
 
-For a cohort of runs with a prepared input manifest, the following commands export and aggregate the versioned results. The manifest binds each run to its original measurements, reference values, scientific checks and source hashes. The [export implementation](../src/climb_bench/clear_results.py) defines the required fields.
+Replace `my-job` with the job directory printed by Harbor. The summary counts each trial once and reports unavailable decisions separately for each level.
 
 ```bash
-climb export-clear-results clear-inputs.json clear-results.json \
-  --clear-version strict-clear-v1
-climb aggregate clear-results.json --clear-version strict-clear-v1 --json
+climb aggregate jobs/my-job --json
 ```
-
-See the [scoring rules](../README.md#scoring) and [task-specific margins](../src/climb_bench/clear_policy.json) for the interpretation of each level.
 
 ## Building images
 
 Official evaluations use the digest in `[environment].docker_image` in each `task.toml`. Reusing that image requires no build. Some tasks also require maintainer-provided inputs to build from source, including private evaluation panels or reference data.
 
-When developing a task for which you have the build inputs, run `climb build-image` from the repository root. It stages the shared runtime and grading files that the Dockerfile expects. To test a local tag, change `docker_image` in a fresh **exported copy** of the task and run it with the local Docker profile.
+When developing a task for which you have the build inputs, run `climb build-image` from the repository root. It stages the shared runtime and grading files that the Dockerfile expects. To test a local tag, set `docker_image` in a separate checkout of the task and run it with the local Docker profile.
 
 ```bash
+task=tasks/statistics_optimization/conditional_independence_testing
 climb build-image "$task" --tag "task-${task##*/}:dev"
 ```
 

@@ -44,6 +44,7 @@ _FINAL_PANEL_LOADER_SHA256 = "339061fd6d7ec35fa56e2e41a919f09578db91a68c04ee9f59
 
 
 sys.path.insert(0, "/opt/task_infra")
+from ladder_scoring import score_detail, score_ladder
 try:
     from metadata import load_metadata, validate_metadata, write_metadata
 except ModuleNotFoundError:
@@ -66,7 +67,7 @@ def _write(log_dir: str, detail: dict) -> None:
         if isinstance(value, (int, float)) and math.isfinite(float(value))
     }
     _atomic(os.path.join(log_dir, "reward.json"), {"reward": finite.get("reward", 0.0)})
-    _atomic(os.path.join(log_dir, "reward_detail.json"), finite)
+    _atomic(os.path.join(log_dir, "reward_detail.json"), score_detail(detail, finite))
 
 
 def _fail(log_dir: str, message: str) -> None:
@@ -432,31 +433,23 @@ def main() -> None:
             progress = 2.0 + _segment(agent_score, refs["L2"], refs["L3"])
         else:
             progress = 3.0
-        horizon_index = (
-            _segment(agent_score, refs["L3"], float(spec["horizon"]["value"]))
-            ** float(spec["horizon"]["gamma"])
-            if agent_score >= refs["L3"]
-            else 0.0
-        )
-        reward = progress + horizon_index
     else:
-        progress = horizon_index = reward = 0.0
+        progress = 0.0
 
     agent_errors = [
         float(item.get("best_quality_error", math.inf)) for item in details["agent"]
     ]
     detail = {
-        "reward": round(reward, 6),
+        **score_ladder(
+            "convex_quadratic_optimization", agent_score, (refs["L1"], refs["L2"], refs["L3"]),
+            valid=bool(correctness), eligible=bool(refs_available), progress=progress,
+            ceiling=float(spec["horizon"]["value"]), gamma=float(spec["horizon"]["gamma"]),
+        ),
         "agent_metric": round(agent_score, 6),
         "baseline_metric": round(refs["baseline"], 6),
         "l1_metric": round(refs["L1"], 6),
         "l2_metric": round(refs["L2"], 6),
         "l3_metric": round(refs["L3"], 6),
-        "l1_clear": int(can_score and agent_score > refs["L1"] + tie),
-        "l2_clear": int(can_score and agent_score > refs["L2"] + tie),
-        "l3_clear": int(can_score and agent_score > refs["L3"] + tie),
-        "ladder_progress": round(progress, 6),
-        "horizon_index": round(horizon_index, 6),
         "correctness": correctness,
         "all_cases_returned_normally": int(agent_ok),
         "failed_cases": failed_cases,

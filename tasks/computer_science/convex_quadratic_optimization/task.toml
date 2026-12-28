@@ -36,7 +36,7 @@ memory_mb = 32768
 storage_mb = 16384
 build_timeout_sec = 2400
 network_mode = "public"
-docker_image = "ghcr.io/evolvent-ai/the-climb/convex-quadratic-optimization@sha256:8fb348b15788c3f0935c68592cc5cc4052ff81f7b6b37e2fffddeb7396f8f972"
+docker_image = "ghcr.io/evolvent-ai/the-climb/convex-quadratic-optimization@sha256:97b3007e0c379a6a2bfb08f6e49ea612f7b7f4e4b782b823303f61093c703560"
 
 [environment.healthcheck]
 command = "/usr/local/bin/task_healthcheck.sh"

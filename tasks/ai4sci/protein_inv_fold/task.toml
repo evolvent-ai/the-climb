@@ -36,9 +36,12 @@ timeout_sec = 28800              # 8h shared wall for the complete final evaluat
 network_mode = "public"
 environment_mode = "shared"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
 # Published source image; installed files, readers, and candidate isolation checked.
-docker_image = "ghcr.io/evolvent-ai/the-climb/protein-inv-fold@sha256:79e8734d59c2fa3a4aff919a440c899f14d75ea9207caf4724f5282ac7094f20"
+docker_image = "ghcr.io/evolvent-ai/the-climb/protein-inv-fold@sha256:aa090097005f0412106a94e447cc3c56c7caede021aab1ce2e46e4c7882bc309"
 gpus = 2
 gpu_types = ["H200"]
 cpus = 32

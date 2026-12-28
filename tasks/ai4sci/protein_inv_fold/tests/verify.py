@@ -31,6 +31,7 @@ import time
 from operator import eq
 
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_detail, score_ladder
 from metadata import load_metadata
 
 _TESTS_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -93,7 +94,7 @@ def _write_reward(log_dir: str, reward: dict) -> None:
     detail = _flat_finite(reward)
     _atomic_json(os.path.join(log_dir, "reward.json"),
                  {"reward": detail.get("reward", 0.0)})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), detail)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(reward, detail))
 
 
 def _fail(log_dir: str, msg: str) -> None:
@@ -525,13 +526,6 @@ def main() -> None:
         refs_available = 1 if (refs_ok and refs_monotonic) else 0
         correctness = 1 if math.isfinite(scored) else 0
 
-        def clears(target):
-            return 1 if (refs_available and correctness
-                         and target is not None and math.isfinite(target)
-                         and scored >= target - tie) else 0
-
-        l1_clear, l2_clear, l3_clear = clears(l1), clears(l2), clears(l3)
-
         if refs_available and correctness:
             lo = base if base is not None else 0.0
             ladder_progress = max(0.0, min(3.0,
@@ -545,27 +539,13 @@ def main() -> None:
             hv = float(raw_h) if raw_h is not None else None
         except (TypeError, ValueError):
             hv = None
-        if (l3_clear and hv is not None and math.isfinite(hv)
-                and l3 is not None and hv > l3):
-            horizon_index = max(0.0, min(1.0, (scored - l3) / (hv - l3))) ** gamma
-        else:
-            horizon_index = 0.0
-
-        # Final reporting only; scientific reward and horizon are already fixed.
-        if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-            try:
-                sys.path.insert(0, "/run/climb-strict-clear")
-                from clear_native import emit_raw_inputs
-                emit_raw_inputs(__file__, scored, {"l1": l1, "l2": l2, "l3": l3},
-                                valid=bool(correctness), eligible={level: bool(refs_available) for level in ("l1", "l2", "l3")})
-            except Exception as exc:
-                print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
 
         out = {
-            "reward": round(ladder_progress + horizon_index, 4),
-            "l1_clear": l1_clear, "l2_clear": l2_clear, "l3_clear": l3_clear,
-            "ladder_progress": round(ladder_progress, 4),
-            "horizon_index": round(horizon_index, 4),
+            **score_ladder(
+                "protein_inv_fold", scored, (l1, l2, l3),
+                valid=bool(correctness), eligible=bool(refs_available),
+                ceiling=hv, gamma=gamma, progress=ladder_progress,
+            ),
             "horizon_value": hv if hv is not None else 0.0,
             "correctness": correctness,
             "refs_available": refs_available, "refs_monotonic": refs_monotonic,

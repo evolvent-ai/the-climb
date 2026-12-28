@@ -8,6 +8,7 @@ import math
 import re
 from pathlib import Path
 
+from ladder_scoring import score_ladder
 from metadata import load_metadata
 
 from .metrics import REFERENCE_POINT
@@ -80,17 +81,12 @@ def _stretch_horizon(root: Path, metadata: dict, evaluation_sha256: str, anchors
     return upper
 
 
-def compute_reward(metric: float, valid: bool, tests_dir: Path, evaluation_sha256: str) -> dict[str, float]:
+def compute_reward(metric: float, valid: bool, tests_dir: Path, evaluation_sha256: str) -> dict:
     """Load all calibrated levels and apply four monotone continuous segments.
 
     Hashes bind archived measurement contents; they are not a digital signature or a substitute
     for the recorded scientific review. No physical reference method is run during verification.
     """
-    result = {
-        "reward": 0.0, "ladder_progress": 0.0, "horizon_index": 0.0,
-        "l1_clear": 0, "l2_clear": 0, "l3_clear": 0,
-        "refs_available": 0, "refs_monotonic": 0, "reference_failed": 1,
-    }
     root = tests_dir / "ladder"
     spec = json.loads((root / "spec.json").read_bytes())
     if spec.get("release_blocked") is not False or spec.get("release_ready") is not True:
@@ -132,16 +128,15 @@ def compute_reward(metric: float, valid: bool, tests_dir: Path, evaluation_sha25
     _stretch_horizon(root, horizon_meta, reference_evaluation, anchors)
     if any(right - left <= tolerance for left, right in zip(anchors, anchors[1:] + [upper])):
         raise ValueError("calibrated levels are not separated by more than tie_tolerance")
-    result.update({"refs_available": 1, "refs_monotonic": 1, "reference_failed": 0})
+    result = {"refs_available": 1, "refs_monotonic": 1, "reference_failed": 0}
     result.update(zip(("baseline_metric", "l1_metric", "l2_metric", "l3_metric"), anchors))
     result["horizon_value"] = upper
-    if not valid:
-        return result
-    _number(metric, "candidate metric")
-    progress = sum(_segment(metric, left, right) for left, right in zip(anchors, anchors[1:]))
-    horizon_index = _segment(metric, anchors[-1], upper) ** gamma
-    result.update({"ladder_progress": progress, "horizon_index": horizon_index,
-                   "reward": progress + horizon_index})
-    for index, target in enumerate(anchors[1:], 1):
-        result[f"l{index}_clear"] = int(metric > target + tolerance)
+    progress = 0.0
+    if valid:
+        _number(metric, "candidate metric")
+        progress = sum(_segment(metric, left, right) for left, right in zip(anchors, anchors[1:]))
+    result.update(score_ladder(
+        "chip_design_flow_optimization", metric, tuple(anchors[1:]),
+        valid=valid, eligible=True, ceiling=upper, gamma=gamma, progress=progress,
+    ))
     return result

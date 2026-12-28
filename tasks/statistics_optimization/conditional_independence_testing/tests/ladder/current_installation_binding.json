@@ -32,7 +32,7 @@
       "reference_artifacts.py": "1595e98ca90b7737adea1470f1a04774a7fed5eb65a8c582d8d0f7c975e62740",
       "test.sh": "cc296470b0c482724652c6dee3d718fa41a3174631926c7cfa1d0d009378a959",
       "validity_reference.json": "d60b801fe4bcbd0469fee2b85c2a1d2bcb1552debfb825d32939d29ead512e52",
-      "verify.py": "0dc1df31e5d0c9271a3d267579c8918cd2743aadceba431cde4ff6f06b90acdf"
+      "verify.py": "79007bdd668ec037c8dc438f2ae1e0a8ca3e1dc8631f1d717e2ed8536c9fa9e1"
     },
     "metric": "null_screen_gated_family_power",
     "numeric_environment": {

@@ -40,6 +40,9 @@ timeout_sec = 14400
 network_mode = "public"
 environment_mode = "shared"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
 # Prebuilt image, published by `climb build-image <task_dir> --push`
 # (it assembles environment/ + _task/{coresident,grader} in a temp context,
@@ -47,7 +50,7 @@ environment_mode = "shared"
 # EXIST for that rewrite to land — build-image fails outright when neither a
 # pinned line nor this placeholder is present (cli.py:_pin_docker_image). Any
 # change to the Dockerfile or the TASK_* budgets needs a rebuild and a new pin.
-docker_image = "ghcr.io/evolvent-ai/the-climb/residual-connection@sha256:934b864f46efe46f937f2eefb273698e5d2a615a47b5fb67153a95d730a3b1f9"
+docker_image = "ghcr.io/evolvent-ai/the-climb/residual-connection@sha256:032c56b83a58516e449e391e4e2b6b6b5e64b67c27be94217ddeb0425db38bf1"
 gpus = 8
 gpu_types = ["H200"]
 cpus = 32

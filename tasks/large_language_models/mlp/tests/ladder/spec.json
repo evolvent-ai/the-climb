@@ -36,8 +36,7 @@
   "release_ready": true,
   "schema": "task.mlp.ladder.v2",
   "tie_tolerance": 0.002,
-  "tie_tolerance_policy": "Fixed-seed (seed=1) comparisons with absolute BPB tolerance 0.002. A submission reaches a rung at metric <= reference + tolerance; reward is the sum of the three reached-rung indicators plus the L4 horizon. Under the 2026-12-20 single-pass calibration (L1=0.901315, L2=0.897316, L3=0.894849; all rungs stay within +0.25% params and <= 1.002x baseline MLP FLOPs under the 1.05x FLOPs cap), strict rung separation holds across all pairs (L1-L2=0.003999 > 0.002, L2-L3=0.002466 > 0.002).",
-  "reward_policy": "tolerance_inclusive_points_v2",
+  "tie_tolerance_policy": "Fixed-seed (seed=1) comparisons with absolute BPB tolerance 0.002. A submission clears a rung when BPB is strictly below the reference minus 0.002. Under the 2026-12-20 single-pass calibration (L1=0.901315, L2=0.897316, L3=0.894849; all rungs stay within +0.25% params and <= 1.002x baseline MLP FLOPs under the 1.05x FLOPs cap), strict rung separation holds across all pairs (L1-L2=0.003999 > 0.002, L2-L3=0.002466 > 0.002).",
   "reward_range": [
     0,
     4

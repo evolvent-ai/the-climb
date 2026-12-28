@@ -157,7 +157,7 @@
       "pipeline/step_3_scorer.py": "88a50f9d598d39c720276e38259e0f26968673fad21dadbbdce84cff1462ae52",
       "private/release_panel_v7.json": "e49ea9130c73c69e343f6e3f246149f6d86caf9c4543523fd2ae80298174358e",
       "test.sh": "f27372dc1e9bab5c5534693ebaca2ddf5efd16460b1eaa9022b4993bf34538d0",
-      "verify.py": "390f470a5a392f3e209103d08725516ee283e302088eac49b658ce62136b5caf"
+      "verify.py": "94aa9266f2deae0e5f9350c55f0b58b1875946d634d17edc32b2298afdb4f113"
     }
   },
   "current_spec": {

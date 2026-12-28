@@ -29,7 +29,7 @@ network_mode = "public"
 TESTS_DIR = "/opt/task_grader"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/nonconvex-optimization@sha256:d122acfceb15b56d5489b81311e4e707212358745176706422547a4d137bffa0"
+docker_image = "ghcr.io/evolvent-ai/the-climb/nonconvex-optimization@sha256:429e3d87121b07efe8c4d8edc81fd540606949adef1216efbfc35d52a0873228"
 gpus = 0
 gpu_types = []
 cpus = 16

@@ -38,7 +38,7 @@ network_mode = "public"
 TESTS_DIR = "/opt/task_grader"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/covariate-shift-conditional-independence-testing@sha256:fe59b3c6db274642dd3d87c089baeb30f948e0b1a3ef64ba4013aff46b1e8314"
+docker_image = "ghcr.io/evolvent-ai/the-climb/covariate-shift-conditional-independence-testing@sha256:245feb3c13875449f2ee30032a72a14e187ee988d8d5509a928933287e46f21b"
 gpus = 0
 gpu_types = []
 cpus = 4

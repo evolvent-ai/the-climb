@@ -30,7 +30,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/the-climb/chip-design-microarchitecture-optimization@sha256:cab3192bc39679e35bc032d2820162b29328754078ed415aa3615016116b0bf7"
+docker_image = "ghcr.io/evolvent-ai/the-climb/chip-design-microarchitecture-optimization@sha256:5a302670932b9ff4ca93435dbee498810ebd888476c4902184d4a284b970e2dd"
 gpus = 0
 gpu_types = []
 # Agent work, feedback evaluation and final verification share this allocation.

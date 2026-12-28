@@ -26,6 +26,7 @@ from decimal import Decimal, ROUND_HALF_EVEN
 from typing import NamedTuple, NoReturn
 
 sys.path.insert(0, os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"))
+from ladder_scoring import score_detail, score_ladder
 from metadata import load_metadata
 
 import yaml
@@ -124,7 +125,7 @@ def _clear_previous_outputs(log_dir: str) -> None:
 def _write_reward(log_dir: str, detail: dict) -> None:
     reward = _finite(detail.get("reward")) or 0.0
     _atomic_json(os.path.join(log_dir, "reward.json"), {"reward": reward})
-    _atomic_json(os.path.join(log_dir, "reward_detail.json"), detail)
+    _atomic_json(os.path.join(log_dir, "reward_detail.json"), score_detail(detail))
 
 
 def _zero_detail(error: str) -> dict:
@@ -379,7 +380,6 @@ def _ladder_reward_components(
     agent_metric: float,
     refs: dict,
     spec: dict,
-    tolerance: float,
     correctness: bool,
 ) -> dict:
     """Map the unrounded SUN onto the signed ladder: progress + horizon."""
@@ -397,9 +397,6 @@ def _ladder_reward_components(
     l1 = float(refs["L1"])
     l2 = float(refs["L2"])
     l3 = float(refs["L3"])
-    l1_clear = int(agent_metric >= l1 - tolerance)
-    l2_clear = int(l1_clear and agent_metric >= l2 - tolerance)
-    l3_clear = int(l2_clear and agent_metric >= l3 - tolerance)
     progress = (
         _segment(agent_metric, baseline, l1)
         + _segment(agent_metric, l1, l2)
@@ -408,17 +405,10 @@ def _ladder_reward_components(
     horizon = spec["horizon"]
     bound = float(horizon["value"])
     gamma = float(horizon["gamma"])
-    horizon_index = (
-        _segment(agent_metric, l3, bound) ** gamma if l3_clear else 0.0
+    return score_ladder(
+        "unconditional_crystal_generation", agent_metric, (l1, l2, l3),
+        valid=bool(correctness), eligible=True, ceiling=bound, gamma=gamma, progress=progress,
     )
-    return {
-        "l1_clear": l1_clear,
-        "l2_clear": l2_clear,
-        "l3_clear": l3_clear,
-        "ladder_progress": progress,
-        "horizon_index": horizon_index,
-        "reward": max(0.0, min(4.0, progress + horizon_index)),
-    }
 
 
 def _tree_sha256(root: str) -> str:
@@ -1601,18 +1591,8 @@ def main(*, deadline: float | None = None) -> None:
         agent_metric,
         refs,
         spec,
-        float(spec["tie_tolerance"]),
         bool(correctness),
     )
-    # Final reporting only; scientific reward and horizon are already fixed.
-    if os.environ.get("CLIMB_STRICT_CLEAR_FINAL"):
-        try:
-            sys.path.insert(0, "/run/climb-strict-clear")
-            from clear_native import emit_raw_inputs
-            emit_raw_inputs(__file__, agent_metric, {"l1": refs["L1"], "l2": refs["L2"], "l3": refs["L3"]},
-                            valid=bool(correctness) and not bool(over_budget), eligible={level: True for level in ("l1", "l2", "l3")})
-        except Exception as exc:
-            print(f"[strict-clear reporting unavailable] {exc}", file=sys.stderr)
 
     quantized_score = _quantize_score(agent_metric if correctness else 0.0)
     per_seed_legacy = [
@@ -1620,16 +1600,11 @@ def main(*, deadline: float | None = None) -> None:
         for v in (result.get("per_seed_legacy_sun") or result.get("per_seed_sun_mlff") or [])
     ]
     detail = {
-        "reward": round(float(comparisons["reward"]), 4),
+        **comparisons,
         # Canonical headline metric (pure smooth N_eff) matching loop_test crystal_generation.
         "effective_novel_prototypes": quantized_score,
         "sun_score": quantized_score,
         "score_metric": "effective_novel_prototypes",
-        "l1_clear": int(comparisons["l1_clear"]),
-        "l2_clear": int(comparisons["l2_clear"]),
-        "l3_clear": int(comparisons["l3_clear"]),
-        "ladder_progress": round(float(comparisons["ladder_progress"]), 4),
-        "horizon_index": round(float(comparisons["horizon_index"]), 4),
         "correctness": correctness,
         "rmsd_gate_applied": False,
         "anti_collapse_gate_applied": False,

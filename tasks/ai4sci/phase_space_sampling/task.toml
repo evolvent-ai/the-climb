@@ -33,9 +33,12 @@ timeout_sec = 21600              # 6h shared wall for the complete final evaluat
 network_mode = "public"
 environment_mode = "shared"
 
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
 [environment]
 # Published source image; installed files, readers, and candidate isolation checked.
-docker_image = "ghcr.io/evolvent-ai/the-climb/phase-space-sampling@sha256:1a30b224af43ba812351c2bb4a10739deed2e29bca3dcc2d734754a21429cf1c"
+docker_image = "ghcr.io/evolvent-ai/the-climb/phase-space-sampling@sha256:ac0eab1447eca46e9f39ea9c0e2b7f97e21f5d4fef146fcc9023116bbb2aa13e"
 gpus = 2
 gpu_types = ["H200"]
 cpus = 32

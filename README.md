@@ -57,9 +57,24 @@ L1, L2 and L3 count tasks where the agent surpassed a classical human method, th
 
 ## Run one task
 
-[Conditional Independence Testing](https://the-climb-bench.ai/#/tasks/conditional_independence_testing) uses four CPU cores and requires no GPU. Follow the [running guide](docs/running.md#prepare-a-run) to configure your model and sign in to GHCR.
+From the repository root, install [Harbor](https://github.com/harbor-framework/harbor) and the project dependencies with [uv](https://docs.astral.sh/uv/).
 
-[Local Docker](docs/running.md#local-docker) · [Run on Modal](docs/running.md#modal) · [Run Lite](docs/running.md#the-climb-lite) · [Inspect results](docs/running.md#results)
+```bash
+uv sync
+source .venv/bin/activate
+```
+
+[Configure your model and sign in to GHCR](docs/running.md#prepare-a-run), then run [Conditional Independence Testing](https://the-climb-bench.ai/#/tasks/conditional_independence_testing) on a Linux host with Docker Compose. This task uses four CPU cores and requires no GPU.
+
+```bash
+harbor run -p tasks/statistics_optimization/conditional_independence_testing \
+  --config infra/harbor.local.yaml \
+  --env-file .env \
+  --agent climb_bench.harness:JailedTerminus2 \
+  --model "$MODEL"
+```
+
+[Run on Modal](docs/running.md#modal) · [Run Lite](docs/running.md#the-climb-lite) · [Inspect results](docs/running.md#results)
 
 ## Infrastructure
 
