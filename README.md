@@ -166,6 +166,4 @@ After adding the class, pass `--agent climb_bench.harness:JailedPi` to Harbor. F
 | [Agent Trajectories](https://the-climb-bench.ai/#/tasks/muon_orthogonalization/trajectory/gpt-6.2-astra-max_codex) | Follow GPT-6.2 Astra’s code changes between the seven measurements above. |
 | [Shared Hardware Case Study](https://the-climb-bench.ai/#/cases/shared-hardware) | Why the grader reuses the agent’s machine and how waiting for another machine can change a run. |
 
-## License
-
-[MIT](LICENSE)
+This repository is licensed under the [MIT License](LICENSE).
