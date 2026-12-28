@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="71" height="28" viewBox="0 0 71 28" role="img" aria-label="Blog">
+  <title>Blog</title>
+  <rect width="71" height="28" fill="#be3b39"/>
+  <g transform="translate(8 6.5) scale(.75)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M10 4.6Q6.3 2 1.6 3.7v12.1q4.7-1.7 8.4.9 3.7-2.6 8.4-.9V3.7Q13.7 2 10 4.6Zm0 0v12.1"/>
+  </g>
+  <g font-family="Verdana, Geneva, DejaVu Sans, sans-serif" font-size="10" text-rendering="geometricPrecision">
+    <text x="29" y="17.5" fill="#fff" font-weight="bold" textLength="32">BLOG</text>
+  </g>
+</svg>

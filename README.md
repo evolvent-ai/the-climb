@@ -6,7 +6,14 @@
     </picture>
   </a>
 
-**[Website](https://the-climb-bench.ai/)** &nbsp; · &nbsp; **[Leaderboard](https://the-climb-bench.ai/#/leaderboard)** &nbsp; · &nbsp; **[Tasks](https://the-climb-bench.ai/#/tasks)** &nbsp; · &nbsp; **[Blog](https://the-climb-bench.ai/#/blog)**
+<p>
+  <a href="https://the-climb-bench.ai/"><img src="docs/assets/badges/website.svg" alt="Website" height="28"></a>
+  <a href="https://the-climb-bench.ai/#/leaderboard"><img src="docs/assets/badges/leaderboard.svg" alt="Leaderboard" height="28"></a>
+  <a href="https://the-climb-bench.ai/#/tasks"><img src="docs/assets/badges/tasks.svg" alt="Tasks" height="28"></a>
+  <a href="https://the-climb-bench.ai/#/blog"><img src="docs/assets/badges/blog.svg" alt="Blog" height="28"></a>
+  <a href="https://hub.harborframework.com/orgs/zjwu0522/collections/3fa88a85-9d85-40bb-85e4-84634b30be3c/trials"><img src="docs/assets/badges/harbor-hub.svg" alt="Harbor Hub" height="28"></a>
+  <a href="https://huggingface.co/datasets/Jakumetsu/the-climb-official-release"><img src="docs/assets/badges/trajectories.svg" alt="Hugging Face Trajectories" height="28"></a>
+</p>
 
 </div>
 
