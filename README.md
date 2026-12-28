@@ -6,39 +6,53 @@
     </picture>
   </a>
 
-[Website](https://the-climb-bench.ai/) · [Leaderboard](https://the-climb-bench.ai/#/leaderboard) · [Tasks](https://the-climb-bench.ai/#/tasks) · [Blog](https://the-climb-bench.ai/#/blog)
+**[Website](https://the-climb-bench.ai/)** &nbsp; · &nbsp; **[Leaderboard](https://the-climb-bench.ai/#/leaderboard)** &nbsp; · &nbsp; **[Tasks](https://the-climb-bench.ai/#/tasks)** &nbsp; · &nbsp; **[Blog](https://the-climb-bench.ai/#/blog)**
 
 </div>
 
-**The Climb** evaluates AI agents as independent researchers on 31 tasks across nine fields, from language modeling to chip design and plasma physics.
+**The Climb** evaluates AI agents as independent researchers on **31 tasks across nine fields**, from language modeling to chip design and plasma physics.
 
-Each agent gets one machine and 12 hours to read papers, write code, and run experiments. We match the experimental setup to how researchers work in each field. With [`loop-test`](https://the-climb-bench.ai/#/infra), the agent can see how its method scores during the run and use that feedback to choose its next experiment.
+Each agent gets **one machine and 12 hours** to read papers, write code, and run experiments. We match the experimental setup to each field. During a run, the agent can call [`loop-test`](https://the-climb-bench.ai/#/infra) to measure its progress and choose the next experiment.
+
+> **[Follow a research run →](https://the-climb-bench.ai/#/tasks/residual_connection/trajectory/gpt-6.1-sol-max_codex)** Watch GPT-6.1 Sol test new ways to connect Transformer layers, with seven rounds of feedback on *Residual Connection*.
 
 ## Leaderboard
 
-On **The Climb Full**, Gemini 4 Neon surpassed the human state of the art on 26 of 31 tasks and the empirical frontier on 14. The seven agents collectively surpassed the empirical frontier on 19 distinct tasks.
+**The Climb Full** · Ranked by L3 pass rate &nbsp; [Full results ↗](https://the-climb-bench.ai/#/leaderboard) &nbsp; [Lite results ↗](https://the-climb-bench.ai/#/leaderboard?set=lite)
 
-| Rank | Model | Harness | L1 | L2 | L3 | L3 Pass Rate | L4 Horizon Index |
-| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | Gemini 4 Neon | Antigravity | 28 | 26 | 14 | **45.2%** | 0.106 |
-| 2 | GPT-6.2 Astra | Codex | 23 | 17 | 9 | **29.0%** | 0.071 |
-| 3 | Claude Opus 5.5† | Claude Code | 25 | 17 | 6 | **19.4%** | 0.019 |
-| 4 | Claude Fable 5.2† | Claude Code | 26 | 21 | 5 | **16.1%** | 0.031 |
-| 4 | GPT-6 Astra | Codex | 23 | 17 | 5 | **16.1%** | 0.016 |
-| 6 | GPT-6.1 Sol | Codex | 25 | 20 | 4 | **12.9%** | 0.011 |
-| 7 | Qwen4 Max | Claude Code | 19 | 10 | 2 | **6.5%** | 0.010 |
+| # | Model | L3 Pass&nbsp;Rate | L1 | L2 | L3 | L4 Index | Harness |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | Gemini 4 Neon | **45.2%** | 28 | 26 | 14 | 0.106 | Antigravity |
+| 2 | GPT-6.2 Astra | **29.0%** | 23 | 17 | 9 | 0.071 | Codex |
+| 3 | Claude Opus 5.5† | **19.4%** | 25 | 17 | 6 | 0.019 | Claude Code |
+| 4 | Claude Fable 5.2† | **16.1%** | 26 | 21 | 5 | 0.031 | Claude Code |
+| 4 | GPT-6 Astra | **16.1%** | 23 | 17 | 5 | 0.016 | Codex |
+| 6 | GPT-6.1 Sol | **12.9%** | 25 | 20 | 4 | 0.011 | Codex |
+| 7 | Qwen4 Max | **6.5%** | 19 | 10 | 2 | 0.010 | Claude Code |
+
+Gemini 4 Neon surpassed the human state of the art on **26 of 31** tasks and the empirical frontier on **14**. Together, the seven agents surpassed the frontier on **19 distinct tasks**.
+
+<sub>† API fallbacks or refusals affected four tasks for Opus and two for Fable. Both results include fallback.</sub>
 
 <a id="scoring"></a>
 
-L1, L2 and L3 count tasks where the agent surpassed a classical human method, the human state of the art and the empirical frontier, respectively. We rank agents by their L3 pass rate across all 31 tasks. The L4 Horizon Index measures how much of the gap from L3 to the task’s ceiling the agent closed, averaged over all 31 tasks.
+<details>
+<summary><strong>How to read the four levels</strong></summary>
 
-† We report both Claude models with fallback. API fallbacks or refusals affected four tasks for Opus and two for Fable.
+| Level | Reference | What the column shows |
+| --- | --- | --- |
+| **L1** | Classical human method | Tasks where the agent beat the baseline |
+| **L2** | Human state of the art | Tasks where the agent beat the best published method we reproduced |
+| **L3** | Empirical frontier | Tasks where the agent beat the best result we achieved with human-guided agents |
+| **L4** | Horizon ceiling | The average fraction of the gap from L3 to the ceiling that the agent closed |
 
-[Full results](https://the-climb-bench.ai/#/leaderboard) · [Lite results](https://the-climb-bench.ai/#/leaderboard?set=lite)
+Agents must beat each L1–L3 reference by the [task’s margin](src/climb_bench/clear_policy.json). The **L3 pass rate** divides the L3 count by 31. The **L4 Horizon Index** averages over all 31 tasks, with zero for each task that did not clear L3.
+
+</details>
 
 ## Tasks
 
-**Full** includes all 31 tasks. **Lite** includes the 11 CPU tasks and 11 single-GPU tasks, with the same time budgets and scoring rules.
+**Full** covers all 31 tasks. **Lite** covers 22 of them (11 CPU and 11 single-GPU), with the same time budgets and scoring rules.
 
 | Research field | Full | Lite | Example task |
 | --- | ---: | ---: | --- |
@@ -57,28 +71,32 @@ L1, L2 and L3 count tasks where the agent surpassed a classical human method, th
 
 ## Run one task
 
-From the repository root, install [Harbor](https://github.com/harbor-framework/harbor) and the project dependencies with [uv](https://docs.astral.sh/uv/).
+Run [Conditional Independence Testing](https://the-climb-bench.ai/#/tasks/conditional_independence_testing) on <a href="https://modal.com/"><img src="docs/assets/modal-mark.svg" width="23" alt=""> <strong>Modal</strong></a>. This task uses four CPU cores and requires no GPU.
+
+**1. Install [Harbor](https://github.com/harbor-framework/harbor) and the Modal SDK** from the repository root with [uv](https://docs.astral.sh/uv/).
 
 ```bash
-uv sync
+uv sync --extra modal
 source .venv/bin/activate
 ```
 
-[Configure your model and sign in to GHCR](docs/running.md#prepare-a-run), then run [Conditional Independence Testing](https://the-climb-bench.ai/#/tasks/conditional_independence_testing) on a Linux host with Docker Compose. This task uses four CPU cores and requires no GPU.
+**2. Configure access.** [Set up `.env` and export `MODEL`](docs/running.md#prepare-a-run). Sign in to Modal and [create the `task-ghcr` secret](docs/running.md#modal).
+
+**3. Launch the trial.** Add `--print-config` to preview the job without starting it.
 
 ```bash
 harbor run -p tasks/statistics_optimization/conditional_independence_testing \
-  --config infra/harbor.local.yaml \
+  --config infra/harbor.modal.yaml \
   --env-file .env \
   --agent climb_bench.harness:JailedTerminus2 \
   --model "$MODEL"
 ```
 
-[Run on Modal](docs/running.md#modal) · [Run Lite](docs/running.md#the-climb-lite) · [Inspect results](docs/running.md#results)
+[Run locally with Docker](docs/running.md#local-docker) &nbsp; · &nbsp; [Run Lite](docs/running.md#the-climb-lite) &nbsp; · &nbsp; [Inspect results](docs/running.md#results)
 
 ## Infrastructure
 
-During a run, the agent can call `loop-test` to score its current work and decide what to try next. Each task limits how many times it can do this. [Bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`) keeps the grader and hidden data outside the agent’s sandbox while both share the same hardware.
+**How does `loop-test` work?** The agent and grader share one machine, so the grader can evaluate a checkpoint in place. [Bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`) keeps the grader and hidden data outside the agent’s sandbox. Each task limits how many times the agent can ask for feedback.
 
 ```text
 +------ One Harbor task container (shared CPU / GPU) -----+
@@ -92,9 +110,33 @@ During a run, the agent can call `loop-test` to score its current work and decid
 +---------------------------------------------------------+
 ```
 
-**Bring your own harness.** We use Harbor’s agent import path to load thin `Jailed*` wrappers without patching Harbor. For an installed CLI, follow `JailedKimiCli` in [`src/climb_bench/harness.py`](src/climb_bench/harness.py). Inherit from `JailedInstalledMixin` and your Harbor agent, then set `_JAIL_MAIN_MARKER` to uniquely identify the command that starts your agent. The mixin runs that command through [`bwrap_launch.sh`](infra/coresident/bwrap_launch.sh). Pass your class to Harbor with `--agent climb_bench.harness:JailedMyAgent`.
+**No Harbor patches.** We load thin `Jailed*` wrappers through Harbor’s `--agent module:Class` interface. The wrapper launches the agent’s main process through [`bwrap_launch.sh`](infra/coresident/bwrap_launch.sh).
+
+<details>
+<summary><strong>Bring your own harness · Pi example</strong></summary>
+
+For a CLI based on Harbor’s `BaseInstalledAgent`, add a class below `JailedInstalledMixin` in [`src/climb_bench/harness.py`](src/climb_bench/harness.py). For example, Harbor 0.25.0 starts Pi with `pi --print --mode json`:
+
+```python
+from harbor.agents.installed.pi import Pi
+
+
+class JailedPi(JailedInstalledMixin, Pi):
+    _JAIL_MAIN_MARKER = "pi --print --mode json "
+    _JAIL_BIND_RW = JailedInstalledMixin._JAIL_BIND_RW + ("/tmp/harbor-pi-agent",)
+    _JAIL_BIND_RO = ("/tmp/harbor-pi-mcp-adapter",)
+```
+
+After adding the class, pass `--agent climb_bench.harness:JailedPi` to Harbor. For other CLIs, choose a marker that matches only the main command and bind the configuration paths it needs inside the sandbox.
+
+</details>
+
+<details>
+<summary><strong>GPU sandboxes and local Docker</strong></summary>
 
 [GPU Sandboxes on Modal](https://modal.com/docs/guide/sandbox-resources#gpu-sandboxes) require `runtime="gvisor"`. Local Docker runs use our [Compose configuration](infra/docker-compose.local.yaml) to allow nested Linux namespaces without gVisor.
+
+</details>
 
 [Read the infrastructure blog →](https://the-climb-bench.ai/#/infra)
 
