@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tier": "baseline",
+  "method": {
+    "name": "overlapping_placement_public_starter",
+    "description": "The public starter fits train-only atom-count, composition, and lattice priors, then deliberately co-locates at least two sites. Every output is rejected by the public 0.5 Angstrom minimum-distance gate, so its score is analytically and deterministically zero before MLFF evaluation. It remains runnable and exercises data, terminal-model, and output plumbing.\n",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "effective_novel_prototypes",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "environment",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1e54075490c5ec7114b9f3a99df7149fb318966dd2a136d1b7f93a9cac4bbaf5"
+  },
+  "score": {
+    "value": 0.0,
+    "source_sha256": "b9ab29efaaa8cad60bca0b0e359795e86e0316a9c71faa181079f42529b50c51",
+    "signature_sha256": "b9ab29efaaa8cad60bca0b0e359795e86e0316a9c71faa181079f42529b50c51",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1e54075490c5ec7114b9f3a99df7149fb318966dd2a136d1b7f93a9cac4bbaf5",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1e54075490c5ec7114b9f3a99df7149fb318966dd2a136d1b7f93a9cac4bbaf5",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1e54075490c5ec7114b9f3a99df7149fb318966dd2a136d1b7f93a9cac4bbaf5"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "generation seeds for one fixed trained artifact"
+    }
+  },
+  "attributes": {
+    "standard_error": 0.0,
+    "metric_spec_sha256": "3b45b15e5cda9f1c6381df6cf174c9c6b4a21717abdc0ddd34fcb71aa2c2e09e",
+    "protocol_revision": "task1-effective-novel-prototypes-2026-12-09",
+    "metric": "effective_novel_prototypes",
+    "generation_seed_count": 5,
+    "superseded_sun_mlff": 0.0,
+    "per_seed_values": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

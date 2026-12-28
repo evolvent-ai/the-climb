@@ -1,0 +1,105 @@
+schema_version = "3.1"
+# /app SOURCE tree is collected MINUS the venv (a venv's bin/python is an absolute
+# symlink, rejected by harbor's filter="data" artifact tar). The shared verifier
+# runs in-container against /app directly, so it never needs the venv delivered.
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/compact_protein_monomer_distogram"
+# train_eval, not eval_only: the agent trains a model, so the verifier RETRAINS
+# from the agent's source on the pinned public shard and scores the artifact it
+# produced. Grading a submitted checkpoint blob would violate Design-B.
+kind = "train_eval"
+description = "Train a compact protein-monomer distogram model from scratch under a 12-hour single-GPU budget; the verifier retrains from the submitted source on the pinned public monomer shard and scores the resulting model on a held-out experimental-monomer distogram benchmark."
+keywords = ["protein", "monomer", "distogram", "ai4sci", "compact_model"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "ai4sci"
+difficulty = "expert"
+tags = ["protein_structure", "protein_monomer", "distogram", "gpu", "hardware_sensitive", "search_on", "checkpoint_eval_release_candidate", "hidden_registry_pinned", "domain_infra_pinned", "l4_verifier_oracle"]
+
+[agent]
+timeout_sec = 43200
+single_run_only = false
+max_submissions = 10
+network_mode = "public"
+# No launch_wrapper (deprecated): jailing is the runner's choice via
+# `--agent-import-path task.harness:JailedTerminus2`.
+
+[verifier]
+# train_eval, at the 7200 s spec ceiling. One verifier run = loop-test drain
+# (<= ~35 s) + clean-tree setup + retrain under the hard 5400 s limit
+# (TASK_RETRAIN_WALL_SEC) + hidden eval (measured on H200: ~355 s for the starter,
+# ~534 s for the L3 oracle; each chunk capped at 1800 s). A retrain at the limit
+# plus the measured eval ends near 6000 s.
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-compact-protein-monomer-distogram@sha256:071678c3d7991a66547e475aaa37383db3c07c3ab19c373586780975828e75b6"
+build_timeout_sec = 3600
+cpus = 16
+memory_mb = 65536
+storage_mb = 102400
+gpus = 1
+gpu_types = ["H200"]
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = [
+  "interface.py",
+]
+
+[budgets]
+# train_eval: infer_wall_sec is the retrain + hidden-eval wall for ONE artifact:
+# retrain <= 5400 s (hard limit) plus the hidden eval (~355-534 s measured on H200).
+infer_wall_sec = 7200
+max_tests = 10
+# One full oracle run = one retrain + hidden eval. MUST exceed the retrain wall
+# (TASK_RETRAIN_WALL_SEC, default 5400 in tests/pipeline/step_2_runner.py) or the
+# oracle daemon kills a retrain that is still inside its own budget. Left unset,
+# loop_test_server.py defaults to 3600 < 5400. `climb build-image` bakes
+# this into the image as TASK_ORACLE_TIMEOUT_SEC.
+oracle_timeout_sec = 7200
+
+# Agent-visible training data: the 2,044-crop corrected RCSB monomer shard.
+# The author-side selection and exact replay tools are retained under
+# scripts/ai4sci/compact_protein_monomer_distogram/datatools/.
+#
+# PROVENANCE DESCRIPTOR ONLY -- no `mount`, no `read_only`. Stock Harbor does not
+# materialize [[inputs]] (docs/task_building.md: the external input materializer is
+# future work), so the previous `mount = "/app/data/train"` never appeared in the
+# container and the grader returned reward 0.0 on an empty /app/data/train. The
+# Dockerfile fetches the exact HF release pinned in environment/hf-data.json,
+# verifies its lengths and SHA-256 hashes, and bakes the original bytes into
+# the image. This descriptor preserves the scientific manifest identity.
+#
+# Baked layout:
+#   /data/train      root-owned read-only -- TASK_TRAIN_MOUNT, the grader's source
+#   /app/data/train  the agent's working copy
+[[inputs]]
+name = "protein_monomer_distogram_train_public"
+type = "data_pool"
+registry = "mini_protenix_monomer_distogram_train_v3"
+revision = "sha256:85f7f40509ac38d87e7d0a1e6050ff615fb5472deb6f6d492a48d88c9eb92db0"
+phases = ["agent", "loop-test", "verifier"]
+note = "Baked from the immutable HF release in environment/hf-data.json: 12,076,161 B train.npz, SHA256 c287658292453a977af5de3efa1365278fcc13a6b4f54d0f01859b2bb4b2c37b. Frozen single_assembly_monomers_20261019 data: 2044 original experimental monomers retained after uniform QC, no replacement members, one per inherited 40% cluster, initial public release <=2021-09-30, length 40-255, resolution <=3.5 A. Exact raw-source and row pins are in manifest.json. Baseline and L1-L3 reference values are medians of three full training-and-scoring runs on these fixed data. No public validation/eval labels."
+
+# The hidden holdout is NOT a runtime input any more. It is built from the
+# author-side source at scripts/ai4sci/compact_protein_monomer_distogram/tests/
+# holdout.py and distributed through the private HF eval release. Image
+# construction installs its exact bytes under /opt/task_grader/hidden (root-owned
+# 0700, tmpfs-masked from the agent). Public mirror packaging MUST exclude tests/;
+# see README.md and environment/hf-data.json.

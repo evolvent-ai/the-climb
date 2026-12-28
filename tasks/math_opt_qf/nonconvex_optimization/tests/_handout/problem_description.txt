@@ -1,0 +1,155 @@
+# Smooth Nonconvex Optimizer
+
+Develop `/app/optimizer.py`. The final evaluator restores the fixed
+`/app/interface.py` and imports:
+
+```python
+def optimize(
+    oracle,
+    bounds: list[tuple[float, float]],
+    budget: int,
+    seed: int,
+    config: dict,
+) -> numpy.ndarray:
+    ...
+```
+
+The first-order oracle accepts one float64-compatible vector and returns
+`(objective, gradient)`. Every call costs one query, including malformed,
+non-finite, duplicate, and out-of-bounds points. The grader records the best
+valid point it observes. If the returned point was never queried, evaluating it
+costs one remaining query.
+
+## Instance distribution
+
+For a canonical smooth nonconvex objective `G` drawn evenly across three
+families (`transformed_rosenbrock`, `transformed_quartic_valley`, and
+`transformed_levy_like`), each problem on `[-5,5]^n` is
+
+```text
+F(x) = f_star + a G(1 + Q_out(W(x-s) / v))
+W(u) = Q_in.T T_beta(Q_in u).
+```
+
+Here `s` is a shift, `v` is a positive axis-scale vector, `a` is positive, and
+`f_star` is an instance-specific nonzero optimal value offset drawn uniformly
+from `[-50, 50]` (hidden from the optimizer). The two orthogonal rotations use
+independent permutations and variable-width orthogonal blocks partitioning `n`
+with block widths drawn from `{24, 32, 40, 48}`. The coordinate transform leaves
+nonpositive values unchanged. For positive coordinate `t_i`, its value is
+`t_i ** (1 + beta*i/(n-1)*sqrt(t_i))`, with zero-based coordinate index `i`. At
+beta zero, `W` is exactly the identity and the inner rotation is bypassed. At
+positive beta, the map is continuously differentiable and invertible. Every
+instance has the unique global optimum `x=s` with objective value `f_star`. The
+oracle supplies the exact chain-rule gradient.
+
+The public suite in `/app/data` has two independent examples from each
+declared cell:
+
+| Factor | Levels |
+|---|---|
+| Dimension | 640, 2,560, 10,240 |
+| Nominal axis-scale ratio | `1e2`, `1e4` |
+| Asymmetry beta | 0, 0.2, 0.5 |
+| Landscape families | `transformed_rosenbrock`, `transformed_quartic_valley`, `transformed_levy_like` |
+| Realizations per cell | 2 feedback, 2 final, 2 visible |
+
+The Cartesian product contains 18 strata and 36 instances per split, evenly
+balanced with 12 instances per family (4 per dimension, 6 per axis ratio, 4 per
+beta, and 2 distinct families per stratum). `D2560-C4-A2`, for example, means
+dimension 2,560, nominal axis ratio `1e4`, and beta 0.2. Each realization
+samples the actual ratio within `+/-0.25` log10 units of the nominal ratio,
+one of three log spectra (even, random, or edge-clustered), independent
+variable-width block rotations and permutations, a shift in `[-3,3]^n`, and a
+nonzero optimal value offset `f_star` in `[-50, 50]`.
+`/app/landscapes.py` defines the complete public distribution. The hidden
+transformations for feedback and final are generated once when the grader image
+is built and reused byte for byte in every evaluation.
+
+The realized hidden transformations, family assignments, `f_star` offsets, and
+source seeds are never passed to the optimizer; it sees only dimension, bounds,
+budget, its independent optimizer seed, and oracle replies. The optimizer seed
+is an opaque hash-derived value from the phase's private suite root (distinct
+for feedback vs final), does not encode the split, stratum, or case index, and
+is shared by the candidate and references during release calibration on that
+case.
+
+The official dimension-matched query budgets are:
+
+```text
+640   -> 6,000 queries (60 s wall cap)
+2,560 -> 4,000 queries (120 s wall cap)
+10,240 -> 2,500 queries (210 s wall cap)
+```
+
+For non-official custom dimensions, the budget defaults to
+`min(100 * dimension, 6000)`. Query count is the scientific budget. Returning
+early is allowed; targets not reached before returning receive no credit.
+
+## Score
+
+After every valid query the grader computes `max(best - f_star, 0)` and divides
+by an instance-specific, grader-computed scale: `a` times the median canonical
+objective value at 128 deterministic points sampled from `[-2,2]^n` in canonical
+coordinates. It records the first query `q_t` that reaches each
+normalized-regret target
+
+```text
+1e0, 1e-1, 1e-2, ..., 1e-12.
+```
+
+When scoring locally with `/app/landscapes.py`, pass the instance offset
+explicitly via `record_target_hits(hits, best, norm, calls, f_star=inst["f_star"])`.
+
+For total query budget `B`, a reached target contributes
+`(B - q_t + 1) / B`; an unreached target contributes zero. Averaging these 13
+contributions is the per-instance target-hitting AUC. Equivalently, it is the
+average over all `B` query positions of the fraction of targets reached by that
+position. Reaching a target earlier is always better even when multiple methods
+eventually reach the same final precision.
+
+Instances are first averaged within each declared stratum, then the stratum
+means are averaged, so every dimension/conditioning/asymmetry cell has equal
+weight. The resulting metric lies in `[0,1]`, and higher is better.
+
+Crashes, invalid protocol output, no valid query, and per-instance wall-time
+excess score zero for that instance; completed cases retain their credit in
+the same stratum average. Every expected case must still be processed. A
+missing case, corrupted frozen input, failed source/signature check, broken
+execution harness, or exhausted complete-evaluation deadline invalidates the
+whole evaluation. Candidate-reported objective values or metrics are ignored.
+
+Run a public case with, for example:
+
+```bash
+python /app/evaluate.py /app/data/rosenbrock_d640_c2_a2_01_d640.json
+```
+
+## Black-box feedback
+
+`loop-test submit` executes the complete evaluation on a disjoint frozen
+feedback panel (36 realized instances and candidate seeds from a separate
+private root) using the same budgets, wall caps, source restoration, output
+checks, and score aggregation as final verification. It returns only
+`{"scores":{"optimization":...}}`. Final evaluation runs on the blind final
+panel and compares the candidate against precomputed signed ladder anchors. Each
+call has a 5,100-second evaluation budget and a 5,340-second outer oracle
+timeout; final verification is capped at 7,200 seconds. The ten-call budget
+includes failed and cancelled calls. `loop-test status` and `loop-test cancel`
+are free. Faster optimizers may finish earlier.
+
+You may edit `optimizer.py`, `config.yaml`, and add helper modules under `/app`.
+Fixed files are restored before every scored source rerun. The research
+session lasts 12 hours.
+
+The development sandbox provides 16 CPUs. Candidate evaluation uses a fixed
+allocation of four CPUs. Final evaluation evaluates the candidate with the same
+four-CPU allocation and scores it against precomputed signed reference anchors
+(baseline, L1, L2, L3) measured during release calibration on the same blind
+final panel. Loop-test evaluates only the candidate. Stop background numerical
+jobs before timing-sensitive loop-test calls. Agent-phase processes are cleaned
+up before final verification.
+
+The fixed interface sets both virtual address-space limits (soft and hard) to
+8 GiB for every evaluated candidate process before importing numerical code;
+loop-test and final evaluation use the same limits.

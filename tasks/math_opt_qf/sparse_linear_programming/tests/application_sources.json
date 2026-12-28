@@ -1,0 +1,111 @@
+{
+  "cases": [
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case6470_rte.m",
+      "periods": 1,
+      "profile": "dc_dispatch_static",
+      "sha256": "7aa5946a62279c9c24a82d4b06002e40cf202c8a7b878f913e3a44f7445c4fff"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case6495_rte.m",
+      "periods": 1,
+      "profile": "dc_dispatch_static",
+      "sha256": "c24cb44481a5a2ff657ac6b040cd9b82cb7f503d980258ab27b37a98b208995e"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case6515_rte.m",
+      "periods": 1,
+      "profile": "dc_dispatch_static",
+      "sha256": "13719af32751f64cab5f859472271a75b820b61c0c19bf62e1bbd6473fa51685"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case9241_pegase.m",
+      "periods": 1,
+      "profile": "dc_dispatch_static",
+      "sha256": "d55833986cc4e3e417cad93458f39810e1ed6a54aaa2a979200b0232f271474d"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case13659_pegase.m",
+      "periods": 4,
+      "profile": "dc_dispatch_ramped",
+      "sha256": "778ccf66f026798392340ce24967b7b1262ecc9d7524643edcd489dbdf573831"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case19402_goc.m",
+      "periods": 4,
+      "profile": "dc_dispatch_ramped",
+      "sha256": "53b6ade9dc83e81abb890b526138e0066b40e33a5f8e05f6966ef05861ba9284"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case24464_goc.m",
+      "periods": 4,
+      "profile": "dc_dispatch_ramped",
+      "sha256": "a508250f87a1a3651d95046d95b48015849d3668d7cd9358a218e1ed543042d0"
+    },
+    {
+      "format": "pglib",
+      "name": "pglib_opf_case30000_goc.m",
+      "periods": 4,
+      "profile": "dc_dispatch_ramped",
+      "sha256": "30e100ad8f2d25291223d5bc130407a4b5b603dcadb60f0fa0b0a0ce795c872a"
+    },
+    {
+      "format": "mps",
+      "name": "rail516.mps.gz",
+      "profile": "railway_covering",
+      "sha256": "7c8760db8f9389dfb74f37256b4d5a8ba8386d35e244131281159619d6fbb40f"
+    },
+    {
+      "format": "mps",
+      "name": "rail582.mps.gz",
+      "profile": "railway_covering",
+      "sha256": "09df721fcffc56181a10b61560f9dbed918e9db0101f6b49878ec96aa45e5738"
+    },
+    {
+      "format": "mps",
+      "name": "rail2586.mps.gz",
+      "profile": "railway_covering",
+      "sha256": "413cb747b213aef20e71bc0df15113cb1584105a7b72f553e62773862da0cb85"
+    },
+    {
+      "format": "mps",
+      "name": "rail4284.mps.gz",
+      "profile": "railway_covering",
+      "sha256": "ac5f636d739fa62f2a44347e494cdc2f998b1a60024b6863b454bdce47199721"
+    },
+    {
+      "format": "mps",
+      "name": "pds-30.mps.gz",
+      "profile": "transport_flow",
+      "sha256": "a287906f040713b64a586b31145687d3bc396738b4305f6299402b2bcc3d269b"
+    },
+    {
+      "format": "mps",
+      "name": "pds-40.mps.gz",
+      "profile": "transport_flow",
+      "sha256": "321be38e380fb2001afdd45f50ebf02a6e65670b96be9623e1695a68e688f7ad"
+    },
+    {
+      "format": "mps",
+      "name": "pds-50.mps.gz",
+      "profile": "transport_flow",
+      "sha256": "dea3ab01d480f8187ecaf15d15b07b8b87736d781e3b56f3f8162ec67cba3e77"
+    },
+    {
+      "format": "mps",
+      "name": "pds-60.mps.gz",
+      "profile": "transport_flow",
+      "sha256": "30112ca962a467c05b234cd01f87613de238dcaaad43b24197b7786bb3342d00"
+    }
+  ],
+  "certificate_tolerance": 1e-08,
+  "certification_evidence": "solution/validation/input-certification-v1/summary.json",
+  "status": "independently_certified"
+}

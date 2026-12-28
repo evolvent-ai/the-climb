@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+# Optional local research material; excluded from task releases.
+/environment/refs_open/
+
+# Restored from immutable HF data pins by environment/download_data.py.
+/environment/eval_prompts/dev/aime25.jsonl
+/environment/eval_prompts/dev/alpaca.jsonl
+/environment/eval_prompts/dev/arena-hard-v2.jsonl
+/environment/eval_prompts/dev/gsm8k.jsonl
+/environment/eval_prompts/dev/humaneval.jsonl
+/environment/eval_prompts/dev/livecodebench.jsonl
+/environment/eval_prompts/dev/math500.jsonl
+/environment/eval_prompts/dev/mbpp.jsonl
+/environment/eval_prompts/dev/mt-bench.jsonl
+/scripts/corpus_130k_filtered_ids.txt
+/scripts/prompt_ids_130k.txt
+/tests/_handout/eval_prompts/dev/aime25.jsonl
+/tests/_handout/eval_prompts/dev/alpaca.jsonl
+/tests/_handout/eval_prompts/dev/arena-hard-v2.jsonl
+/tests/_handout/eval_prompts/dev/gsm8k.jsonl
+/tests/_handout/eval_prompts/dev/humaneval.jsonl
+/tests/_handout/eval_prompts/dev/livecodebench.jsonl
+/tests/_handout/eval_prompts/dev/math500.jsonl
+/tests/_handout/eval_prompts/dev/mbpp.jsonl
+/tests/_handout/eval_prompts/dev/mt-bench.jsonl
+/tests/eval_prompts_hidden/aime25.jsonl
+/tests/eval_prompts_hidden/alpaca.jsonl
+/tests/eval_prompts_hidden/arena-hard-v2.jsonl
+/tests/eval_prompts_hidden/gsm8k.jsonl
+/tests/eval_prompts_hidden/humaneval.jsonl
+/tests/eval_prompts_hidden/livecodebench.jsonl
+/tests/eval_prompts_hidden/math500.jsonl
+/tests/eval_prompts_hidden/mbpp.jsonl
+/tests/eval_prompts_hidden/mt-bench.jsonl

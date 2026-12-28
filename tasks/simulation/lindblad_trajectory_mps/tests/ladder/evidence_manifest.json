@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "bytes": 50166,
+      "install_path": "ladder/signing_scores.json",
+      "path": "archives/objects/144cfde29fc188bdb310dda6a35a75a8382a75547ae6c8ff450dbdd5bf2bd76d",
+      "sha256": "144cfde29fc188bdb310dda6a35a75a8382a75547ae6c8ff450dbdd5bf2bd76d"
+    },
+    {
+      "bytes": 88,
+      "install_path": "_handout/oqmd/scientific_domains.json",
+      "path": "archives/objects/417bce9d2c861b3de31acc236007d717abc1c34bd5bb9505d81ea28694563aa6",
+      "sha256": "417bce9d2c861b3de31acc236007d717abc1c34bd5bb9505d81ea28694563aa6"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "e85172c9f3acb0ccc62cc36a7f88b14a09158dfa",
+  "schema_version": 2
+}

@@ -1,0 +1,59 @@
+{
+  "attributes": {
+    "measurement_evaluator_sha256": "d819b1848cba90f4e263e6ec5869cc322391eab90ffdf25174e365e4b26b35d6",
+    "measurement_receipt": "measurement.json",
+    "measurement_receipt_sha256": "06657223124407d2c1d55b0d601894a6148cce8f417f39c77c42e6806530c5c6",
+    "measurement_venv_sha256": "dd00b5691fa3cc053136d12924aa10f6834f84ee53b6c04b56e66820fb19f8f1"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/06657223124407d2c1d55b0d601894a6148cce8f417f39c77c42e6806530c5c6",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/192e1673d0874bdaca8003e8c9298fdfa20c1488313cba00da0e3dc314f02ca6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/192e1673d0874bdaca8003e8c9298fdfa20c1488313cba00da0e3dc314f02ca6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/2a9e03e627b3791ab7ae1efe0287ac77a45f9842def6081c1adcd6a68243b84d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/0d3e2a5ee773a45e09637214a4a3c2a9be0fbd56dccc6d34bbb97cbf211627e0",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371"
+    ],
+    "signature_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/pipeline/ladder_reward.py#_signed_value",
+    "runs": {
+      "count": 1,
+      "unit": "first complete formal seed-0 search under the final profile"
+    }
+  },
+  "method": {
+    "description": "ratuner",
+    "name": "ratuner",
+    "provenance": {
+      "authors": [
+        "Peng Xu",
+        "Ziyang Yu",
+        "Yuan Pu",
+        "Xinyun Zhang",
+        "Donger Luo",
+        "Hao Geng",
+        "Siyuan Xu",
+        "Tsung-yi Ho",
+        "Bei Yu"
+      ],
+      "code_url": "https://github.com/shipxu123/RATuner/tree/4130d935e96c3d42d7c917f8b9154dd4322a6aab",
+      "doi": "10.23919/DATE69613.2026.11539076",
+      "paper_title": "RATuner: Retrieval-Augmented VLSI Flow Design Parameter Tuning Framework"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "hypervolume"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/pipeline/step_1_submission.py#_capture_tree"
+  },
+  "schema_version": 1,
+  "score": {
+    "value": 206318.5484628284,
+    "source_sha256": "072f32b1d9e95c45481dc6abbcdc83ff45e3465f0fb6b054ba248ebc9cca97a6",
+    "signature_sha256": "2d623e8c4d1c4be28a49f6d0bddcefee192ae1a3bf90fc3b6c84d7a735972be5",
+    "eligible": true
+  },
+  "tier": "second_best_human_sota"
+}

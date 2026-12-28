@@ -1,0 +1,25 @@
+# Editable dependency manifest for the submission environment (uv). The image bakes
+# this lock into /app/.venv and a separate protected grader venv. Candidate runs use
+# the installed /app/.venv without scoring-time sync. The matrix-element library (Pepper)
+# is NOT a Python package: it is baked separately under /opt/task/pepper and reached
+# through PYTHONPATH - see Dockerfile and lib/ps/pepper_bridge.py.
+[project]
+name = "cnf-phase-space"
+version = "0.1.0"
+description = "The Climb task: neural phase-space sampling for gg -> t tbar + 4 gluons"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "torch==2.7.1",
+  "numpy>=2.0,<3",
+  "pyyaml>=6.0",
+]
+
+[tool.uv]
+# PyTorch CUDA 12.8 wheels come from the official PyTorch index only.
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

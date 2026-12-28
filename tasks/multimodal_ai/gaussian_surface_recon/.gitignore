@@ -1,0 +1,24 @@
+# Data is fetched from immutable mirrors; generated scene outputs stay local.
+tests/assets/hidden/
+environment/data/
+environment/output/
+output/
+*.ply
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+
+# CUDA build products and source fetched at pinned revisions.
+environment/submodules/**/build/
+environment/submodules/**/*.egg-info/
+environment/submodules/diff-gaussian-rasterization/
+solution/L1/submodules/diff-surfel-rasterization/
+solution/L2/submodules/diff-plane-rasterization/
+solution/L3/submodules/diff-plane-rasterization/
+
+# The shared build context is assembled by climb build-image.
+environment/_task/
+__pycache__/
+*.pyc

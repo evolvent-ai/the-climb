@@ -1,0 +1,126 @@
+schema_version = "3.2"
+
+# Snapshot only the SUBMISSION: exclude the baked teacher/detector + weights/bytecode so the
+# 2.5 GB teacher is not copied to the host per trial (the grader scores off /opt/task_grader copies).
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".uv-cache", "**/.uv-cache", ".cache", "**/.cache", "./teacher", "teacher", "./fid", "fid", "__pycache__", "*.pyc", "*.pt", "*.pkl", "*.safetensors", "*.npz", "*.npy"] }]
+
+[task]
+name = "tasks/diffusion_fast_sampling"
+description = "Design the best training-free few-step sampler for a provided frozen flow-matching teacher (SiT-XL/2, class-conditional ImageNet-256, latent space) under a hard per-image budget of counted network evaluations; the grader re-runs the submitted sampler and scores hidden-reference FID at 6 NFE."
+keywords = ["diffusion", "flow_matching", "rectified_flow", "few_step", "fast_sampling", "ode_solver", "training_free", "sit", "imagenet256", "fid", "gpu"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "multimodal_ai"
+difficulty = "expert"
+tags = ["diffusion", "flow_matching", "few_step", "fast_sampling", "ode_solver", "imagenet256", "fid", "gpu"]
+
+# The fixed interface.py loads the editable /app/generator.py and drives it through the counted
+# teacher (one net_fn call = one NFE, tallied in the trusted parent). The grader re-runs that
+# source and recomputes FID against its own hidden reference. Harbor preserves this nested
+# metadata but does not dispatch on it — the task's fixed interface/loop-test/verifier implement it.
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200              # 12 h (matches instruction.md); training-free design + loop-test probes
+network_mode = "public"          # solve-time internet ON; the "no pre-made net" rule is enforced at
+                                 # the scored worker (counted teacher RPC), not by cutting the network
+
+[verifier]
+timeout_sec = 7200               # 2 h: AGENT-ONLY re-run at n=10000 + FID@{4,8} secondaries + memguard
+                                 # (~1 h measured); budget arithmetic in tests/ladder/spec.json
+environment_mode = "shared"      # co-resident in the agent container; grader baked at /opt/task_grader
+network_mode = "public"          # shared reuses the agent container's public network
+
+[verifier.env]
+PATH = "/opt/diffusion-grader-venv/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+PYTHONSAFEPATH = "1"
+PYTHONNOUSERSITE = "1"
+PYTHONPATH = ""
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-diffusion-fast-sampling@sha256:598c7e004f34351cddfc9c463aaf4167ef319644e45b6128a7f50c5dcde48aef"
+gpus = 1
+gpu_types = ["H100", "H200"]     # H100-class keeps the bench on one GPU family; H200 = substitute
+cpus = 8
+memory_mb = 32768                # SiT-XL/2 + SD-VAE + Inception-FID at 256^2, inference-only
+storage_mb = 40960               # torch/CUDA + teacher + VAE + detector + generation scratch
+build_timeout_sec = 7200         # build-time fetch of SiT (~2.5 GB) + SD-VAE + detector + torch stack
+network_mode = "public"
+# Prebuilt image, published by `climb build-image <task_dir> --push` (it assembles
+# environment/ + _task/{coresident,grader} in a temp context, builds, pushes, and pins the digest).
+
+# Starts the co-resident loop-test daemon (loop_test_server.py) before agent setup; the agent reaches it
+# through the `loop-test` unix-socket client, budget enforced server-side.
+[environment.healthcheck]
+command = "PATH=/opt/diffusion-grader-venv/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin PYTHONSAFEPATH=1 PYTHONNOUSERSITE=1 PYTHONPATH= /usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = ["interface.py"]         # the grader-facing harness the verifier restores + runs (also the
+                                 # local self-check); generator.py is the editable submission
+
+[budgets]
+infer_wall_sec = 2400            # HARD per-artifact generation wall, enforced by
+                                 # tests/pipeline/step_2_runner.py (deadline check + kill-timer
+                                 # backstop); full derivation in tests/ladder/spec.json wall_budget_note
+oracle_timeout_sec = 5400        # loop-test hard timeout (a full-N submit runs ~30-45 min); injected as
+                                 # the TASK_ORACLE_TIMEOUT_SEC build arg (Dockerfile default must match)
+max_tests = 10                   # near-exact feedback calls (project-wide fixed value, 2026-07-28);
+                                 # daemon-enforced; must equal Dockerfile TASK_MAX_TESTS + instruction.md
+
+# --- Pinned external inputs (PROVENANCE). All baked into the image at build time; the public
+# models by environment/Dockerfile's inline fetch (sha256/revision-verified vs the pins below),
+# the hidden ref by scripts/multimodal_ai/diffusion_fast_sampling/gen_imagenet256_ref.py. No runtime mount/volume. ---
+[[inputs]]
+name = "sit_xl2_imagenet256"
+type = "torch_checkpoint"
+repo = "willisma/SiT"                       # released SiT-XL/2 ImageNet-256 flow teacher checkpoint
+revision = "sha256:e645b5cd82d1d645cfd9b7c96041b56b2a0aa61faed90c0869e79be02ab55aca"  # pinned checkpoint bytes
+mount = "/app/teacher/SiT-XL-2-256x256.pt"
+phases = ["agent", "loop-test", "verifier"]
+note = "arch code = willisma/SiT repo @ commit cbde832a40b153ccc79603412409da9c9b0c568c (manifest.json source_commit). Fetched from the ModelScope mirror AI-ModelScope/SiT-XL-2-256 (upstream Dropbox link 404 since 2026-07-11); the sha256 pin above is the trust anchor, source URL is fungible."
+
+[[inputs]]
+name = "sd_vae_ft_mse"
+type = "hf_model"
+repo = "stabilityai/sd-vae-ft-mse"          # SD-VAE latent->pixel decoder
+revision = "31f26fdeee1355a5c34592e401dd41e45d25a493"   # pinned HF commit SHA (NOT the mutable `main`)
+mount = "/app/teacher/hf_home"
+phases = ["agent", "loop-test", "verifier"]
+
+[[inputs]]
+name = "inception_fid_detector"
+type = "url_asset"
+repo = "inception-2015-12-05"               # official EDM/StyleGAN-lineage Inception FID detector
+revision = "sha256:a31bd1d4522101109044ec28621a5fcb591ed6115e0d58104fc013fa01ef94f7"  # pinned detector bytes
+mount = "/app/fid/inception.pkl"
+phases = ["agent", "loop-test", "verifier"]
+
+# --- Generated artifacts fetched from immutable private HF mirrors at build. ---
+[[inputs]]
+name = "calib_proxy_stats"
+type = "data_pool"
+repo = "Jakumetsu/the-climb-bench-data"
+revision = "8c6509703ab98b2b829f90a4fe13441213d9fc41"
+source_manifest = "environment/hf-data.json"
+source_prefix = "resources/multimodal_ai/diffusion_fast_sampling/participant/c2150f704678206b25d5497cfd6c269f6a6fcca9"
+mount = "/app/fid/calib"
+phases = ["agent", "loop-test", "verifier"]
+note = "Generated per-teacher FID-proxy stats (the reference interface.py's local self-check reads). Regen recipe in scripts/multimodal_ai/diffusion_fast_sampling/."
+
+[[inputs]]
+name = "hidden_fid_reference"
+type = "data_pool"
+repo = "Jakumetsu/the-climb-bench-eval"
+revision = "604d8701c824314cd7d4c56dcbba82fd3aceb5de"
+source_manifest = "environment/hf-data.json"
+source_prefix = "resources/multimodal_ai/diffusion_fast_sampling/grader/4f81e85e715674a67e674cb88f5881d5bda22ade"
+mount = "/opt/task_grader/assets/hidden"      # grader-only; root:0700, bwrap-masked from the jailed agent
+phases = ["loop-test", "verifier"]             # excludes "agent" -- held-out
+note = "Hidden official ImageNet-256 FID reference + teacher high-NFE memorization bank. Generated by scripts/multimodal_ai/diffusion_fast_sampling/gen_imagenet256_ref.py. Private build inputs use the ephemeral hf_token secret and retain their original bytes and grader-only paths."

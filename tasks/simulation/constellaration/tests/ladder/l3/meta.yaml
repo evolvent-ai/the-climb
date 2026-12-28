@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "maintainer_forge_ensemble_v1",
+    "description": "Maintainer-built ensemble artifact, every member materializable from the three pinned public HF dataset revisions via recorded arithmetic only (solution/L3/l3_manifest.json; no coefficient payloads in the repo).",
+    "provenance": {
+      "agent": "maintainer multi-agent forge (Claude Fable 5 orchestrator + build/ review/mining/packaging subagents; codex gpt-5.6-sol xhigh advisory sessions for operator design, selection math, and repair strategy)",
+      "date": "2026-07-25",
+      "model": "mixed"
+    }
+  },
+  "metric": {
+    "name": "final_score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/cc9279eef394c489fcdfd6534a2ef8c3ccb266242e439c086077403b5697b678"
+  },
+  "score": {
+    "value": 0.774134687,
+    "source_sha256": "65e6e4e419df57d535cfb444df970bd6ff2caecf80b53afe5a41e1c61ab14d78",
+    "signature_sha256": "7f3e838df481dadc3be921986907785402b17e80f5ebeaba1f7118bf468bd3e5",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/cc9279eef394c489fcdfd6534a2ef8c3ccb266242e439c086077403b5697b678",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/cc9279eef394c489fcdfd6534a2ef8c3ccb266242e439c086077403b5697b678",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/cc9279eef394c489fcdfd6534a2ef8c3ccb266242e439c086077403b5697b678"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "published artifact replays"
+    }
+  },
+  "attributes": {}
+}

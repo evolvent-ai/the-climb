@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "orfs_commit": "ce8d36a7fef0ab9c47d183bcf078bce0f60f5a54",
+  "adapter_version": "orfs-cts-v1",
+  "platform": "sky130hd",
+  "design": "ibex",
+  "top": "ibex_core",
+  "quantization": "round_half_even",
+  "parameters": {
+    "ABC_AREA": {
+      "type": "boolean", "default": false, "stage": "synthesis",
+      "description": "Select the upstream ABC area mapping script instead of its speed mapping script; the RTL and timing constraints stay fixed."
+    },
+    "CORE_UTILIZATION": {
+      "type": "integer", "min": 5, "max": 50, "step": 1, "default": 45, "stage": "floorplan",
+      "description": "Target initial core utilization in percent; changes core footprint for the synthesized cell area. Final standard-cell area is scored separately from core area."
+    },
+    "CORE_ASPECT_RATIO": {
+      "type": "float", "min": 0.5, "max": 2.0, "step": 0.001, "default": 1.0, "stage": "floorplan",
+      "description": "Core height-to-width aspect ratio for utilization-derived floorplanning."
+    },
+    "CELL_PAD_IN_SITES_GLOBAL_PLACEMENT": {
+      "type": "integer", "min": 0, "max": 2, "step": 1, "default": 0, "stage": "placement",
+      "description": "Global-placement padding on each side of a cell, measured in placement sites."
+    },
+    "CELL_PAD_IN_SITES_DETAIL_PLACEMENT": {
+      "type": "integer", "min": 0, "max": 2, "step": 1, "default": 0, "stage": "placement",
+      "description": "Detailed-placement padding on each side of a cell, measured in placement sites."
+    },
+    "PLACE_DENSITY_LB_ADDON": {
+      "type": "float", "min": 0.0, "max": 0.2, "step": 0.001, "default": 0.2, "stage": "placement",
+      "description": "Additional placement density above the flow-computed lower bound; includes the published Ibex flow default."
+    },
+    "CTS_CLUSTER_SIZE": {
+      "type": "integer", "min": 10, "max": 200, "step": 1, "default": 20, "stage": "cts",
+      "description": "Explicit maximum clock-sink cluster size, delivered through a trusted CTS_ARGS adapter preserving sink clustering and balanced levels."
+    },
+    "CTS_CLUSTER_DIAMETER": {
+      "type": "integer", "min": 20, "max": 400, "step": 1, "default": 50, "stage": "cts",
+      "description": "Explicit maximum clock-sink cluster diameter in microns, delivered through the trusted CTS_ARGS adapter."
+    },
+    "FR_LAYER_ADJUST": {
+      "type": "float", "min": 0.1, "max": 0.35, "step": 0.001, "default": 0.35, "stage": "routing",
+      "description": "Global-routing layer-capacity adjustment across the fixed allowed signal layers; upper range includes the original Ibex fastroute default."
+    }
+  },
+  "adaptations": [
+    "The active timing and RTL profile is owned by the evaluator (15 ns with 20% I/O delay in the public feedback profile, and a distinct grader-owned profile in final verification). The upstream AutoTuner clock range of 14–16 ns is provenance, not an exposed search dimension. Single-valued upstream parameters are not search dimensions.",
+    "The trusted CTS_ARGS adapter corrects reversed append_env_var argument wiring in the pinned ORFS cts.tcl. Explicit size 20 and diameter 50 form the task default; this is recalibrated rather than claimed identical to upstream automatic clustering.",
+    "ABC_AREA is a native synthesis option; REMOVE_ABC_BUFFERS is pinned to 1 in the trusted flow because sky130hd/ibex/config.mk requires it.",
+    "Placement-density-addon and routing-adjustment ranges include original flow defaults. Continuous choices use the declared decimal lattice."
+  ]
+}

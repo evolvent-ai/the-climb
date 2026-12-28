@@ -1,0 +1,6 @@
+# The fixed interface loads this file as a mapping and passes it to `run_training`.
+# Agents may add fields consumed by their own training method.
+steps: 300
+batch_size: 8
+learning_rate: 0.05
+seed: 0

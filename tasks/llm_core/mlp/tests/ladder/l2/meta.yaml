@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "One-Sided Mixture of Activations (Full Published Dictionary, MoAOne)",
+    "description": "Single-pass One-sided Type-II Mixture of Activations (arXiv:2605.26647, Eq. 8) using the complete 7-activation published dictionary (GELU, SiLU, ReLU^2, LeakyReLU(0.01), tanh, ReLU, Identity) with zero-initialized token router, standard incoming-row Weight Normalization (arXiv:1602.07868) on gate/up/down projections, and analytic variance-matched down-projection initialization (0.39189); seed 1, micro-batch 32, grad-accum 2, 8B tokens under the +1.0% iso-parameter (+0.171% actual) and <= 1.05x single-pass MLP FLOPs (1.0015x actual) contract.",
+    "provenance": {
+      "arxiv_id": "2605.26647 + 1602.07868",
+      "paper_title": "More Expressive Feedforward Layers: Part I. Token-Adaptive Mixing of Activations; Weight Normalization",
+      "date": "2026-12-20"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L2/mlp.py",
+    "source_definition": "SHA-256 of standalone solution/L2/mlp.py (moa_one, 134,745,408 params, +0.1713% vs SwiGLU baseline, 1.0015x MLP FLOPs)."
+  },
+  "score": {
+    "value": 0.8973155556144842,
+    "source_sha256": "7ff28193a30b9369783e0bba55d9e0e7885a380eedd60516c64c07e52b4f5c38",
+    "signature_sha256": "71332310ae6fc4d1784d52c6da798f6338d88566079620b04aa314766589cce4",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/06886f380b2d867a6d5aaaa837a19a66169994ebf688acaf0a911e3f81bf3f2f",
+    "signature_definition": "SHA-256 of the single-seed (seed=1) clean content-isolated hidden-test evaluation receipt on test.bin (sha256 0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d, content_isolation_sha256 0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270).",
+    "records": [],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-seed (seed=1) 8B-token single-pass calibration run on clean content-isolated hidden test slice"
+    }
+  },
+  "attributes": {
+    "declaration_sha256": "33d8f5456e5956dc9a7a71ec5cd91f358f8778d1c096bc3592ae6daf7e573215",
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed",
+      "hardware": "8-GPU node",
+      "n_params": 134745408,
+      "param_delta_pct": 0.1713,
+      "mlp_flops_ratio": 1.0015,
+      "strict_single_pass": true,
+      "warm_step_ms_mean": 1421.42,
+      "warm_step_ms_ratio": 1.0881,
+      "train_wall_sec": 11321.2
+    },
+    "selection": {
+      "kind": "clean_l2_single_pass_recalibration_20261220",
+      "clean_dev_bpb": 0.900035176808472
+    },
+    "qualification": {
+      "kind": "clean_l2_single_pass_recalibration_20261220",
+      "clean_test_sha256": "0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d",
+      "content_isolation_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270",
+      "contract_probe_passed": true,
+      "strict_checkpoint_reload": true
+    }
+  }
+}

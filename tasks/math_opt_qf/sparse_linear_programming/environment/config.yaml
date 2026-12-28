@@ -1,0 +1,4 @@
+source_dir: source
+output_binary: bin/cupdlpx_candidate
+public_suite: data/public/suite.json
+target: 1.0e-6

@@ -1,0 +1,23 @@
+{
+  "archives": {
+    "commitment": {
+      "created_at_utc": "2026-12-20T08:29:36+00:00",
+      "manifest_sha256": "4839b9a843697f3dfe1ac3d31a74ff4e2dca6f15ee92489edb439083ef018756",
+      "revision": "983d3bb707690afacca5b4cfb75823f704618ea5"
+    },
+    "freeze": {
+      "created_at_utc": "2026-12-19T09:04:18+00:00",
+      "manifest_sha256": "f99f4679948efbc90aa61f539fd9787d98fafef36ca93cf9377d4556df3a4288",
+      "revision": "3fa8f03ba1c20c9ccef59320496f6038bdd3b3dc"
+    },
+    "qualification": {
+      "created_at_utc": "2026-12-20T10:30:30+00:00",
+      "manifest_sha256": "cd4f5aca6fccba946fa11f2b41b1b01a7199e8beb9d1805a2ae76453f98fdc0d",
+      "revision": "b78bcd0a3b287e82fae920f31bb8b4855b35ed80"
+    }
+  },
+  "report_sha256": "2913a6a3d3abc858abf057486128c04fcf2c6608ca77ae4617a770c7c0737fd5",
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "schema_version": 1,
+  "task": "frontierstats-shift-robust-cit"
+}

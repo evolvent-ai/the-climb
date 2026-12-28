@@ -1,0 +1,4 @@
+{
+ "step_ms": 474,
+ "note": "135M baseline (adamw starter recipe) mb64/ga1 compile-full, mean warm step of the nop-gate from-scratch rebuild on the task image, 8xH200, 2026-08-03 (harness log.jsonl warm records; reward_detail warm_step_ms 474.2). Cap = [budgets].step_time_cap_ratio (1.7) x this = 806 ms. The ratio was re-calibrated at the H200 re-anchor: orthogonalization-family optimizers are launch-bound, so their relative cost is hardware-dependent (Muon-family measured 1.07x baseline on the signing fleet vs 1.32x here); 1.7 preserves the design headroom over the reference family (~1.27x)."
+}

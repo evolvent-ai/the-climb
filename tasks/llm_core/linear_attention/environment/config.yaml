@@ -1,0 +1,6 @@
+# Editable submission declaration; training budget and model stay frozen.
+seed: 1
+micro_batch: 32
+grad_accum: 2
+fla_tilelang: '0'
+compile_mixers: false

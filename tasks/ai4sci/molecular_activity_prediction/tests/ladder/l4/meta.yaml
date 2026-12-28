@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_upper_bound",
+  "method": {
+    "name": "L4",
+    "description": "For each source with nonconstant targets, R2 = 1 - SSE/SST <= 1, so their equal-weight mean is <= 1. Equality requires perfect predictions in every source. This is a mathematical endpoint.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "r2",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0c56941b6ac72b74b90177bc122781f44dee7bd16572159547eb5350a5621f81",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0c56941b6ac72b74b90177bc122781f44dee7bd16572159547eb5350a5621f81"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "gamma": 1.0
+  }
+}

@@ -1,0 +1,105 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/subgraph_discovery"
+description = "Localize anomalous connected vertex sets by fixed-budget adaptive search under expected-degree and degree-corrected block backgrounds learned from independent replicates."
+keywords = ["statistical_simulation", "anomaly_detection", "graph_algorithms", "global_null_fwer", "graph_inference"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "math_opt_qf"
+difficulty = "expert"
+tags = ["frontierstats", "statistics", "graphs", "continuous_score", "frontier"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[metadata.frontierstats]
+problem_number = 7
+scientific_level = 3
+scientific_scope = "expected_degree_dcbm_plus_one_shifted_block_geometry_and_one_scalar_attribute"
+ladder_semantics = "algorithmic_reference_anchors"
+held_out_semantics = "fixed_versioned_private_panel_root_and_grader_only_truth"
+candidate_evaluation_semantics = "candidate searches visible dyads with observed-mask metadata; one frozen batch receives exact conditional dyad randomization and Bonferroni confirmation; nonempty output requires a rejection"
+evaluation_lineage = "same-root reevaluation after a runtime-driven design amendment"
+
+[metadata.private_evaluation]
+required_env = ["TASK_PRIVATE_GENERATOR_PATH", "TASK_PRIVATE_GENERATOR_SHA256_FILE", "TASK_PRIVATE_PANEL_PATH", "TASK_PRIVATE_AUDIT_RECEIPT"]
+generator_contract = "frontierstats-p7-conditional-localization-v5"
+count_contract_revision = "half-core-paper-er480-v1"
+reference_validity_source = "fixed_nominal_contract"
+release_panel_version = "frontierstats-p7-conditional-localization-v5-final-v1"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-subgraph-discovery@sha256:c5aecf39e9feaf1c91f2f372677ec494ab20b63699d50cefede2103e1884986d"
+gpus = 0
+gpu_types = []
+cpus = 16
+memory_mb = 65536
+storage_mb = 8192
+build_timeout_sec = 1800
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = [
+  "interface.py",
+  "contract.py",
+  "evaluate.py",
+  "simulator.py",
+  "metrics.py",
+  "protocol.py",
+  "search_api.py",
+  "problem_description.txt",
+  "instance_schema.json",
+  "solution_schema.json",
+]
+
+[budgets]
+infer_wall_sec = 5100
+oracle_timeout_sec = 5340
+max_tests = 10
+
+[[inputs]]
+name = "frontierstats_subgraph_generator"
+type = "synthetic_generator"
+generator = "tests/hidden_generator.py"
+revision = "sha256:4ddf5f84a24750d33edd21478ef5a82f3fe04eb4ac1b42973c1a47b57bf3f342"
+phases = ["loop-test", "verifier"]
+note = "Loop-test and final share the reviewed half-core-paper-er480-v1 allocation. Release assessment retains the complete existing formal plus five-audit root set and is same-root reevaluation after a runtime-driven design amendment."
+
+[[inputs]]
+name = "frontierstats_p7_conditional_localization_v5_final_v1"
+type = "private_fixed_panel"
+generator = "tests/final_panel.py"
+revision = "sha256:ca40e09a162fccd1927812b8c77489d39a35413c59226d7b4a1e7c3315c8599f"
+phases = ["loop-test", "verifier"]
+note = "The committed private panel, seed-domain versions and root fingerprint are preserved. New calibration binds the separate half-core-paper-er480-v1 count contract to this same-root reevaluation."
+
+[[inputs]]
+name = "frontierstats_subgraph_private_generator_v5"
+type = "private_synthetic_generator"
+generator = "tests/private/hidden_generator_v5.py"
+revision = "sha256:5680abfc7490df2fa8222fc29e3d8c1b7c49d1f1a6efd1d5bc73dfae51c4198b"
+phases = ["loop-test", "verifier"]
+note = "The release owner must bind the private generator to the amended public source under half-core-paper-er480-v1 while preserving every root, seed-domain version and purpose."

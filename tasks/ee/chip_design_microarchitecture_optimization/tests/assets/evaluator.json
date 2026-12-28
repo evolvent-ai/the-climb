@@ -1,0 +1,72 @@
+{
+  "contents": {
+    "schedule": "capture_then_system_and_five_physical_parallel",
+    "implementation_sha256": "d5adc7923c34e2ccf5e89c769b7a6e1e35fe8f2cf579e93f3a240094ddada411",
+    "system_inputs": {
+      "baseline": "/opt/task_noc/baseline",
+      "gwaihir": "/work/src/gwaihir",
+      "software": "/work/software",
+      "software_manifest": "/work/software/software_identity.json",
+      "python_runtime": "/work/src/gwaihir/.venv",
+      "bender": "/work/tools/bender",
+      "verilator": "/work/tools/verilator/bin/verilator"
+    },
+    "physical_inputs": {
+      "gwaihir": "/work/src/gwaihir",
+      "bender": "/work/tools/bender"
+    },
+    "settings": {
+      "payload_bits": 128,
+      "router_width_um": 180,
+      "router_height_um": 310,
+      "hold_margin_ps": 115,
+      "klayout_scope": "lef-route-geometry",
+      "pdn_file": "/work/pdn_cut_pitch_r01/pdn.tcl",
+      "max_routing_layer": "M7",
+      "pin_layout": "directional"
+    },
+    "limits": {
+      "total_seconds": 7080,
+      "cleanup_seconds": 60,
+      "system": {
+        "total_seconds": 6900,
+        "compile_seconds": 1500,
+        "simulation_seconds": 6200,
+        "postprocess_seconds": 600,
+        "jobs": 8
+      },
+      "physical": {
+        "total_seconds": 7100,
+        "flow_seconds": 7000,
+        "certification_seconds": 120
+      }
+    },
+    "aggregate": {
+      "cpu_equivalents": 48,
+      "memory_mib": 245760,
+      "delegate_children": true
+    },
+    "clock_periods_ps": [
+      10000.0,
+      7500.0,
+      5000.0,
+      3500.0,
+      2500.0
+    ],
+    "format": 2,
+    "release_blocked": false,
+    "resources": {
+      "system": {
+        "cpu_equivalents": 8,
+        "memory_mib": 16384,
+        "delegate_children": false
+      },
+      "physical": {
+        "cpu_equivalents": 8,
+        "memory_mib": 40960,
+        "delegate_children": false
+      }
+    }
+  },
+  "sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f"
+}

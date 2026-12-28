@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "single_paper_dmpfold_iterative_distogram",
+    "description": "Width-48 clean-room DMPfold-family maxout residual distogram model. It performs three shared-weight expected-distance recycling proxy steps: each step adds the preceding distogram's expected C-beta distance as an input feature. This is not a reproduction of DMPfold's CNS-mediated 3D feedback.\n",
+    "provenance": {
+      "arxiv_id": "1811.12355",
+      "authors": "Greener, Joe G.; Kandathil, Shaun M.; Jones, David T.",
+      "code_commit": "3421b8fb6983f16a88274542626d434484842ee3",
+      "code_license": "GPL-3.0",
+      "code_url": "https://github.com/psipred/DMPfold/tree/3421b8fb6983f16a88274542626d434484842ee3",
+      "doi": "10.1038/s41467-019-11994-0",
+      "paper_title": "Deep learning extends de novo protein modelling coverage of genomes using iteratively predicted structural constraints",
+      "venue": "Nature Communications",
+      "year": 2019
+    }
+  },
+  "metric": {
+    "name": "distogram_ce",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "SHA256 of UTF-8 JSON for the seed-0 candidate_files mapping, sorted keys with separators comma and colon and no trailing newline. The mapping binds effective config.yaml, model.py, train.py and shared lib files; each other seed has its own exact config and source mapping in the record."
+  },
+  "score": {
+    "value": 0.9175589557496875,
+    "source_sha256": "bb91f17f88f7ef085319481ff0bc1ed1ab75a461e2b598355a98f0834550daf6",
+    "signature_sha256": "b45bad6eace07e982365db457c737f1f956c6e0758129f1a05407d5c7575a7c7",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/b45bad6eace07e982365db457c737f1f956c6e0758129f1a05407d5c7575a7c7",
+    "signature_definition": "SHA256 of the exact UTF-8 bytes of evidence.original, binding all three full training-and-scoring runs and their median.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/c8c34a5981b8c5210ead573321b50fbf23a8806a306f57b7b6f75e962d5bdf57",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/4915be2c14416d32987c856b6b33f9f1f0da0d4df649c1bfefe98f117edd66d6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/29e0001e8a65c625e78658778b3471e47f66cad0c9782bbe9bcdf478f6fc9bc7"
+    ],
+    "runs": {
+      "count": 3,
+      "unit": "independent full training-and-scoring runs, seeds 0, 1 and 2"
+    }
+  },
+  "attributes": {
+    "registry_revision": "sha256:72ecddc60097a7209bb8d610a1288fdd542ad77c36635631f927417b8bd635cc",
+    "eval_npz_sha256": "3d6b474ed0f0e871a07a7cbfcd03da595237deb930f58a487832f11d714ed4b5",
+    "training_data_sha256": "c287658292453a977af5de3efa1365278fcc13a6b4f54d0f01859b2bb4b2c37b",
+    "scorer_sha256": "9bae3c7fb7586c71f4df2e717174fa1f4be1da2c8c3027c511e355d76305ad1d",
+    "hidden_crops": 576,
+    "checkpoint_sha256_by_seed": {
+      "0": "24ea0268ec14739b144d7f7c3f76f54419606864593c76fa543317a669b28ec4",
+      "1": "577bdd8613150fec366f659f55a644e83d74dda0f0723bda0886463735232911",
+      "2": "e7893956627ec41478c56036385cfb873eb2610d141014902c5f21bb9d87989f"
+    }
+  }
+}

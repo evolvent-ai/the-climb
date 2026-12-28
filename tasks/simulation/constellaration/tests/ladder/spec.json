@@ -1,0 +1,38 @@
+{
+  "metric": "final_score",
+  "direction": "higher",
+  "tie_tolerance": 0.005,
+  "tie_tolerance_mode": "absolute",
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "Reference rungs are canonical boundary artifacts produced by optimization or a recorded frontier-agent run, not cheap recipes that can be regenerated during every verification. A rung may enter the precomputed ladder only after its exact artifact has been replayed repeatedly in the final image and its score, source, image, trajectory or paper, resource, and permission provenance have been bound. The agent's own /app/submission.json is still captured, normalized, and physics-scored live on every loop-test and final verification.",
+  "final_score": "0.5 * p2_score + 0.5 * min(p3_hypervolume / 200.0, 1.0)",
+  "h_ref": 200.0,
+  "per_boundary_wall_sec": 1800,
+  "max_p3_boundaries": 32,
+  "budgets": {
+    "solve_timeout_sec": 600
+  },
+  "baseline": {
+    "value": 0.0,
+    "metric": "final_score",
+    "source": "starter_in_image",
+    "provenance": "The shipped rotating-ellipse starter is structurally valid but scores final_score=0 under the current pinned high-fidelity oracle: P2 raises 'Minimum of B is at the boundary' and P3 has no feasible member. Reconfirm this machine lower anchor after the final image is built."
+  },
+  "held_out": {
+    "source": "fixed_public_oracle",
+    "note": "There is no hidden instance set. The benchmark applies a fixed public physics oracle from the pinned ConStellaration source to the agent's submitted boundaries. The task has public runtime network access, so the agent may use public papers, repositories, package indexes, the rolling leaderboard, and complete public boundary artifacts. Candidate-reported metrics are ignored, and authoritative scores are recomputed in the grader-owned environment."
+  },
+  "horizon": {
+    "type": "theoretical_bound",
+    "class": 1,
+    "gamma": 1.0,
+    "value": 1.0,
+    "bound_kind": "score_definition",
+    "proof": "l4/PROOF.md",
+    "rationale": "Both P2 and P3 are capped at one before averaging. This score bound does not establish the existence of a feasible design attaining one.",
+    "description": "The upper endpoint is the maximum of the clipped score formula."
+  },
+  "note": "The canonical artifact is /app/submission.json. Every loop-test call and the final verification first execute the restored fixed interface (interface.py --run under the pinned grader venv, budgets.solve_timeout_sec wall cap) to materialize that artifact from the editable solve.py + config.yaml; a solve import failure, invalid config, or timeout fails the run closed to zero. Missing, non-regular, symlinked, oversized, capture-unstable, malformed, or whole-shape-invalid artifacts, including P3 sets larger than 32, make the whole submission valid=0 with all-zero score. After structural acceptance, P2 failures score zero and failed P3 members are dropped before hypervolume. tie_tolerance=0.005 is absolute, and every published adjacent gap must be strictly greater than it. tests/verify.py accepts only a fully populated signed prefix: with no signed rung it reports refs_available=0 and gives zero ladder reward; an L1-only or L1+L2 prefix activates only those continuous segments; a non-prefix signature pattern fails closed; L4 activates only after L1-L3 are all signed. Current state: L1 (ALM official-artifact replay 0.539851676), L2 (public leaderboard top selected-32 replay 0.761561127), and L3 (maintainer-ensemble forge artifact 0.774134687, signed 2026-07-25 — see tests/ladder/l3/meta.yaml for the two signing routes) are SIGNED, so all three continuous segments pay reward up to 3.0 and the L4 horizon term is active (gamma 1.0 toward the score ceiling 1.0). Under the open-resource contract L2 remains the retrieval/leakage ceiling: matching it proves retrieval + replay, and the signed L3 exceeds it by 0.012573560, over twice the tie tolerance. The oracle replays the top signed rung (L3) exactly via solution/L3/l3_manifest.json. Release requires strict baseline < L1 < L2 < L3 < L4 ordering, nop=0, release_ready=true, and release_blocked=false.",
+  "release_ready": true,
+  "release_blocked": false
+}

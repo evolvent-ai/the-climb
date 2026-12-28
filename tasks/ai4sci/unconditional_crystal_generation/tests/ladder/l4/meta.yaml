@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "natural_upper_bound",
+  "method": {
+    "name": "L4",
+    "description": "effective_novel_prototypes (N_eff) over a 5 x 1,024 = 5,120 joint panel is bounded above by 5120.0: every requested structure is a distinct prototype-novel S.U.N. crystal achieving full reference coverage (COV-R = 1) and zero element JSD.\n",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "effective_novel_prototypes",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 5120.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3037e2b42566600bf6f9e6ca51e8d6870bfa8f70fae9fed928f176b88ca01854",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3037e2b42566600bf6f9e6ca51e8d6870bfa8f70fae9fed928f176b88ca01854"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "task.speculative_decoding.ladder.v1",
+  "metric": "tau_macro",
+  "direction": "higher",
+  "tie_tolerance": 0.056,
+  "tie_tolerance_policy": "FIXED-SEED (seed=1) protocol across all rungs and submissions: every rung (L1=2.995749, L2=3.557931, L3=4.022370) and every submission trains at seed 1 with the fixed data order and is scored on the 580-prompt hidden split under the current positive ledger-q and residual-mass arithmetic. tie_tolerance = 0.056 = 1.4x the widest per-design seed sigma observed in the 3-seed pilot (0.013-0.040 across four designs), and independently ~2x the dev->hidden paired sd (0.029 over 74 paired arms).",
+  "ladder_mode": "precomputed",
+  "eval": {
+    "protocol": "chain speculative decoding, gamma<=7, no tree, lossless rejection sampling min(1,p/q), T=1.0, per-prompt RNG = 980406 + prompt index, max_new_tokens 2048, target Qwen3-0.6B non-thinking chat template",
+    "definition": "tau_macro = equal-weight mean over 9 benchmarks of the mean accepted length per verification round (accepted draft tokens + 1 bonus token)",
+    "hidden_split": "per benchmark: first 150 prompts in file order, odd indices (580 prompts); grader-side only",
+    "dev_split_open": "same construction, even indices (580 prompts); shipped in /app/eval_prompts/dev",
+    "sampling_contract": "every draft token is drawn by the HARNESS from the distribution the drafter hands it (deepspec/eval/harness_sampler.py ledger); the proposal is verified against the ledger, never against drafter-reported probabilities"
+  },
+  "budgets": {
+    "train_steps": 1255,
+    "samples_per_epoch": 128512,
+    "global_batch": 512,
+    "train_epochs": 5,
+    "param_trainable_cap": 170000000,
+    "active_param_reads_per_round_cap": 380000000,
+    "init_param_reads_cap": 200000000,
+    "step_time_cap_ratio": 1.6,
+    "train_wall_sec": 21600,
+    "infer_wall_sec": 2700,
+    "max_tests": 10,
+    "gamma": 7,
+    "draft_time_cap_ratio": null,
+    "note": "Trainable cap remains 170M; the per-round active-read cap is 380M non-exempt elements/round and 200M init_context. Calibrated L2 has 161,692,168 parameters (366.7M active reads/round). Updated L3 (causal_ar_4l_sepkv_anchor_tau, 2026-12-06) has 71,324,679 trainable parameters, 373,376,455 max active reads/round (init_reads=0), and 1.187x starter median warm step time (faster than the prior recurrent L3). The 1.6x step-time cap is relative to the starter baseline on the signing hardware, not to L2. The deployed cost reference is the fresh full-schedule H200 starter signature in tests/_baseline/step_time.json. draft_time_cap_ratio remains a recorded diagnostic, not enforced."
+  },
+  "held_out": {
+    "source": "private_pinned_image",
+    "mount": "/hidden/eval_prompts",
+    "repo_fallback": "tests/eval_prompts_hidden (grader-side copy, identical bytes)",
+    "sha256_concat": "7dc174e6a125e53ed8ede45bf7e33060e4c3561630ab41ea6d2fe8b6f6324202",
+    "note": "9 benchmark files (DeepSpec eval_datasets @005e03b8: gsm8k, math500, aime25, humaneval, mbpp, livecodebench, mt-bench, alpaca, arena-hard-v2), odd-index half of the first 150 rows each; never present in /data or the agent image. Built by scripts/llm_core/speculative_decoding/prep_data.py from the vendored eval_datasets with the same function that builds the open dev half."
+  },
+  "horizon": {
+    "type": "theoretical_bound",
+    "class": 1,
+    "gamma": 1.0,
+    "value": 8.0,
+    "anchor_policy": "Class-1 theoretical upper bound for chain speculative decoding with draft length gamma_draft = 7 under lossless rejection sampling: tau_max = gamma_draft + 1 = 8.0 (perfect target distribution match accepts all 7 draft tokens plus 1 bonus token).",
+    "description": "8.0 = gamma_draft + 1 = 7 + 1 exact lossless acceptance-length ceiling; gamma = 1.0 matches the llm_core suite."
+  },
+  "note": "All reference rungs (L1, L2, L3) are unified on single-seed (seed=1) full-580 hidden-split measurements under the current positive ledger-q and residual-mass arithmetic. Published domain-module composition and the acceptance-length metric are retained. The current final reward is ladder_progress + horizon_index in [0, 4], with no division by four; a third-rung reproduction scores approximately 3. Acceptance length remains distinct from throughput.",
+  "release_ready": true,
+  "release_blocked": false,
+  "tie_tolerance_note": "0.056 = the largest 2-seed spread observed on a signed rung during the campaign (0.0568, the Eagle3 starter, sigma_seed ~0.040; other rungs 0.013-0.018) -- independently ~2x the dev->hidden paired sd (0.0288 over 74 paired arms). Absolute, on tau_macro. The campaign's own signing bar for L3 was stricter: +0.20 = 5 x sigma_max.",
+  "method_admissibility": {
+    "confirmed": "2026-10-11",
+    "published_domain_compositions_allowed": true,
+    "novelty_required": false,
+    "transfer_to_another_architecture_requires_reference_fold": false,
+    "recurrence_alone_must_clear_tolerance": false,
+    "training_lr": "shared frozen recipe; improvements strengthen all references",
+    "proposal_calibration": "fold reproducible inexpensive improvements into L2 to isolate architectural gain"
+  }
+}

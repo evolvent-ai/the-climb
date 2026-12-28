@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "tier": "empirical_upper_proxy",
+  "method": {
+    "name": "L4",
+    "description": "Class-6 empirical stretch proxy: max(L3+0.05, min(0.85,L3+0.20)), with linear gamma=1. It is an aspirational target, not a theorem or a known noise ceiling. No nontrivial upper bound has been established for this exact protocol.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "mean_srocc_7datasets",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 0.873587,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/bc2da20ed99f7ae3dccfc1d68b2ff7ffd2ad496f3d187a0954d2a5ae0f3d3208",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0e0106937298ecb3a0c1b1bfc8a04a0e4ac688c9e1ef236d6a2edf29a1879a53"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "empirical horizon reference evaluations"
+    }
+  },
+  "attributes": {
+    "strength": "weak",
+    "horizon_type": "proxy",
+    "horizon_class": 6,
+    "gamma": 1.0,
+    "type": "proxy",
+    "class": 6
+  }
+}

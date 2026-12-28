@@ -1,0 +1,63 @@
+{
+  "contents": {
+    "format": 1,
+    "release_blocked": false,
+    "evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f",
+    "payload_bits": 128,
+    "reference": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "anchor_index": 2,
+    "baseline_rtl_sha256": "10c4e291e3813caeb1c6d4cc16067f540c73fd38c30c6e7bde474b53f946c781",
+    "points": [
+      {
+        "clock_ps": 10000.0,
+        "costs": [
+          34572.8687399,
+          2822.48826972,
+          1212.0
+        ],
+        "receipt_sha256": "599c064082f3e89b1388b6ce83c3bd7089adbef0ee9c28a7ae17940867ea3326"
+      },
+      {
+        "clock_ps": 7500.0,
+        "costs": [
+          34449.2886599,
+          2863.68455856,
+          1212.0
+        ],
+        "receipt_sha256": "9f55ac3a196dcc775b3b269eda20c1d608bf77433295768bbfbcd6602fb5e5c0"
+      },
+      {
+        "clock_ps": 5000.0,
+        "costs": [
+          35948.8853999,
+          2727.3325091,
+          1212.0
+        ],
+        "receipt_sha256": "9ea8180a5580eb00ce166889e0a5ad1877b8bcb51ed2fdf98db341288fc9ee77"
+      },
+      {
+        "clock_ps": 3500.0,
+        "costs": null,
+        "receipt_sha256": "ba00b3e59e4787c430ad908faf611b8cc11fb80029365d58c4bdd79852180daf"
+      },
+      {
+        "clock_ps": 2500.0,
+        "costs": null,
+        "receipt_sha256": "1fe2a66b43ab2945e2e6012ec181c79736465804cace02b2dcb72dcb12773ab2"
+      }
+    ],
+    "baseline_cycles": {
+      "1024": 484,
+      "2048": 808,
+      "4096": 1457,
+      "8192": 2766,
+      "16384": 5397,
+      "32768": 10638
+    }
+  },
+  "sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0"
+}

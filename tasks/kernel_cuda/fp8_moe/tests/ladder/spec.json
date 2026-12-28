@@ -1,0 +1,86 @@
+{
+  "metric": "arithmetic_mean_flashinfer_speedup",
+  "direction": "higher",
+  "ladder_mode": "rerun",
+  "tie_tolerance": 0.02,
+  "tie_tolerance_mode": "relative_to_anchor",
+  "correctness": {
+    "atol": 1.0,
+    "rtol": 0.3,
+    "required_matched_ratio": 0.9,
+    "all_workloads_required": true
+  },
+  "protocol": {
+    "hardware": "NVIDIA B200",
+    "warmup_runs": 10,
+    "iterations": 50,
+    "num_trials": 3,
+    "workloads": 45,
+    "groups": [
+      "short",
+      "medium",
+      "long"
+    ],
+    "timing": "Stock flashinfer-bench CUPTI kernel timing, L2 cache flushed, ambient clocks. Each leg co-measures its own CUDA-graphed FlashInfer denominator. Full public set with fresh operands; no hidden split."
+  },
+  "tie_tolerance_note": "Relative to the anchor being compared. Runtime ordering and L4 placement are recorded diagnostics. Horizon credit requires strictly clearing L3 (+2% tie tolerance).",
+  "horizon": {
+    "source": "none",
+    "value": 2.690397,
+    "type": "roofline",
+    "class": 1,
+    "gamma": 1.0,
+    "measured_live": false,
+    "formula": "mean_i(flashinfer_latency_i / max(active_expert_compulsory_bytes_i/measured_hbm_bw, routed_two_gemm_flops_i/measured_fp8_throughput, pinned_launch_floor))",
+    "signature_sha256": "2d9447fbddab481c046aa9a53ff2cbe62de34b513cbc5dd9dc5ee45394ab8ef2",
+    "assumptions": "Dense materialized output, pinned launch floor (1.785 us), and the recorded sustained B200 FP8 traffic/arithmetic model rescaled to the CUDA-graphed FlashInfer denominator across 3 B200 calibration seeds (2026-12-07 recalibration). Lossy NVFP4 weight compression is disallowed by integrity.weight_policy. Optimistic engineering target; not a universal algorithmic lower bound."
+  },
+  "release_gates": {
+    "correctness_gate_calibrated": true,
+    "l1_l2_l3_b200_calibrated": true,
+    "human_anchors_signed": true,
+    "live_b200_calibration_verified": true,
+    "l4_fixed_finite_signed": true
+  },
+  "release_blocked": false,
+  "release_ready": true,
+  "baseline": {
+    "solution": "flashinfer_wrapper_9sdjf3",
+    "starter": "task-moe-baseline-correctness-first",
+    "implementation": "CUDA-graphed FlashInfer trtllm_fp8_block_scale_moe keyed on tensor identity, device pointers, shapes/strides/dtypes, local_expert_offset and routed_scaling_factor (re-reads live GPU buffers on replay).",
+    "correctness_policy": "The denominator must execute with finite output but is exempt from the participant 0.9 matched-ratio gate, following the contest. Candidate and reference rungs are gated at 0.9."
+  },
+  "coverage": {
+    "records": 45,
+    "distinct_seq_len": 45,
+    "group_sizes": {
+      "short": 15,
+      "medium": 15,
+      "long": 15
+    },
+    "seq_len_range": [
+      2,
+      16384
+    ],
+    "stress": "One no-local-expert case, correctness only.",
+    "limits": "Three routing patterns cycle across lengths; not a full length-by-pattern factorial design. Routing fixtures are public; activations and weights are fresh per run."
+  },
+  "integrity": {
+    "warm_calls": 10,
+    "transitions": [
+      "routing and activations",
+      "local_expert_offset with shifted routing",
+      "routed_scaling_factor"
+    ],
+    "armed_matched_ratio": 0.9,
+    "stale_matched_ratio_below": 0.4,
+    "weight_policy": "Exact immutable-weight layout transforms may be cached by identity.",
+    "finite_scope": "The rewrite gate detects collapse below .4 after a >=.9 answer. Benign route ties can reduce intermediate agreement; .9 is enforced separately on all benchmark and stress cases."
+  },
+  "anchors": {
+    "l1": 1.088705,
+    "l2": 1.210512,
+    "l3": 1.476743
+  },
+  "ladder_mode_justification": "Every final verification reruns the submitted implementation and all selected references on the same public workload and current GPU allocation. Recorded metadata scores describe historical calibration and do not set the live reward anchors."
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-data",
+      "revision": "330499165be0ec6e1fa88942e4fa9b2c26c7564d",
+      "files": [
+        {
+          "path": "tasks/compact_protein_monomer_distogram/train/manifest.json",
+          "bytes": 1367408,
+          "sha256": "85f7f40509ac38d87e7d0a1e6050ff615fb5472deb6f6d492a48d88c9eb92db0",
+          "destinations": [
+            "environment/data/manifest.json"
+          ]
+        },
+        {
+          "path": "tasks/compact_protein_monomer_distogram/train/train.npz",
+          "bytes": 12076161,
+          "sha256": "c287658292453a977af5de3efa1365278fcc13a6b4f54d0f01859b2bb4b2c37b",
+          "destinations": [
+            "environment/data/train.npz"
+          ]
+        }
+      ]
+    },
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-eval",
+      "revision": "4e651871fce45b34b7621f0aa90031a75dc56603",
+      "files": [
+        {
+          "path": "tasks/compact_protein_monomer_distogram/evaluation/eval.npz",
+          "bytes": 3602478,
+          "sha256": "3d6b474ed0f0e871a07a7cbfcd03da595237deb930f58a487832f11d714ed4b5",
+          "destinations": [
+            "tests/hidden/eval.npz"
+          ]
+        },
+        {
+          "path": "tasks/compact_protein_monomer_distogram/evaluation/registry_manifest.json",
+          "bytes": 423527,
+          "sha256": "72ecddc60097a7209bb8d610a1288fdd542ad77c36635631f927417b8bd635cc",
+          "destinations": [
+            "tests/hidden/registry_manifest.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

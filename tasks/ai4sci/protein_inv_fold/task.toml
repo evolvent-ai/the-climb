@@ -1,0 +1,130 @@
+schema_version = "3.2"
+# Source-only submission (train_reproduce): exclude top-level runs/ and
+# caches/checkpoints that step_1_submission.collect_sources() ignores so
+# artifact collection transfers reproducible source files rather than
+# multi-GB training checkpoints.
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache", "__pycache__", "**/__pycache__", "wandb", "**/wandb", "./runs", "*.pt", "*.pth", "*.ckpt", "*.safetensors"] }]
+
+# Canonical single-container run model: Harbor builds ONE image from
+# environment/Dockerfile; the agent, the co-resident loop-test backend, and the
+# final shared-mode verifier all live in that container.
+
+[task]
+name = "tasks/protein_inv_fold"
+description = "Design amino-acid sequences that refold to given protein backbones: train an inverse-folding model from scratch on the CATH 4.3 topology split within a fixed 2h/2xH200 wall, submit 8 sequences per backbone, scored by the mean of native sequence recovery and best-of-8 ESMFold self-consistency TM-score."
+keywords = ["inverse_folding", "protein_design", "cath", "esmfold", "sequence_recovery", "self_consistency"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "ai4sci"
+difficulty = "expert"
+tags = ["inverse_folding", "protein_design", "gpu", "structural_biology"]
+
+[metadata.evaluation]
+kind = "train_eval"              # the agent trains; the verifier retrains from clean source
+protocol = "train_reproduce"     # submitted checkpoints are never scored
+
+[agent]
+timeout_sec = 43200              # 12h solve budget
+network_mode = "public"
+
+[verifier]
+# Shared-mode rebuild in the agent container: retrain the submitted model under
+# the frozen 2h wall, then design 8 sequences per hidden-test backbone and score
+# them. Reference rungs are precomputed (signed metas) - never re-run.
+timeout_sec = 28800              # 8h shared wall for the complete final evaluation.
+network_mode = "public"
+environment_mode = "shared"
+
+[environment]
+# Published source image; installed files, readers, and candidate isolation checked.
+docker_image = "ghcr.io/evolvent-ai/task-protein-inv-fold@sha256:79e8734d59c2fa3a4aff919a440c899f14d75ea9207caf4724f5282ac7094f20"
+gpus = 2
+gpu_types = ["H200"]
+cpus = 32
+memory_mb = 262144
+storage_mb = 262144
+build_timeout_sec = 7200             # the CPU data stage alone takes ~40 min from a distant builder
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/opt/task_grader/fold_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+# Relative to environment/. The frozen surface; loop-test/final verifier restore
+# these originals from tests/_handout/ before scoring. Everything else under
+# environment/ is editable by default.
+# score_local.py and lib/scoring.py are deliberately NOT here. The grader loads
+# its scoring library from tests/_handout/ by absolute path and never reads the
+# /app copy, so freezing them protected nothing about grading - it only stopped
+# you from changing your own local evaluator. They are yours now.
+fixed = [
+  "interface.py",
+  "lib/cath.py",
+  "lib/manifest.py",
+]
+
+[budgets]
+# Agent-visible == verifier-enforced. instruction.md restates these numbers.
+train_wall_sec = 7200            # One clean-source training run across both GPUs.
+infer_wall_sec = 28800           # Protocol ceiling, equal to the final Harbor wall above.
+design_wall_sec = 7200           # Shared across both pools; the second receives unused time.
+oracle_timeout_sec = 3600        # Whole loop-test backend; includes its 2400-second design cap.
+max_tests = 10                   # black-box loop-test calls; local self-eval is unmetered
+
+# ladder_mode lives in tests/ladder/spec.json: precomputed - each reference rung is a
+# full 2h/2xH200 training run, far too costly to co-run on every verify.
+
+# --- Pinned inputs -----------------------------------------------------------
+# CATH v4.3.0 structures + the ESM-IF topology split are baked into the image at
+# build time (train/val under /data, hidden test under /opt/task_grader). The
+# date-split OOD pool is baked into the grader tree alongside it. ESMFold
+# weights are baked under /opt/task_grader/models and served through a sequence-only
+# folding socket in the agent's development shell. Scored training and design
+# calls reach neither. Nothing is fetched at scoring time.
+#
+# BOTH hidden pools are reward-bearing: the scored metric is the MEAN of the two
+# pool composites, so each of them is a grading input, not a report-only extra.
+[[inputs]]
+name = "cath43_train_val"
+type = "data_pool"
+registry = "cath_v4_3_0"
+revision = "sha256:444c6a88599f331705b09c947f8e48bd7147b77437ee2e2e375ce26c2c7b2501"  # splits.json content hash (fair-esm cath4.3_topologysplit_202206); CATH release v4.3.0 (2019-09-11), cath-domain-list sha256:39ba309f1ce007bebb3c0b1338b97f31c4638f0fce012a10acf8ef21ad5c607e
+mount = "/data/cath"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+note = "train 16,697 admitted from 16,699 issued + validation 1,529 chains with grader-issued manifests. Measured 2026-08-14: splits.json already carries the paper's cross-split topology dedup (train/val/test topology overlap = 0 against cath-domain-list-v4_3_0.txt), so it is pinned as published."
+
+[[inputs]]
+name = "cath43_hidden_test"
+type = "data_pool"
+registry = "cath_v4_3_0_hidden"
+revision = "sha256:444c6a88599f331705b09c947f8e48bd7147b77437ee2e2e375ce26c2c7b2501"  # same splits.json; the test key of that file
+mount = "/opt/task_grader/hidden"
+phases = ["loop-test", "verifier"]
+read_only = true
+note = "test split: 1,882 chains. Written directly into the grader tree at build time; never present under /data or /app, so the retrain step cannot read test topologies."
+
+[[inputs]]
+name = "pdb_datesplit_hidden_test"
+type = "data_pool"
+registry = "rcsb_pdb_datesplit_2020_hidden"
+revision = "sha256:2128564987a29089575b66793797887c4d60bcc442b07bdd951ab13cab15b913"  # manifest_test.json content hash; pinned identically as tests/ladder/datesplit_frozen.json:manifest_sha256 and tests/ladder/spec.json:secondary_held_out.manifest_sha256
+mount = "/opt/task_grader/hidden_datesplit"
+phases = ["verifier"]
+read_only = true
+note = "PDB deposition-date split, 1,000 single-chain X-RAY structures, all deposited on or after cutoff 2020-01-01 versus a measured train max deposit of 2019-05-15. REWARD-BEARING as of the two-pool metric: final = (CATH composite + this pool's composite) / 2, so a missing or wrong pool is a wrong reward, not a missing report. Built by environment/build_data/prep_datesplit.py and FROZEN as tests/ladder/datesplit_frozen.json; the evaluator reads that chain list and never re-queries the PDB. Repo-recomputable anchor for the list: sha256:f38e0adc2175f8ee00faaf52afc6d78083760f76cab580fcab33f73d346d8f2a over the newline-joined sorted chain ids in datesplit_frozen.json:chains (n=1,000); the revision above hashes the manifest_test.json those ids are materialised into, which only exists once the pool is built. Layout is per-chain mmCIF: <mount>/structures/<pdb>.<chain>.cif.gz plus <mount>/manifest_test.json. Written directly into the grader tree at build time; never present under /data or /app, so the retrain step cannot read these topologies. phases omits BOTH agent and loop-test deliberately: tests/loop_test_cli.py scores only a subset of the primary pool (TASK_HIDDEN_DIR) and never opens this tree, so declaring loop-test would over-grant. Read by tests/verify.py via TASK_HIDDEN_DIR_OOD, whose default is exactly this mount."
+
+[[inputs]]
+name = "esmfold_v1"
+type = "hf_model"
+registry = "facebook/esmfold_v1"
+revision = "75a3841ee059df2bf4d56688166c8fb459ddd97a"  # resolved HF commit for facebook/esmfold_v1
+mount = "/opt/task_grader/models/esmfold_v1"
+phases = ["loop-test", "verifier"]
+read_only = true
+note = "Grader-private folding oracle for scTM; MIT. The agent uses the fixed sequence-to-PDB service for local evaluation only; scored training and design calls have no access to it. Weights, the ESM-2 tower and intermediate representations are never exposed."

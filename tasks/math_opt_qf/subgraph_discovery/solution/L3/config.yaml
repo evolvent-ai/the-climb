@@ -1,0 +1,5 @@
+{
+  "chains": 96,
+  "anneal_sweeps": 20,
+  "sample_sweeps": 20
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "Repaired KDAAR + gated channel-mix composition",
+    "description": "KDA with the L2 geometry and value residual, plus a pair-shared four-tap FIR ReLU-squared channel branch, channel-wise value writes, an input-dependent HGRN EMA, and layer-zero query/key/decay residuals. Depth and sharing fit the same parameter cap. No HOLA cache; the fixed AdamW/LR recipe is unchanged.",
+    "provenance": {
+      "agent": "Claude Code research campaign, 2026-08 through 2026-09; public module composition and pathway design, not a claim of a new primitive.",
+      "code_commit": "v0.5.2 (9c8e42e762fce087c27b673af4922795d9edb85e)",
+      "code_url": "https://github.com/fla-org/flash-linear-attention"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3/mixer.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4c3360d5b3531607015ac998c2ac85e610020b6ebd378016ffcabd752bc1e773"
+  },
+  "score": {
+    "value": 0.88814,
+    "source_sha256": "52ac8155b27613f26d7ddad2e26e4ddfec61f8e599c42f13b0172b2b3a6f83c8",
+    "signature_sha256": "abeed8b3b83ab0261663b5e3e4c5980c543204adda9b60f3011bbdfea53e4ca9",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4c3360d5b3531607015ac998c2ac85e610020b6ebd378016ffcabd752bc1e773",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/abeed8b3b83ab0261663b5e3e4c5980c543204adda9b60f3011bbdfea53e4ca9",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4c3360d5b3531607015ac998c2ac85e610020b6ebd378016ffcabd752bc1e773",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7ec02cf2a1717e5d1794655a7b0766021cec0691a7fd466470b171847969664e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/abeed8b3b83ab0261663b5e3e4c5980c543204adda9b60f3011bbdfea53e4ca9"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7ec02cf2a1717e5d1794655a7b0766021cec0691a7fd466470b171847969664e",
+      "kind": "current_clean_checkpoint_replay"
+    },
+    "qualification": {
+      "kind": "current_reference_applicability_certificate_v1",
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/abeed8b3b83ab0261663b5e3e4c5980c543204adda9b60f3011bbdfea53e4ca9",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4c3360d5b3531607015ac998c2ac85e610020b6ebd378016ffcabd752bc1e773",
+      "review_sha256": "cb448ca7ea2cd78308cf40b8a938807e02f68beea9fb76796f37d73c522a9649"
+    }
+  }
+}

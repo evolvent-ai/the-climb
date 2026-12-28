@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "UniPC (Unified Predictor-Corrector, B(h2), flow-matching code path)",
+    "description": "UniPC (Unified Predictor-Corrector, B(h2), flow-matching code path)",
+    "provenance": {
+      "arxiv_id": "2302.04867",
+      "authors": "W. Zhao, L. Bai, Y. Rao, J. Zhou, J. Lu",
+      "paper": {
+        "title": "UniPC: A Unified Predictor-Corrector Framework for Fast Sampling of Diffusion Models",
+        "authors": "W. Zhao, L. Bai, Y. Rao, J. Zhou, J. Lu",
+        "arxiv_id": "2302.04867",
+        "venue": "NeurIPS 2023",
+        "year": 2023
+      },
+      "venue": "NeurIPS 2023",
+      "year": 2023,
+      "code_url": "https://github.com/huggingface/diffusers",
+      "paper_title": "UniPC: A Unified Predictor-Corrector Framework for Fast Sampling of Diffusion Models"
+    }
+  },
+  "metric": {
+    "name": "fid_6nfe",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/65bc049527d3bc8d37af105979fd28b849c1a201f54b47c58abd2d6cb2bc0172"
+  },
+  "score": {
+    "value": 8.75,
+    "source_sha256": "8a5a2254e00db9b78f37dcac3a4fcaa983352a211862ca2686d3fad98ea25977",
+    "signature_sha256": "8a1b5fbcbfb5de5243063a97183dc9bff1d50d0291cefc08965421f0010cbbfc",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/65bc049527d3bc8d37af105979fd28b849c1a201f54b47c58abd2d6cb2bc0172",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/65bc049527d3bc8d37af105979fd28b849c1a201f54b47c58abd2d6cb2bc0172",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/65bc049527d3bc8d37af105979fd28b849c1a201f54b47c58abd2d6cb2bc0172"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "complete fixed-seed full-N solver evaluations"
+    }
+  },
+  "attributes": {}
+}

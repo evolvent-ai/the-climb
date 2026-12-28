@@ -1,0 +1,67 @@
+schema_version = "3.2"
+# devset is regenerated from the pinned grader and is not part of the submission.
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache", "devset"] }]
+
+[task]
+name = "tasks/fp8_moe"
+description = "Optimize the complete DeepSeek FP8 local-MoE path on B200: routing, dispatch, two grouped GEMMs, SwiGLU, and weighted reduction."
+keywords = ["cuda", "gpu_kernel", "flashinfer", "deepseek", "moe", "fp8", "grouped_gemm", "blackwell"]
+
+[metadata]
+author = "The Climb"
+release_blocked = false
+primary_subset = "kernel_cuda"
+difficulty = "expert"
+tags = ["moe", "routing", "fp8", "grouped_gemm", "b200", "sm100", "hardware_sensitive", "long_running"]
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-fp8-moe@sha256:6ffc619846298f39af56757a981f8b6c92cb949aa7a1be88b47bf5ca66ec8973"
+gpus = 1
+gpu_types = ["B200"]
+cpus = 32
+memory_mb = 98304
+storage_mb = 65536
+build_timeout_sec = 10800
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 180
+start_period_sec = 10
+retries = 3
+
+[files]
+fixed = ["definition.json", "scripts/pack_solution.py", "scripts/run_dev.py", "scripts/profile_dev.py"]
+
+[budgets]
+# Verifier wall: the sum of the leg walls in tests/pipeline/step_2_runner.py
+# (2200 candidate + 1900 stress + 2900 reference = 7000), 200 s under the
+# 7200 s verifier kill. The memo-gate run shares the candidate leg's wall.
+infer_wall_sec = 7000
+# One test() call runs the candidate leg (2200 s) and the stress leg (1900 s);
+# this kill sits above their 4100 s sum so the inner walls fire first and the
+# agent reads which leg ran out rather than an opaque kill.
+oracle_timeout_sec = 4200
+max_tests = 10
+
+[[inputs]]
+name = "mlsys26_moe_fp8_trace_replays"
+type = "dataset"
+revision = "5e832ce88dd1013032b22a0e942979d7d2769cc3"
+phases = ["dev", "test", "verifier"]
+ported_from = "https://huggingface.co/datasets/flashinfer-ai/mlsys26-contest"
+note = "The grader generates the fixed 46-trace benchmark - 45 short/medium/long performance replays plus one candidate-only no-local-expert correctness edge - and materializes it whole into /app/devset. FP8 activation and weight operands are regenerated from the run seed on every scored run."
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"

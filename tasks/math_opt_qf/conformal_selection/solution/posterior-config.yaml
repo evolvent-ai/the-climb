@@ -1,0 +1,15 @@
+fdr_factor: 1.0
+quadrature_nodes: 12
+posterior_mean_correction: 1.0
+binary_radius: 3.0
+binary_intercept_sd: 0.18
+smooth_radius: 1.95
+smooth_intercept_sd: 0.117
+count_radius: 1.2
+count_intercept_sd: 0.072
+student_radius: 3.0
+student_intercept_sd: 0.18
+smooth_candidates: 3
+interaction_candidates: 3
+count_candidates: 3
+heteroskedastic_candidates: 3

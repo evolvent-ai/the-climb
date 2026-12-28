@@ -1,0 +1,3 @@
+environment/_task/
+__pycache__/
+*.py[cod]

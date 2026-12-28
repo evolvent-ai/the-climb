@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "mattergen_from_scratch_mp20",
+    "description": "Full-width unconditional MatterGen base model trained from random initialization on MP-20 for 580 epochs under the two-hour wall. Four GPUs, per-device batch 128 (global 512), properties=[], no validation, fresh unit GemNet scales, and direct sampling from the same run's epoch-580 checkpoint. Sampling is split across the four contract devices, one RNG stream per shard derived as base_seed + 104729 * shard_index. On the anchored checkpoint that layout means sun_mlff 0.2221 across the five-seed panel, against a 0.20859 anchor measured single-stream, and it finishes the 1,024-structure batch in 705-842 s instead of 2,668 s.\n",
+    "provenance": {
+      "arxiv_id": "2312.03687",
+      "authors": "Zeni et al.",
+      "code_commit": "a245cf2b7538eea6d873e6430b0e30c56d26c60e",
+      "code_url": "https://github.com/microsoft/mattergen",
+      "doi": "10.1038/s41586-025-08628-5",
+      "paper_title": "MatterGen: a generative model for inorganic materials design",
+      "venue": "Nature 639, 624-632 (2025)"
+    }
+  },
+  "metric": {
+    "name": "effective_novel_prototypes",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f0d0221c013034745b39d4dbe4464fd9b613be56ea484dcfecb0e721a5e42d74"
+  },
+  "score": {
+    "value": 30.2498,
+    "source_sha256": "70888d2be5460fb6163b232f794fe11b74113252896c0ccc9d95594b90c92ebb",
+    "signature_sha256": "e82b8e00e78d2bc58cc315a67495d511312dae9058efbda0340de28f01dbbdbf",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f0d0221c013034745b39d4dbe4464fd9b613be56ea484dcfecb0e721a5e42d74",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f0d0221c013034745b39d4dbe4464fd9b613be56ea484dcfecb0e721a5e42d74",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f0d0221c013034745b39d4dbe4464fd9b613be56ea484dcfecb0e721a5e42d74"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "generation seeds for one fixed trained artifact"
+    }
+  },
+  "attributes": {
+    "standard_error": 0.0027028032232613375,
+    "metric_spec_sha256": "3b45b15e5cda9f1c6381df6cf174c9c6b4a21717abdc0ddd34fcb71aa2c2e09e",
+    "protocol_revision": "task1-effective-novel-prototypes-2026-12-09",
+    "metric": "effective_novel_prototypes",
+    "generation_seed_count": 5,
+    "reference_status": "accepted_fixed_reference",
+    "previous_status": "l20x_seed42_pending_h200_resign",
+    "provisional_l20x_summary": {
+      "train_seed": 42,
+      "n_unique_novel_proto": 99,
+      "n_passed": 112,
+      "cov_r_test": 0.3344,
+      "cov_r_val": 0.336,
+      "jsd_element_test": 0.0863,
+      "val_neff": 30.2019,
+      "legacy_sun_mean": 0.2148,
+      "rmsd_mean": 0.2239,
+      "observed_retrain_seeds_neff": {
+        "42": 30.2498,
+        "43": 34.7574,
+        "44": 54.0559
+      }
+    },
+    "superseded_sun_mlff": 0.2220703125,
+    "superseded_sun_mlff_per_seed_values": [
+      0.232421875,
+      0.2216796875,
+      0.2197265625,
+      0.216796875,
+      0.2197265625
+    ]
+  }
+}

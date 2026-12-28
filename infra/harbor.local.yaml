@@ -1,0 +1,4 @@
+environment:
+  type: docker
+  extra_docker_compose:
+    - infra/docker-compose.local.yaml

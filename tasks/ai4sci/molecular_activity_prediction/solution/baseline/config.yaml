@@ -1,0 +1,23 @@
+features:
+  representation: morgan
+  radius: 2
+  size: 1
+  chiral: true
+  counts: true
+  scale: none
+  atom_order: input
+  netlsd: false
+model:
+  kind: mean
+train:
+  device: cpu
+  threads: 4
+run:
+  train_csv: data/train.csv
+  prepared_dir: runs/prepared
+  out_dir: runs/latest
+  ckpt_dir: runs/latest
+  seed: 0
+  wall_sec: 7200
+runtime:
+  extra: cpu

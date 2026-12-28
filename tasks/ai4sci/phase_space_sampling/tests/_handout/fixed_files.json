@@ -1,0 +1,11 @@
+{
+  "fixed": [
+    "interface.py",
+    "lib/__init__.py",
+    "lib/ps/__init__.py",
+    "lib/ps/pepper_bridge.py",
+    "lib/ps/metric.py",
+    "lib/ps/checks.py"
+  ],
+  "note": "Pristine bytes for task.toml [files].fixed. step_1_submission restores these over /app before scoring and hash-compares against them; step_3_scorer loads lib/ps/* from HERE by absolute path, never via `import lib.ps` off /app. score_local.py and config.yaml are NOT fixed: they are the agent's."
+}

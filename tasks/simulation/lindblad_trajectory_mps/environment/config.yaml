@@ -1,0 +1,6 @@
+# The complete mapping is independently passed to each optional configure hook:
+# candidate.policy.configure, candidate.unravelling_policy.configure, and
+# candidate.estimator_policy.configure.
+policy: {}
+unravelling: {}
+estimator: {}

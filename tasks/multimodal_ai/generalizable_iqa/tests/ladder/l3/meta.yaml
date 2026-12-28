@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "Two-encoder SigLIP2-SO400M-NaFlex + DINOv3-L/16 ensemble with 42-op synthetic degradation ordering",
+    "description": "Two-member fine-tuned vision encoder ensemble (SigLIP2-SO400M-NaFlex and DINOv3-L/16) trained on public KonIQ-10k with 42 synthetic degradations (including general-purpose TAESD/TAESDXL training-time distortions) and KonIQ-calibrated full-reference ranking supervision.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "mean_srocc_7datasets",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "scripts/multimodal_ai/generalizable_iqa/rung_hash.py#source_sha256"
+  },
+  "score": {
+    "value": 0.823587,
+    "source_sha256": "a375f1d63f0e32d12082bf986084826eef81691dfcec7005b8f24239490496f2",
+    "signature_sha256": "b8407ffca0d7ad579197cf851d72e942f15d3ea826a64490a4e320b8b5df3122",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3518caadcf31e57d46e28b2f3789d8a29a86e8c56a00c9f24289b431b513c3c3",
+    "signature_definition": "scripts/multimodal_ai/generalizable_iqa/rung_hash.py#signature_sha256 (evidence.records lists the scoring artifact SHA-256)",
+    "records": [
+      "sha256:dc069ca4794d3352d3c6efd70f9330821ca2a475a6ca5cf585b750168c94899a"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete training and seven-family scoring run on fixed seed-20260926 pool"
+    }
+  },
+  "attributes": {
+    "evaluation_sha256": "0295c5ced3c192b59d3cdf370ca1266eb3666d250fa9657de528d185d54e1489"
+  }
+}

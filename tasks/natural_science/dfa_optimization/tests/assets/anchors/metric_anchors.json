@@ -1,0 +1,43 @@
+{
+ "_comment": "Measured in this image's frozen environment over the 146 graded entries. MAE in kcal/mol. Regenerate with solution/repro/measure_rung.py --anchors-from-sweeps.",
+ "counts": {
+  "A24": 17,
+  "ALKBDE10": 7,
+  "BDE99MR": 11,
+  "BH46": 32,
+  "HCP32": 23,
+  "ISOMERIZATION20": 14,
+  "ORBH35": 24,
+  "SIE4x4": 11,
+  "TMD10": 7
+ },
+ "high_anchor_factor": 1.3,
+ "high_anchor_functional": "r2SCAN-D4 (non-empirical meta-GGA + DFT-D4 dispersion)",
+ "low_anchor_factor": 0.7,
+ "low_anchor_functional": "wB97M-V (range-separated hybrid + VV10 nonlocal correlation)",
+ "nonconvergence_factor": 4.0,
+ "subset_mae": {
+  "r2SCAN-D4 (non-empirical meta-GGA + DFT-D4 dispersion)": {
+   "A24": 0.14944262525392837,
+   "ALKBDE10": 5.98722425924324,
+   "BDE99MR": 5.214907038823116,
+   "BH46": 7.229317404771791,
+   "HCP32": 3.4152790335282996,
+   "ISOMERIZATION20": 2.7490380654619235,
+   "ORBH35": 5.236092881573854,
+   "SIE4x4": 19.197541510035414,
+   "TMD10": 9.200607630901986
+  },
+  "wB97M-V (range-separated hybrid + VV10 nonlocal correlation)": {
+   "A24": 0.07873103679982629,
+   "ALKBDE10": 1.7976400949883973,
+   "BDE99MR": 4.305647655445542,
+   "BH46": 1.4830329020283044,
+   "HCP32": 0.6082495255384505,
+   "ISOMERIZATION20": 1.607852129320671,
+   "ORBH35": 3.4124918308339893,
+   "SIE4x4": 11.308169105203024,
+   "TMD10": 5.590300127314602
+  }
+ }
+}

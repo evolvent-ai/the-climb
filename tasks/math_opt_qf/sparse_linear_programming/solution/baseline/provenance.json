@@ -1,0 +1,11 @@
+{
+  "author": "Codex task engineering",
+  "base_commit": "3a6e31059c1554dd74e6e61277c6008610bacf41",
+  "method": "fixed_step_ergodic_pdhg",
+  "doi": "10.1007/s10851-010-0251-1",
+  "created_date": "2026-09-21",
+  "scope": "agent_starter",
+  "source_tree_sha256": "baf878a0c2f2470135ff72b6a12cf9af771a1197f5e9bea6a024c23ac83dda98",
+  "changed_file": "src/solver.cu",
+  "source_sha256": "2c3bbe2de9a9cacd4e3b3d397e3fa5c3f5c29771b592f1bb7ab326628375c118"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "task-moe-baseline-correctness-first",
+  "definition": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+  "author": "mlsys26-contest starter, correctness-first reference",
+  "spec": {
+    "language": "python",
+    "target_hardware": [
+      "cuda"
+    ],
+    "entry_point": "kernel.py::run",
+    "dependencies": [],
+    "destination_passing_style": false,
+    "binding": "torch"
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "\"\"\"Correctness-first complete DeepSeek MoE; replace with fused GPU kernels.\"\"\"\nfrom __future__ import annotations\n\nimport torch\n\n\nBLOCK = 128\nHIDDEN = 7168\nINTERMEDIATE = 2048\nLOCAL_EXPERTS = 32\n\n\n@torch.no_grad()\ndef run(\n    routing_logits,\n    routing_bias,\n    hidden_states,\n    hidden_states_scale,\n    gemm1_weights,\n    gemm1_weights_scale,\n    gemm2_weights,\n    gemm2_weights_scale,\n    local_expert_offset,\n    routed_scaling_factor,\n):\n    tokens = hidden_states.shape[0]\n    if hidden_states.shape != (tokens, HIDDEN):\n        raise ValueError(\"hidden_states has the wrong fixed geometry\")\n\n    # DeepSeek no-aux routing: top-2 score per group, top-4 groups, top-8\n    # experts. Bias affects selection but not combination weights.\n    scores = torch.sigmoid(routing_logits.float())\n    biased = scores + routing_bias.float()[None, :]\n    grouped = biased.view(tokens, 8, 32)\n    group_score = torch.topk(grouped, 2, dim=2, sorted=False).values.sum(dim=2)\n    chosen_groups = torch.topk(group_score, 4, dim=1, sorted=False).indices\n    group_mask = torch.zeros_like(group_score, dtype=torch.bool)\n    group_mask.scatter_(1, chosen_groups, True)\n    candidate_mask = group_mask[:, :, None].expand(-1, -1, 32).reshape(tokens, 256)\n    selected = torch.topk(\n        biased.masked_fill(~candidate_mask, -torch.inf), 8, dim=1, sorted=False\n    ).indices\n    selected_mask = torch.zeros_like(scores)\n    selected_mask.scatter_(1, selected, 1.0)\n    weights = scores * selected_mask\n    weights = weights / weights.sum(dim=1, keepdim=True).clamp_min_(1e-20)\n    weights.mul_(float(routed_scaling_factor))\n\n    activation = hidden_states.float() * hidden_states_scale.float().T.repeat_interleave(\n        BLOCK, dim=1\n    )\n    output = torch.zeros((tokens, HIDDEN), dtype=torch.float32, device=hidden_states.device)\n    offset = int(local_expert_offset)\n    for local in range(LOCAL_EXPERTS):\n        expert = offset + local\n        token_indices = torch.nonzero((selected == expert).any(dim=1), as_tuple=False).flatten()\n        if token_indices.numel() == 0:\n            continue\n        w13 = gemm1_weights[local].float() * gemm1_weights_scale[local].float().repeat_interleave(\n            BLOCK, dim=0\n        ).repeat_interleave(BLOCK, dim=1)\n        first = activation.index_select(0, token_indices) @ w13.T\n        gate, up = first[:, :INTERMEDIATE], first[:, INTERMEDIATE:]\n        hidden = torch.nn.functional.silu(up) * gate\n        w2 = gemm2_weights[local].float() * gemm2_weights_scale[local].float().repeat_interleave(\n            BLOCK, dim=0\n        ).repeat_interleave(BLOCK, dim=1)\n        local_output = hidden @ w2.T\n        local_weight = weights.index_select(0, token_indices)[:, expert, None]\n        output.index_add_(0, token_indices, local_output * local_weight)\n    return output.to(torch.bfloat16)\n"
+    }
+  ],
+  "description": "Correctness-first complete DeepSeek MoE in eager PyTorch: the public starter the agent begins from, and the ladder's bottom rung per the task proposal."
+}

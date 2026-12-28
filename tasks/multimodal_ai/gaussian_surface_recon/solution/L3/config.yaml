@@ -1,0 +1,22 @@
+seed: 0
+object:
+  train_args:
+  - -r
+  - '2'
+  - --use_decoupled_appearance
+  - '3'
+  extract_args:
+  - --voxel-size
+  - '0.00075'
+  - --num-cluster
+  - '32'
+  - --narrow-band
+  - '4'
+  - --wide-band
+  - '8'
+  - --refine-steps
+  - '3'
+unbounded:
+  train_args:
+  - -r
+  - '1'

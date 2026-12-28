@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_upper_bound",
+  "method": {
+    "name": "L4",
+    "description": "L4 is the verifier-side distogram-label oracle. For each hidden clean crop and each valid non-self C-beta residue pair, the oracle emits a one-hot distribution on the true distogram bin computed from hidden backbone_coords. Cross entropy is non-negative, so the infimum is 0.0. This is not runnable code and is unreachable by an agent because it requires hidden clean labels.\n",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "distogram_ce",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 0.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6c793929595c55a5f3d7ba79c6f8d79810f0044caa3772d24c39d6ea3de1d35f",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/fc919c2565906e20da1e99c860b3259f38d20fcb7d999d7e033c5776ec9975fc"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "class": "verifier_oracle",
+    "gamma": 1.0,
+    "type": "oracle"
+  }
+}

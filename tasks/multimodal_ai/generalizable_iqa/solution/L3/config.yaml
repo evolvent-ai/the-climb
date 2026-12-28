@@ -1,0 +1,50 @@
+# EDITABLE submission config for generalizable-iqa (read by train.py).
+# Recipe only -- learned state is written by fit() under work_dir (checkpoints) and
+# work_dir/.artifacts/ (JSON sidecar).
+
+seed: 0
+fit_seconds: 3900        # wall-clock budget of the whole fit(); schedules are time-aware
+post_seconds: 45         # reserved per model for saving + calibration
+data_on_gpu: false       # decoded uint8 images stay in host RAM; crops move per batch
+
+infer:
+  short: 512             # larger images are downscaled so the short side is 512
+  max_tokens: 1536       # cap on 16x16 patches per image
+  min_short: 224         # tiny images are upscaled to this short side
+  flip: false
+
+defaults:
+  batch_size: 32
+  epochs: 8
+  lr: 4.0e-5
+  layer_decay: 0.80
+  head_lr_mult: 10.0
+  weight_decay: 0.05
+  warmup_frac: 0.08
+  min_lr_frac: 0.02
+  drop_path: 0.1
+  head_drop: 0.0
+  ema_decay: 0.998
+  grad_clip: 1.0
+  plcc_weight: 0.5
+  # synthetic-degradation branch (iqa_distort.py): half of each batch is degraded twice
+  # and ranked/regressed against pseudo labels derived from the source MOS
+  aux_weight: 1.0
+  aux_frac: 0.5
+  aux_k: 2
+  distort:
+    deep_weight: 0.5     # frozen DINOv3 feature distance joins the pseudo-label consensus
+    deep_mode: lower     # ... but may only lower it (it is blind to tone/colour changes)
+  # crop geometries: output (h, w) and the range of the down-scale factor applied to the
+  # 1024x768 originals (1.0 = native pixels, 0.5 = half resolution)
+  geoms:
+    - {h: 384, w: 512, smin: 0.5, smax: 0.5, p: 3, bs: 32}
+    - {h: 384, w: 512, smin: 0.5, smax: 1.0, p: 2, bs: 32}
+    - {h: 512, w: 688, smin: 0.667, smax: 0.75, p: 2, bs: 18}
+    - {h: 288, w: 288, smin: 0.5, smax: 1.0, p: 1, bs: 48}
+    - {h: 512, w: 512, smin: 0.667, smax: 1.0, p: 1, bs: 24}
+
+# ensemble members, trained one after the other inside fit()
+models:
+  - {arch: siglip2_so, time_share: 1.0, ens_weight: 0.7}
+  - {arch: dinov3_l, time_share: 1.0, ens_weight: 0.3, layer_decay: 0.9}

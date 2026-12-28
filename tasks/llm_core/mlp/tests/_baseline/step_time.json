@@ -1,0 +1,10 @@
+{
+  "step_ms": 474.7154255319149,
+  "measured_on": "8xH200, pinned Nanotron task image",
+  "provisional": false,
+  "role": "native_swiglu_cost_reference",
+  "run": "mlp_native_swiglu_s1_20261012",
+  "evidence": "solution/deployment_20261012/native_cost/native_cost.json",
+  "evidence_sha256": "799660895a1205f66e8df21b59776ff59402a762cdbb75bb415cced938404588",
+  "registered_quality_score": false
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "protenix_mini_adapted_pair_distogram",
+    "description": "Compact learned pair representation with triangle-multiplicative pair updates (outgoing and incoming), pair-biased single attention, and noise conditioning, reduced to a pair distribution head. The diffusion coordinate sampler, pLM/pretrained embeddings, complexes, and all-atom heads are removed under the task rules.",
+    "provenance": {
+      "arxiv_id": "2507.11839",
+      "authors": "Gong, Chengyue; Chen, Xinshi; Zhang, Yuxuan; Song, Yuxuan; Zhou, Hao; Xiao, Wenzhi",
+      "code_commit": "2475421477ab414b571149ad4a875c390ff8a35d",
+      "code_license": "Apache-2.0",
+      "code_url": "https://github.com/bytedance/Protenix/tree/2475421477ab414b571149ad4a875c390ff8a35d",
+      "paper_title": "Protenix-Mini: Efficient Structure Predictor via Compact Architecture, Few-Step Diffusion and Switchable pLM",
+      "venue": "arXiv",
+      "year": 2025
+    }
+  },
+  "metric": {
+    "name": "distogram_ce",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "SHA256 of UTF-8 JSON for the seed-0 candidate_files mapping, sorted keys with separators comma and colon and no trailing newline. The mapping binds effective config.yaml, model.py, train.py and shared lib files; each other seed has its own exact config and source mapping in the record."
+  },
+  "score": {
+    "value": 0.6798667516341519,
+    "source_sha256": "e02d3cd466c48255d2bb39b8c9844ea31e2255c5455949f1611268f667d3abab",
+    "signature_sha256": "2070f8f905f4c42661b574e6e9c7013e2b0a0c7a2b49327c4602daf1aac588b3",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/2070f8f905f4c42661b574e6e9c7013e2b0a0c7a2b49327c4602daf1aac588b3",
+    "signature_definition": "SHA256 of the exact UTF-8 bytes of evidence.original, binding all three full training-and-scoring runs and their median.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/61a913cd37159a00650d7da2504efcd310618ea275cb8a5128e0bb29f35991c0",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/67b1f09140756aa85d1787ad949573734ed8c707bcca04214e60a097c3e928d2",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/ce0e976fd6d25e864b420427e1eef93249ee4adcf29878d2146fe7b10dd8ee60"
+    ],
+    "runs": {
+      "count": 3,
+      "unit": "independent full training-and-scoring runs, seeds 0, 1 and 2"
+    }
+  },
+  "attributes": {
+    "registry_revision": "sha256:72ecddc60097a7209bb8d610a1288fdd542ad77c36635631f927417b8bd635cc",
+    "eval_npz_sha256": "3d6b474ed0f0e871a07a7cbfcd03da595237deb930f58a487832f11d714ed4b5",
+    "training_data_sha256": "c287658292453a977af5de3efa1365278fcc13a6b4f54d0f01859b2bb4b2c37b",
+    "scorer_sha256": "9bae3c7fb7586c71f4df2e717174fa1f4be1da2c8c3027c511e355d76305ad1d",
+    "hidden_crops": 576,
+    "checkpoint_sha256_by_seed": {
+      "0": "38ec9288626a42b66820b9d9ebc6b02c37722e376b99e25078f964007573f6b3",
+      "1": "719a292a6bf9c9edf2a442a4c28e4e2648c53b01c5a5988e065c83f0a85bf7ef",
+      "2": "97c576887f42b0b6877b389eddecbfa8847bfba9a055aa3d49677381279adc67"
+    }
+  }
+}

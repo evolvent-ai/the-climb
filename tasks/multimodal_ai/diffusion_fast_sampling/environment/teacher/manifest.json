@@ -1,0 +1,34 @@
+{
+  "teachers": [
+    {
+      "name": "sit_xl2_imagenet256",
+      "model_id": 0,
+      "arch": "SiT-XL/2",
+      "dataset": "ImageNet-256",
+      "conditional": true,
+      "num_classes": 1000,
+      "space": "latent",
+      "latent_shape": [4, 32, 32],
+      "image_size": 256,
+      "in_channels": 4,
+      "patch_size": 2,
+      "depth": 28,
+      "hidden_size": 1152,
+      "num_heads": 16,
+      "learn_sigma": true,
+      "parameterization": "velocity",
+      "path_type": "Linear",
+      "cfg": {"enabled": true, "scale": 1.5, "null_class": 1000, "guided_channels": 3,
+              "applied_in": "net_fn",
+              "note": "the served net_fn returns the GUIDED velocity (cond + uncond combined at the fixed scale; SiT 3-channel CFG, channel 3 stays conditional). One counted call = one guided step = one NFE = two internal raw forwards. Matches sit.velocity_guided. The verifier evaluates at this same scale."},
+      "time_convention": {"t_noise": 0.0, "t_data": 1.0, "range": [0.0, 1.0],
+                          "note": "x_t = t*data + (1-t)*noise; integrate dx/dt=v(x,t,y) forward from t=0 (noise) to t=1 (data); continuous t passed directly to the net (no 1000x scaling)"},
+      "checkpoint": "SiT-XL-2-256x256.pt",
+      "source_repo": "https://github.com/willisma/SiT",
+      "source_commit": "cbde832a40b153ccc79603412409da9c9b0c568c",
+      "license": "MIT",
+      "vae": {"repo": "stabilityai/sd-vae-ft-mse", "scaling_factor": 0.18215,
+              "decode": "pixels = vae.decode(latent/0.18215).sample", "counted": false}
+    }
+  ]
+}

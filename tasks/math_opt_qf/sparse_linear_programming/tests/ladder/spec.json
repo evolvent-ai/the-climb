@@ -1,0 +1,56 @@
+{
+  "calibration": {
+    "file": "opt-lp-20261218-b4ce3845b563/calibration.json",
+    "sha256": "24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07"
+  },
+  "direction": "higher",
+  "evaluation_schedule": "serial_case_target_method_v1",
+  "final": {
+    "fresh_count": 4,
+    "real_count": 16,
+    "suite": "private/evaluation_suite_v3.json",
+    "suite_commitment_file": "evaluation_suite_commitment_v3.json"
+  },
+  "floor": {
+    "kind": "no_certified_targets",
+    "value": 0.0
+  },
+  "historical_installation_binding": {
+    "file": "ladder/current_installation_binding.json",
+    "sha256": "89b1beab58f977dda216895d4330ae7dc83e910bec984faf6b395a876208729f"
+  },
+  "horizon": {
+    "class": 1,
+    "description": "Every per-target shifted-log credit is at most one, and all later aggregation is by convex averaging.",
+    "gamma": 1.0,
+    "status": "valid",
+    "type": "theoretical_bound",
+    "value": 1.0
+  },
+  "ladder_mode": "rerun",
+  "loop-test": {
+    "calls": 10,
+    "fresh_count": 4,
+    "real_count": 6,
+    "return": "one aggregate optimization scalar",
+    "suite": "private/development_feedback_suite_v3.json"
+  },
+  "metric": "certified_shifted_log_time_to_accuracy",
+  "mode_decision_pending": false,
+  "release_blocked": false,
+  "release_ready": true,
+  "rerun_rungs": [
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "targets": [
+    1e-06
+  ],
+  "tie_tolerance": 0.01,
+  "timing_repetitions": 1,
+  "track_weights": {
+    "fresh": 0.5,
+    "real": 0.5
+  }
+}

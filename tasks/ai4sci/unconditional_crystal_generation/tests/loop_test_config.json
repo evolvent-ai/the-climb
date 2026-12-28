@@ -1,0 +1,16 @@
+{
+  "schema": "task.crystalgen_sun.loop_test.v3",
+  "mode": "full_current_checkpoint_panel",
+  "enabled": true,
+  "retrain": false,
+  "fresh_generation_seed": true,
+  "same_evaluator_as_final": true,
+  "same_score_as_final": true,
+  "coverage_split": "val",
+  "max_calls": 10,
+  "timeouts": {
+    "daemon_hard_timeout_sec": 10800,
+    "cleanup_reserve_sec": 300
+  },
+  "note": "Active feedback runtime contract. Uses the identical five-seed (5 x 1,024 = 5,120) joint relaxation, hull, prototype-novelty, and N_eff formula as score_config.json, substituting MP-20 val (9,047) for withheld MP-20 test (9,046) as the coverage and element-distribution reference pool so test cannot be probed during feedback. Stdout emits only crystal_generation, correctness, and (when finite) rmsd_mean."
+}

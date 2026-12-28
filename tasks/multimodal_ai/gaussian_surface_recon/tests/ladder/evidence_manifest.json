@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "49810d307e97258f8eb9a221c4d1bfc72bd437b8",
+  "files": [
+    {
+      "path": "archives/objects/5a6d0781252c0cb438bb5d04a15b75bb58849e0e6f30a82562a11d0e865d9349",
+      "bytes": 3155,
+      "sha256": "5a6d0781252c0cb438bb5d04a15b75bb58849e0e6f30a82562a11d0e865d9349",
+      "install_path": "history/ladder/calibration.json"
+    },
+    {
+      "path": "archives/objects/feb9cf06fc174ba49f4772ce7bdbdc96b3d09bb52da9895ec32654884503f286",
+      "bytes": 3561,
+      "sha256": "feb9cf06fc174ba49f4772ce7bdbdc96b3d09bb52da9895ec32654884503f286",
+      "install_path": "history/ladder/protocol.json"
+    },
+    {
+      "path": "archives/objects/269e126a6135324a920145ad590bd5eb85b5e84555144496d6b3ed6889ed910f",
+      "bytes": 7641,
+      "sha256": "269e126a6135324a920145ad590bd5eb85b5e84555144496d6b3ed6889ed910f",
+      "install_path": "history/ladder/runtime_binding.json"
+    },
+    {
+      "path": "archives/objects/5d857b7762e6026035759f62ec698e9c7083da1b12c1a1979f74eb50b1cf9e96",
+      "bytes": 902,
+      "sha256": "5d857b7762e6026035759f62ec698e9c7083da1b12c1a1979f74eb50b1cf9e96",
+      "install_path": "history/namespace_transform.json"
+    },
+    {
+      "path": "archives/objects/21e3343ec7b9284418cd51726280d0ff1971247f5b685045f04c0a9904544a93",
+      "bytes": 29673,
+      "sha256": "21e3343ec7b9284418cd51726280d0ff1971247f5b685045f04c0a9904544a93",
+      "install_path": "history/source/infra/candidate_exec.py"
+    },
+    {
+      "path": "archives/objects/3725ef3050d3ec547180cacf144a44a8b73c8a267216760c7e30f3bb48ec7e76",
+      "bytes": 17,
+      "sha256": "3725ef3050d3ec547180cacf144a44a8b73c8a267216760c7e30f3bb48ec7e76",
+      "install_path": "history/source/tests/_handout/fixed_files.json"
+    },
+    {
+      "path": "archives/objects/8c78afda97189332fd42411d2b151ed647900a9b3a984f3b0afdfad62e7ed33b",
+      "bytes": 7277,
+      "sha256": "8c78afda97189332fd42411d2b151ed647900a9b3a984f3b0afdfad62e7ed33b",
+      "install_path": "history/source/tests/_handout/interface.py"
+    },
+    {
+      "path": "archives/objects/ef35baa47334dac1079b8b42e677a48d2aa2b0b5a619e56085e5be415700c20b",
+      "bytes": 7920,
+      "sha256": "ef35baa47334dac1079b8b42e677a48d2aa2b0b5a619e56085e5be415700c20b",
+      "install_path": "history/source/tests/loop_test_cli.py"
+    },
+    {
+      "path": "archives/objects/87bd733fd2847cefde3b1a01a29944b09c056d03e63e18fb66a6ff57a297280c",
+      "bytes": 58,
+      "sha256": "87bd733fd2847cefde3b1a01a29944b09c056d03e63e18fb66a6ff57a297280c",
+      "install_path": "history/source/tests/pipeline/__init__.py"
+    },
+    {
+      "path": "archives/objects/17b550bc542b494ed44ba8e35306d7c2700c7910ae86625b6b2afc9c9cb50e50",
+      "bytes": 3175,
+      "sha256": "17b550bc542b494ed44ba8e35306d7c2700c7910ae86625b6b2afc9c9cb50e50",
+      "install_path": "history/source/tests/pipeline/eval_geo/__init__.py"
+    },
+    {
+      "path": "archives/objects/87bef98709858c62960d5d931ab7ab58bb2bcf12f161e95c20828e5d2342787a",
+      "bytes": 8572,
+      "sha256": "87bef98709858c62960d5d931ab7ab58bb2bcf12f161e95c20828e5d2342787a",
+      "install_path": "history/source/tests/pipeline/eval_geo/eval.py"
+    },
+    {
+      "path": "archives/objects/80b36f9fbd7254edddcd2e0d8b6ca0ea77b99c19f330f6e7f6ef490eb2843a48",
+      "bytes": 4423,
+      "sha256": "80b36f9fbd7254edddcd2e0d8b6ca0ea77b99c19f330f6e7f6ef490eb2843a48",
+      "install_path": "history/source/tests/pipeline/eval_geo/evaluate_single_scene.py"
+    },
+    {
+      "path": "archives/objects/782d69398f4cc8e09bed4d80c66f991bb988876d2fbfce8787d4cb84f39f880b",
+      "bytes": 1238,
+      "sha256": "782d69398f4cc8e09bed4d80c66f991bb988876d2fbfce8787d4cb84f39f880b",
+      "install_path": "history/source/tests/pipeline/eval_geo/render_utils.py"
+    },
+    {
+      "path": "archives/objects/7c4a4b46eb42e2c2cf2ab879faf58a1a94b0faad426744cbdb60af91c3e1bce5",
+      "bytes": 5891,
+      "sha256": "7c4a4b46eb42e2c2cf2ab879faf58a1a94b0faad426744cbdb60af91c3e1bce5",
+      "install_path": "history/source/tests/pipeline/eval_render.py"
+    },
+    {
+      "path": "archives/objects/bd92c621fa01d3f01b1cc7edb97786aa4b0641867616c4d1cfeb55c0cb251400",
+      "bytes": 2527,
+      "sha256": "bd92c621fa01d3f01b1cc7edb97786aa4b0641867616c4d1cfeb55c0cb251400",
+      "install_path": "history/source/tests/pipeline/ladder_math.py"
+    },
+    {
+      "path": "archives/objects/3fd5d0fed3a99d381f69f2bf054bead4868d1ad11c103a8a9aa63b0028957f55",
+      "bytes": 4689,
+      "sha256": "3fd5d0fed3a99d381f69f2bf054bead4868d1ad11c103a8a9aa63b0028957f55",
+      "install_path": "history/source/tests/pipeline/reference_scores.py"
+    },
+    {
+      "path": "archives/objects/f8205307b066f1b448795f344698e660e9543fe6d28e925823523ac35b798ec7",
+      "bytes": 7389,
+      "sha256": "f8205307b066f1b448795f344698e660e9543fe6d28e925823523ac35b798ec7",
+      "install_path": "history/source/tests/pipeline/score_driver.py"
+    },
+    {
+      "path": "archives/objects/12c34c353d74104725e02c549a142a9c4e8382b00872ff088d6e441fd5ddaf1d",
+      "bytes": 6029,
+      "sha256": "12c34c353d74104725e02c549a142a9c4e8382b00872ff088d6e441fd5ddaf1d",
+      "install_path": "history/source/tests/pipeline/step_1_submission.py"
+    },
+    {
+      "path": "archives/objects/9d19d74dde3db30a2f01668a737ac1535c6007e1bf394d7ac3e28dff0cf6060f",
+      "bytes": 19131,
+      "sha256": "9d19d74dde3db30a2f01668a737ac1535c6007e1bf394d7ac3e28dff0cf6060f",
+      "install_path": "history/source/tests/pipeline/step_2_runner.py"
+    },
+    {
+      "path": "archives/objects/ab1877dac5e34c7155983c2dd634a34fb35e2f33f0361aa188fcfd2af444ce2b",
+      "bytes": 10808,
+      "sha256": "ab1877dac5e34c7155983c2dd634a34fb35e2f33f0361aa188fcfd2af444ce2b",
+      "install_path": "history/source/tests/pipeline/step_3_scorer.py"
+    },
+    {
+      "path": "archives/objects/6ecb2d98f9a38c5c88f1ff46beb39c5cd6a886350fecca3894ef0e45326a0218",
+      "bytes": 2499,
+      "sha256": "6ecb2d98f9a38c5c88f1ff46beb39c5cd6a886350fecca3894ef0e45326a0218",
+      "install_path": "history/source/tests/test.sh"
+    },
+    {
+      "path": "archives/objects/54d416c3b569a2bde246a28071ab4ea96b211ceb760536bf08aa2048752ad84c",
+      "bytes": 11641,
+      "sha256": "54d416c3b569a2bde246a28071ab4ea96b211ceb760536bf08aa2048752ad84c",
+      "install_path": "history/source/tests/verify.py"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "alm_ngopt",
+    "description": "alm_ngopt",
+    "provenance": {
+      "arxiv_id": "2506.19583",
+      "authors": "Cadena, Santiago A. et al.",
+      "code_commit": "112b20ae07193910d467d26033fe51022e641b9f",
+      "code_url": "https://github.com/proximafusion/constellaration",
+      "doi": "10.48550/arXiv.2506.19583",
+      "paper": {
+        "title": "ConStellaration: A dataset of QI-like stellarator plasma boundaries and optimization benchmarks",
+        "authors": "Cadena, Santiago A. et al.",
+        "arxiv_id": "2506.19583",
+        "doi": "10.48550/arXiv.2506.19583",
+        "venue": "NeurIPS D&B 2025",
+        "year": 2025,
+        "code_url": "https://github.com/proximafusion/constellaration",
+        "code_commit": "112b20ae07193910d467d26033fe51022e641b9f",
+        "reported_p2_score": 0.431,
+        "reported_p3_hypervolume": 130.0
+      },
+      "venue": "NeurIPS D&B 2025",
+      "year": 2025,
+      "paper_title": "ConStellaration: A dataset of QI-like stellarator plasma boundaries and optimization benchmarks"
+    }
+  },
+  "metric": {
+    "name": "final_score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/34f468b03d0cceefd6a6d91e6caa5ae181cb7fd872cd56697acfbcdace24dadf"
+  },
+  "score": {
+    "value": 0.539851676,
+    "source_sha256": "99d4e3332e1363cc5ca2af24230defc0abf436befc26ecabcd61fdc32b41385f",
+    "signature_sha256": "9a43442c735f59c43d578195a04f762b041057ba4d814bda743e492d41deeac0",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/34f468b03d0cceefd6a6d91e6caa5ae181cb7fd872cd56697acfbcdace24dadf",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/34f468b03d0cceefd6a6d91e6caa5ae181cb7fd872cd56697acfbcdace24dadf",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/34f468b03d0cceefd6a6d91e6caa5ae181cb7fd872cd56697acfbcdace24dadf"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "published artifact replays"
+    }
+  },
+  "attributes": {}
+}

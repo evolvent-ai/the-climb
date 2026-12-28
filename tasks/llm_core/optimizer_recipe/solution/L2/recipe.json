@@ -1,0 +1,14 @@
+{
+  "optimizer": "climb.optimizer:MuonBundle",
+  "opt_hparams": {
+    "lr": 0.007,
+    "weight_decay": 0.2,
+    "aux_lr": 0.009,
+    "momentum": 0.95,
+    "decay_frac": 0.6,
+    "decay_shape": "sqrt"
+  },
+  "seed": 1,
+  "micro_batch": 64,
+  "grad_accum": 1
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "WCS Algorithm 1, homogeneous randomized pruning, independently estimated density ratios",
+    "description": "WCS Algorithm 1, homogeneous randomized pruning, independently estimated density ratios",
+    "provenance": {
+      "type": "human_reference_clean_room_equation_implementation",
+      "arxiv_id": "2307.09291",
+      "authors": "Ying Jin and Emmanuel J. Candes",
+      "code_url": "https://github.com/ying531/conformal-selection",
+      "doi": "10.1093/biomet/asaf066",
+      "paper_title": "Model-free selective inference under covariate shift via weighted conformal p-values",
+      "artifact_sha256": "447d419e4474ce14d0f87082a41b3857308fe1950aa506dde7f3f54cf19c3afe"
+    }
+  },
+  "metric": {
+    "name": "nominal_fdr_gated_macro_and_worst_recall",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "Source binding from reference_sources() in tests/release.py, recorded in ladder/artifacts/release-quality-v2.json sources.L2."
+  },
+  "score": {
+    "value": 0.27300570365155447,
+    "source_sha256": "447d419e4474ce14d0f87082a41b3857308fe1950aa506dde7f3f54cf19c3afe",
+    "signature_sha256": "52653e36bda71b722a049b130e016dd5040dd593fbdab756248225d81512ffe6",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1cc85f4711f18862134cfbafa125f6c8ecfe9cecd4d0cf5007622d43c9a5d270",
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-quality-v2.json receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/522944769a322755f405f809ac6735a74534adb5cfd616316acbd3b0d0872340",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/87b37c2441ce21b7751ed4ebac91e40703f125331ec41c8d60d9163b0e1bcb92",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5f20462c4622b26b69b85b94115f502ea8ee9554dddc6fbcbfd4e1b669457f3a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e9aeac8e885675293af1d777b0c5aabb5369774284bf70c548d592b860af3bc0",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/49239cdca6107f66b25c36ee93887e8fddacb6f27b7e143dbdd42f4c4fb32177",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3a348d97959e318a072666848f955c8269bd864034b01d199ef7183daccecf05",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f8e6e5940f2b124a150c9c51115635c73cb8ad2dd358d058804eba6dbffac718",
+      "sha256:52653e36bda71b722a049b130e016dd5040dd593fbdab756248225d81512ffe6:tests/ladder/artifacts/release-quality-v2.json"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent full generated audit roots"
+    }
+  },
+  "attributes": {}
+}

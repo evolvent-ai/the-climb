@@ -1,0 +1,20 @@
+# Keep the vendored upstream 3DGS licence byte-identical.
+#
+# environment/method/ is ADAPTED from graphdeco-inria/gaussian-splatting, and retaining the
+# upstream LICENSE.md verbatim is a condition of that licence (see README.md),
+# not a courtesy. 63 of its 64 trailing-whitespace lines are Markdown's two-space hard line
+# breaks, which are semantic; the 64th is a stray single space. Either way the file is not
+# ours to reformat, so it is exempt from git's whitespace check.
+#
+# Scoped to the licence alone: environment/method/ is a tree we DO edit, so trainer.py and
+# the rest stay checked. The identical exemption for the pristine vendored subtrees lives at
+# environment/submodules/.gitattributes.
+#
+# Kept at the task root rather than beside the file because everything under environment/ is
+# copied into the task image -- a .gitattributes there would change the pinned digest for a
+# file no runtime code reads.
+environment/method/LICENSE.md -whitespace
+
+# Retain upstream formatting and line endings in the pinned human reference trees.
+# provenance.json records functional adaptations; bridge/install code stays checked.
+solution/L*/method/vendor/** -text -whitespace

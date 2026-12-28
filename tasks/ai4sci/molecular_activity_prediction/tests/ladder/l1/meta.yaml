@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "Morgan counts + 100-tree Random Forest",
+    "description": "Morgan counts + 100-tree Random Forest",
+    "provenance": {
+      "authors": "Asal Mehradfar et al.",
+      "code_commit": "11240f29ef92323649ae60d177b21df77e2d428b",
+      "code_url": "https://github.com/AsalMehradfar/LANTERN",
+      "doi": "10.1038/s44488-026-00007-x",
+      "paper_title": "A machine learning benchmarking framework for lipid nanoparticle transfection efficiency prediction",
+      "venue": "Communications AI & Computing (2026)"
+    }
+  },
+  "metric": {
+    "name": "r2",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a2e91bd7cfd19530605d100c3eaa66e02f940e3bb8c61eebed505e41899752f6#manifest_digest"
+  },
+  "score": {
+    "value": 0.3075177960248237,
+    "source_sha256": "36be305f31ac1418208ceb01543460a9b2deb347368e31c5bf780f9901a48ecb",
+    "signature_sha256": "cd39028c89485e3caaa8cf47d99463de406d2278a0ef520a36852a29958547d6",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/9aaa15619014b99d1dce1e2e502e9c8ae3fa1eba8cfb8b44576d4e048c4bdf7b",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0fc62570757be52339e93a150f0fa1435f39d7b98b9e3dd5f88807abde6eae66#_signed_score",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/cd39028c89485e3caaa8cf47d99463de406d2278a0ef520a36852a29958547d6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@cffacb02098e4ab53e7827cdd733db64765deab3/archives/objects/520e5e8330797e7f9121a445b1a7522fe86f855737d415fb8e66cde0296c9b9b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@cffacb02098e4ab53e7827cdd733db64765deab3/archives/objects/e9c78af06f80684b07b7e1624601e342af8ce582626b89bed914a98ddeeaddcf"
+    ],
+    "runs": {
+      "count": 55,
+      "unit": "complete CPU retraining seeds"
+    }
+  },
+  "attributes": {
+    "measurement_path": "measurements/l1.json"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "cupdlpx": {
+    "repository": "https://github.com/MIT-Lu-Lab/cuPDLPx",
+    "release": "v0.3.0",
+    "commit": "3a6e31059c1554dd74e6e61277c6008610bacf41",
+    "license": "Apache-2.0"
+  },
+  "pslp": {
+    "repository": "https://github.com/dance858/PSLP",
+    "release": "v0.0.8",
+    "commit": "91404985d5fcf560637ec522e1356c3ed1c43357",
+    "license": "Apache-2.0"
+  },
+  "zlib": {
+    "repository": "https://github.com/madler/zlib",
+    "release": "v1.3",
+    "commit": "09155eaa2f9270dc4ed1fa13e2b4b2613e6e4851",
+    "license": "Zlib"
+  }
+}

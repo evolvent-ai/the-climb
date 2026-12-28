@@ -1,0 +1,21 @@
+{
+  "columns": [
+    "sample_id",
+    "smiles",
+    "target"
+  ],
+  "development_set": false,
+  "files": {
+    "train.csv": "dc0c165901aea61491a444470e460e87a0ac9138d0b88a87c1ddc71f7124044d"
+  },
+  "prediction_inputs": [
+    "smiles"
+  ],
+  "preprocessing": "All population statistics use training observations only",
+  "protocol": "blind_train_final_v1",
+  "schema_version": 1,
+  "split_policy": "Training and hidden evaluation molecules have disjoint connectivity",
+  "target": "Harmonized experimental activity; predict the issued target scale",
+  "training_observations": 4181,
+  "unique_training_molecules": 4150
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "pepper_vegas_grid",
+    "description": "Pepper's built-in adaptive importance-sampling grid (a VEGAS-type separable piecewise-linear map on the 16 Chili random numbers, 100 bins per dimension, damping alpha 0.8) plus adapted helicity-selection weights, 15 optimisation iterations against the matrix element (~12 min on one card). Sampled from the saved grid without the matrix element.\n",
+    "provenance": {
+      "authors": "G. Peter Lepage",
+      "code_commit": "c81cd0c55aab016a303dffbace8daf54598079dd",
+      "code_url": "https://gitlab.com/spice-mc/pepper",
+      "doi": "10.1016/0021-9991(78)90004-9",
+      "paper_title": "A New Algorithm for Adaptive Multidimensional Integration",
+      "venue": "J. Comput. Phys. 27, 192-203",
+      "year": 1978
+    }
+  },
+  "metric": {
+    "name": "eps_0001",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "SHA256 of the original sampler.py, vegas.py and config.yaml raw bytes concatenated in that order."
+  },
+  "score": {
+    "value": 0.003349,
+    "source_sha256": "b3ae55211bcca62725e881b61eed6acab33f6937d68fc3f76fc02c1c95afcf7e",
+    "signature_sha256": "5fcb91f1101bac2e6e401158306ec7f0dab535c23108e03ac995073fd805d6d7",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ff8dd0c0d22239b9e06996866c89f52c840a1c890e10c33144afcb8d0c42a16e",
+    "signature_definition": "SHA256 of the original scoring artifact bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5fcb91f1101bac2e6e401158306ec7f0dab535c23108e03ac995073fd805d6d7"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete training and sampling seed panels"
+    }
+  },
+  "attributes": {
+    "baseline_score": 6.71e-06
+  }
+}

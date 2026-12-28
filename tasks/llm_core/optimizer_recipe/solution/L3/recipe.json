@@ -1,0 +1,21 @@
+{
+  "optimizer": "climb.optimizer:NewtonLMOMuon",
+  "opt_hparams": {
+    "lr": 0.007,
+    "weight_decay": 0.3,
+    "aux_lr": 0.009,
+    "momentum": 0.96,
+    "decay_frac": 0.6,
+    "decay_shape": "sqrt",
+    "wd_shape": "pow2",
+    "ldf_lo": 0.75,
+    "ldf_hi": 0.5,
+    "aux_df": 0.8,
+    "emb_lr": 0.005,
+    "emb_df": 0.8,
+    "newton_ridge": 0.05
+  },
+  "seed": 1,
+  "micro_batch": 64,
+  "grad_accum": 1
+}

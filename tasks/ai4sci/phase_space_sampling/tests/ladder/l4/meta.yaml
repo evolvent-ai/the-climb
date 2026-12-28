@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_upper_bound",
+  "method": {
+    "name": "L4",
+    "description": "eps := <w> / w_max,eff and w_max,eff >= <w> for ANY weight distribution, so eps <= 1 by definition. Equality requires a proposal density q(y, h) that is exactly proportional to the integrand g(y, h) over the full 16-dimensional Chili space and all 256 helicity configurations - a map that flattens every soft and collinear singularity of the eight-parton QCD matrix element together with the parton-density factors. That is the analytic solution of the sampling problem and does not exist in closed form; learned maps reach 0.17 in the published state of the art. The bound needs no measurement and no signature and is NOT a release blocker.\nThe unit upper bound is loose. The horizon index measures linear progress from L3 to 1.0 (gamma = 1).",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "eps_0001",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/d01c888d8e04de88e941c93152eb6ad27e52678f40dc0d1442d34f4856c7d304",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/d01c888d8e04de88e941c93152eb6ad27e52678f40dc0d1442d34f4856c7d304"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  }
+}

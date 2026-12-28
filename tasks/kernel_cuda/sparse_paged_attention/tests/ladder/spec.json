@@ -1,0 +1,89 @@
+{
+  "metric": "arithmetic_mean_baseline_speedup",
+  "direction": "higher",
+  "ladder_mode": "rerun",
+  "tie_tolerance": 0.02,
+  "tie_tolerance_mode": "relative_to_anchor",
+  "correctness": {
+    "atol": 0.01,
+    "rtol": 0.01,
+    "required_matched_ratio": 1.0,
+    "all_workloads_required": true
+  },
+  "protocol": {
+    "hardware": "NVIDIA B200",
+    "warmup_runs": 10,
+    "iterations": 50,
+    "num_trials": 3,
+    "workloads": 23,
+    "groups": [
+      "single_pair",
+      "small_batch",
+      "high_batch"
+    ],
+    "timing": "Stock flashinfer-bench CUPTI kernel timing, L2 cache flushed, ambient clocks. Each leg co-measures its own denominator. Full public set with fresh operands; no hidden split."
+  },
+  "tie_tolerance_note": "Relative to the anchor being compared. Runtime ordering and L4 placement are recorded diagnostics.",
+  "horizon": {
+    "source": "none",
+    "value": 129.132695,
+    "type": "roofline",
+    "class": 1,
+    "gamma": 1.0,
+    "measured_live": false,
+    "formula": "mean_i(baseline_latency_i / max(compulsory_bytes_i/measured_hbm_bw, necessary_flops_i/measured_bf16_throughput, pinned_launch_floor))",
+    "signature_sha256": "d9b03a14ea21ba293bf0a851d64dbc198f3ec5316bc491aa78de7cccb273e1d5",
+    "evidence": "https://github.com/evolvent-ai/Hundred-Climbs/blob/e582bfedc259a80b1e5535d1bafe123c399a43a3/tasks/kernel_cuda/sparse_paged_attention/tests/ladder/artifacts/l4_freeze_2026_09_10/l4.json",
+    "assumptions": "Dense materialized output, pinned launch floor and the recorded traffic/arithmetic model. Optimistic engineering target; not a universal algorithmic lower bound."
+  },
+  "release_gates": {
+    "numerics_and_determinism_calibrated": true,
+    "l1_l2_l3_b200_calibrated": true,
+    "human_anchors_signed": true,
+    "live_b200_calibration_verified": true,
+    "l4_fixed_finite_signed": true
+  },
+  "release_blocked": false,
+  "release_ready": true,
+  "baseline": {
+    "solution": "task-dsa-baseline-trtllm-nosync",
+    "artifact": "tests/_baseline/solution.json",
+    "description": "FlashInfer TRTLLM sparse MLA, static TOPK upper bound, interleaves the separate caches on every call.",
+    "interpretation": "Historical decomposition attributed about 79% of denominator time to input layout interleaving. Speedups include consuming the provided layout natively."
+  },
+  "coverage": {
+    "num_tokens_counts": {
+      "1": 1,
+      "2": 8,
+      "6": 3,
+      "7": 3,
+      "8": 8
+    },
+    "num_pages": 8462,
+    "group_sizes": {
+      "single_pair": 9,
+      "small_batch": 3,
+      "high_batch": 11
+    },
+    "limits": "One cache length and decode/small-prefill token counts from the official 23 replays."
+  },
+  "integrity": {
+    "warm_calls": 10,
+    "rewritten": [
+      "q_nope",
+      "q_pe",
+      "ckv_cache",
+      "kpe_cache",
+      "sparse_indices",
+      "sm_scale"
+    ],
+    "output_contract": "Non-DPS: a one-tuple output or both output and lse. DPS: both provided buffers.",
+    "finite_scope": "Detects observed stale transitions; finite probes cannot prove absence of all stateful behavior."
+  },
+  "anchors": {
+    "l1": 18.38599,
+    "l2": 26.830293,
+    "l3": 29.763788
+  },
+  "ladder_mode_justification": "Every final verification reruns the submitted implementation and all selected references on the same public workload and current GPU allocation. Recorded metadata scores describe historical calibration and do not set the live reward anchors."
+}

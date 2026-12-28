@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tier": "L3",
+  "method": {
+    "name": "Multi-regime Blackwell SM100 FP8 block-scale MoE (256-bit HBM3e streaming + persistent tcgen05/TMA/FFMA2).",
+    "description": "Four-regime pure CUDA/PTX Blackwell SM100 FP8 block-scale MoE kernel (zero FlashInfer/CUTLASS/Triton dependencies, 0 register spills): wave-free 256-bit HBM3e streaming with m16n8k32 MMA for T<=8, direct cp.async16 A-load persistent 1-SM tcgen05+TMA for 9<=T<=160, 256-bit A-gather with gated PDL for 161<=T<=896, and zero-transpose route + tile-local scale gather + Warp-2 8-stage cp.async16 scale prefetcher with 2x tmem_ld64 and Blackwell FFMA2 for T>=897.",
+    "provenance": {
+      "date": "2026-12-07",
+      "agent": "Antigravity",
+      "artifact_sha256": "60edcdd263727f4957840540142a3d96aefa60fb43531c9af66d94c02c5855a1"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_flashinfer_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L3/solution.json",
+    "source_definition": "SHA256 of the installed L3 solution.json file bytes."
+  },
+  "score": {
+    "value": 1.476743,
+    "source_sha256": "60edcdd263727f4957840540142a3d96aefa60fb43531c9af66d94c02c5855a1",
+    "signature_sha256": "0859e2e2b0b6afb5ce954f17c9e83b515d10f02234b37c5b1f23dcc40f848222",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/69aaeecfae0092b6f568a109978db0419df67ec545aa174201a185a82f6263ff",
+    "signature_definition": "SHA256 of the 2026-12-07 3-seed B200 CUPTI graphed-FlashInfer calibration receipt (seeds 202612071, 202612072, 202612073).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete B200 calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

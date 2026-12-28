@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "accepted_image": "ghcr.io/evolvent-ai/task-protein-inv-fold@sha256:1868f9f3491b7fc11e29bc21f8de4ce820b97dd7d6f988e34098bdc04348ff9d",
+  "sources": [
+    {
+      "group": "participant",
+      "repo_id": "Jakumetsu/the-climb-bench-data",
+      "revision": "3f9c853e098ea9b012122c77005ecd49faa3f309",
+      "files": [
+        {
+          "role": "content",
+          "path": "resources/ai4sci/protein_inv_fold/participant/43c3f5dd7caaa68d710225ee961f55867ae1979aeec4b999da62cd549568489b/participant.content.json",
+          "bytes": 11468562,
+          "sha256": "43c3f5dd7caaa68d710225ee961f55867ae1979aeec4b999da62cd549568489b"
+        },
+        {
+          "role": "archive",
+          "path": "resources/ai4sci/protein_inv_fold/participant/43c3f5dd7caaa68d710225ee961f55867ae1979aeec4b999da62cd549568489b/participant.tar",
+          "bytes": 2003097600,
+          "sha256": "bef9189ca7d57ed2504413b180fa3b73a900ed90dde44ea5a62153a2344b7a9f"
+        }
+      ]
+    },
+    {
+      "group": "grader",
+      "repo_id": "Jakumetsu/the-climb-bench-eval",
+      "revision": "78f1324594c84d2c3fea299a0417efaae0002157",
+      "files": [
+        {
+          "role": "content",
+          "path": "resources/ai4sci/protein_inv_fold/grader/ba30cce2e8316c6e8593aa4b87171a0bc4d91a054896f393b9a122f3764c500f/grader.content.json",
+          "bytes": 1861618,
+          "sha256": "ba30cce2e8316c6e8593aa4b87171a0bc4d91a054896f393b9a122f3764c500f"
+        },
+        {
+          "role": "archive",
+          "path": "resources/ai4sci/protein_inv_fold/grader/ba30cce2e8316c6e8593aa4b87171a0bc4d91a054896f393b9a122f3764c500f/grader.tar",
+          "bytes": 314757120,
+          "sha256": "d909315c8d86e9002f1e5cad529dc09c92378d80b2f59358c4923d7eb072b3cd"
+        }
+      ]
+    }
+  ]
+}

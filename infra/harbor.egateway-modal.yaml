@@ -1,0 +1,7 @@
+environment:
+  type: modal
+  import_path: climb_bench.modal_environment:ClimbModalEnvironment
+  kwargs:
+    registry_secret: null
+    ghcr_pull_from_env: true
+    sandbox_timeout_secs: 86400

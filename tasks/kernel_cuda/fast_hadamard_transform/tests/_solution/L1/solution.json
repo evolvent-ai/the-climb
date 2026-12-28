@@ -1,0 +1,22 @@
+{
+  "name": "task-fht-l1-dao",
+  "definition": "fht_online_rotation_bf16",
+  "author": "Dao-AILab; The Climb Bench QC wrapper",
+  "spec": {
+    "language": "python",
+    "target_hardware": [
+      "cuda"
+    ],
+    "entry_point": "kernel.py::run",
+    "dependencies": [],
+    "destination_passing_style": false,
+    "binding": "torch"
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "\"\"\"Grader-only Dao-AILab L1 wrapper; the compiled package is staged per leg.\"\"\"\nfrom __future__ import annotations\n\nimport math\nimport os\nimport sys\n\nimport torch\n\n_VENDOR = os.environ.get(\"TASK_FHT_VENDOR\", \"/opt/task_grader/vendor\")\nsys.path.insert(0, os.path.join(_VENDOR, \"dao\"))\nfrom fast_hadamard_transform import hadamard_transform\nfrom fast_hadamard_transform.fast_hadamard_transform_interface import (\n    hadamard_transform_28N,\n)\n\n\n@torch.no_grad()\ndef run(x: torch.Tensor):\n    d = x.shape[-1]\n    scale = 1.0 / math.sqrt(float(d))\n    transform = hadamard_transform if d & (d - 1) == 0 else hadamard_transform_28N\n    return (transform(x, scale=scale),)\n"
+    }
+  ],
+  "description": "Pinned Dao fast-hadamard-transform L1, commit e7706faf8d1c3b9f241e36860640ad1dac644ede."
+}

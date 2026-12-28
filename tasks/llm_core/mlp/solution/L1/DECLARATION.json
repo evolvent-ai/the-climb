@@ -1,0 +1,14 @@
+{
+  "config": {
+    "grad_accum": 1,
+    "micro_batch": 64,
+    "model": {
+      "mlp": "swiglu",
+      "mlp_hparams": {}
+    },
+    "seed": 1,
+    "total_tokens": 8000000000
+  },
+  "is_harness_receipt": false,
+  "locked_job": "native_swiglu_s1_reused"
+}

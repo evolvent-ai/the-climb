@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tier": "L2",
+  "method": {
+    "name": "LLM-CUDA CUDA routing and Triton AOT GEMMs with token-count-specialized epilogues.",
+    "description": "LLM-CUDA CUDA routing and Triton AOT GEMMs with token-count-specialized epilogues.",
+    "provenance": {
+      "artifact_sha256": "8492c5b09902d251e281e31ff3352732b6c43236bf4ccf64a3261ac2acf5e49f",
+      "code_commit": "e82b04107dbdca7d0dc87ced51c71243645d41ee",
+      "code_url": "https://github.com/syhya/mlsys26-flashinfer-contest"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_flashinfer_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L2/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 1.210512,
+    "source_sha256": "8492c5b09902d251e281e31ff3352732b6c43236bf4ccf64a3261ac2acf5e49f",
+    "signature_sha256": "1ba746f72e40a347e2195a52cdda924359b0d5d1ec3cffe8be1fca0c6edd1760",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ed5e23361bf5884dcc45f4d856aac7bb597fbc8721c4f3a1cf7b45901f739c1d",
+    "signature_definition": "SHA256 of the original calibration receipt bytes; value calibrated against the CUDA-graphed FlashInfer denominator (2026-12-07 recalibration).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete B200 graphed-FlashInfer calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

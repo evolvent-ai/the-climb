@@ -1,0 +1,22 @@
+{
+  "name": "task-fht-l2-hadacore-sm100",
+  "definition": "fht_online_rotation_bf16",
+  "author": "Meta/IBM; The Climb Bench B200 SM100 port",
+  "spec": {
+    "language": "python",
+    "target_hardware": [
+      "cuda"
+    ],
+    "entry_point": "kernel.py::run",
+    "dependencies": [],
+    "destination_passing_style": false,
+    "binding": "torch"
+  },
+  "sources": [
+    {
+      "path": "kernel.py",
+      "content": "\"\"\"Grader-only HadaCore B200 L2 wrapper for the pinned SM100 port.\"\"\"\nfrom __future__ import annotations\n\nimport os\nimport sys\n\nimport torch\n\n_VENDOR = os.environ.get(\"TASK_FHT_VENDOR\", \"/opt/task_grader/vendor\")\nsys.path.insert(0, os.path.join(_VENDOR, \"hadacore\"))\nimport faster_hadamard_transform\n\n\n@torch.no_grad()\ndef run(x: torch.Tensor):\n    d = x.shape[-1]\n    if d & (d - 1) == 0:\n        return (faster_hadamard_transform.hadamard_transform(x, inplace=False),)\n    return (faster_hadamard_transform.hadamard_transform_28N(x, inplace=False),)\n"
+    }
+  ],
+  "description": "HadaCore commit 2391954b19988bd76cf3c2ea84c1ce74b68d568b tuned for B200 SM100a on 2^k (>=4096) with factorized tensor-core 28N (no Dao fallback)."
+}

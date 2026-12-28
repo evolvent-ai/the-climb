@@ -1,0 +1,523 @@
+{
+  "upstreams": [
+    {
+      "name": "constellaration",
+      "repository": "https://github.com/proximafusion/constellaration.git",
+      "commit": "112b20ae07193910d467d26033fe51022e641b9f",
+      "tree": "df047782021d037ac2328a0b584f98daa0696b12",
+      "submodule": "constellaration",
+      "patch": "constellaration.patch",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": {
+        ".github/workflows/ci.yaml": {
+          "source": ".github/workflows/ci.yaml",
+          "upstream_sha256": "d1e0269e21256d4a0ad99764656562683fa338c0794c7a3ef8fea545d235348e",
+          "installed_sha256": "d1e0269e21256d4a0ad99764656562683fa338c0794c7a3ef8fea545d235348e"
+        },
+        ".github/workflows/pyright.yaml": {
+          "source": ".github/workflows/pyright.yaml",
+          "upstream_sha256": "50b6b0cdbc61cefb435af2b8155fe0a31864350816dd8ebe1956aec67260cef7",
+          "installed_sha256": "50b6b0cdbc61cefb435af2b8155fe0a31864350816dd8ebe1956aec67260cef7"
+        },
+        ".github/workflows/python-publish.yml": {
+          "source": ".github/workflows/python-publish.yml",
+          "upstream_sha256": "d0a4d236a593c4400521e8bba2c61509c48db67710b7f05e4af52d2ecdb8ea0d",
+          "installed_sha256": "d0a4d236a593c4400521e8bba2c61509c48db67710b7f05e4af52d2ecdb8ea0d"
+        },
+        ".gitignore": {
+          "source": ".gitignore",
+          "upstream_sha256": "00c5b6596aea223bde9dc0fe79428f8eb03a2f7eff2a52044d35b8c4eec6d9da",
+          "installed_sha256": "00c5b6596aea223bde9dc0fe79428f8eb03a2f7eff2a52044d35b8c4eec6d9da"
+        },
+        ".pre-commit-config.yaml": {
+          "source": ".pre-commit-config.yaml",
+          "upstream_sha256": "e8024e6af3da70f579fd45fab10651901097c769c32cbfb87d6ddf691b8213f2",
+          "installed_sha256": "e8024e6af3da70f579fd45fab10651901097c769c32cbfb87d6ddf691b8213f2"
+        },
+        "Dockerfile": {
+          "source": "Dockerfile",
+          "upstream_sha256": "3e5d7642a3b4f3976442d69c1307ee98a33007933b9d68668c025cc23b411022",
+          "installed_sha256": "3e5d7642a3b4f3976442d69c1307ee98a33007933b9d68668c025cc23b411022"
+        },
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "c6c839364929504891cb9d47c6d4b8dcedfffe3bf22a7de826e5106720d537d8",
+          "installed_sha256": "c6c839364929504891cb9d47c6d4b8dcedfffe3bf22a7de826e5106720d537d8"
+        },
+        "README.md": {
+          "source": "README.md",
+          "upstream_sha256": "1fb47d6e945cff0cf0c9b4a69ef16c9d8bc5fb0ca80d6b3034ff06d83d750995",
+          "installed_sha256": "1fb47d6e945cff0cf0c9b4a69ef16c9d8bc5fb0ca80d6b3034ff06d83d750995"
+        },
+        "hugging_face_competition/Dockerfile": {
+          "source": "hugging_face_competition/Dockerfile",
+          "upstream_sha256": "9ca6e80744e3a3beec8e11be3abecf01bdaa5b0e5bff47e07babf98bd2eaf276",
+          "installed_sha256": "9ca6e80744e3a3beec8e11be3abecf01bdaa5b0e5bff47e07babf98bd2eaf276"
+        },
+        "hugging_face_competition/README.md": {
+          "source": "hugging_face_competition/README.md",
+          "upstream_sha256": "589c9098307632ed79a01614334d28b1a0e14b9f5a660f02bd0f6e4ad92771b3",
+          "installed_sha256": "589c9098307632ed79a01614334d28b1a0e14b9f5a660f02bd0f6e4ad92771b3"
+        },
+        "hugging_face_competition/app.py": {
+          "source": "hugging_face_competition/app.py",
+          "upstream_sha256": "a1e339b07ef1b66b3005b3cea6b04e1b104d69519e37157599aedeaaec8505b5",
+          "installed_sha256": "a1e339b07ef1b66b3005b3cea6b04e1b104d69519e37157599aedeaaec8505b5"
+        },
+        "hugging_face_competition/evaluation.py": {
+          "source": "hugging_face_competition/evaluation.py",
+          "upstream_sha256": "4082e29220a8a88afe741bbf4c4ddbbfab65f28f10ec13fddfc3811fed872bb5",
+          "installed_sha256": "4082e29220a8a88afe741bbf4c4ddbbfab65f28f10ec13fddfc3811fed872bb5"
+        },
+        "hugging_face_competition/inputs/boundaries.json": {
+          "source": "hugging_face_competition/inputs/boundaries.json",
+          "upstream_sha256": "d6485e25ced88d8b45340c9460c4d4f132e3495f79bfb98a28d7d67ba56dec2b",
+          "installed_sha256": "d6485e25ced88d8b45340c9460c4d4f132e3495f79bfb98a28d7d67ba56dec2b"
+        },
+        "hugging_face_competition/inputs/boundary.json": {
+          "source": "hugging_face_competition/inputs/boundary.json",
+          "upstream_sha256": "e429d82d059770a045bd368745a9e1e52f36ac703ae01285dcc748d2045e29fb",
+          "installed_sha256": "e429d82d059770a045bd368745a9e1e52f36ac703ae01285dcc748d2045e29fb"
+        },
+        "hugging_face_competition/requirements.txt": {
+          "source": "hugging_face_competition/requirements.txt",
+          "upstream_sha256": "05718cab576996ecc19f37f39e785134ea8d202c79800f047d7bc0ff383ad706",
+          "installed_sha256": "05718cab576996ecc19f37f39e785134ea8d202c79800f047d7bc0ff383ad706"
+        },
+        "notebooks/beta_variation_comparison.ipynb": {
+          "source": "notebooks/beta_variation_comparison.ipynb",
+          "upstream_sha256": "e045593dae57f5fc52f67ca002a4a058dab16a7c5cd4ee5a88c52a51b30f51c1",
+          "installed_sha256": "e045593dae57f5fc52f67ca002a4a058dab16a7c5cd4ee5a88c52a51b30f51c1"
+        },
+        "notebooks/boundary_explorer.ipynb": {
+          "source": "notebooks/boundary_explorer.ipynb",
+          "upstream_sha256": "f5bcb490404530d612f8464ff5097bcebc4335f219358d1048a480f3e7fa1cef",
+          "installed_sha256": "f5bcb490404530d612f8464ff5097bcebc4335f219358d1048a480f3e7fa1cef"
+        },
+        "notebooks/desc_optimization_sampling.ipynb": {
+          "source": "notebooks/desc_optimization_sampling.ipynb",
+          "upstream_sha256": "ddc735f45abd1715418a1cc214b77de1d71c205c99d4ad34b2c013357601be32",
+          "installed_sha256": "ddc735f45abd1715418a1cc214b77de1d71c205c99d4ad34b2c013357601be32"
+        },
+        "notebooks/generative_model_simple_QI.ipynb": {
+          "source": "notebooks/generative_model_simple_QI.ipynb",
+          "upstream_sha256": "dfdde4dfb2ddbc3c7a714a731f6d6293befb6cadfbaf28cabb706be8396d9b6c",
+          "installed_sha256": "dfdde4dfb2ddbc3c7a714a731f6d6293befb6cadfbaf28cabb706be8396d9b6c"
+        },
+        "notebooks/omnigenous_poloidal_fields_sampler.ipynb": {
+          "source": "notebooks/omnigenous_poloidal_fields_sampler.ipynb",
+          "upstream_sha256": "fa5ccaf9af0291fd82b365d93238e3157a6816aa2cf409ad29681da08b243238",
+          "installed_sha256": "fa5ccaf9af0291fd82b365d93238e3157a6816aa2cf409ad29681da08b243238"
+        },
+        "notebooks/point_cloud_fitting/README.md": {
+          "source": "notebooks/point_cloud_fitting/README.md",
+          "upstream_sha256": "5e40aaf65b45ccd0852577ce600f5446c8ae8d1ed5483facadb1edb2cab3cabd",
+          "installed_sha256": "5e40aaf65b45ccd0852577ce600f5446c8ae8d1ed5483facadb1edb2cab3cabd"
+        },
+        "notebooks/point_cloud_fitting/point_cloud_fitting.ipynb": {
+          "source": "notebooks/point_cloud_fitting/point_cloud_fitting.ipynb",
+          "upstream_sha256": "19333216d775702551b7c0c3ebc553e7520677770af66b2158b9c79c788a151a",
+          "installed_sha256": "19333216d775702551b7c0c3ebc553e7520677770af66b2158b9c79c788a151a"
+        },
+        "notebooks/vmec_optimization_sampling.ipynb": {
+          "source": "notebooks/vmec_optimization_sampling.ipynb",
+          "upstream_sha256": "1e726978c603b4d686d03cb17e382802062cdb85bdd51ba25cef82d556f7d31e",
+          "installed_sha256": "1e726978c603b4d686d03cb17e382802062cdb85bdd51ba25cef82d556f7d31e"
+        },
+        "optimization_examples/__init__.py": {
+          "source": "optimization_examples/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "optimization_examples/augmented_lagrangian_toy_example.py": {
+          "source": "optimization_examples/augmented_lagrangian_toy_example.py",
+          "upstream_sha256": "da2f499249e632c0b591dd1789c84c7ee823cc0f7871f96f5323bb543351a076",
+          "installed_sha256": "da2f499249e632c0b591dd1789c84c7ee823cc0f7871f96f5323bb543351a076"
+        },
+        "optimization_examples/launch_alm_geometric_problem.py": {
+          "source": "optimization_examples/launch_alm_geometric_problem.py",
+          "upstream_sha256": "47dc8404ab1ee6b40a1c4b036e8dc1c7386c1f02bfe11686aa643dc08ca07736",
+          "installed_sha256": "47dc8404ab1ee6b40a1c4b036e8dc1c7386c1f02bfe11686aa643dc08ca07736"
+        },
+        "optimization_examples/launch_alm_mhd_stable_stellarator.py": {
+          "source": "optimization_examples/launch_alm_mhd_stable_stellarator.py",
+          "upstream_sha256": "51b0b1910aaacb0c87b700cf6a52f806c0dbbd4d53cb9d6dec76e8552ad794b3",
+          "installed_sha256": "51b0b1910aaacb0c87b700cf6a52f806c0dbbd4d53cb9d6dec76e8552ad794b3"
+        },
+        "optimization_examples/launch_alm_simple_to_build_stellarator.py": {
+          "source": "optimization_examples/launch_alm_simple_to_build_stellarator.py",
+          "upstream_sha256": "ecdb034ec069a413987ddbb1db72a074435c3486f253fb96144130ae62132be6",
+          "installed_sha256": "ecdb034ec069a413987ddbb1db72a074435c3486f253fb96144130ae62132be6"
+        },
+        "optimization_examples/launch_scipy_minimize_geometric_problem.py": {
+          "source": "optimization_examples/launch_scipy_minimize_geometric_problem.py",
+          "upstream_sha256": "863c339b314f3743f99107947c097119d6712200d46208eafd3e8b5b4cc8c396",
+          "installed_sha256": "863c339b314f3743f99107947c097119d6712200d46208eafd3e8b5b4cc8c396"
+        },
+        "optimization_examples/launch_scipy_minimize_simple_to_build_stellarator.py": {
+          "source": "optimization_examples/launch_scipy_minimize_simple_to_build_stellarator.py",
+          "upstream_sha256": "eaa5f2f5acc71dbfbcc7a34844b25525d2878a44656e5d8d12ac98cbfabab2c4",
+          "installed_sha256": "eaa5f2f5acc71dbfbcc7a34844b25525d2878a44656e5d8d12ac98cbfabab2c4"
+        },
+        "pyproject.toml": {
+          "source": "pyproject.toml",
+          "upstream_sha256": "f2e81a24244b4edd4af48b815d12585118655ca82278a5ee920b5fa0a613df6c",
+          "installed_sha256": "f2e81a24244b4edd4af48b815d12585118655ca82278a5ee920b5fa0a613df6c"
+        },
+        "src/constellaration/__about__.py": {
+          "source": "src/constellaration/__about__.py",
+          "upstream_sha256": "f066c1d98317697949610f33b3af19daea068cd901c96769ded0a2389b41a2c5",
+          "installed_sha256": "f066c1d98317697949610f33b3af19daea068cd901c96769ded0a2389b41a2c5"
+        },
+        "src/constellaration/__init__.py": {
+          "source": "src/constellaration/__init__.py",
+          "upstream_sha256": "a67bfc55a71c0c39beabd25ca747f4d936ffac01164e3aaac2fa62cf501c9cea",
+          "installed_sha256": "a67bfc55a71c0c39beabd25ca747f4d936ffac01164e3aaac2fa62cf501c9cea"
+        },
+        "src/constellaration/boozer/__init__.py": {
+          "source": "src/constellaration/boozer/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/boozer/boozer.py": {
+          "source": "src/constellaration/boozer/boozer.py",
+          "upstream_sha256": "60aacef63df98c907c2d59336fb351253fd2b18395d57e96214d081b9cd3cf0c",
+          "installed_sha256": "60aacef63df98c907c2d59336fb351253fd2b18395d57e96214d081b9cd3cf0c"
+        },
+        "src/constellaration/data_generation/__init__.py": {
+          "source": "src/constellaration/data_generation/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/data_generation/desc_optimization.py": {
+          "source": "src/constellaration/data_generation/desc_optimization.py",
+          "upstream_sha256": "ca871fe30705bfce8a9c2b5b65e1296e1d7719c5ef089f164d656877f87e64d4",
+          "installed_sha256": "ca871fe30705bfce8a9c2b5b65e1296e1d7719c5ef089f164d656877f87e64d4"
+        },
+        "src/constellaration/data_generation/desc_optimization_settings.py": {
+          "source": "src/constellaration/data_generation/desc_optimization_settings.py",
+          "upstream_sha256": "6b0199209e51a90e73f67e6a35828cb8afcfb77b348cfbfeac66b3e89dea012c",
+          "installed_sha256": "6b0199209e51a90e73f67e6a35828cb8afcfb77b348cfbfeac66b3e89dea012c"
+        },
+        "src/constellaration/data_generation/rotational_transform_scaling.py": {
+          "source": "src/constellaration/data_generation/rotational_transform_scaling.py",
+          "upstream_sha256": "60fe779505ba4f9ca6aaa7cac9b4f8518d4abf03aa259b0ee3ce5e6bbda5751d",
+          "installed_sha256": "60fe779505ba4f9ca6aaa7cac9b4f8518d4abf03aa259b0ee3ce5e6bbda5751d"
+        },
+        "src/constellaration/data_generation/vmec_optimization.py": {
+          "source": "src/constellaration/data_generation/vmec_optimization.py",
+          "upstream_sha256": "ad96f7cad0c0a28b536d84294def054be8b3b8f8e187613b050e985d85d65a39",
+          "installed_sha256": "ad96f7cad0c0a28b536d84294def054be8b3b8f8e187613b050e985d85d65a39"
+        },
+        "src/constellaration/data_generation/vmec_optimization_settings.py": {
+          "source": "src/constellaration/data_generation/vmec_optimization_settings.py",
+          "upstream_sha256": "f028ef7831cb962fa8a98c41e238ccd5a5a0be8bdb75b5d9550288176f2ae32b",
+          "installed_sha256": "f028ef7831cb962fa8a98c41e238ccd5a5a0be8bdb75b5d9550288176f2ae32b"
+        },
+        "src/constellaration/forward_model.py": {
+          "source": "src/constellaration/forward_model.py",
+          "upstream_sha256": "08425c88b3a6b9e5512026e8e63c43f9f7ab2c9f5efef38f49891171985ed9bb",
+          "installed_sha256": "08425c88b3a6b9e5512026e8e63c43f9f7ab2c9f5efef38f49891171985ed9bb"
+        },
+        "src/constellaration/generative_model/bootstrap_dataset.py": {
+          "source": "src/constellaration/generative_model/bootstrap_dataset.py",
+          "upstream_sha256": "cd1e2f7a07d46998509e8a4faf5bcb231aab193278373ab1c750f6f5559d04c7",
+          "installed_sha256": "cd1e2f7a07d46998509e8a4faf5bcb231aab193278373ab1c750f6f5559d04c7"
+        },
+        "src/constellaration/generative_model/mcmc_algo.py": {
+          "source": "src/constellaration/generative_model/mcmc_algo.py",
+          "upstream_sha256": "dae337d63cb843a6bd1a286080455163aee9c518d91bc9131b3e120c31748962",
+          "installed_sha256": "dae337d63cb843a6bd1a286080455163aee9c518d91bc9131b3e120c31748962"
+        },
+        "src/constellaration/generative_model/optimize_with_mcmc.py": {
+          "source": "src/constellaration/generative_model/optimize_with_mcmc.py",
+          "upstream_sha256": "1dbb790f117e44991f531e981a80fbdf3e9532d43ad2168048c7e9fe04812dfa",
+          "installed_sha256": "1dbb790f117e44991f531e981a80fbdf3e9532d43ad2168048c7e9fe04812dfa"
+        },
+        "src/constellaration/geometry/__init__.py": {
+          "source": "src/constellaration/geometry/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/geometry/radial_profile.py": {
+          "source": "src/constellaration/geometry/radial_profile.py",
+          "upstream_sha256": "fa57e6d704dfe7dd05afd70657d1cce898fbba33429c02ec26306e01756da2c9",
+          "installed_sha256": "fa57e6d704dfe7dd05afd70657d1cce898fbba33429c02ec26306e01756da2c9"
+        },
+        "src/constellaration/geometry/spectral_condensation.py": {
+          "source": "src/constellaration/geometry/spectral_condensation.py",
+          "upstream_sha256": "f3d42f186d84fa4abfd37d047f7b0b88a5e090ff39b26dcb447f007d861f556d",
+          "installed_sha256": "f3d42f186d84fa4abfd37d047f7b0b88a5e090ff39b26dcb447f007d861f556d"
+        },
+        "src/constellaration/geometry/surface_rz_fourier.py": {
+          "source": "src/constellaration/geometry/surface_rz_fourier.py",
+          "upstream_sha256": "dc14d2156d66f353285bed405f11a1670edf5f3a40b83a524f21ca56d77aad02",
+          "installed_sha256": "dc14d2156d66f353285bed405f11a1670edf5f3a40b83a524f21ca56d77aad02"
+        },
+        "src/constellaration/geometry/surface_utils.py": {
+          "source": "src/constellaration/geometry/surface_utils.py",
+          "upstream_sha256": "6a9aa8332d7bf19cc4386735a057a9b6130667e659aed53f02f964b4dd198f6b",
+          "installed_sha256": "6a9aa8332d7bf19cc4386735a057a9b6130667e659aed53f02f964b4dd198f6b"
+        },
+        "src/constellaration/geometry/surface_utils_desc.py": {
+          "source": "src/constellaration/geometry/surface_utils_desc.py",
+          "upstream_sha256": "237f07f26058298982baadef637322dfca85bb972ae922e74b7a3d31a1a7fc0e",
+          "installed_sha256": "237f07f26058298982baadef637322dfca85bb972ae922e74b7a3d31a1a7fc0e"
+        },
+        "src/constellaration/initial_guess.py": {
+          "source": "src/constellaration/initial_guess.py",
+          "upstream_sha256": "b8a2600858596d2289397c12e7a69528aec1c502473767f0e840e3eea281182d",
+          "installed_sha256": "b8a2600858596d2289397c12e7a69528aec1c502473767f0e840e3eea281182d"
+        },
+        "src/constellaration/mhd/__init__.py": {
+          "source": "src/constellaration/mhd/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/mhd/flux_power_series.py": {
+          "source": "src/constellaration/mhd/flux_power_series.py",
+          "upstream_sha256": "2b0f6acedf01d4b49c880f155916f2b86fc3587408e01dba7ed49e87b32a3d1b",
+          "installed_sha256": "2b0f6acedf01d4b49c880f155916f2b86fc3587408e01dba7ed49e87b32a3d1b"
+        },
+        "src/constellaration/mhd/geometry_utils.py": {
+          "source": "src/constellaration/mhd/geometry_utils.py",
+          "upstream_sha256": "afbac067fc173144e7d8b7c500e3225c884dbc5e96ac242be1736c9eb4916d9c",
+          "installed_sha256": "afbac067fc173144e7d8b7c500e3225c884dbc5e96ac242be1736c9eb4916d9c"
+        },
+        "src/constellaration/mhd/ideal_mhd_parameters.py": {
+          "source": "src/constellaration/mhd/ideal_mhd_parameters.py",
+          "upstream_sha256": "1d306dcb646623b2dbf3a68730b712323a904581636c5ac2b2fbf2c05ba500a8",
+          "installed_sha256": "1d306dcb646623b2dbf3a68730b712323a904581636c5ac2b2fbf2c05ba500a8"
+        },
+        "src/constellaration/mhd/ideal_mhd_parameters_utils.py": {
+          "source": "src/constellaration/mhd/ideal_mhd_parameters_utils.py",
+          "upstream_sha256": "e36328068419faa1c5dbb4006365c40dded7d8269208876a9d607f68a5a316ff",
+          "installed_sha256": "e36328068419faa1c5dbb4006365c40dded7d8269208876a9d607f68a5a316ff"
+        },
+        "src/constellaration/mhd/magnetics_utils.py": {
+          "source": "src/constellaration/mhd/magnetics_utils.py",
+          "upstream_sha256": "88c0f65d53ee17afcba51aa09db05ed6b23edc5884b83d45899beba506e3a553",
+          "installed_sha256": "88c0f65d53ee17afcba51aa09db05ed6b23edc5884b83d45899beba506e3a553"
+        },
+        "src/constellaration/mhd/near_axis_configuration.py": {
+          "source": "src/constellaration/mhd/near_axis_configuration.py",
+          "upstream_sha256": "f72fc358027525732806869752e0df7ffa8472768e6db9206f6fd11bfc4c63e1",
+          "installed_sha256": "f72fc358027525732806869752e0df7ffa8472768e6db9206f6fd11bfc4c63e1"
+        },
+        "src/constellaration/mhd/turbulent_transport.py": {
+          "source": "src/constellaration/mhd/turbulent_transport.py",
+          "upstream_sha256": "c597c1de25661e5161f023a791590c869fa54f32bceae4579fb13aa999461912",
+          "installed_sha256": "c597c1de25661e5161f023a791590c869fa54f32bceae4579fb13aa999461912"
+        },
+        "src/constellaration/mhd/vmec_settings.py": {
+          "source": "src/constellaration/mhd/vmec_settings.py",
+          "upstream_sha256": "46b50571ae6c8bbca70b88d3b1f1472bbc12f152b472f335a4ed30f5c7c4f12c",
+          "installed_sha256": "46b50571ae6c8bbca70b88d3b1f1472bbc12f152b472f335a4ed30f5c7c4f12c"
+        },
+        "src/constellaration/mhd/vmec_utils.py": {
+          "source": "src/constellaration/mhd/vmec_utils.py",
+          "upstream_sha256": "d417db37648d9bbb64997dd00bc4eb2b021686576bb28efa08950cebc6edd8f2",
+          "installed_sha256": "d417db37648d9bbb64997dd00bc4eb2b021686576bb28efa08950cebc6edd8f2"
+        },
+        "src/constellaration/mhd_stable_qi_scoring.py": {
+          "source": "src/constellaration/mhd_stable_qi_scoring.py",
+          "upstream_sha256": "a203c43fc44dcaf21a8b45ed84ff73cd4d60f55cabeb402abfa851100e09890b",
+          "installed_sha256": "a203c43fc44dcaf21a8b45ed84ff73cd4d60f55cabeb402abfa851100e09890b"
+        },
+        "src/constellaration/omnigeneity/__init__.py": {
+          "source": "src/constellaration/omnigeneity/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/omnigeneity/omnigenity_field.py": {
+          "source": "src/constellaration/omnigeneity/omnigenity_field.py",
+          "upstream_sha256": "69a65ae44949c4589fa89d6190779954a28392d01dbe731eb4b1cacd7818e956",
+          "installed_sha256": "69a65ae44949c4589fa89d6190779954a28392d01dbe731eb4b1cacd7818e956"
+        },
+        "src/constellaration/omnigeneity/omnigenity_field_desc.py": {
+          "source": "src/constellaration/omnigeneity/omnigenity_field_desc.py",
+          "upstream_sha256": "5d276c345cd59f6652c3705a565e6281f74601a5fc38bcd3e8e7d545cd97e1d9",
+          "installed_sha256": "5d276c345cd59f6652c3705a565e6281f74601a5fc38bcd3e8e7d545cd97e1d9"
+        },
+        "src/constellaration/omnigeneity/omnigenity_field_plot.py": {
+          "source": "src/constellaration/omnigeneity/omnigenity_field_plot.py",
+          "upstream_sha256": "ae89d160dbb3bca8210c310068a03f129a4ab02302217f38b7f440d9f6d32df1",
+          "installed_sha256": "ae89d160dbb3bca8210c310068a03f129a4ab02302217f38b7f440d9f6d32df1"
+        },
+        "src/constellaration/omnigeneity/omnigenity_field_sampling.py": {
+          "source": "src/constellaration/omnigeneity/omnigenity_field_sampling.py",
+          "upstream_sha256": "b64e02c7d985921d097bd95383e7a37af911a219c84cfba2558e6e9f6d66a001",
+          "installed_sha256": "b64e02c7d985921d097bd95383e7a37af911a219c84cfba2558e6e9f6d66a001"
+        },
+        "src/constellaration/omnigeneity/qi.py": {
+          "source": "src/constellaration/omnigeneity/qi.py",
+          "upstream_sha256": "4e017150fe1d06d51b1b7e738bed61508b3dc642d881dff4b7f64e2a8c34a9a9",
+          "installed_sha256": "4e017150fe1d06d51b1b7e738bed61508b3dc642d881dff4b7f64e2a8c34a9a9"
+        },
+        "src/constellaration/optimization/__init__.py": {
+          "source": "src/constellaration/optimization/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/optimization/augmented_lagrangian.py": {
+          "source": "src/constellaration/optimization/augmented_lagrangian.py",
+          "upstream_sha256": "3712cd0e59f6745054e639198ed165e88615842b13767e85c3e6ab9cd4281e6e",
+          "installed_sha256": "3712cd0e59f6745054e639198ed165e88615842b13767e85c3e6ab9cd4281e6e"
+        },
+        "src/constellaration/optimization/augmented_lagrangian_runner.py": {
+          "source": "src/constellaration/optimization/augmented_lagrangian_runner.py",
+          "upstream_sha256": "2f160beaeefc89d9e161901edcbf999ccc453458c1efcbd35581c8c3e2c32890",
+          "installed_sha256": "2f160beaeefc89d9e161901edcbf999ccc453458c1efcbd35581c8c3e2c32890"
+        },
+        "src/constellaration/optimization/scipy_minimize_runner.py": {
+          "source": "src/constellaration/optimization/scipy_minimize_runner.py",
+          "upstream_sha256": "84b0d12835d500e0835895deef1de2481972f8ea3feb5de3c359f18021dd6d72",
+          "installed_sha256": "84b0d12835d500e0835895deef1de2481972f8ea3feb5de3c359f18021dd6d72"
+        },
+        "src/constellaration/optimization/settings.py": {
+          "source": "src/constellaration/optimization/settings.py",
+          "upstream_sha256": "0c1baec18d6a651d32a1a1cbf81acc657fdd88c40f538acaffc51e72a549f07b",
+          "installed_sha256": "0c1baec18d6a651d32a1a1cbf81acc657fdd88c40f538acaffc51e72a549f07b"
+        },
+        "src/constellaration/problems.py": {
+          "source": "src/constellaration/problems.py",
+          "upstream_sha256": "a18bc72b1368df420d752b320b6535ff94b729d8fd0a552dca73c2b70fe779d6",
+          "installed_sha256": "a18bc72b1368df420d752b320b6535ff94b729d8fd0a552dca73c2b70fe779d6"
+        },
+        "src/constellaration/utils/__init__.py": {
+          "source": "src/constellaration/utils/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/constellaration/utils/dataset_utils.py": {
+          "source": "src/constellaration/utils/dataset_utils.py",
+          "upstream_sha256": "0fb98cd0648fd9cae24c76907224273f4bd8519968025a089a18ace63a368aed",
+          "installed_sha256": "0fb98cd0648fd9cae24c76907224273f4bd8519968025a089a18ace63a368aed"
+        },
+        "src/constellaration/utils/file_exporter.py": {
+          "source": "src/constellaration/utils/file_exporter.py",
+          "upstream_sha256": "45c3467048c7366ddb9d4980b6448e5d8e5a31a7dd67fba6c6f562f3ad2c246b",
+          "installed_sha256": "45c3467048c7366ddb9d4980b6448e5d8e5a31a7dd67fba6c6f562f3ad2c246b"
+        },
+        "src/constellaration/utils/pytree.py": {
+          "source": "src/constellaration/utils/pytree.py",
+          "upstream_sha256": "0e2b2c6b02c6b5d11841a987ce1d194d7f1584577c3a1952e85f9005d550080d",
+          "installed_sha256": "0e2b2c6b02c6b5d11841a987ce1d194d7f1584577c3a1952e85f9005d550080d"
+        },
+        "src/constellaration/utils/seed_util.py": {
+          "source": "src/constellaration/utils/seed_util.py",
+          "upstream_sha256": "b8ad9d087e205520efa7c0e9e262654f4979024daa44b2ca7b240609623faded",
+          "installed_sha256": "b8ad9d087e205520efa7c0e9e262654f4979024daa44b2ca7b240609623faded"
+        },
+        "src/constellaration/utils/types.py": {
+          "source": "src/constellaration/utils/types.py",
+          "upstream_sha256": "36fee42b25bc9a49d1c0df5e5cda78a6aaf5cb7889300c88c4b723581bb43076",
+          "installed_sha256": "36fee42b25bc9a49d1c0df5e5cda78a6aaf5cb7889300c88c4b723581bb43076"
+        },
+        "src/constellaration/utils/visualization.py": {
+          "source": "src/constellaration/utils/visualization.py",
+          "upstream_sha256": "2942e776cd3c35ec949b89aea7de0e293fdab2a1de6430935ae48bdd19eee940",
+          "installed_sha256": "2942e776cd3c35ec949b89aea7de0e293fdab2a1de6430935ae48bdd19eee940"
+        },
+        "src/constellaration/utils/visualization_utils.py": {
+          "source": "src/constellaration/utils/visualization_utils.py",
+          "upstream_sha256": "4b2b6740b57aef6841ec5cbaac1012bbc33155688b600084625efc5a434d7d67",
+          "installed_sha256": "4b2b6740b57aef6841ec5cbaac1012bbc33155688b600084625efc5a434d7d67"
+        },
+        "tests/__init__.py": {
+          "source": "tests/__init__.py",
+          "upstream_sha256": "a67bfc55a71c0c39beabd25ca747f4d936ffac01164e3aaac2fa62cf501c9cea",
+          "installed_sha256": "a67bfc55a71c0c39beabd25ca747f4d936ffac01164e3aaac2fa62cf501c9cea"
+        },
+        "tests/data_generation/desc_optimization_test.py": {
+          "source": "tests/data_generation/desc_optimization_test.py",
+          "upstream_sha256": "5e499f007b5218d86bc82d78f4e06df1bc30e26c25c32ab0e6cbac7c405cb2b5",
+          "installed_sha256": "5e499f007b5218d86bc82d78f4e06df1bc30e26c25c32ab0e6cbac7c405cb2b5"
+        },
+        "tests/data_generation/vmec_optimization_test.py": {
+          "source": "tests/data_generation/vmec_optimization_test.py",
+          "upstream_sha256": "214304708bd37f51a4cee1c5070ea4387338c619ddf2b7e05426bf22999e1f7b",
+          "installed_sha256": "214304708bd37f51a4cee1c5070ea4387338c619ddf2b7e05426bf22999e1f7b"
+        },
+        "tests/geometry/spectral_condensation_test.py": {
+          "source": "tests/geometry/spectral_condensation_test.py",
+          "upstream_sha256": "b127a3fa70c2a83bbfe804341fe3df88bdc165a52bea62a75546662d487a26cc",
+          "installed_sha256": "b127a3fa70c2a83bbfe804341fe3df88bdc165a52bea62a75546662d487a26cc"
+        },
+        "tests/geometry/surface_rz_fourier_test.py": {
+          "source": "tests/geometry/surface_rz_fourier_test.py",
+          "upstream_sha256": "9b190ca3a15690f4bee8295ff078eff96407582d2d6154f63dd44e15c979af60",
+          "installed_sha256": "9b190ca3a15690f4bee8295ff078eff96407582d2d6154f63dd44e15c979af60"
+        },
+        "tests/geometry/surface_utils_desc_test.py": {
+          "source": "tests/geometry/surface_utils_desc_test.py",
+          "upstream_sha256": "2df17dd68615a1efd966f1b88ac6542b289936b3f51412b7d43de692c989a24a",
+          "installed_sha256": "2df17dd68615a1efd966f1b88ac6542b289936b3f51412b7d43de692c989a24a"
+        },
+        "tests/geometry/test_data/test_boundary_1.json": {
+          "source": "tests/geometry/test_data/test_boundary_1.json",
+          "upstream_sha256": "e25c1688065c6cf7e543eee2cbd27699df3b681fa92c296c6ea8fcdb2e3b95e7",
+          "installed_sha256": "e25c1688065c6cf7e543eee2cbd27699df3b681fa92c296c6ea8fcdb2e3b95e7"
+        },
+        "tests/geometry/test_data/test_boundary_2.json": {
+          "source": "tests/geometry/test_data/test_boundary_2.json",
+          "upstream_sha256": "db013152454f39f98c081188d5305c177aca3ae4fb89cc328b58cbb381f8b475",
+          "installed_sha256": "db013152454f39f98c081188d5305c177aca3ae4fb89cc328b58cbb381f8b475"
+        },
+        "tests/mhd/geometry_utils_test.py": {
+          "source": "tests/mhd/geometry_utils_test.py",
+          "upstream_sha256": "e30b77e0e3df1b785d4082ac6079515be85042df1d1b6fad118f010e7092ef49",
+          "installed_sha256": "e30b77e0e3df1b785d4082ac6079515be85042df1d1b6fad118f010e7092ef49"
+        },
+        "tests/mhd/ideal_mhd_parameters_test.py": {
+          "source": "tests/mhd/ideal_mhd_parameters_test.py",
+          "upstream_sha256": "e8988852f1a0c8d10672ca00adf56040f3e1f98eab84e2f6b45ca2cd6598d3f8",
+          "installed_sha256": "e8988852f1a0c8d10672ca00adf56040f3e1f98eab84e2f6b45ca2cd6598d3f8"
+        },
+        "tests/mhd_stable_qi_scoring_test.py": {
+          "source": "tests/mhd_stable_qi_scoring_test.py",
+          "upstream_sha256": "eddab1469734c8150ec93c43597799db5c382430c365e7c351c0f5d69881eebe",
+          "installed_sha256": "eddab1469734c8150ec93c43597799db5c382430c365e7c351c0f5d69881eebe"
+        },
+        "tests/omnigeneity/omnigenity_field_desc_test.py": {
+          "source": "tests/omnigeneity/omnigenity_field_desc_test.py",
+          "upstream_sha256": "d879983e7e8dd573d578536bf2aecf84cb41f795450029d679ba54a28621a577",
+          "installed_sha256": "d879983e7e8dd573d578536bf2aecf84cb41f795450029d679ba54a28621a577"
+        },
+        "tests/omnigeneity/omnigenity_field_test.py": {
+          "source": "tests/omnigeneity/omnigenity_field_test.py",
+          "upstream_sha256": "1afc249c06acfae8da7ce5cdf0bc13b64249eecdb50b77e12aff921140569cda",
+          "installed_sha256": "1afc249c06acfae8da7ce5cdf0bc13b64249eecdb50b77e12aff921140569cda"
+        },
+        "tests/problems_test.py": {
+          "source": "tests/problems_test.py",
+          "upstream_sha256": "0b6a3174d2648bed59bbc66798a1009620c9bb355ca0674fd03fe32dfe37a3b6",
+          "installed_sha256": "0b6a3174d2648bed59bbc66798a1009620c9bb355ca0674fd03fe32dfe37a3b6"
+        },
+        "tests/utils/dataset_utils_test.py": {
+          "source": "tests/utils/dataset_utils_test.py",
+          "upstream_sha256": "cc1747b1ba7f23d3cd00d0083899427f8aa9796e61194b7f84a337419af6815b",
+          "installed_sha256": "cc1747b1ba7f23d3cd00d0083899427f8aa9796e61194b7f84a337419af6815b"
+        },
+        "tests/utils/huggingface_dataset_wout.json": {
+          "source": "tests/utils/huggingface_dataset_wout.json",
+          "upstream_sha256": "050b6986afe45cb073d8978ccc186893567ad8f930344dfc962428bdd47d1af6",
+          "installed_sha256": "050b6986afe45cb073d8978ccc186893567ad8f930344dfc962428bdd47d1af6"
+        },
+        "tests/utils/pytree_test.py": {
+          "source": "tests/utils/pytree_test.py",
+          "upstream_sha256": "0f632580383d7481d125c64bee3eb403d28e63448941f390e34fc28ced9c399d",
+          "installed_sha256": "0f632580383d7481d125c64bee3eb403d28e63448941f390e34fc28ced9c399d"
+        },
+        "tests/utils/vmec_utils_test.py": {
+          "source": "tests/utils/vmec_utils_test.py",
+          "upstream_sha256": "4338071c5d7e44d810058057fb1135d2a3c620ffdcb7d71d25d7533212065fb8",
+          "installed_sha256": "4338071c5d7e44d810058057fb1135d2a3c620ffdcb7d71d25d7533212065fb8"
+        }
+      },
+      "metadata": {
+        "LICENSE": "c6c839364929504891cb9d47c6d4b8dcedfffe3bf22a7de826e5106720d537d8"
+      }
+    }
+  ]
+}

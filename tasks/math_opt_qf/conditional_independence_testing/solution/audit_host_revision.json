@@ -1,0 +1,12 @@
+{
+  "audit_manifest_sha256": "6ffb353750c8bd58fbacb841dadf768339c56729c5a85bfce9e165683b09fec5",
+  "original_freeze_sha256": "7d2ab9128ef09e917e67a1fec3d1ed1452a2ac1a6e591f91bacd203c5441e18a",
+  "reviewed_host_files": {
+    "solution/audit_roots_v11.json": "dc52c4342f415308c59890de1c6412024dca88786464009a9d56ce3432e974ff",
+    "solution/build_edited_evidence.py": "855ff63a6ecc0ca8a17c804b56a277e7f6514d52074ac259d81bbcb14cd6566a",
+    "solution/build_production_evidence.py": "c49f6db2afe1f6faf700565a4cb7e08f2e305bafee1f3007680ffba2e5ff56ab",
+    "solution/edited_cit_v2.py": "39330aec6c872557ed701b07a71cbd6d2c2784290edb958a1e5687fbb5e7adbc",
+    "solution/sign_release.py": "0ac646c2676da2d1ea8fc7be270c2ebdf742a067d84b6eb9f385c10ceb89b591",
+    "tests/ladder/evidence_manifest.json": "5107c325172344f02b07103e16c5ee03c705390f07f377e163db4a4415b4ca8f"
+  }
+}

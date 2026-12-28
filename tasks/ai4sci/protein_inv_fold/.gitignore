@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local maintainer records are stored outside the release task.
+/HANDOFF*.md
+/.handoff-sync.lock
+/REGRESSION_REPORT.md
+/handoff_sync.py
+/handoff-sync-status.json
+/resume-*.json
+/session-*
+/final-backup-check.json

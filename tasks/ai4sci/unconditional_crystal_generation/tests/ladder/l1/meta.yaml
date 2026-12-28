@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "cdvae_from_scratch_mp20",
+    "description": "Full published MP-20 CDVAE architecture, trained from random initialization for two hours on four GPUs. Per-device batch size is 64 (global 256); property prediction is disabled; validation drives only the learning-rate scheduler; generation uses the same run's terminal wall-cutoff checkpoint.\n",
+    "provenance": {
+      "arxiv_id": "2110.06197",
+      "authors": "Xie, Fu, Ganea, Barzilay, and Jaakkola",
+      "code_commit": "f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea",
+      "code_url": "https://github.com/txie-93/cdvae",
+      "paper_title": "Crystal Diffusion Variational Autoencoder for Periodic Material Generation",
+      "venue": "ICLR 2022"
+    }
+  },
+  "metric": {
+    "name": "effective_novel_prototypes",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a5b5d5585bfb05b65de651b113aaf7e5dee28633af2c61454c7ec601a0190fdd"
+  },
+  "score": {
+    "value": 19.7528,
+    "source_sha256": "67d98ef221332092f1e87550a80c81818fa3a937d970c8b11e3cb7ecd84cd21a",
+    "signature_sha256": "3e7b1ef15125eb9f2edd7a477995755e34a17bd6396abe9f86f8a912ad88252e",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a5b5d5585bfb05b65de651b113aaf7e5dee28633af2c61454c7ec601a0190fdd",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a5b5d5585bfb05b65de651b113aaf7e5dee28633af2c61454c7ec601a0190fdd",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3e7b1ef15125eb9f2edd7a477995755e34a17bd6396abe9f86f8a912ad88252e"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "generation seeds for one fixed trained artifact"
+    }
+  },
+  "attributes": {
+    "standard_error": 0.003947535728790573,
+    "metric_spec_sha256": "3b45b15e5cda9f1c6381df6cf174c9c6b4a21717abdc0ddd34fcb71aa2c2e09e",
+    "protocol_revision": "task1-effective-novel-prototypes-2026-12-09",
+    "metric": "effective_novel_prototypes",
+    "generation_seed_count": 5,
+    "reference_status": "accepted_fixed_reference",
+    "previous_status": "l20x_seed42_pending_h200_resign",
+    "provisional_l20x_summary": {
+      "train_seed": 42,
+      "n_unique_novel_proto": 77,
+      "n_passed": 80,
+      "cov_r_test": 0.29,
+      "cov_r_val": 0.2925,
+      "jsd_element_test": 0.1153,
+      "val_neff": 19.9054,
+      "legacy_sun_mean": 0.165,
+      "rmsd_mean": 0.4976
+    },
+    "superseded_sun_mlff": 0.1736328125,
+    "superseded_sun_mlff_per_seed_values": [
+      0.16796875,
+      0.1650390625,
+      0.1787109375,
+      0.1865234375,
+      0.169921875
+    ],
+    "score_policy_sha256": "1c5e4a7cccadeb30b24c7bbc3b5b3b5f94faa78cbbf706d5d567d46ffcfcb0eb",
+    "measurement_panel_receipt": "panel_5seed_v2.json",
+    "measurement_panel_receipt_sha256": "3e7b1ef15125eb9f2edd7a477995755e34a17bd6396abe9f86f8a912ad88252e"
+  }
+}

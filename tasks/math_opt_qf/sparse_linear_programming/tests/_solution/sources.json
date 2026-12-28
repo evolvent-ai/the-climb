@@ -1,0 +1,21 @@
+{
+  "ladder_mode": "rerun",
+  "reference_sources": {
+    "L1": {
+      "file": "_solution/L1/source.tar.gz",
+      "sha256": "abbd3f3a8be549a228329eccc47e80eda83a61b0988f3755ecf275fa50a84c83",
+      "tree_sha256": "64f422ac4057ee3e10c3f8937e7d4c09add2b2ed317473c208b6fd9a813b10b7"
+    },
+    "L2": {
+      "file": "_solution/L2/source.tar.gz",
+      "sha256": "58965bea10b44158b567dadddbb36442e524c7030a0fa84cd0c05c40287f09d4",
+      "tree_sha256": "b2de0c8182bf905e560c55c9e4d7d4f857526a9d7a5d63839b6c61f89f4ebf6e"
+    },
+    "L3": {
+      "file": "_solution/L3/source.tar.gz",
+      "sha256": "66de54950e89e4ab035d80629b451e3e72d3db450c66c61cffaa67686c13f80b",
+      "tree_sha256": "2adc5835abb13e8bd23e89bafed148319a8550cce869e191da09fee4471ae5a4"
+    }
+  },
+  "schema_version": 8
+}

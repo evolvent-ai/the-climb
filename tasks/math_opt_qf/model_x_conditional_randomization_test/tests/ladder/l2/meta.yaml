@@ -1,0 +1,52 @@
+{
+  "attributes": {
+    "runnable_source_sha256": "556a3babf34ca25e4f61291d557721a2220a82e8449b2d34a09de1a28557f7c2",
+    "signature_file": "ladder/artifacts/l2_release_v1.json"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/bb19868785dc4ae25f6e4b05f47f363c5b0f867b4ca67df029a973236fe94e95",
+    "records": [
+      "sha256:7556bbdcd0ba65d1fe5b5b1ba21dae35068ac48af95dfca549ea0bea1381af3f:tests/ladder/artifacts/l2_release_v1.json",
+      "sha256:fa9445602f44d11d2acad55ec3d45a59c017286977e511eb5de207b0003c7f8f:tests/ladder/artifacts/release_fixed_v1.json",
+      "sha256:839bc4cefa15b0342370127b2210c6fa808aaf7d6f82ddc792cb5e99f204925b:tests/ladder/artifacts/release_audit_v1.json",
+      "sha256:f95e7ffd30149a8e3d3068a443b12e466aabd63e9098dd1fea4bf7e4cd5b02cb:tests/ladder/artifacts/oracle_e2e_v1.json",
+      "sha256:1633ca0e9849508b67e5039df8bf46a36a5b2e0cac8aacf1450c562fe570c39e:tests/ladder/artifacts/nop_e2e_v1.json",
+      "sha256:bbe9db51682469114ae068e560137b99acf64ca5dfde40fa42046278041c95fe:tests/ladder/artifacts/agent_calibration_v1.json",
+      "sha256:f6ddaa9ca42fc6e8b50e96d008121e5bc628fd8889894f4d9c7e41268af195cf:tests/ladder/artifacts/l3_independent_review.json"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "56,400-case validation across five independent blocks"
+    },
+    "signature_definition": "SHA256 of the exact installed rung receipt bytes."
+  },
+  "method": {
+    "description": "overlap-clipped shift-weighted model-X CRT with invariant source nuisance",
+    "name": "overlap-clipped shift-weighted model-X CRT with invariant source nuisance",
+    "provenance": {
+      "artifact_sha256": "556a3babf34ca25e4f61291d557721a2220a82e8449b2d34a09de1a28557f7c2",
+      "arxiv_id": "2211.14698",
+      "authors": "Ziang Niu, Abhinav Chakraborty, Oliver Dukes, and Eugene Katsevich",
+      "code_url": "https://cran.r-project.org/package=GeneralisedCovarianceMeasure",
+      "doi": "10.1214/24-AOS2372",
+      "paper_title": "Reconciling Model-X and Doubly Robust Approaches to Conditional Independence Testing",
+      "type": "human_reference"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "route_validity_gated_cit_utility"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "SHA256 of the installed reference candidate.py bytes."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "7556bbdcd0ba65d1fe5b5b1ba21dae35068ac48af95dfca549ea0bea1381af3f",
+    "source_sha256": "556a3babf34ca25e4f61291d557721a2220a82e8449b2d34a09de1a28557f7c2",
+    "value": 0.4454963235294118
+  },
+  "tier": "human_sota"
+}

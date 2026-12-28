@@ -1,0 +1,4 @@
+initial_step: 0.08
+momentum: 0.85
+restart_every: 700
+gradient_clip: 1000000.0

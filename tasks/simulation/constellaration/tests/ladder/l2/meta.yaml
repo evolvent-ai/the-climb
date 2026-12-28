@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "leaderboard_top_reevaluated",
+    "description": "leaderboard_top_reevaluated",
+    "provenance": {
+      "arxiv_id": "2506.19583",
+      "authors": "Cadena, Santiago A. et al.",
+      "code_url": "https://github.com/proximafusion/constellaration",
+      "doi": "10.48550/arXiv.2506.19583",
+      "paper_title": "ConStellaration: A dataset of QI-like stellarator plasma boundaries and optimization benchmarks"
+    }
+  },
+  "metric": {
+    "name": "final_score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/public_reference",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/77baaef65d3ee68e4fcb72f9deb152979d55565f7d12ce7b8470298fd7daa3bf"
+  },
+  "score": {
+    "value": 0.761561127,
+    "source_sha256": "d77b47b82e42c4c4c5a394069bb53e10bb60ea9326e92e2eb7f39ee6d3036613",
+    "signature_sha256": "84f0337ec8343e0fdc2b195c3bcd39cdc1171a36665ef8a00edb3bf4d32ef545",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/77baaef65d3ee68e4fcb72f9deb152979d55565f7d12ce7b8470298fd7daa3bf",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/77baaef65d3ee68e4fcb72f9deb152979d55565f7d12ce7b8470298fd7daa3bf",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/77baaef65d3ee68e4fcb72f9deb152979d55565f7d12ce7b8470298fd7daa3bf"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "published artifact replays"
+    }
+  },
+  "attributes": {}
+}

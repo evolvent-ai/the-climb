@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "mattergen_fixedN_periodic2_globalmix_localpair_ema999",
+    "description": "From-scratch 44.96M-parameter neural periodic diffusion reference restored from historical commit c8fbd228 (replacing the retired nonparametric template-substitution reference). Extends canonical MP-20 MatterGen with periodic coordinate embeddings, global mixing, a local-pair auxiliary objective, and terminal EMA (0.999), trained under the 7,200 s, 4-GPU contract and sampled directly across four devices without oversampling or post-hoc reranking.",
+    "provenance": {
+      "agent": "OpenAI Codex",
+      "restored_from_commit": "c8fbd228",
+      "overlay_tree_sha256": "4fee5c47a513cedbbf984ecebb742413ae6c6cc6228b08e9e151618b1cf595fe"
+    }
+  },
+  "metric": {
+    "name": "effective_novel_prototypes",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e06747ed712cb0f84b23cc524988f81d34fc1254c2d6ecfb1e0fcd44a142e607"
+  },
+  "score": {
+    "value": 46.2157,
+    "source_sha256": "4fee5c47a513cedbbf984ecebb742413ae6c6cc6228b08e9e151618b1cf595fe",
+    "signature_sha256": "55f4551b7b9523eb9595fbe9032973c817fb16e3769e4be05d0c3a9e6bb78962",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e06747ed712cb0f84b23cc524988f81d34fc1254c2d6ecfb1e0fcd44a142e607",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e06747ed712cb0f84b23cc524988f81d34fc1254c2d6ecfb1e0fcd44a142e607",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/55f4551b7b9523eb9595fbe9032973c817fb16e3769e4be05d0c3a9e6bb78962"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "generation seeds for one fixed trained artifact"
+    }
+  },
+  "attributes": {
+    "standard_error": 0.006699247221149412,
+    "metric_spec_sha256": "3b45b15e5cda9f1c6381df6cf174c9c6b4a21717abdc0ddd34fcb71aa2c2e09e",
+    "protocol_revision": "task1-effective-novel-prototypes-2026-12-09",
+    "metric": "effective_novel_prototypes",
+    "generation_seed_count": 5,
+    "reference_status": "accepted_fixed_reference",
+    "previous_status": "l20x_seed42_pending_h200_resign",
+    "provisional_l20x_summary": {
+      "train_seed": 42,
+      "n_unique_novel_proto": 127,
+      "n_passed": 138,
+      "cov_r_test": 0.4053,
+      "cov_r_val": 0.4215,
+      "jsd_element_test": 0.1021,
+      "val_neff": 47.8951,
+      "legacy_sun_mean": 0.249,
+      "rmsd_mean": 0.1734,
+      "observed_retrain_seeds_neff": {
+        "42": 46.2157,
+        "43": 36.3064,
+        "44": 33.3552
+      }
+    },
+    "retired_template_l3_source_sha256": "092570abafab9b12f9689494a50dbe5c523505b72c5e2e0d0089087ad270f6fe",
+    "retired_template_sun_mlff": 0.426171875,
+    "measurement_panel_receipt": "panel_5seed_v1.json",
+    "measurement_panel_receipt_sha256": "55f4551b7b9523eb9595fbe9032973c817fb16e3769e4be05d0c3a9e6bb78962"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "SwiGLU",
+    "description": "SwiGLU MLP with seed 1, micro-batch 64, gradient accumulation 1, and an 8B-token training declaration.",
+    "provenance": {
+      "arxiv_id": "2002.05202",
+      "paper_title": "GLU Variants Improve Transformer"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1/mlp.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/69e3c18b407beeb47a2a19cf1f63b41f186cb2010d0a05ed96e338f6ebe1982d"
+  },
+  "score": {
+    "value": 0.9013149766008685,
+    "source_sha256": "4074ab2c16bcd99c8a5fcfdbeb2d29df40ea025abc4a247e428e54876ea35652",
+    "signature_sha256": "230d23f055c4d836a788a06ff8c9fada3d1600ece83e0ec74e6be9df95fb1457",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/69e3c18b407beeb47a2a19cf1f63b41f186cb2010d0a05ed96e338f6ebe1982d",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/230d23f055c4d836a788a06ff8c9fada3d1600ece83e0ec74e6be9df95fb1457",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/69e3c18b407beeb47a2a19cf1f63b41f186cb2010d0a05ed96e338f6ebe1982d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2061754a3123c0a516cf89cafd022b05d1eb026238ed5088d01588c92e057adc",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/230d23f055c4d836a788a06ff8c9fada3d1600ece83e0ec74e6be9df95fb1457"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "declaration_sha256": "8dc8a40059d87e0b432a1d8ba2e85ea325c235cd0809e06cdd559f2f8d78c628",
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2061754a3123c0a516cf89cafd022b05d1eb026238ed5088d01588c92e057adc",
+      "kind": "clean_checkpoint_quality"
+    },
+    "qualification": {
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/230d23f055c4d836a788a06ff8c9fada3d1600ece83e0ec74e6be9df95fb1457",
+      "kind": "current_applicability_of_retained_complete_measurement",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/69e3c18b407beeb47a2a19cf1f63b41f186cb2010d0a05ed96e338f6ebe1982d"
+    }
+  }
+}

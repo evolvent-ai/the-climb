@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "orfs": {
+    "repository": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "commit": "ce8d36a7fef0ab9c47d183bcf078bce0f60f5a54",
+    "path": "/opt/flow/OpenROAD-flow-scripts",
+    "editable_path": "/app/OpenROAD-flow-scripts",
+    "redistribution_filter": {
+      "excluded_path": "flow/designs/src/fifo",
+      "reason": "example LICENSE does not provide a redistribution grant",
+      "archive_identity": "/opt/flow/sources/source_archives.json",
+      "final_filesystem": "flattened_view_with_no_inherited_upstream_layers"
+    }
+  },
+  "tools": {
+    "openroad": {
+      "path": "/opt/flow/tools/OpenROAD/bin/openroad",
+      "source_commit": "4ee14b488230e046c2e52d9094df85ccf299ac80",
+      "source_pin_basis": "ORFS gitlink at the frozen source commit",
+      "reported_version": "HEAD-HASH-NOTFOUND",
+      "sha256": "458b1e00880d9e13fb85c91e3ea94fafc770cda8ec1b28a8e91a79df2d2307dd",
+      "binary_source_match": "upstream_build_provenance_not_independently_rebuilt"
+    },
+    "opensta": {
+      "path": "linked_inside_openroad",
+      "source_commit": "b5f3a02b33b8ae1739ace8a329fde94434711dd6",
+      "reported_version": null
+    },
+    "yosys": {
+      "path": "/opt/flow/tools/yosys/bin/yosys",
+      "source_commit": "3e0dc2ff1ee0dfec10e96b7eaaa774231ba4a248",
+      "source_pin_basis": "ORFS gitlink at the frozen source commit",
+      "reported_version": "Yosys 0.45 (git sha1 UNKNOWN, clang++ 14.0.0-1ubuntu1.1 -fPIC -O3)",
+      "sha256": "310ef6d1cfe457e11103bd992a6581257b73b0c82c4f0d5eba182c2ce6f31132",
+      "binary_source_match": "upstream_build_provenance_not_independently_rebuilt"
+    },
+    "yosys_abc": {
+      "path": "/opt/flow/tools/yosys/bin/yosys-abc",
+      "source_commit": "2188bc71228b0788569d83ad2b7e7b91ca5dcc09",
+      "reported_version": null
+    },
+    "openroad_abc": {
+      "path": "linked_inside_openroad",
+      "source_commit": "ef5389d31526003c2ebd7e6d6d6fe3848a20f0a2",
+      "reported_version": null
+    },
+    "klayout": {
+      "path": "/usr/bin/klayout",
+      "source_commit": "fa9e7e7c128083cda2b4f9112f355f7b6e20f8c8",
+      "reported_version": "KLayout 0.28.8",
+      "sha256": "cd6c03a03c5deac97302fb9f2d0be4c9dbc0a3eb03502930fe8e4bd1e16ae344"
+    }
+  },
+  "design": {
+    "name": "ibex",
+    "top": "ibex_core",
+    "platform": "sky130hd",
+    "config": "flow/designs/sky130hd/ibex/config.mk",
+    "upstream_sdc": "flow/designs/sky130hd/ibex/constraint.sdc",
+    "rtl_source_commit": "77d801001554cce8fe69e742e96539eecbe74425",
+    "platform_tree": "c2a437d6e416f6be18f633c6598aefd728387a72",
+    "clock_period_ns": 15.0,
+    "fixed_sdc": {
+      "adapter": "ibex_sky130hd_fixed_clock_15ns_v1",
+      "path": "/opt/flow/fixed/ibex_sky130hd.sdc",
+      "upstream_path": "flow/designs/sky130hd/ibex/constraint.sdc",
+      "upstream_sha256": "b1dd842bea84e17f95acc15b853bff822f4197849f1fbbfb10c7f7ce625e3547",
+      "sha256": "5db11661ad4b82584c55578980a3c24e1ebd2c1d7cfa3bbed1298a14bef5feba",
+      "clock_period_ns": 15.0,
+      "io_delay_fraction": 0.2,
+      "scope": "fixed task constraint; vendor SDC preserved; only clock literal 10.0 to 15.0"
+    },
+    "liberty_corner": "sky130_fd_sc_hd__tt_025C_1v80"
+  },
+  "build": {
+    "base_image": "openroad/orfs@sha256:6fe655d0d5f33e2f344ec4ce1641b613b7bb90ec4cda279d2407386ed78ff6b3",
+    "upstream_tag": "v3.0-1548-gce8d36a7",
+    "platform": "linux/amd64",
+    "python": "3.12.12",
+    "legacy_python": "Ubuntu 22.04 system Python 3.10",
+    "uv": "0.9.20",
+    "uv_image": "ghcr.io/astral-sh/uv@sha256:479b585dbb7c4ed7246533001c455c501f5b299e4c3e185bf86fad3ac9a72b23",
+    "uv_source_commit": "765a967236ffd71e6f82e794adf4165fedc2541f"
+  },
+  "evidence": {
+    "binary_observation": "Modal sandbox sb-kmwHehxCPFbMlm1vLJrHUN on 2026-09-10",
+    "binary_observation_receipt": "proposals/ee/rtl_flow_tuning/pilot/eda_20260910_default02/modal_receipt.json"
+  }
+}

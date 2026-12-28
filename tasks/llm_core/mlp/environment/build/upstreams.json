@@ -1,0 +1,579 @@
+{
+  "upstreams": [
+    {
+      "name": "nanotron",
+      "repository": "https://github.com/huggingface/nanotron.git",
+      "commit": "a1d47c7ef0f2442a25871e9d5aa4105313d1c37a",
+      "submodule": "upstream/nanotron",
+      "patch": "nanotron.patch",
+      "patch_sha256": "7be765bed6549d41fe1f055e116b6d08af83d36364263849a652aef64ce15c78",
+      "files": {
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "installed_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "src/nanotron/__init__.py": {
+          "source": "src/nanotron/__init__.py",
+          "upstream_sha256": "5d2ee3a24271c2de49cf59baec78c2a09b8890e5f1a59ab4cb5eb0ce1af1a4f5",
+          "installed_sha256": "5d2ee3a24271c2de49cf59baec78c2a09b8890e5f1a59ab4cb5eb0ce1af1a4f5"
+        },
+        "src/nanotron/config/__init__.py": {
+          "source": "src/nanotron/config/__init__.py",
+          "upstream_sha256": "5e18f768b8406b3a96d2faf755eee9eed7155e5e00d3d666f8d7fc68fc2eed30",
+          "installed_sha256": "5e18f768b8406b3a96d2faf755eee9eed7155e5e00d3d666f8d7fc68fc2eed30"
+        },
+        "src/nanotron/config/config.py": {
+          "source": "src/nanotron/config/config.py",
+          "upstream_sha256": "b0923ed423e56aa23e934d8db4ac370b9e68b7065d97b58bcb4c4049822203bf",
+          "installed_sha256": "b0923ed423e56aa23e934d8db4ac370b9e68b7065d97b58bcb4c4049822203bf"
+        },
+        "src/nanotron/config/lighteval_config.py": {
+          "source": "src/nanotron/config/lighteval_config.py",
+          "upstream_sha256": "790660081715e8ea86b8d0e79362aad93a2cc414e53ebf5f56e3972286c783b8",
+          "installed_sha256": "790660081715e8ea86b8d0e79362aad93a2cc414e53ebf5f56e3972286c783b8"
+        },
+        "src/nanotron/config/models_config.py": {
+          "source": "src/nanotron/config/models_config.py",
+          "upstream_sha256": "24815df95a457e32373008f006aec301133aba5372802d3c670eb02253bf6c6d",
+          "installed_sha256": "24815df95a457e32373008f006aec301133aba5372802d3c670eb02253bf6c6d"
+        },
+        "src/nanotron/config/parallelism_config.py": {
+          "source": "src/nanotron/config/parallelism_config.py",
+          "upstream_sha256": "6754cfb113efdbffc4ea5b23da85c8f19297ba278571530e20c5374b3b510cad",
+          "installed_sha256": "6754cfb113efdbffc4ea5b23da85c8f19297ba278571530e20c5374b3b510cad"
+        },
+        "src/nanotron/config/utils_config.py": {
+          "source": "src/nanotron/config/utils_config.py",
+          "upstream_sha256": "78bab6c1bc941b92a9aff1058c7d093695e2af130a3f0ae6e007e8456d209d62",
+          "installed_sha256": "78bab6c1bc941b92a9aff1058c7d093695e2af130a3f0ae6e007e8456d209d62"
+        },
+        "src/nanotron/constants.py": {
+          "source": "src/nanotron/constants.py",
+          "upstream_sha256": "bf1f4ac4fc72f03f45718d2ceff2f0b93d662179a5110a220d908c1eec23cc96",
+          "installed_sha256": "bf1f4ac4fc72f03f45718d2ceff2f0b93d662179a5110a220d908c1eec23cc96"
+        },
+        "src/nanotron/data/__init__.py": {
+          "source": "src/nanotron/data/__init__.py",
+          "upstream_sha256": "00aa9f55ed9a180f4bfa3e38a7d38c79d189c61fdf459b5f23d7e34b7026b272",
+          "installed_sha256": "00aa9f55ed9a180f4bfa3e38a7d38c79d189c61fdf459b5f23d7e34b7026b272"
+        },
+        "src/nanotron/data/clm_collator.py": {
+          "source": "src/nanotron/data/clm_collator.py",
+          "upstream_sha256": "5d2a8c42db97495ef67a2b8c18f0c218f02be4259bc087872e6a919706c3924f",
+          "installed_sha256": "5d2a8c42db97495ef67a2b8c18f0c218f02be4259bc087872e6a919706c3924f"
+        },
+        "src/nanotron/data/dataloader.py": {
+          "source": "src/nanotron/data/dataloader.py",
+          "upstream_sha256": "1ce51fe9ea714cf59ade6e7a5a4a683599036cd6dcec027b0e170695f44e8393",
+          "installed_sha256": "1ce51fe9ea714cf59ade6e7a5a4a683599036cd6dcec027b0e170695f44e8393"
+        },
+        "src/nanotron/data/dataloader_builder.py": {
+          "source": "src/nanotron/data/dataloader_builder.py",
+          "upstream_sha256": "d8457c2704376710abbdce6d254e8750a8a15e6790303f2666e95c50ffd91c52",
+          "installed_sha256": "d8457c2704376710abbdce6d254e8750a8a15e6790303f2666e95c50ffd91c52"
+        },
+        "src/nanotron/data/nanoset.py": {
+          "source": "src/nanotron/data/nanoset.py",
+          "upstream_sha256": "a2afdd62e49ade0f6bd990729f5934f5574106a193ed3ad546e2c3140d638619",
+          "installed_sha256": "a2afdd62e49ade0f6bd990729f5934f5574106a193ed3ad546e2c3140d638619"
+        },
+        "src/nanotron/data/nemo_dataset/Makefile": {
+          "source": "src/nanotron/data/nemo_dataset/Makefile",
+          "upstream_sha256": "1f04c91ed91ab76aaa536d4c3d07153bb5e6497591d6a8206f397e9cee911357",
+          "installed_sha256": "1f04c91ed91ab76aaa536d4c3d07153bb5e6497591d6a8206f397e9cee911357"
+        },
+        "src/nanotron/data/nemo_dataset/__init__.py": {
+          "source": "src/nanotron/data/nemo_dataset/__init__.py",
+          "upstream_sha256": "3ec3500d5b25edd5f125a819466ec13650ccee913732e36b429d4cc62a63fcc1",
+          "installed_sha256": "3ec3500d5b25edd5f125a819466ec13650ccee913732e36b429d4cc62a63fcc1"
+        },
+        "src/nanotron/data/nemo_dataset/blendable_dataset.py": {
+          "source": "src/nanotron/data/nemo_dataset/blendable_dataset.py",
+          "upstream_sha256": "3809862ad5ccf289da0e2dc40237df2446e067ed6a04f1ab798b1852cf2c3535",
+          "installed_sha256": "3809862ad5ccf289da0e2dc40237df2446e067ed6a04f1ab798b1852cf2c3535"
+        },
+        "src/nanotron/data/nemo_dataset/dataset_utils.py": {
+          "source": "src/nanotron/data/nemo_dataset/dataset_utils.py",
+          "upstream_sha256": "2bd82bdf8f699f53f7b680767c23df10f1c818c167187ed2acb8443c7536e73c",
+          "installed_sha256": "2bd82bdf8f699f53f7b680767c23df10f1c818c167187ed2acb8443c7536e73c"
+        },
+        "src/nanotron/data/nemo_dataset/helpers.cpp": {
+          "source": "src/nanotron/data/nemo_dataset/helpers.cpp",
+          "upstream_sha256": "9144af1d09927d3848bee398cdfb6a8e589af507ba21a997a3024e748d889cc2",
+          "installed_sha256": "9144af1d09927d3848bee398cdfb6a8e589af507ba21a997a3024e748d889cc2"
+        },
+        "src/nanotron/data/nemo_dataset/indexed_dataset.py": {
+          "source": "src/nanotron/data/nemo_dataset/indexed_dataset.py",
+          "upstream_sha256": "8e4557cdec6f2e8db635c16535b10bf0c82516a8bfedcea498a96c37105f3dcf",
+          "installed_sha256": "8e4557cdec6f2e8db635c16535b10bf0c82516a8bfedcea498a96c37105f3dcf"
+        },
+        "src/nanotron/data/processing.py": {
+          "source": "src/nanotron/data/processing.py",
+          "upstream_sha256": "9d3e1f37840fb8a7d847fd72349c6379ed4f7b9d63a1c1c211cc2436a28928c1",
+          "installed_sha256": "9d3e1f37840fb8a7d847fd72349c6379ed4f7b9d63a1c1c211cc2436a28928c1"
+        },
+        "src/nanotron/data/s3_utils.py": {
+          "source": "src/nanotron/data/s3_utils.py",
+          "upstream_sha256": "775a07c0bc4bc9a60e938f667e4862d3194de457a2374900c9dc8d5de20a2e60",
+          "installed_sha256": "775a07c0bc4bc9a60e938f667e4862d3194de457a2374900c9dc8d5de20a2e60"
+        },
+        "src/nanotron/data/samplers.py": {
+          "source": "src/nanotron/data/samplers.py",
+          "upstream_sha256": "428fc44d8810f684857022f6180138effe4b0f60526ea33f659944e5c16f5c1e",
+          "installed_sha256": "428fc44d8810f684857022f6180138effe4b0f60526ea33f659944e5c16f5c1e"
+        },
+        "src/nanotron/data/sft_processing.py": {
+          "source": "src/nanotron/data/sft_processing.py",
+          "upstream_sha256": "e9ef88810ddee3c97b6b8a3900cbff1950897d6e9c22d6c32e1160218d6e81f0",
+          "installed_sha256": "e9ef88810ddee3c97b6b8a3900cbff1950897d6e9c22d6c32e1160218d6e81f0"
+        },
+        "src/nanotron/data/tokenized_bytes.py": {
+          "source": "src/nanotron/data/tokenized_bytes.py",
+          "upstream_sha256": "44d4cb30305c3ef974a104f177fe965e5d3531f9eb49fd97b473e529df03cc72",
+          "installed_sha256": "44d4cb30305c3ef974a104f177fe965e5d3531f9eb49fd97b473e529df03cc72"
+        },
+        "src/nanotron/data/utils.py": {
+          "source": "src/nanotron/data/utils.py",
+          "upstream_sha256": "2ef5258eced933577645d7fc17432b5d4fd05179ffee53a8e0c9c3e6955d8489",
+          "installed_sha256": "2ef5258eced933577645d7fc17432b5d4fd05179ffee53a8e0c9c3e6955d8489"
+        },
+        "src/nanotron/distributed.py": {
+          "source": "src/nanotron/distributed.py",
+          "upstream_sha256": "bfb4f2e3913ae1c3f57eb1ba9da57d66797b97333e7d8775ed50282fddd8921b",
+          "installed_sha256": "bfb4f2e3913ae1c3f57eb1ba9da57d66797b97333e7d8775ed50282fddd8921b"
+        },
+        "src/nanotron/eval/README.md": {
+          "source": "src/nanotron/eval/README.md",
+          "upstream_sha256": "77030c8219106f11ba87e26ecdf6e73b0a6ef09972d33638e8b48dea08fa18b4",
+          "installed_sha256": "77030c8219106f11ba87e26ecdf6e73b0a6ef09972d33638e8b48dea08fa18b4"
+        },
+        "src/nanotron/eval/__init__.py": {
+          "source": "src/nanotron/eval/__init__.py",
+          "upstream_sha256": "abd1d3776897db6ed7181541e7d4ef23e7bc078eac2c8063581e147e95201161",
+          "installed_sha256": "abd1d3776897db6ed7181541e7d4ef23e7bc078eac2c8063581e147e95201161"
+        },
+        "src/nanotron/eval/evaluation_tasks.py": {
+          "source": "src/nanotron/eval/evaluation_tasks.py",
+          "upstream_sha256": "3870c9e26b830eeeb3dd091f536287dbcd6c5de1ed40618d9cbaac1bdaeaffbf",
+          "installed_sha256": "3870c9e26b830eeeb3dd091f536287dbcd6c5de1ed40618d9cbaac1bdaeaffbf"
+        },
+        "src/nanotron/eval/one_job_runner.py": {
+          "source": "src/nanotron/eval/one_job_runner.py",
+          "upstream_sha256": "cf41fc3dab159af7bae433cedb17e1e11e6735a0a19e05d0cca5d51ff5957055",
+          "installed_sha256": "cf41fc3dab159af7bae433cedb17e1e11e6735a0a19e05d0cca5d51ff5957055"
+        },
+        "src/nanotron/eval/upload_to_wandb.py": {
+          "source": "src/nanotron/eval/upload_to_wandb.py",
+          "upstream_sha256": "9dcaa0897390ca641f06bc3e6bde611f353bd64b71269535fe42125b8143c578",
+          "installed_sha256": "9dcaa0897390ca641f06bc3e6bde611f353bd64b71269535fe42125b8143c578"
+        },
+        "src/nanotron/fp8/__init__.py": {
+          "source": "src/nanotron/fp8/__init__.py",
+          "upstream_sha256": "90d35a33178bb6a7523cb045533b6f76749d2e9aaf0e0c223bceea2d0c1d201c",
+          "installed_sha256": "90d35a33178bb6a7523cb045533b6f76749d2e9aaf0e0c223bceea2d0c1d201c"
+        },
+        "src/nanotron/fp8/constants.py": {
+          "source": "src/nanotron/fp8/constants.py",
+          "upstream_sha256": "31e6f2fa02c2c4e02970c0d7e6e3e8538538cb5f45b9911ad9d81d8eff5191aa",
+          "installed_sha256": "31e6f2fa02c2c4e02970c0d7e6e3e8538538cb5f45b9911ad9d81d8eff5191aa"
+        },
+        "src/nanotron/fp8/dtypes.py": {
+          "source": "src/nanotron/fp8/dtypes.py",
+          "upstream_sha256": "4e8bf786489a6a8d4a0c2a3cdd60bb6145c76b2a405ea483dbaaf8dffbb1908a",
+          "installed_sha256": "4e8bf786489a6a8d4a0c2a3cdd60bb6145c76b2a405ea483dbaaf8dffbb1908a"
+        },
+        "src/nanotron/fp8/kernel.py": {
+          "source": "src/nanotron/fp8/kernel.py",
+          "upstream_sha256": "dffe28c1368b9ce3de8a6449c9c0c32b78a47285cdde72759ce7de58633639c1",
+          "installed_sha256": "dffe28c1368b9ce3de8a6449c9c0c32b78a47285cdde72759ce7de58633639c1"
+        },
+        "src/nanotron/fp8/linear.py": {
+          "source": "src/nanotron/fp8/linear.py",
+          "upstream_sha256": "cc6e0ffcce8adada3986351caf80257318401fed168889fb80bbf87b29206944",
+          "installed_sha256": "cc6e0ffcce8adada3986351caf80257318401fed168889fb80bbf87b29206944"
+        },
+        "src/nanotron/fp8/meta.py": {
+          "source": "src/nanotron/fp8/meta.py",
+          "upstream_sha256": "579570654772809e631cf8f1fcdd5c992759f2ea7dd73bfd6014c9cd87a4e904",
+          "installed_sha256": "579570654772809e631cf8f1fcdd5c992759f2ea7dd73bfd6014c9cd87a4e904"
+        },
+        "src/nanotron/fp8/parameter.py": {
+          "source": "src/nanotron/fp8/parameter.py",
+          "upstream_sha256": "a202308be88174305431463246665d8261846aed97c98e1e4376978b2097bf99",
+          "installed_sha256": "a202308be88174305431463246665d8261846aed97c98e1e4376978b2097bf99"
+        },
+        "src/nanotron/fp8/tensor.py": {
+          "source": "src/nanotron/fp8/tensor.py",
+          "upstream_sha256": "0066933229e87d6f5fe9207ea92ee8f9a5ddc2e56b593cfce90f76c083ba3539",
+          "installed_sha256": "0066933229e87d6f5fe9207ea92ee8f9a5ddc2e56b593cfce90f76c083ba3539"
+        },
+        "src/nanotron/fp8/utils.py": {
+          "source": "src/nanotron/fp8/utils.py",
+          "upstream_sha256": "45a5f5aa34dd7ee1844a82762a60f97ad21a9c061c7e3d9affeda5ea0b4701b0",
+          "installed_sha256": "45a5f5aa34dd7ee1844a82762a60f97ad21a9c061c7e3d9affeda5ea0b4701b0"
+        },
+        "src/nanotron/generation/__init__.py": {
+          "source": "src/nanotron/generation/__init__.py",
+          "upstream_sha256": "39aac43c6d86fd10c4b207a91c44a39c21275cd9bd2f00659ec088e0acced5c0",
+          "installed_sha256": "39aac43c6d86fd10c4b207a91c44a39c21275cd9bd2f00659ec088e0acced5c0"
+        },
+        "src/nanotron/generation/decode.py": {
+          "source": "src/nanotron/generation/decode.py",
+          "upstream_sha256": "e3ddfacba91daf90fb2eb1fd76616e6a50ea40ef9fba49912f0e112896b68a37",
+          "installed_sha256": "e3ddfacba91daf90fb2eb1fd76616e6a50ea40ef9fba49912f0e112896b68a37"
+        },
+        "src/nanotron/generation/generate_store.py": {
+          "source": "src/nanotron/generation/generate_store.py",
+          "upstream_sha256": "5fd07d072e13bb7c737b70e2afcd6a428130697075f2ebd93b019bde1fba623e",
+          "installed_sha256": "5fd07d072e13bb7c737b70e2afcd6a428130697075f2ebd93b019bde1fba623e"
+        },
+        "src/nanotron/generation/sampler.py": {
+          "source": "src/nanotron/generation/sampler.py",
+          "upstream_sha256": "c152915849d713023c723ed5c2599139c570cdf24e8a719f7f7224ab227efa0d",
+          "installed_sha256": "c152915849d713023c723ed5c2599139c570cdf24e8a719f7f7224ab227efa0d"
+        },
+        "src/nanotron/helpers.py": {
+          "source": "src/nanotron/helpers.py",
+          "upstream_sha256": "df2cd2478537b893f78ade222927c406af2bf1322f0d8bfffa77e83e4ecf8c4a",
+          "installed_sha256": "df2cd2478537b893f78ade222927c406af2bf1322f0d8bfffa77e83e4ecf8c4a"
+        },
+        "src/nanotron/logging/__init__.py": {
+          "source": "src/nanotron/logging/__init__.py",
+          "upstream_sha256": "b803b2ce507b5be3912415020b27e449646f0af68918d455910003cb55ebba5e",
+          "installed_sha256": "b803b2ce507b5be3912415020b27e449646f0af68918d455910003cb55ebba5e"
+        },
+        "src/nanotron/logging/base.py": {
+          "source": "src/nanotron/logging/base.py",
+          "upstream_sha256": "cb8972263fcb84a2a817131eae090bc1c43dc4199ac2aaa10a081e0ab49e3a28",
+          "installed_sha256": "cb8972263fcb84a2a817131eae090bc1c43dc4199ac2aaa10a081e0ab49e3a28"
+        },
+        "src/nanotron/logging/logmixin.py": {
+          "source": "src/nanotron/logging/logmixin.py",
+          "upstream_sha256": "416e35464278100c13e35a6cfbbab30be1fb4325127b534e91b128f9001dcd89",
+          "installed_sha256": "416e35464278100c13e35a6cfbbab30be1fb4325127b534e91b128f9001dcd89"
+        },
+        "src/nanotron/logging/timers.py": {
+          "source": "src/nanotron/logging/timers.py",
+          "upstream_sha256": "17f20d40f70daf787d0229d256d6a06ef66e4943f1fb0d54a8797f74d29515c3",
+          "installed_sha256": "17f20d40f70daf787d0229d256d6a06ef66e4943f1fb0d54a8797f74d29515c3"
+        },
+        "src/nanotron/metrics_logging.py": {
+          "source": "src/nanotron/metrics_logging.py",
+          "upstream_sha256": "a6cc1958b10df445d07e8b34e56426e08ae29e4c2a9aebea887ac587e08e20b3",
+          "installed_sha256": "a6cc1958b10df445d07e8b34e56426e08ae29e4c2a9aebea887ac587e08e20b3"
+        },
+        "src/nanotron/models/__init__.py": {
+          "source": "src/nanotron/models/__init__.py",
+          "upstream_sha256": "103019423b77ca9d5a60c57b736e55cae7a512f429fb5c22075c53ea81408f4e",
+          "installed_sha256": "103019423b77ca9d5a60c57b736e55cae7a512f429fb5c22075c53ea81408f4e"
+        },
+        "src/nanotron/models/base.py": {
+          "source": "src/nanotron/models/base.py",
+          "upstream_sha256": "ec52d82f868dbb8be6eb8445d8333e04d2d965a14b1997f2096649ad2e45ac4f",
+          "installed_sha256": "ec52d82f868dbb8be6eb8445d8333e04d2d965a14b1997f2096649ad2e45ac4f"
+        },
+        "src/nanotron/models/llama.py": {
+          "source": "src/nanotron/models/llama.py",
+          "upstream_sha256": "16b6fb561e6e23d28f52042d7e61d364b28169c4b6ed68b8eac0e3931153965d",
+          "installed_sha256": "16b6fb561e6e23d28f52042d7e61d364b28169c4b6ed68b8eac0e3931153965d"
+        },
+        "src/nanotron/models/qwen.py": {
+          "source": "src/nanotron/models/qwen.py",
+          "upstream_sha256": "ad9d0c708bf18c17c345c11a3614fc797840f0cce3923528a401ef5f6e0cfbd4",
+          "installed_sha256": "ad9d0c708bf18c17c345c11a3614fc797840f0cce3923528a401ef5f6e0cfbd4"
+        },
+        "src/nanotron/models/starcoder2.py": {
+          "source": "src/nanotron/models/starcoder2.py",
+          "upstream_sha256": "d3e74070bf1f0c13afc17c3b6121daef00af53c0bee7f4ec600737700245d5e1",
+          "installed_sha256": "d3e74070bf1f0c13afc17c3b6121daef00af53c0bee7f4ec600737700245d5e1"
+        },
+        "src/nanotron/nn/__init__.py": {
+          "source": "src/nanotron/nn/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/nanotron/nn/activations.py": {
+          "source": "src/nanotron/nn/activations.py",
+          "upstream_sha256": "9c8963df8703f62d7a78e14134832a8b452305b0214018d7378884c3a3d9d3f3",
+          "installed_sha256": "9c8963df8703f62d7a78e14134832a8b452305b0214018d7378884c3a3d9d3f3"
+        },
+        "src/nanotron/nn/attention.py": {
+          "source": "src/nanotron/nn/attention.py",
+          "upstream_sha256": "3983d6410e5cd3ede6006f00e4875581c696904a2d65896d39e764e5cd2ac70e",
+          "installed_sha256": "09c07d32d7954ac66646a90e060a2d6aadfbc272068314666640b01651721dce"
+        },
+        "src/nanotron/nn/flex_attention.py": {
+          "source": "src/nanotron/nn/flex_attention.py",
+          "upstream_sha256": "804cccfef5180a178e90c5e29bd1d3b21855c8cd3c0b7214c868e6a04ef54ff0",
+          "installed_sha256": "804cccfef5180a178e90c5e29bd1d3b21855c8cd3c0b7214c868e6a04ef54ff0"
+        },
+        "src/nanotron/nn/layer_norm.py": {
+          "source": "src/nanotron/nn/layer_norm.py",
+          "upstream_sha256": "c17820a2643830c823385c42a94fa76cc56b3f3826e3230c2da7b1a34dd3f0cd",
+          "installed_sha256": "74eefed5576417d0412fdbff471c00e69e128b4ee430137c05ba7a2179cd868d"
+        },
+        "src/nanotron/nn/llama3_ring_attention.py": {
+          "source": "src/nanotron/nn/llama3_ring_attention.py",
+          "upstream_sha256": "f242f0ac9a33d43948573a879375250e807305482ffc81eaac108c5fcbbc08a1",
+          "installed_sha256": "f242f0ac9a33d43948573a879375250e807305482ffc81eaac108c5fcbbc08a1"
+        },
+        "src/nanotron/nn/moe.py": {
+          "source": "src/nanotron/nn/moe.py",
+          "upstream_sha256": "467593a7970417f78ff3e083e0ca1b76bc392b00f24e5ef76b81e4859f2b3fd7",
+          "installed_sha256": "4dd0af7bfa371dea49f59f920c18e6dcb804c475e0a5ae294acc9e954c6fcf77"
+        },
+        "src/nanotron/nn/ring_attention.py": {
+          "source": "src/nanotron/nn/ring_attention.py",
+          "upstream_sha256": "b43ffbf15c3767e92a1f79b26fda9385f3cd53f52cf68129ed1416c6411a9a96",
+          "installed_sha256": "b43ffbf15c3767e92a1f79b26fda9385f3cd53f52cf68129ed1416c6411a9a96"
+        },
+        "src/nanotron/nn/ring_attention_lucidrain.py": {
+          "source": "src/nanotron/nn/ring_attention_lucidrain.py",
+          "upstream_sha256": "8243117a685e53a521cf306a0805918a68226a5b93f7be5fbb65e4558579cad7",
+          "installed_sha256": "8243117a685e53a521cf306a0805918a68226a5b93f7be5fbb65e4558579cad7"
+        },
+        "src/nanotron/nn/rotary.py": {
+          "source": "src/nanotron/nn/rotary.py",
+          "upstream_sha256": "f5bcb6b9fca8b89f3e3c7b6384dfddb830ba4b7fde9c5cd4ec344e61563d1a8f",
+          "installed_sha256": "f5bcb6b9fca8b89f3e3c7b6384dfddb830ba4b7fde9c5cd4ec344e61563d1a8f"
+        },
+        "src/nanotron/optim/__init__.py": {
+          "source": "src/nanotron/optim/__init__.py",
+          "upstream_sha256": "2426034705764bcefe72ca26d3bf476ca3811c5c42239bee58211281ea5308dd",
+          "installed_sha256": "2426034705764bcefe72ca26d3bf476ca3811c5c42239bee58211281ea5308dd"
+        },
+        "src/nanotron/optim/base.py": {
+          "source": "src/nanotron/optim/base.py",
+          "upstream_sha256": "f995f351b2e620ba4b5e9586ea5bfea7744b1a861ec9d2cffc9877a3bdea7a8a",
+          "installed_sha256": "f995f351b2e620ba4b5e9586ea5bfea7744b1a861ec9d2cffc9877a3bdea7a8a"
+        },
+        "src/nanotron/optim/clip_grads.py": {
+          "source": "src/nanotron/optim/clip_grads.py",
+          "upstream_sha256": "11a3241c1edfc3996ca076d86b61bb6b06bc97ec3c8b17314e74188b9d220c26",
+          "installed_sha256": "11a3241c1edfc3996ca076d86b61bb6b06bc97ec3c8b17314e74188b9d220c26"
+        },
+        "src/nanotron/optim/gradient_accumulator.py": {
+          "source": "src/nanotron/optim/gradient_accumulator.py",
+          "upstream_sha256": "0b6bd79c46230294dc55d693ce3f8747a136da2cf8df84ee5323d1c8eee07cb7",
+          "installed_sha256": "0b6bd79c46230294dc55d693ce3f8747a136da2cf8df84ee5323d1c8eee07cb7"
+        },
+        "src/nanotron/optim/inherit_from_other_optimizer.py": {
+          "source": "src/nanotron/optim/inherit_from_other_optimizer.py",
+          "upstream_sha256": "60ffb9014be061332394e889ca48d7733478ed1fd75d28c3bc9d155ced8a4382",
+          "installed_sha256": "60ffb9014be061332394e889ca48d7733478ed1fd75d28c3bc9d155ced8a4382"
+        },
+        "src/nanotron/optim/named_optimizer.py": {
+          "source": "src/nanotron/optim/named_optimizer.py",
+          "upstream_sha256": "9d3dda453986f66fb97fae30d80771f5a6f61bea9cd71a221a66e205cf4abab5",
+          "installed_sha256": "9d3dda453986f66fb97fae30d80771f5a6f61bea9cd71a221a66e205cf4abab5"
+        },
+        "src/nanotron/optim/optimizer_from_gradient_accumulator.py": {
+          "source": "src/nanotron/optim/optimizer_from_gradient_accumulator.py",
+          "upstream_sha256": "83ea3fb13d44a1d1b0c7776fdecbe2fb7e62b26a282846d9107263dedaaa72e4",
+          "installed_sha256": "83ea3fb13d44a1d1b0c7776fdecbe2fb7e62b26a282846d9107263dedaaa72e4"
+        },
+        "src/nanotron/optim/zero.py": {
+          "source": "src/nanotron/optim/zero.py",
+          "upstream_sha256": "b00b5a001917b9723c9c7f66b4ec3882f7cff11c848827feec11213a95ffd284",
+          "installed_sha256": "b00b5a001917b9723c9c7f66b4ec3882f7cff11c848827feec11213a95ffd284"
+        },
+        "src/nanotron/parallel/__init__.py": {
+          "source": "src/nanotron/parallel/__init__.py",
+          "upstream_sha256": "b3e50c87c5818e201f49bc518151c72f4d0429e24dd5e796557582ab48ec497f",
+          "installed_sha256": "b3e50c87c5818e201f49bc518151c72f4d0429e24dd5e796557582ab48ec497f"
+        },
+        "src/nanotron/parallel/context.py": {
+          "source": "src/nanotron/parallel/context.py",
+          "upstream_sha256": "1eb1f9ad9aafeb01581af020f5611c7c860c0d19ce28969996152e5e5d33ff57",
+          "installed_sha256": "1eb1f9ad9aafeb01581af020f5611c7c860c0d19ce28969996152e5e5d33ff57"
+        },
+        "src/nanotron/parallel/data_parallel/utils.py": {
+          "source": "src/nanotron/parallel/data_parallel/utils.py",
+          "upstream_sha256": "61f4c66be4a83f137bde1680816fc28788857aeb27b0e0a0ab296db91827768d",
+          "installed_sha256": "61f4c66be4a83f137bde1680816fc28788857aeb27b0e0a0ab296db91827768d"
+        },
+        "src/nanotron/parallel/parameters.py": {
+          "source": "src/nanotron/parallel/parameters.py",
+          "upstream_sha256": "1152ead909d1b4f34767d656330c34d843e81014f4ff5dff2240ffa363dac377",
+          "installed_sha256": "1152ead909d1b4f34767d656330c34d843e81014f4ff5dff2240ffa363dac377"
+        },
+        "src/nanotron/parallel/pipeline_parallel/README.md": {
+          "source": "src/nanotron/parallel/pipeline_parallel/README.md",
+          "upstream_sha256": "705d5d2060398abfd318aa46bb456a33f9e5b6db95b2e591c8dd9e2eb1496db5",
+          "installed_sha256": "705d5d2060398abfd318aa46bb456a33f9e5b6db95b2e591c8dd9e2eb1496db5"
+        },
+        "src/nanotron/parallel/pipeline_parallel/__init__.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/nanotron/parallel/pipeline_parallel/block.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/block.py",
+          "upstream_sha256": "8df187f72cefdbf67a9dc0f7cc9e62efb3e857a7dedd05e301c4d29265228b31",
+          "installed_sha256": "8df187f72cefdbf67a9dc0f7cc9e62efb3e857a7dedd05e301c4d29265228b31"
+        },
+        "src/nanotron/parallel/pipeline_parallel/context_manager.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/context_manager.py",
+          "upstream_sha256": "ecd4307869f1113927098b824b84fe3e9fb02cc92f653eaadc655df9acfb5fb2",
+          "installed_sha256": "ecd4307869f1113927098b824b84fe3e9fb02cc92f653eaadc655df9acfb5fb2"
+        },
+        "src/nanotron/parallel/pipeline_parallel/engine.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/engine.py",
+          "upstream_sha256": "b054709b2ff926045d0893cba5c9de23bc4333af4f23770b5fcb2898769bf407",
+          "installed_sha256": "b054709b2ff926045d0893cba5c9de23bc4333af4f23770b5fcb2898769bf407"
+        },
+        "src/nanotron/parallel/pipeline_parallel/functional.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/functional.py",
+          "upstream_sha256": "830cd5798ca942c90a335ec4143228301001f5596217e5c3640fe7fcd2525966",
+          "installed_sha256": "830cd5798ca942c90a335ec4143228301001f5596217e5c3640fe7fcd2525966"
+        },
+        "src/nanotron/parallel/pipeline_parallel/p2p.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/p2p.py",
+          "upstream_sha256": "bc27f84dad1f21a876b9d9ed076573c33f4657f45831e9313232a064e7fc9d73",
+          "installed_sha256": "bc27f84dad1f21a876b9d9ed076573c33f4657f45831e9313232a064e7fc9d73"
+        },
+        "src/nanotron/parallel/pipeline_parallel/state.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/state.py",
+          "upstream_sha256": "c66ca717cbb2012e6bea0d6e6074bb24ebe0fcb3185838afd640f1b970785452",
+          "installed_sha256": "c66ca717cbb2012e6bea0d6e6074bb24ebe0fcb3185838afd640f1b970785452"
+        },
+        "src/nanotron/parallel/pipeline_parallel/tensor_pointer.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/tensor_pointer.py",
+          "upstream_sha256": "0a0371325b02502781f478e44dffde7f71ab8a870fe0f0b0f239a9e948c17a8e",
+          "installed_sha256": "0a0371325b02502781f478e44dffde7f71ab8a870fe0f0b0f239a9e948c17a8e"
+        },
+        "src/nanotron/parallel/pipeline_parallel/utils.py": {
+          "source": "src/nanotron/parallel/pipeline_parallel/utils.py",
+          "upstream_sha256": "420a1614de0671fe549a7df0cf8bc0ce8e064b996833c486b3e4ef88ee020f19",
+          "installed_sha256": "420a1614de0671fe549a7df0cf8bc0ce8e064b996833c486b3e4ef88ee020f19"
+        },
+        "src/nanotron/parallel/sharded_parameters.py": {
+          "source": "src/nanotron/parallel/sharded_parameters.py",
+          "upstream_sha256": "f808ba45aac8dac5c173ff30c50d242a424941ec8bf2e47e746b7bfcb4533daa",
+          "installed_sha256": "f808ba45aac8dac5c173ff30c50d242a424941ec8bf2e47e746b7bfcb4533daa"
+        },
+        "src/nanotron/parallel/tensor_parallel/__init__.py": {
+          "source": "src/nanotron/parallel/tensor_parallel/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "src/nanotron/parallel/tensor_parallel/distributed_differentiable_primitives.py": {
+          "source": "src/nanotron/parallel/tensor_parallel/distributed_differentiable_primitives.py",
+          "upstream_sha256": "483b41835f6d2ecadd671f7f80bf6ac9450a287cad36ab784855fade7728e056",
+          "installed_sha256": "483b41835f6d2ecadd671f7f80bf6ac9450a287cad36ab784855fade7728e056"
+        },
+        "src/nanotron/parallel/tensor_parallel/enum.py": {
+          "source": "src/nanotron/parallel/tensor_parallel/enum.py",
+          "upstream_sha256": "8b6c3b96d5675bf1982803bbcc9df62472fa4204c79e4e83c92f5a5f1935c0fc",
+          "installed_sha256": "8b6c3b96d5675bf1982803bbcc9df62472fa4204c79e4e83c92f5a5f1935c0fc"
+        },
+        "src/nanotron/parallel/tensor_parallel/functional.py": {
+          "source": "src/nanotron/parallel/tensor_parallel/functional.py",
+          "upstream_sha256": "12677e76ebd2c356c4adbb8e5a80a353185aaa6f0c663dac892ec342a86ce8fe",
+          "installed_sha256": "12677e76ebd2c356c4adbb8e5a80a353185aaa6f0c663dac892ec342a86ce8fe"
+        },
+        "src/nanotron/parallel/tensor_parallel/nn.py": {
+          "source": "src/nanotron/parallel/tensor_parallel/nn.py",
+          "upstream_sha256": "869571dbe2b3912a8c549a95f6a81d176821b0d7183932ab0d2628d1b357bbbb",
+          "installed_sha256": "869571dbe2b3912a8c549a95f6a81d176821b0d7183932ab0d2628d1b357bbbb"
+        },
+        "src/nanotron/parallel/tied_parameters.py": {
+          "source": "src/nanotron/parallel/tied_parameters.py",
+          "upstream_sha256": "bbcfa6ec0c809fef256ce92ff2b214175ab86f1b8715028939fb153bfdddacc1",
+          "installed_sha256": "bbcfa6ec0c809fef256ce92ff2b214175ab86f1b8715028939fb153bfdddacc1"
+        },
+        "src/nanotron/parallel/utils.py": {
+          "source": "src/nanotron/parallel/utils.py",
+          "upstream_sha256": "1507121ff7934dce632239e6d3c047cfa877a08771a4c970710c42fe57bf79c1",
+          "installed_sha256": "1507121ff7934dce632239e6d3c047cfa877a08771a4c970710c42fe57bf79c1"
+        },
+        "src/nanotron/random.py": {
+          "source": "src/nanotron/random.py",
+          "upstream_sha256": "74e274c86981dc1898ddc1c3403ba5ed6f1eed04f8cdc7a896870ec9aed70bbf",
+          "installed_sha256": "74e274c86981dc1898ddc1c3403ba5ed6f1eed04f8cdc7a896870ec9aed70bbf"
+        },
+        "src/nanotron/s3_checkpoints/__init__.py": {
+          "source": "src/nanotron/s3_checkpoints/__init__.py",
+          "upstream_sha256": "9838cf06685012cfa4ae2afdcf49c0c9984d61cde3e935e9238542f7cd971b09",
+          "installed_sha256": "9838cf06685012cfa4ae2afdcf49c0c9984d61cde3e935e9238542f7cd971b09"
+        },
+        "src/nanotron/s3_checkpoints/fsspec.py": {
+          "source": "src/nanotron/s3_checkpoints/fsspec.py",
+          "upstream_sha256": "e7f4c65ccd2a93133773ff518ed4669605da21e30cc7e39e485296dc6c23ff23",
+          "installed_sha256": "e7f4c65ccd2a93133773ff518ed4669605da21e30cc7e39e485296dc6c23ff23"
+        },
+        "src/nanotron/s3_checkpoints/s3_mover.py": {
+          "source": "src/nanotron/s3_checkpoints/s3_mover.py",
+          "upstream_sha256": "5ab57fbe944dc78bccadb13d7239a81e5b5399050306bc59160061102d51562e",
+          "installed_sha256": "5ab57fbe944dc78bccadb13d7239a81e5b5399050306bc59160061102d51562e"
+        },
+        "src/nanotron/sanity_checks.py": {
+          "source": "src/nanotron/sanity_checks.py",
+          "upstream_sha256": "c1d82f182e611b0a184fd0fac694fe3ed0ddd859bd2d547d2e88f5714ea884af",
+          "installed_sha256": "c1d82f182e611b0a184fd0fac694fe3ed0ddd859bd2d547d2e88f5714ea884af"
+        },
+        "src/nanotron/scaling/parametrization.py": {
+          "source": "src/nanotron/scaling/parametrization.py",
+          "upstream_sha256": "632c9864b6e637b437ea26fe5c716e8340abbc3765e979603a49860434d2bd2b",
+          "installed_sha256": "632c9864b6e637b437ea26fe5c716e8340abbc3765e979603a49860434d2bd2b"
+        },
+        "src/nanotron/serialize/__init__.py": {
+          "source": "src/nanotron/serialize/__init__.py",
+          "upstream_sha256": "0b469a86d78a9fc4694d6c2c61c390d8de1ec157730554145c23ac90347e75de",
+          "installed_sha256": "0b469a86d78a9fc4694d6c2c61c390d8de1ec157730554145c23ac90347e75de"
+        },
+        "src/nanotron/serialize/main.py": {
+          "source": "src/nanotron/serialize/main.py",
+          "upstream_sha256": "67397414e6e08757be040878935af6370da9a00929d19c58163ab35ac547e06c",
+          "installed_sha256": "67397414e6e08757be040878935af6370da9a00929d19c58163ab35ac547e06c"
+        },
+        "src/nanotron/serialize/metadata.py": {
+          "source": "src/nanotron/serialize/metadata.py",
+          "upstream_sha256": "ccfc8dbd005cc1d114d690c55e868b53a3ec251095cb457d62ac29b35f430f8e",
+          "installed_sha256": "ccfc8dbd005cc1d114d690c55e868b53a3ec251095cb457d62ac29b35f430f8e"
+        },
+        "src/nanotron/serialize/optimizer.py": {
+          "source": "src/nanotron/serialize/optimizer.py",
+          "upstream_sha256": "732e4a0cc85fc651bddfcaeabb0f84b5da218d0cc65dea043afcf7e30e4eadf0",
+          "installed_sha256": "732e4a0cc85fc651bddfcaeabb0f84b5da218d0cc65dea043afcf7e30e4eadf0"
+        },
+        "src/nanotron/serialize/random.py": {
+          "source": "src/nanotron/serialize/random.py",
+          "upstream_sha256": "95c1a78ee64293ac5bb6bf7ee4537bed73ab507b94a8bdee82ad000c08f3cb89",
+          "installed_sha256": "95c1a78ee64293ac5bb6bf7ee4537bed73ab507b94a8bdee82ad000c08f3cb89"
+        },
+        "src/nanotron/serialize/utils.py": {
+          "source": "src/nanotron/serialize/utils.py",
+          "upstream_sha256": "02c07e40e632dc4152109e49855a530e9e435cb0840e5590507f74169ce7df02",
+          "installed_sha256": "02c07e40e632dc4152109e49855a530e9e435cb0840e5590507f74169ce7df02"
+        },
+        "src/nanotron/serialize/weights.py": {
+          "source": "src/nanotron/serialize/weights.py",
+          "upstream_sha256": "552ffe24c45eff1de1be55c2965df56837b1c768f5ce1652346f261556939d1f",
+          "installed_sha256": "552ffe24c45eff1de1be55c2965df56837b1c768f5ce1652346f261556939d1f"
+        },
+        "src/nanotron/trainer.py": {
+          "source": "src/nanotron/trainer.py",
+          "upstream_sha256": "9df91d1105e31d56692f5000e9780d3d56469aa03a72905aab1531191e90ebdf",
+          "installed_sha256": "48ac4fa6e82328e802fd1f686d90fdbe8ba5d0b881574890aac057399522b41b"
+        },
+        "src/nanotron/utils.py": {
+          "source": "src/nanotron/utils.py",
+          "upstream_sha256": "ee28d0d3fc60907aad3be3ab815edd02c43c5f86b4d9d586b290490094b7b110",
+          "installed_sha256": "ee28d0d3fc60907aad3be3ab815edd02c43c5f86b4d9d586b290490094b7b110"
+        },
+        "upstream-pyproject.toml": {
+          "source": "pyproject.toml",
+          "upstream_sha256": "0ca18cd1b3624c62f1a42d8dd06c22b987e286a344794a3a217efd51e0369363",
+          "installed_sha256": "0ca18cd1b3624c62f1a42d8dd06c22b987e286a344794a3a217efd51e0369363"
+        }
+      },
+      "metadata": {
+        "PATCHES.md": "d0867374a64aa2e79833bba90be17cc0852db74005509e2eb7920a4661cc1631",
+        "SOURCE_MANIFEST.json": "7fd274d3fb89aab71e017aa338d57a78bec2f8246c2fe9ce331fd56e7bcddcbb",
+        "UPSTREAM_COMMIT": "0af64f8a05bc590ad47bfa2b80ef3b93a021e789400bede25d941a70ef85735e"
+      }
+    }
+  ]
+}

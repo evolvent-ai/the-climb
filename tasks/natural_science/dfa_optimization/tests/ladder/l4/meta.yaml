@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "tier": "L4",
+  "method": {
+    "name": "wB97M-V (range-separated hybrid + VV10 nonlocal correlation)",
+    "description": "wB97M-V (range-separated hybrid + VV10 nonlocal correlation)",
+    "provenance": {
+      "authors": "Narbe Mardirossian, Martin Head-Gordon",
+      "code_url": "https://gitlab.com/libxc/libxc",
+      "doi": "10.1063/1.4952647",
+      "paper_title": "wB97M-V: A combinatorially optimized, range-separated hybrid, meta-GGA density functional with VV10 nonlocal correlation"
+    }
+  },
+  "metric": {
+    "name": "subset_weighted_energy_accuracy",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L4",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/60d9ee5d972fe519e5dfca9b3ee6327b506bde6eb179a76a18c421c04bfcf236#source_sha256"
+  },
+  "score": {
+    "value": 0.849631,
+    "source_sha256": "e07e755e4f1dac6500f75554c9c26d440bdbacdd038ac6594f6e6d5ae605c9c8",
+    "signature_sha256": "e2ee43e21b59e9ca4a6c102929f7b62b5252bd0f49c612a86f7bf55900afdcb1",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/df451980ffa9314454aabdae3fc2f45876900eddc1e25224fafcfc01c9b687b5",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/60d9ee5d972fe519e5dfca9b3ee6327b506bde6eb179a76a18c421c04bfcf236#signature_sha256",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/22a57c5d6db4e039ac1711ded3a62dc0726a2fa05f76861a533ccf3d573cf076",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/73292e947acc2ace3ea2cc8034acc908447625d6a35973c7e9fb285c8e553a42"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete deterministic chemical single-point sweep"
+    }
+  },
+  "attributes": {
+    "gamma": 1.0,
+    "type": "proxy"
+  }
+}

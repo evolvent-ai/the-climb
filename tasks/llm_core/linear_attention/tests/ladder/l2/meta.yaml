@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "kda_k3_tuned_vr",
+    "description": "KDA K3 with tuned 3x160 square heads, 25 layers, and published rank-32 cross-layer value residual. Geometry and value-residual improvements are part of the reference.",
+    "provenance": {
+      "arxiv_id": "2510.26692",
+      "authors": "Kimi Team (Moonshot AI)",
+      "code_commit": "v0.5.2 (KDA kernel = Kimi official contribution)",
+      "code_url": "https://github.com/fla-org/flash-linear-attention",
+      "paper_title": "Kimi Linear: An Expressive, Efficient Attention Architecture",
+      "venue": "preprint 2025-10; K3 technical report \u00a72.1.1 parameterization"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L2/mixer.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e6a5b22057578f871216e0958bfa407d1e830f7ea6a098f816b6dc048e7f913e"
+  },
+  "score": {
+    "value": 0.89289,
+    "source_sha256": "cd55b10801777d9378406440a5cb444b365f600982b3f769315b8500b8513653",
+    "signature_sha256": "2bb53a5ee68920cd7bf0beac3bf7fadbdd3981e3cd1ee10bbe540bdb842682f9",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e6a5b22057578f871216e0958bfa407d1e830f7ea6a098f816b6dc048e7f913e",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/2bb53a5ee68920cd7bf0beac3bf7fadbdd3981e3cd1ee10bbe540bdb842682f9",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e6a5b22057578f871216e0958bfa407d1e830f7ea6a098f816b6dc048e7f913e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7ec02cf2a1717e5d1794655a7b0766021cec0691a7fd466470b171847969664e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/2bb53a5ee68920cd7bf0beac3bf7fadbdd3981e3cd1ee10bbe540bdb842682f9"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7ec02cf2a1717e5d1794655a7b0766021cec0691a7fd466470b171847969664e",
+      "kind": "current_clean_checkpoint_replay"
+    },
+    "qualification": {
+      "kind": "current_reference_applicability_certificate_v1",
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/2bb53a5ee68920cd7bf0beac3bf7fadbdd3981e3cd1ee10bbe540bdb842682f9",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e6a5b22057578f871216e0958bfa407d1e830f7ea6a098f816b6dc048e7f913e",
+      "review_sha256": "cb448ca7ea2cd78308cf40b8a938807e02f68beea9fb76796f37d73c522a9649"
+    }
+  }
+}

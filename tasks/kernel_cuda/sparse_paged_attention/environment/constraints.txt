@@ -1,0 +1,11 @@
+# Exact pins for the /opt/fib-venv install #1, generated from the measured
+# resolve on the digest-pinned base; regenerate from a fresh measured resolve
+# whenever the base digest OR this layer's install specs change; never edit a
+# pin by hand.
+annotated-types==0.8.0
+cupti-python==13.2.0
+docstring_parser==0.18.0
+pydantic==2.13.5
+pydantic_core==2.46.5
+safetensors==0.8.0
+typing-inspection==0.4.4

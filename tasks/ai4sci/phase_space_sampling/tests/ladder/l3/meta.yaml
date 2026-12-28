@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "physics_surrogate_two_stage_rejection",
+    "description": "Adaptive VEGAS proposal with a three-member physics-informed residual neural ensemble (incorporating Held-Karp dynamic programming over 720 QCD color-ordered paths) and exact two-stage analytic upper-bound rejection sampling, normalized by a single saved quasi-Monte Carlo scalar log Z shared between sampling and standalone log_prob evaluation.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "eps_0001",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "SHA256 of colour_features.py, config.yaml, physics.py, proposal.py, rejection.py, sampler.py, surrogate.py, training.py and validation.py raw bytes concatenated in alphabetical order."
+  },
+  "score": {
+    "value": 0.982271,
+    "source_sha256": "698d2ff0413bcdbbd5e7cb4a139f2da2db40f15cb717ec542d6f7e76afaf4ab6",
+    "signature_sha256": "be6569450def3b3a786be73b895dabc73b1b32f5793527839f56af974fed0b18",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/fcff92cc6f512ba21d2537fd9023bedfd8fc0bf7fdc33d96b1c640b9dd2432a4",
+    "signature_definition": "SHA256 of the scoring artifact bytes.",
+    "records": [
+      "sha256:be6569450def3b3a786be73b895dabc73b1b32f5793527839f56af974fed0b18"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete training, dual-seed sampling, log-prob and scoring evaluation"
+    }
+  },
+  "attributes": {}
+}

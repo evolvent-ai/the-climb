@@ -1,0 +1,22 @@
+{
+  "semantic_prior_path": "assets/semantic_prior.json",
+  "threads": 1,
+  "model": {
+    "width": 32,
+    "latent_dim": 32,
+    "decoder_width": 128,
+    "reconstruction_std": 0.1,
+    "pretrain_samples": 10000,
+    "pretrain_epochs": 100,
+    "pretrain_batch": 256,
+    "fit_steps": 40,
+    "learning_rate": 0.001,
+    "auxiliary_weight": 0.1
+  },
+  "search": {
+    "initial_samples": 8,
+    "candidate_pool": 128,
+    "region_radius": 0.25,
+    "scalarization_augmentation": 0.05
+  }
+}

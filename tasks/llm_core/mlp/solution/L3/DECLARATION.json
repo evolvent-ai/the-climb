@@ -1,0 +1,18 @@
+{
+  "config": {
+    "model": {
+      "mlp": "depth_routed_xielu",
+      "mlp_hparams": {
+        "sharpness": true,
+        "channel_activation": true,
+        "width_multiple": 8,
+        "centered_shift": true
+      }
+    },
+    "seed": 1,
+    "total_tokens": 8000000000,
+    "micro_batch": 32,
+    "grad_accum": 2
+  },
+  "is_harness_receipt": false
+}

@@ -1,0 +1,61 @@
+{
+  "baseline": {
+    "area_um2": 178301.0,
+    "delay_ns": 15.0263451,
+    "power_mw": 55.253
+  },
+  "baseline_receipt": "default_measurement.json",
+  "baseline_receipt_sha256": "18002b53388307183bbb6ccdb8ad2ff815132b768595db9374305c05ad305dbe",
+  "evaluator": {
+    "clock_period_ns": 15.0,
+    "eda_seed": 0,
+    "klayout": "/usr/bin/klayout",
+    "make": "/usr/bin/make",
+    "manifest": "/opt/flow/toolchain_manifest.json",
+    "openroad": "/opt/flow/tools/OpenROAD/bin/openroad",
+    "orfs_root": "/opt/flow/OpenROAD-flow-scripts",
+    "profile": "feedback",
+    "sdc_file": "/opt/flow/fixed/ibex_sky130hd.sdc",
+    "threads": 8,
+    "yosys": "/opt/flow/tools/yosys/bin/yosys"
+  },
+  "final_profile": {
+    "baseline": {
+      "area_um2": 169384.0,
+      "delay_ns": 16.159371,
+      "power_mw": 53.6443
+    },
+    "baseline_receipt": "final_default_measurement.json",
+    "baseline_receipt_sha256": "08d85d6b7658d2d99a26df2a2c596b602e71abf55a9becf347ea921edd34b6ca",
+    "evaluator_overrides": {
+      "clk_io_pct": 0.22,
+      "clock_period_ns": 16.0,
+      "eda_seed": 137,
+      "profile": "final",
+      "rtl_parameters": {
+        "RV32M": "1",
+        "WritebackStage": "1'b1"
+      }
+    },
+    "measurement_ready": true,
+    "note": "Grader-only final ibex_core profile (WritebackStage=1'b1, RV32M=1, 16.0 ns SDC, 22% I/O delay, seed 137, 9-knob domain preserving submitted CORE_ASPECT_RATIO); normalized solely against its own measured default after fresh calibration."
+  },
+  "limits": {
+    "cleanup_sec": 30,
+    "concurrency": 4,
+    "max_grt": 128,
+    "max_post_route": 128,
+    "per_job_sec": 1800,
+    "seed": 0,
+    "wall_sec": 6900
+  },
+  "measurement_ready": true,
+  "note": "Top-level baseline and evaluator define the public 15.0 ns feedback profile used by dev_evaluate.py and loop-test. Grader-only verify.py runs final_profile (distinct grader-only ibex_core microarchitecture/timing/floorplan profile) normalized against its own measured default. Both profiles share the same limits and 7200-second outer cap.",
+  "resources": {
+    "gpus": 0,
+    "memory_mb": 65536,
+    "physical_cpus": 32,
+    "storage_mb": 131072
+  },
+  "schema_version": 1
+}

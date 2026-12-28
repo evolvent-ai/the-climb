@@ -1,0 +1,32 @@
+# Submitted run configuration - EDITABLE, and the ONLY channel for method
+# parameters. The fixed interface.py parses this file and hands it to train()
+# and load() as a dict. The grader passes no other knobs on the command line.
+#
+# Everything here is yours to change, add to, or restructure. Keys your code
+# does not read are simply ignored.
+#
+# The optional `run:` block redirects the paths, budget and sample size of a BARE
+# `python interface.py train` / `python interface.py sample`. It exists for your
+# own runs: the grader writes its own run block (2 h wall, 2^17 blocks = 4,194,304
+# events for the final score, 2^15 blocks for loop_test) and the command line always
+# wins, so nothing you put here reaches a scored run.
+#
+# run:
+#   out_dir:  /app/runs/latest      # train writes here
+#   wall_sec: 7200
+#   seed:     0
+#   ckpt:     /app/runs/latest      # sample reads from here
+#   out:      /app/runs/proposal.npz
+#   n_blocks: 4096                  # 131,072 events
+
+# Method parameters. The starter reads none of them; they are placeholders that
+# show where a learned sampler would put its knobs.
+model:
+  kind: chili_uniform
+
+train:
+  matrix_element_batch: 131072    # events per matrix-element call (Pepper's batch)
+
+sample:
+  ode_steps: 32                   # an example of a knob that trades density accuracy
+                                  # against generation wall time

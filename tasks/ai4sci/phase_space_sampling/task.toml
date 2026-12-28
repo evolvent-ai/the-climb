@@ -1,0 +1,118 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", "./runs"] }]
+
+# Canonical single-container run model: Harbor builds ONE image from
+# environment/Dockerfile; the agent, the co-resident loop-test backend, and the
+# final shared-mode verifier all live in that container.
+
+[task]
+name = "tasks/phase_space_sampling"
+description = "Learn a phase-space sampler for gg -> t tbar + 4 gluons at the LHC: remap the 16 Chili random numbers and the helicity choice so that Pepper's matrix-element weights become as flat as possible. Trained from scratch against the matrix element inside a fixed 2h/2xH200 wall; scored by the unweighting efficiency eps_0.001 of 4.2M events the grader weights itself."
+keywords = ["phase_space", "importance_sampling", "unweighting", "normalizing_flow", "matrix_element", "event_generation", "qcd"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "ai4sci"
+difficulty = "expert"
+tags = ["phase_space_sampling", "normalizing_flows", "gpu", "hep", "hardware_sensitive"]
+
+[metadata.evaluation]
+kind = "train_eval"              # the agent trains a sampler; the verifier retrains it from clean source
+protocol = "train_reproduce"     # submitted checkpoints, grids and sample caches are never scored
+
+[agent]
+timeout_sec = 43200              # 12h solve budget
+network_mode = "public"
+
+[verifier]
+# Shared-mode rebuild in the agent container: retrain the submitted sampler under
+# the nominal 2h training budget (matrix element available), sample 4,194,304 events with it
+# (matrix element ABSENT), then weight and score them grader-side. Reference
+# rungs are precomputed (signed metas) - never re-run.
+timeout_sec = 21600              # 6h shared wall for the complete final evaluation.
+network_mode = "public"
+environment_mode = "shared"
+
+[environment]
+# Published source image; installed files, readers, and candidate isolation checked.
+docker_image = "ghcr.io/evolvent-ai/task-phase-space-sampling@sha256:1a30b224af43ba812351c2bb4a10739deed2e29bca3dcc2d734754a21429cf1c"
+gpus = 2
+gpu_types = ["H200"]
+cpus = 32
+memory_mb = 262144
+storage_mb = 131072
+build_timeout_sec = 7200
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/bin/env -u PYTHONPATH -u PYTHONHOME -u PYTHONSTARTUP PATH=/opt/task/venv/bin:/usr/local/bin:/usr/bin:/bin:/opt/task/pepper/bin VIRTUAL_ENV=/opt/task/venv PYTHONSAFEPATH=1 PYTHONNOUSERSITE=1 /bin/bash /usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+# Relative to environment/. The frozen surface; loop-test/final verifier restore
+# these originals from tests/_handout/ before scoring. Everything else under
+# environment/ is editable by default. score_local.py and config.yaml are
+# deliberately NOT here: the grader loads its helpers from tests/_handout/ by
+# absolute path and never reads the /app copies, so freezing them would only stop
+# the agent from changing its own local evaluator.
+fixed = [
+  "interface.py",
+  "lib/__init__.py",
+  "lib/ps/__init__.py",
+  "lib/ps/pepper_bridge.py",
+  "lib/ps/metric.py",
+  "lib/ps/checks.py",
+]
+
+[budgets]
+# Nominal budgets; interface.py describes the parent elapsed-time acceptance.
+train_wall_sec = 7200            # Nominal 2h budget ACROSS both GPUs for one training run, everything
+                                 # included (adaptive-grid warm-up, matrix-element evaluations,
+                                 # network training). Precedent for the key: tasks/llm_core/
+                                 # residual_connection and tasks/ai4sci/protein_inv_fold.
+sample_wall_sec = 7200           # 2h for the sample phase: 4,194,304 events with their log density,
+                                 # both GPUs available, matrix element absent. The L3 reference
+                                 # (transformer vector field) needs ~80 min of it at 64 RK4 steps;
+                                 # 32 steps (40 min) produced rare mis-integrated trajectories whose
+                                 # weights destroyed eps_0.001 at this sample size (measured 2026-09-06).
+infer_wall_sec = 16200           # 4.5h: retrain (nominal 2h) + sample (<=2h) + grader-side matrix-element
+                                 # evaluation of 4.2M events (~1 min) + checks + margin.
+max_tests = 10                   # black-box loop-test calls; local self-eval (score_local.py) is unmetered
+oracle_timeout_sec = 4800        # whole loop-test call; must exceed the 3000 s shared dual-seed sampling
+                                 # cap plus the 1200 s log_prob cap in tests/ladder/spec.json, leaving
+                                 # margin for checkpoint staging and matrix-element scoring
+
+# ladder_mode lives in tests/ladder/spec.json: precomputed - each reference rung is a
+# full 2h/2xH200 training run plus ~40 min of sampling, far too costly to co-run on
+# every verify.
+
+# --- Pinned inputs -----------------------------------------------------------
+# Everything the task needs is baked into the image by environment/Dockerfile:
+# Pepper 1.13.1 (source, pinned commit) with its process data 2.1.0 (Zenodo record
+# 21956675, MD5-pinned), FORM (pinned commit), LHAPDF 6.5.6 (pinned commit) and the
+# NNPDF30_nlo_as_0118 grid (sha256-pinned). Nothing is fetched at scoring time.
+# There is no hidden DATA: the grader-side evaluation source is its own matrix-
+# element session plus tests/benchmarks/reference_integral.json (the reference
+# cross-section and the grader's seeds), which rides the tests/ upload.
+[[inputs]]
+name = "pepper_process_data"
+type = "data_pool"
+registry = "zenodo_21956675_pepper_data"
+revision = "md5:161b2b2a2b0fe66fb1a48877e8d70815"  # pepper_data.tar.gz, the hash Pepper's own CMake/FetchProcessData.cmake pins
+mount = "/opt/task/pepper/share/process_data"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+note = "Process tables (colour/helicity data, 73 MB) Pepper needs to evaluate the matrix element. Baked at image build under /opt/task/pepper; visible to the agent and to the TRAINING phase of the candidate jail, deliberately absent from the SAMPLING phase (tests/pipeline/step_2_runner.py binds only /app/.venv there)."
+
+[[inputs]]
+name = "nnpdf30_nlo_as_0118"
+type = "data_pool"
+registry = "lhapdfsets_current"
+revision = "sha256:35b7ac669a08d9575a3bfffd155145c86b49f9d72eabb8333c2dc111c5c2a12c"  # NNPDF30_nlo_as_0118.tar.gz as served by lhapdfsets.web.cern.ch, 27 MB
+mount = "/opt/task/pepper/share/LHAPDF/NNPDF30_nlo_as_0118"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+note = "The PDF grid Pepper uses by default. Same visibility as the process data."

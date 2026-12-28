@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_lower_bound",
+  "method": {
+    "name": "L4",
+    "description": "Chamfer distance is nonnegative, so zero is its exact lower bound. No runnable reference is assigned to L4. The linear horizon measures the fraction of the remaining L3-to-zero CD gap closed by the candidate; this is a task-specific convention for the exact metric bound rather than a literature proxy.\n",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "mean_cd",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 0.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b71cb5306be4ad5464b6c943a33eade9d18c99d08b96273b9ead9154909dfcd6",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1f16ae87962020e0875db1f12d6a50c7840385805c75c67889d98bbdb42170e7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5a6d0781252c0cb438bb5d04a15b75bb58849e0e6f30a82562a11d0e865d9349"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "horizon_type": "theoretical_bound",
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  }
+}

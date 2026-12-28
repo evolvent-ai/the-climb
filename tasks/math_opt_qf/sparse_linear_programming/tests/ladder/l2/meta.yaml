@@ -1,0 +1,37 @@
+{
+  "attributes": {},
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a0b2a141197d0493a514241720ef0d3357c6621bc1d0d83eed7b91df9739e9e5",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/92bdc89a8e5872ffac013fad549a3bc33133c7919754b29c39fe1d3ba01ecdd5",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/9fec4d79c4e30b4fcb23d827e580df48fb993c5595e8cbacf66d1ac859e4401b",
+      "sha256:24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07:tests/ladder/opt-lp-20261218-b4ce3845b563/calibration.json"
+    ],
+    "runs": {
+      "count": 7,
+      "unit": "three official workers and four independent audits"
+    },
+    "signature_definition": "SHA256 of the exact opt-lp-20261218-b4ce3845b563/calibration.json calibration bytes."
+  },
+  "method": {
+    "description": "cupdlpx_v0_3_0",
+    "name": "cupdlpx_v0_3_0",
+    "provenance": {}
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "certified_shifted_log_time_to_accuracy"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "Tree digest recorded in opt-lp-20261218-b4ce3845b563/calibration.json reference_sources.L2."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07",
+    "source_sha256": "b2de0c8182bf905e560c55c9e4d7d4f857526a9d7a5d63839b6c61f89f4ebf6e",
+    "value": null
+  },
+  "tier": "human_sota"
+}

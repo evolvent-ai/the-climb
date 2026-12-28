@@ -1,0 +1,38 @@
+{
+  "attributes": {
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1ff0af85fcd155669ab822877d4416c70e232eb2c140f9476a669df7ee5a0514",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1ff0af85fcd155669ab822877d4416c70e232eb2c140f9476a669df7ee5a0514"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    },
+    "signature_definition": null
+  },
+  "method": {
+    "description": "exact-optimum target-hitting upper bound",
+    "name": "exact-optimum target-hitting upper bound",
+    "provenance": {}
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "class_balanced_normalized_regret_target_hitting_auc"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": null,
+    "source_sha256": null,
+    "value": 1.0
+  },
+  "tier": "theoretical_upper_bound"
+}

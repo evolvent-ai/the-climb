@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/pytorch/torchtitan",
+  "commit": "0b44d4c437c424b6bf719661c0eb4283dc4068bc",
+  "files": {
+    "LICENSE": {
+      "upstream_sha256": "6eea30995941126beeb99ef775f0968ed8320beb4834ad28d6ae6704a1a92930",
+      "vendored_sha256": "6eea30995941126beeb99ef775f0968ed8320beb4834ad28d6ae6704a1a92930"
+    },
+    "torchtitan/__init__.py": {
+      "upstream_sha256": "0d9a5670eaee003f38841629dedb91a243043895728ccbdfc094a243e4d98e42",
+      "vendored_sha256": "6f14a574c6fcfa1ff39d1d30840f250c6ea222660f581de245051009ee64a4ec"
+    },
+    "torchtitan/config_manager.py": {
+      "upstream_sha256": "5de5470fd6051f3188f37bd4f54660728a93599655446a9e06cc2cf832bc238e",
+      "vendored_sha256": "5de5470fd6051f3188f37bd4f54660728a93599655446a9e06cc2cf832bc238e"
+    },
+    "torchtitan/distributed/__init__.py": {
+      "upstream_sha256": "6f513c2abda546592d480bc459a21bb67f9720df8c0ba9406743b2bf4c142f84",
+      "vendored_sha256": "6f513c2abda546592d480bc459a21bb67f9720df8c0ba9406743b2bf4c142f84"
+    },
+    "torchtitan/distributed/parallel_dims.py": {
+      "upstream_sha256": "60fa95991bf7c97204be61f8ec7021699391f853d3da841b34ac6949b33bc7d6",
+      "vendored_sha256": "60fa95991bf7c97204be61f8ec7021699391f853d3da841b34ac6949b33bc7d6"
+    },
+    "torchtitan/distributed/utils.py": {
+      "upstream_sha256": "d33cb77d35b53381abb927a92383d9a1739ecd9a81d9be23c1476a5a15a19a66",
+      "vendored_sha256": "1218d2fe2e01a0ae482c728b2f74cf66b1cbf2ff35b1e2aedf0f1e65bb8ff0fa"
+    },
+    "torchtitan/models/__init__.py": {
+      "upstream_sha256": "70574659f3a65b91ffa875ea530a065bdbe5ece62a0a35ad666ca9f4fc428024",
+      "vendored_sha256": "fed125cefeea469aaf3fa9fc0b6bea5934dc12469dd6224a224a05a7dfd833bc"
+    },
+    "torchtitan/models/attention.py": {
+      "upstream_sha256": "598fd552318b1c088351322a1033a0e66f67d68501d50b1b3e37187240752114",
+      "vendored_sha256": "598fd552318b1c088351322a1033a0e66f67d68501d50b1b3e37187240752114"
+    },
+    "torchtitan/tools/logging.py": {
+      "upstream_sha256": "8399af964350a517f6c0c0656677832897520c2d2d9c62496722e2132b01bdd5",
+      "vendored_sha256": "8399af964350a517f6c0c0656677832897520c2d2d9c62496722e2132b01bdd5"
+    },
+    "torchtitan/tools/profiling.py": {
+      "upstream_sha256": "e1556679fb5dac80d04729ffe0b5947929f2a5a4f6628d6b061647d42d0b42fd",
+      "vendored_sha256": "a47b50008e2bea8c50b3e8319f28eb04ab07e7385222f798c613cc31eac8a3c4"
+    },
+    "torchtitan/tools/utils.py": {
+      "upstream_sha256": "138d54f8eab22745a9ece7fc1bc7972d3e032a4dc3797a0eef9d771808b7627d",
+      "vendored_sha256": "138d54f8eab22745a9ece7fc1bc7972d3e032a4dc3797a0eef9d771808b7627d"
+    }
+  },
+  "patch_sha256": "9227446bdd7d6702eb0b7df9fccc40577c7fa1417b92460302ae4a27aaaed5a2"
+}

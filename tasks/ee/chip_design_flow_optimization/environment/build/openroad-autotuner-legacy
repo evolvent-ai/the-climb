@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="/opt/autotuner_legacy/bin:/opt/flow/tools/OpenROAD/bin:/opt/flow/tools/yosys/bin:/usr/local/bin:/usr/bin:/bin"
+export VIRTUAL_ENV=/opt/autotuner_legacy
+exec /opt/autotuner_legacy/bin/python /app/OpenROAD-flow-scripts/tools/AutoTuner/src/autotuner/distributed.py "$@"

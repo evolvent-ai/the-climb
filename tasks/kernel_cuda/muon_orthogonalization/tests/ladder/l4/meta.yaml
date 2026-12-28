@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "tier": "physical_bound",
+  "method": {
+    "name": "L4",
+    "description": "Sustained NVIDIA B200 NVFP4 physical roofline under total-time ratio (unified with the FHT/MoE/DSA sustained hardware convention): charges the minimum initial symmetric Gram product (k^2*L FLOPs), two symmetric k x k inverse-sqrt GEMMs (6*k^3 FLOPs), and final dense polar projection (2*k^2*L FLOPs) at sustained B200 NVFP4 Tensor Core throughput (6.0 PFLOPS), bounded below by one BF16 input read plus one BF16 output write at sustained HBM3e bandwidth (6.5 TB/s) and the pinned 1.785 us launch floor. Evaluated against the 2026-12-20 3-seed B200 baseline sum mean (596.103 ms / 29.2681 ms = 20.367020).",
+    "provenance": {
+      "type": "physical_bound"
+    }
+  },
+  "metric": {
+    "name": "total_time_ratio_quintic5_over_candidate",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 20.36702,
+    "source_sha256": null,
+    "signature_sha256": "1ebeeb4613eb7275d485d074f74e10eb088f2f798c692d95b0b6458a75e74730",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3b64f77aa1c0c79b6e35c17b17d9f54e88d0690b2633077a0e42511e4ce59415",
+    "signature_definition": "SHA256 of the 2026-12-20 3-seed B200 CUPTI calibration receipt bundle bytes (seeds 2026121901, 2026121902, 2026121903).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete 189-case B200 physical-bound recalibration readings (seeds 2026121901, 2026121902, 2026121903)"
+    }
+  },
+  "attributes": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "physical_bound",
+    "measured_live": false,
+    "formula": "sum_i(quintic5_latency_ms_i) / sum_i(max(4*m_i*n_i / sustained_hbm_bytes_per_ms, (3*min(m_i,n_i)^2*max(m_i,n_i) + 6*min(m_i,n_i)^3) / sustained_nvfp4_flops_per_ms, pinned_launch_floor_ms))",
+    "sustained_hbm_bytes_per_second": 6500000000000,
+    "sustained_nvfp4_flops_per_second": 6000000000000000,
+    "pinned_launch_floor_ms": 0.001785,
+    "roofline_sum_ms": 29.2681,
+    "baseline_sum_ms_3seed_mean": 596.103,
+    "per_seed_l4_ratios": [
+      20.434109,
+      20.259444,
+      20.407506
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "current_protocol": {
+    "contract": {
+      "direction": "higher",
+      "error_contract": {
+        "coordinate_checks": "diagnostic_only",
+        "diagnostic_interval_confidence": 0.96,
+        "diagnostic_interval_joint_two_look_confidence": 0.95,
+        "diagnostic_interval_screen_confidence": 0.99,
+        "final_false_rejection_budget": 0.04,
+        "guarantee_scope": "group-average independent heterogeneous Bernoulli risks for a procedure fixed independently of the panel",
+        "interpretation": "non-rejection is not a 95 percent coverage certificate",
+        "name": "independent_bernoulli_hoeffding_binomial_nominal_adequacy_v2",
+        "nominal_familywise_error": 0.05,
+        "primary_checks": 57,
+        "reference_relative_limits": false,
+        "screen_false_rejection_budget": 0.01
+      },
+      "frontierstats_problem": 5,
+      "held_out": {
+        "cases": 9312,
+        "hidden_families": 32,
+        "panel_version": "frontierstats-hdci-research-heavy-mar-v4",
+        "primary_error_checks": 57,
+        "release_panel_version": "frontierstats-hdci-research-heavy-mar-v4-nominal-v5",
+        "reps_per_stratum": 1152,
+        "scales_per_stratum": 3,
+        "screen_reps_per_stratum": 288,
+        "stability_cases": 96,
+        "strata": 8,
+        "type": "fixed_versioned_private_generator_panel"
+      },
+      "horizon": {
+        "class": 5,
+        "gamma": 1.0,
+        "type": "theoretical_bound",
+        "value": 1.0
+      },
+      "ladder_mode": "rerun",
+      "metric": "coverage_gated_simultaneous_interval_utility",
+      "rerun": {
+        "baseline_mode": "fixed_signed_release",
+        "cpus_per_arm": 4,
+        "reference_python": "/opt/frontierstats-venv/bin/python",
+        "score_authority": "fixed_baseline_live_reference_reruns"
+      },
+      "scientific_level": 3,
+      "scientific_scope": "strict_sparse_linear_iid_finite_4plus_moment_entrywise_mar",
+      "tie_tolerance": 0.005,
+      "time_limit_sec": 5100
+    },
+    "files": {
+      "_handout/candidate.py": "d9355eb59ffbc3a728eb34c00b86249020317859f62b890cfb94d64effe9b5fb",
+      "_handout/config.yaml": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "_handout/contract.py": "101b92739a1967a3b5fdfd9cb2a904d93da26ea9de9f56f1a9f7b7c4adf2c5ab",
+      "_handout/evaluate.py": "32da83f548dc2f07df64f7b39429810d8ba4cc38f887686b0e60f2ec359e7909",
+      "_handout/instance_schema.json": "2d427770bb7dafa0990e24c0af793d4817ffe6a4be3735a996e471885b54bac3",
+      "_handout/interface.py": "559426d7574c0209ee6bc472a6c94cc360c6f4a8d905c6bf7e87cae2c332070b",
+      "_handout/metrics.py": "b5691919e7fc267d000f90b5c427541e3afe33b3f5f03c6e6371af9ab4e2778b",
+      "_handout/protocol.py": "452e44eacae4fa93a268d798f16bff19284f019ae93cb03030a97d8479237c3c",
+      "_handout/simulator.py": "84b8142870edaf0cffa2c7533b0f138b739aeeb79279f000f63fb4a686871389",
+      "_handout/solution_schema.json": "7913ac23c5a714bfe8baf163f3f13106121298e9f739dec5e2d63509e47f8f5b",
+      "_reference/candidate.py": "e76788d6301f4413608d0dd5d2ddaf978ce238fd6442a0097696b6eff7c0a3ac",
+      "calibrate_ladder.py": "1a845450799200835b2461aad23a2abd139fcdffaebd0c1927958831d6ce04e4",
+      "calibration/reference_bounds.json": "9419a3a0325653e6567411249ec9bc749c5a0dd0d491f18cc4f0362a81da0d8f",
+      "contract.py": "101b92739a1967a3b5fdfd9cb2a904d93da26ea9de9f56f1a9f7b7c4adf2c5ab",
+      "evaluation_budget.py": "28fe87ed6ea7e43567c2cf330864fbc501f58f4127f1b2edfb1dff0f5fe17f95",
+      "final_panel.py": "96c2c9b9c75e0d2f89f124b49b4cfde9ccf987d3c53252c66dc607bdd1be8aef",
+      "hidden_generator.py": "0279a0712fb298e811c21a324856f51eec19c8b46897e9473bb6a7f43036f200",
+      "infra/candidate_exec.py": "a215522fda61ba2bc2e2693e116508bad296568f02643adfca96c5b315c69802",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "infra/rerun_ladder.py": "2341dcccaf4bfcbf7d5ee8745c41018e63a45ba2a442758c2dcc72b427c8fae3",
+      "infra/snapshot_restore.py": "f9e654f47ed1ad5ab5a4f41f6d65ed342ae321706b79e87384c4b4879d6c2a05",
+      "loop_test_cli.py": "b5a3da572de4a68e546bbdd6f1e07d69fb7e352dc4932ddae48370cb497e8d30",
+      "metrics.py": "b5691919e7fc267d000f90b5c427541e3afe33b3f5f03c6e6371af9ab4e2778b",
+      "pipeline/__init__.py": "70949ad7388b7eaf5f0c0e00cf7001d1afa96524dc29db6a37366e41652c5dbf",
+      "pipeline/step_1_submission.py": "0e93a8ff641faa454b71b0334e41c6aa4a8c3718184142bfe24c65a4f71ddf50",
+      "pipeline/step_2_runner.py": "f75379255b0ecd1c6fce9517e1b7f4c0f4b0901caa42197b17dd8be5a3763622",
+      "pipeline/step_3_scorer.py": "4bf3685b20e0de078d82fa21241e786a2ddce9336042a1d0a92b90897f27ac84",
+      "private/hidden_generator_v4.py": "0bf2b897485ef31bab1a819008864863f58a65cdd566cacac284ec122f348a0a",
+      "private/reference_generator_installation.json": "24f26dbb9bade9ae1575d01c40e9ed7cef3fb388f1c4e68a9710c31d2e78868d",
+      "private/reference_widths_v4.json": "29f600da98f4d70b9cb4a72736eb8c34e1c3515e825bf8116420568116c13bda",
+      "private/release_panel_private_v5.json": "af256b570723788f835576a60f538f9ee25b0099c4a34d4284864c96aed1240f",
+      "production_generator.py": "0bf2b897485ef31bab1a819008864863f58a65cdd566cacac284ec122f348a0a",
+      "protocol.py": "fe400197a3d3ce17fc20f934a7c69928979bfe5318251cab6b29253ed1dbff3f",
+      "simulator.py": "84b8142870edaf0cffa2c7533b0f138b739aeeb79279f000f63fb4a686871389",
+      "suite_generator.py": "63384b5e4c9888af2cbbc69a22f737a4c0b235082180df3a4cdb62d7f3cfec28",
+      "test.sh": "5325e0cd42c46adf25d1d2b12bf7f3c80c7eee106a2ae33ea3f34a1062d23e8e",
+      "verify.py": "12e3a1f2727dabe23b732f501105efa9aaa3df9e9abf98a42e3b70f538b9c55a"
+    }
+  },
+  "current_spec": {
+    "baseline": {
+      "authority": "signed_release",
+      "measurement_sha256": "6e34d39922830ed9f708c91f93ccda4b6e51317d68aa63234209830cfefbf70f",
+      "signature_file": "ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json",
+      "signature_sha256": "3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249",
+      "source": "release_calibration",
+      "source_sha256": "d9355eb59ffbc3a728eb34c00b86249020317859f62b890cfb94d64effe9b5fb",
+      "value": 0.0
+    },
+    "direction": "higher",
+    "error_contract": {
+      "coordinate_checks": "diagnostic_only",
+      "diagnostic_interval_confidence": 0.96,
+      "diagnostic_interval_joint_two_look_confidence": 0.95,
+      "diagnostic_interval_screen_confidence": 0.99,
+      "final_false_rejection_budget": 0.04,
+      "guarantee_scope": "group-average independent heterogeneous Bernoulli risks for a procedure fixed independently of the panel",
+      "interpretation": "non-rejection is not a 95 percent coverage certificate",
+      "name": "independent_bernoulli_hoeffding_binomial_nominal_adequacy_v2",
+      "nominal_familywise_error": 0.05,
+      "primary_checks": 57,
+      "reference_relative_limits": false,
+      "screen_false_rejection_budget": 0.01
+    },
+    "frontierstats_problem": 5,
+    "held_out": {
+      "cases": 9312,
+      "hidden_families": 32,
+      "panel_version": "frontierstats-hdci-research-heavy-mar-v4",
+      "primary_error_checks": 57,
+      "release_panel_version": "frontierstats-hdci-research-heavy-mar-v4-nominal-v5",
+      "reps_per_stratum": 1152,
+      "scales_per_stratum": 3,
+      "screen_reps_per_stratum": 288,
+      "stability_cases": 96,
+      "strata": 8,
+      "type": "fixed_versioned_private_generator_panel"
+    },
+    "held_out_confidentiality": "fixed_versioned_private_roots_and_grader_only_truth",
+    "horizon": {
+      "class": 5,
+      "gamma": 1.0,
+      "type": "theoretical_bound",
+      "value": 1.0
+    },
+    "information_guard": {
+      "events_per_independent_dataset": 1,
+      "false_pass_budget": 0.001,
+      "look": "full_only",
+      "name": "preregistered_local_effect_sign_above_chance",
+      "null_success_probability": 0.5,
+      "scope": "pooled directional information under the sign-independent null; separate from coverage false-rejection guarantee",
+      "stability_cases_excluded": true
+    },
+    "ladder_mode": "rerun",
+    "ladder_mode_justification": "The candidate and L1/L2/L3 execute the identical complete evaluation concurrently in a 16-CPU, 65536-MB sandbox, with four disjoint CPU allocations. The baseline is calibrated during release and reused from its source-bound signed measurement; L1/L2/L3 use live reference measurements.",
+    "metric": "coverage_gated_simultaneous_interval_utility",
+    "release_blocked": false,
+    "release_blocker": "",
+    "release_evidence": {
+      "audit_1": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_1-v1.json",
+        "sha256": "872e584f67574ce95ffd46d3733162f310f883874391273cc1e4f224f4c6b8da"
+      },
+      "audit_2": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_2-v1.json",
+        "sha256": "2387fe686f629eb93f914f66e8bcbb6dd7e82b9ed512142ba50be79e99ddd9d2"
+      },
+      "audit_3": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_3-v1.json",
+        "sha256": "3ddd7d5c97ea4d61959524ce4cba380b0ccc8e1295086f5aef02bbc43a243e7d"
+      },
+      "audit_4": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_4-v1.json",
+        "sha256": "b759cc4bba4e2e4ba7e6704ffcf185ab1ae6ab3fa8ac090ee259fff55b896a69"
+      },
+      "audit_5": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_5-v1.json",
+        "sha256": "8cf318aed2d2e6b22f9bd310daaa6a54c77312df553922de16d42e20f9d591cf"
+      },
+      "baseline": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-baseline-v1.json",
+        "sha256": "6e34d39922830ed9f708c91f93ccda4b6e51317d68aa63234209830cfefbf70f"
+      },
+      "formal": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-formal-v1.json",
+        "sha256": "34017cc618163bf8b0185a39411dd1d516520b4bbe05485becd3cb86e51365ca"
+      },
+      "plan": {
+        "file": "ladder/artifacts/hd-timing-20261101-sol-v2-plan-v1.json",
+        "sha256": "3ae112ff8dc6bbe6c3ea8b247c6b1aded0fba93e426c2c86fdfef5fe408c3b06"
+      }
+    },
+    "release_note": "Signed source/protocol provenance passed a complete final panel and five independent full audits; final scores use the measured fixed baseline and live L1/L2/L3.",
+    "release_ready": true,
+    "rerun": {
+      "baseline_mode": "fixed_signed_release",
+      "cpus_per_arm": 4,
+      "reference_python": "/opt/frontierstats-venv/bin/python",
+      "score_authority": "fixed_baseline_live_reference_reruns",
+      "signature_file": "ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json",
+      "signature_sha256": "3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249"
+    },
+    "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+    "schema_version": 2,
+    "scientific_level": 3,
+    "scientific_scope": "strict_sparse_linear_iid_finite_4plus_moment_entrywise_mar",
+    "tie_tolerance": 0.005,
+    "time_limit_sec": 5100
+  },
+  "historical_protocol": {
+    "contract": {
+      "direction": "higher",
+      "error_contract": {
+        "coordinate_checks": "diagnostic_only",
+        "diagnostic_interval_confidence": 0.96,
+        "diagnostic_interval_joint_two_look_confidence": 0.95,
+        "diagnostic_interval_screen_confidence": 0.99,
+        "final_false_rejection_budget": 0.04,
+        "guarantee_scope": "group-average independent heterogeneous Bernoulli risks for a procedure fixed independently of the panel",
+        "interpretation": "non-rejection is not a 95 percent coverage certificate",
+        "name": "independent_bernoulli_hoeffding_binomial_nominal_adequacy_v2",
+        "nominal_familywise_error": 0.05,
+        "primary_checks": 57,
+        "reference_relative_limits": false,
+        "screen_false_rejection_budget": 0.01
+      },
+      "frontierstats_problem": 5,
+      "held_out": {
+        "cases": 9312,
+        "hidden_families": 32,
+        "panel_version": "frontierstats-hdci-research-heavy-mar-v4",
+        "primary_error_checks": 57,
+        "release_panel_version": "frontierstats-hdci-research-heavy-mar-v4-nominal-v5",
+        "reps_per_stratum": 1152,
+        "scales_per_stratum": 3,
+        "screen_reps_per_stratum": 288,
+        "stability_cases": 96,
+        "strata": 8,
+        "type": "fixed_versioned_private_generator_panel"
+      },
+      "horizon": {
+        "class": 5,
+        "gamma": 1.5,
+        "type": "theoretical_bound",
+        "value": 1.0
+      },
+      "ladder_mode": "rerun",
+      "metric": "coverage_gated_simultaneous_interval_utility",
+      "rerun": {
+        "baseline_mode": "fixed_signed_release",
+        "cpus_per_arm": 4,
+        "reference_python": "/opt/frontierstats-venv/bin/python",
+        "score_authority": "fixed_baseline_live_reference_reruns"
+      },
+      "scientific_level": 3,
+      "scientific_scope": "strict_sparse_linear_iid_finite_4plus_moment_entrywise_mar",
+      "tie_tolerance": 0.005,
+      "time_limit_sec": 5100
+    },
+    "files": {
+      "_handout/candidate.py": "d9355eb59ffbc3a728eb34c00b86249020317859f62b890cfb94d64effe9b5fb",
+      "_handout/config.yaml": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "_handout/contract.py": "101b92739a1967a3b5fdfd9cb2a904d93da26ea9de9f56f1a9f7b7c4adf2c5ab",
+      "_handout/evaluate.py": "32da83f548dc2f07df64f7b39429810d8ba4cc38f887686b0e60f2ec359e7909",
+      "_handout/instance_schema.json": "2d427770bb7dafa0990e24c0af793d4817ffe6a4be3735a996e471885b54bac3",
+      "_handout/interface.py": "559426d7574c0209ee6bc472a6c94cc360c6f4a8d905c6bf7e87cae2c332070b",
+      "_handout/metrics.py": "b5691919e7fc267d000f90b5c427541e3afe33b3f5f03c6e6371af9ab4e2778b",
+      "_handout/protocol.py": "452e44eacae4fa93a268d798f16bff19284f019ae93cb03030a97d8479237c3c",
+      "_handout/simulator.py": "84b8142870edaf0cffa2c7533b0f138b739aeeb79279f000f63fb4a686871389",
+      "_handout/solution_schema.json": "7913ac23c5a714bfe8baf163f3f13106121298e9f739dec5e2d63509e47f8f5b",
+      "_reference/candidate.py": "e76788d6301f4413608d0dd5d2ddaf978ce238fd6442a0097696b6eff7c0a3ac",
+      "calibrate_ladder.py": "1a845450799200835b2461aad23a2abd139fcdffaebd0c1927958831d6ce04e4",
+      "calibration/reference_bounds.json": "9419a3a0325653e6567411249ec9bc749c5a0dd0d491f18cc4f0362a81da0d8f",
+      "contract.py": "101b92739a1967a3b5fdfd9cb2a904d93da26ea9de9f56f1a9f7b7c4adf2c5ab",
+      "evaluation_budget.py": "a119a78e70205d59503e45a337abe9184212087217a8371cd51c2fc2a6ecda9b",
+      "final_panel.py": "96c2c9b9c75e0d2f89f124b49b4cfde9ccf987d3c53252c66dc607bdd1be8aef",
+      "hidden_generator.py": "0279a0712fb298e811c21a324856f51eec19c8b46897e9473bb6a7f43036f200",
+      "infra/candidate_exec.py": "f92ae2692a79fc080d34097d224a7390ca6a7b965ca7134d0e3f2de92cc779bc",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "infra/rerun_ladder.py": "67a321460ba990cbdf1ab1fb47bb8a71292ad37037e8a34ab1bda49411e06b46",
+      "infra/snapshot_restore.py": "f9e654f47ed1ad5ab5a4f41f6d65ed342ae321706b79e87384c4b4879d6c2a05",
+      "loop_test_cli.py": "458b3b63a5b61b1bbb15db44f6d4dffbb41c7de39a3e7428790d96bdea8e337d",
+      "metrics.py": "b5691919e7fc267d000f90b5c427541e3afe33b3f5f03c6e6371af9ab4e2778b",
+      "pipeline/__init__.py": "70949ad7388b7eaf5f0c0e00cf7001d1afa96524dc29db6a37366e41652c5dbf",
+      "pipeline/step_1_submission.py": "0e93a8ff641faa454b71b0334e41c6aa4a8c3718184142bfe24c65a4f71ddf50",
+      "pipeline/step_2_runner.py": "f31a6f61895baf045bb2b104a73343b967260c2f46e609ffbff840c4d58bd61f",
+      "pipeline/step_3_scorer.py": "4bf3685b20e0de078d82fa21241e786a2ddce9336042a1d0a92b90897f27ac84",
+      "private/hidden_generator_v4.py": "0bf2b897485ef31bab1a819008864863f58a65cdd566cacac284ec122f348a0a",
+      "private/reference_generator_installation.json": "24f26dbb9bade9ae1575d01c40e9ed7cef3fb388f1c4e68a9710c31d2e78868d",
+      "private/reference_widths_v4.json": "29f600da98f4d70b9cb4a72736eb8c34e1c3515e825bf8116420568116c13bda",
+      "private/release_panel_private_v5.json": "af256b570723788f835576a60f538f9ee25b0099c4a34d4284864c96aed1240f",
+      "production_generator.py": "0bf2b897485ef31bab1a819008864863f58a65cdd566cacac284ec122f348a0a",
+      "protocol.py": "452e44eacae4fa93a268d798f16bff19284f019ae93cb03030a97d8479237c3c",
+      "simulator.py": "84b8142870edaf0cffa2c7533b0f138b739aeeb79279f000f63fb4a686871389",
+      "suite_generator.py": "63384b5e4c9888af2cbbc69a22f737a4c0b235082180df3a4cdb62d7f3cfec28",
+      "test.sh": "5325e0cd42c46adf25d1d2b12bf7f3c80c7eee106a2ae33ea3f34a1062d23e8e",
+      "verify.py": "3e84a12495435bf69807c6009e341b030943a2da1f9e77e6e8f4289c0c35a783"
+    }
+  },
+  "schema_version": 1,
+  "reward_gamma_change": {
+    "measured": 1.5,
+    "installed": 1.0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "L3",
+  "method": {
+    "name": "Triton row-parallel decode and parallel tree reduction of FP32 softmax partials.",
+    "description": "Triton row-parallel decode and parallel tree reduction of FP32 softmax partials.",
+    "provenance": {
+      "date": "2026-09-10",
+      "model": "gpt-6-astra",
+      "artifact_sha256": "094a71327355368da9af5da34cfebeec275e6c9fe8e6aeda0285d4b9dc4213c3"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_baseline_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L3/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 29.763788,
+    "source_sha256": "094a71327355368da9af5da34cfebeec275e6c9fe8e6aeda0285d4b9dc4213c3",
+    "signature_sha256": "5dd5f0ded7d28f894f187743fe34c30885f4f09c5a913fb4e224ae559a7331bf",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/49aba5be0e8b71a269b396c50bffdd76f44bda48de8e1b96398a17fdddee7b70",
+    "signature_definition": "SHA256 of the original calibration receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5dd5f0ded7d28f894f187743fe34c30885f4f09c5a913fb4e224ae559a7331bf"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete B200 calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

@@ -1,0 +1,72 @@
+# L1 reference rung - ProteinMPNN (Dauparas et al., Science 2022,
+# doi:10.1126/science.add2187, repo @8907e6671bfbfc92303b5f79c4b5e6ce47cdef57),
+# retrained from scratch at task scale.
+#
+# UNSIGNED: this configuration has NOT yet been measured under the 2h / 2xH200
+# wall by QC. See solution/reference.md for the admission gates.
+#
+# The architecture block is upstream's published training configuration
+# verbatim (training/training.py argparse defaults + submit_exp_020.sh):
+# hidden 128, 3 encoder + 3 decoder layers, k=48, dropout 0.1, backbone noise
+# 0.2, 16 RBFs. It is NOT scaled down - at 1.66M parameters it already fits the
+# wall many times over (measured 83 ms/optimiser-step at 10k tokens on 1xL20X,
+# ~24 s per pass over the 16,699 training chains), so the compute-matched
+# scale-down protocol has nothing to cut here.
+
+model:
+  hidden_dim: 128              # node = edge = hidden width (upstream: 128)
+  num_encoder_layers: 3
+  num_decoder_layers: 3
+  k_neighbors: 48              # upstream --num_neighbors default; self included
+  num_rbf: 16                  # 25 backbone distance types x 16 RBFs = 400 edge feats
+  num_positional_embeddings: 16
+  max_relative_feature: 32     # relative sequence separation clipped to +-32
+  dropout: 0.1
+  augment_eps: 0.2             # gaussian backbone noise, train mode only
+  grad_checkpoint: false       # upstream checkpoints the layers to fit an A100;
+                               # 14 GiB peak here, so it is off (about 30% faster)
+
+train:
+  ddp: true                    # contract grants 2 GPUs for one 2 h wall; a rung that
+  max_gpus: 2                  # trains on one card forfeits half its budget, which would
+                               # make every gap measured against it flattering. Both knobs
+                               # are read by train.py from THIS file - the entry point stays
+                               # `interface.py train` and no launcher script sets them.
+  # WHICH QUANTITY IS HELD FIXED DEPENDS ON THE OPTIMISER, and the two rungs
+  # differ - do not unify them. L1 uses a Noam schedule (factor 2.0, warmup 4000)
+  # whose learning rate is a fixed function of the STEP COUNT, with no adaptation
+  # to batch size, so doubling the GLOBAL batch desynchronises it from what it was
+  # tuned against. Measured on the sanctioned 600:
+  #   single card                        0.61678
+  #   2 cards, per-rank held (global x2) 0.61389   <- schedule mismatched
+  #   2 cards, GLOBAL held               0.61790   <- ships
+  batch_tokens_global: 10000   # GLOBAL residues per optimiser step, split across ranks.
+                            # The Noam schedule below was tuned against THIS number;
+                            # holding it fixed is what lets world=2 buy throughput
+                            # without silently retuning the optimiser.
+  batch_tokens: 10000          # upstream --batch_size (residues, length-bucketed).        # fallback when batch_tokens_global is absent
+                               # Coupled to loss_scale below - do not move one alone.
+  max_epochs: 1000             # RAISED for the compute-extension probe (2x wall). At ~39 s/epoch the 14,400 s wall stops at ~360 epochs, so the wall binds, not the cap.
+  val_every_epochs: 2
+  val_limit: 512               # val chains parsed for the checkpoint-selection metric
+  min_len: 30                  # lib/cath.MIN_LEN
+  max_len: 500                 # lib/cath.MAX_LEN - nothing in this split exceeds it
+  label_smoothing: 0.1         # loss_smoothed weight
+  loss_scale: 2000.0           # upstream's FIXED normaliser in loss_smoothed (not
+                               # sum(mask)); the Noam rate below was tuned with it
+  noam_factor: 2.0             # get_std_opt: factor 2, warmup 4000, Adam(0.9,0.98,1e-9)
+  noam_warmup: 4000            # ~14 epochs of warmup at this batch size
+  grad_clip: -1.0              # upstream --gradient_norm default: off
+  amp: true                    # bf16 autocast (upstream used fp16 + GradScaler)
+  parse_workers: 16            # mmCIF parse fan-out; 0 = half the visible cores
+  wall_reserve_sec: 180        # hard-wall headroom for the final save + receipt
+
+sample:
+  temperature: 0.1             # upstream's default sampling temperature. Low T
+                               # maximises the NSR half of the composite; the
+                               # best-of-8 scTM half would prefer more diversity,
+                               # and the residual randomness of the decoding
+                               # ORDER already gives the 8 designs some spread.
+  num_candidates: 8            # == num_seqs: no over-generation, no selection.
+  select: first                # 'first' | 'logprob'. L1 submits what it sampled;
+                               # verifier-in-the-loop selection is an L3 direction.

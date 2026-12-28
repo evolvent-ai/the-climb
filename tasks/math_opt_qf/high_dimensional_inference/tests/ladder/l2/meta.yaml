@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "nodewise_corrected_moment_debiased_lasso_bonferroni",
+    "description": "nodewise_corrected_moment_debiased_lasso_bonferroni",
+    "provenance": {
+      "artifact_sha256": "3405bc5d53bef32bce6809519f548bd7ce4d194715a450b3716af3699c5c8b9c",
+      "type": "clean_room_method_family_adaptation",
+      "arxiv": "1303.0518v3",
+      "authors": "Sara van de Geer; Peter Buhlmann; Ya'acov Ritov; Ruben Dezeure",
+      "doi": "10.1214/14-AOS1221",
+      "paper_title": "On asymptotically optimal confidence regions and tests for high-dimensional models"
+    }
+  },
+  "metric": {
+    "name": "coverage_gated_simultaneous_interval_utility",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "Source binding from source_hashes() in infra/sign_rerun_ladder.py, recorded in ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json sources.L2."
+  },
+  "score": {
+    "value": 0.7925938951026141,
+    "source_sha256": "3405bc5d53bef32bce6809519f548bd7ce4d194715a450b3716af3699c5c8b9c",
+    "signature_sha256": "3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f10987eb30d3442f07e5206c0607439f29f9f363a290ea209f6ca2c3774c5cf7",
+    "signature_definition": "SHA256 of the exact ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5f396c12ecc92298a586909330866636ed06c5ccfc8e95cbc517d3168b4eaca1",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8882c94ac61b3cc26096f8cef586a6c7b72c8f31cfbe7040a25a4c8a6d8af801",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/62e4616a9f8c3453ab0e3d76aa8e48890459f1f8ad970f4205653b0593d9f7e6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a9239ff7690a2bab85e647bf700b02d777f0c4d5508b08f40a11740344da0ae4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/57ddc05794e556a3a2bb64a912e580031c87386e86372baa398d1b573ff72687",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/382cd80a8ef2d7ccaa163ad3482a871ad9c7ddc1205867b7b865c00c0391e680",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ccfe82213f4c012fe86d006b8dd0079b69111f9db912119aba62ccd966b2ffcf",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b4e832266dbfe5c488f006510a36bdc54316c8d2ec7eede947f2101b9907c97c",
+      "sha256:55f2aacd79741becbad26603982f2b714719ab939cce7f627b87df78d8d9f790:tests/ladder/artifacts/climb-20261023-hd-current-release-v1.json",
+      "sha256:3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249:tests/ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent complete official-panel audit roots"
+    }
+  },
+  "attributes": {
+    "authority": "audit_only",
+    "signature_file": "ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json",
+    "status": "released",
+    "image_digest": "ghcr.io/evolvent-ai/task-high-dimensional-inference@sha256:48835c04d73102146857849400e25307d4dd848d40cd7d65c6d52ffd337c249d"
+  }
+}

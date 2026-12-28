@@ -1,0 +1,27 @@
+features:
+  representation: morgan
+  radius: 2
+  size: 2048
+  chiral: true
+  counts: true
+  scale: minmax
+  atom_order: deepchem
+  netlsd: false
+model:
+  kind: rf
+  n_estimators: 100
+  min_samples_leaf: 1
+  max_features: 1.0
+  bootstrap: true
+train:
+  device: cpu
+  threads: 4
+run:
+  train_csv: data/train.csv
+  prepared_dir: runs/prepared
+  out_dir: runs/latest
+  ckpt_dir: runs/latest
+  seed: 0
+  wall_sec: 7200
+runtime:
+  extra: cpu

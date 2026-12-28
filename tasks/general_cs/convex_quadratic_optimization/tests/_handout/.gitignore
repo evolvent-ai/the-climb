@@ -1,0 +1,15 @@
+# The co-resident build context (environment/ + a fresh _task/) is assembled EPHEMERALLY
+# by `climb build-image` at build time (repo infra/coresident/ -> _task/coresident/,
+# ../tests/ -> _task/grader/); see infra/coresident/README.md.
+# No _task/ appears here in normal use — this entry is a defensive guard so a stray local
+# copy is never committed (it would duplicate the grader, incl. the hidden generator).
+_task/
+
+# uv-managed virtualenv (built by `uv sync` from pyproject.toml + uv.lock).
+.venv/
+
+# Python / uv caches
+__pycache__/
+*.pyc
+*.pyo
+.uv-cache/

@@ -1,0 +1,6 @@
+# Editable submission declaration; training budget and model stay frozen.
+seed: 1
+micro_batch: 64
+grad_accum: 1
+optimizer: adamw
+opt_hparams: {}

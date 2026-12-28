@@ -1,0 +1,32 @@
+{
+  "name": "muon_ns_orthogonalize_bf16",
+  "description": "Muon optimizer Newton-Schulz orthogonalization: return the BF16 semi-orthogonal polar factor of a two-dimensional momentum matrix.",
+  "op_type": "muon_orthogonalize",
+  "tags": ["muon", "newton-schulz", "polar", "training", "b200", "sm100"],
+  "axes": {
+    "m": {"type": "var"},
+    "n": {"type": "var"},
+    "spectrum": {"type": "var", "description": "Conditioning family id; it does not change the tensor ABI."},
+    "case_seed": {"type": "var", "description": "Seed for the BF16 momentum and pre-rounding FP32 polar target; it does not change the tensor ABI."}
+  },
+  "constraints": [
+    "M.shape == [m,n]",
+    "m > 0 and n > 0",
+    "M is finite and nonzero"
+  ],
+  "inputs": {
+    "M": {
+      "shape": ["m", "n"],
+      "dtype": "bfloat16",
+      "description": "A reshaped Muon momentum matrix."
+    }
+  },
+  "outputs": {
+    "O": {
+      "shape": ["m", "n"],
+      "dtype": "bfloat16",
+      "description": "Approximate semi-orthogonal polar factor U @ Vh."
+    }
+  },
+  "reference": "import torch\n\n\ndef _newtonschulz5(M):\n    X = M.bfloat16()\n    transposed = X.shape[0] > X.shape[1]\n    if transposed:\n        X = X.mT\n    X = X / X.norm().clamp_min(1e-7)\n    a, b, c = 3.4445, -4.7750, 2.0315\n    for _ in range(5):\n        A = X @ X.mT\n        B = b * A + c * (A @ A)\n        X = a * X + B @ X\n    if transposed:\n        X = X.mT\n    return X\n\n\n@torch.no_grad()\ndef run(M):\n    return (_newtonschulz5(M),)"
+}

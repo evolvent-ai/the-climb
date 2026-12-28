@@ -1,0 +1,23 @@
+{
+  "decision": "approved",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The model-X location and scale match the declared exact law. The fitted outcome weights use Y and Z only. Under the formal null these weights are fixed given Y and Z."
+    },
+    {
+      "severity": "note",
+      "text": "The observed sample and 399 redraws pass through the same maximum statistic. Counting ties against rejection and adding one gives the finite-sample upper-tail rank. A tied constant-response check returns p=1."
+    },
+    {
+      "severity": "note",
+      "text": "The original 11,280-case scoring panel remains distinct from the single 56,400-case audit. All five ordered blocks and all four fixed sources match their commitments."
+    }
+  ],
+  "review_scope": "Source and statistical review of the inherited fixed method in a separate session",
+  "reviewer_model": "GPT-6 (Codex)",
+  "reviewer_provider": "OpenAI",
+  "schema_version": 1,
+  "source_sha256": "0852ca1189e0b79e87be7586d98633f1faba0770636c1de0f23bcb89659f8346",
+  "task": "frontierstats-model-x-cit-reconstruction"
+}

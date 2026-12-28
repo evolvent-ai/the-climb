@@ -1,0 +1,43 @@
+[submodule "tasks/simulation/constellaration/environment/constellaration"]
+	path = tasks/simulation/constellaration/environment/constellaration
+	url = https://github.com/proximafusion/constellaration.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/llm_core/linear_attention/environment/upstream/flame"]
+	path = tasks/llm_core/linear_attention/environment/upstream/flame
+	url = https://github.com/fla-org/flame.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/llm_core/linear_attention/environment/upstream/torchtitan"]
+	path = tasks/llm_core/linear_attention/environment/upstream/torchtitan
+	url = https://github.com/pytorch/torchtitan.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/llm_core/mlp/environment/upstream/nanotron"]
+	path = tasks/llm_core/mlp/environment/upstream/nanotron
+	url = https://github.com/huggingface/nanotron.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/llm_core/optimizer_recipe/environment/upstream/nanotron"]
+	path = tasks/llm_core/optimizer_recipe/environment/upstream/nanotron
+	url = https://github.com/huggingface/nanotron.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/llm_core/residual_connection/environment/upstream/nanotron"]
+	path = tasks/llm_core/residual_connection/environment/upstream/nanotron
+	url = https://github.com/huggingface/nanotron.git
+	task-materialization = environment/build/upstreams.json
+[submodule "tasks/math_opt_qf/sparse_linear_programming/environment/upstream/cupdlpx"]
+	path = tasks/math_opt_qf/sparse_linear_programming/environment/upstream/cupdlpx
+	url = https://github.com/MIT-Lu-Lab/cuPDLPx.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/math_opt_qf/sparse_linear_programming/environment/upstream/pslp"]
+	path = tasks/math_opt_qf/sparse_linear_programming/environment/upstream/pslp
+	url = https://github.com/dance858/PSLP.git
+	task-materialization = environment/build/upstreams.json
+
+[submodule "tasks/math_opt_qf/sparse_linear_programming/environment/upstream/zlib"]
+	path = tasks/math_opt_qf/sparse_linear_programming/environment/upstream/zlib
+	url = https://github.com/madler/zlib.git
+	task-materialization = environment/build/upstreams.json

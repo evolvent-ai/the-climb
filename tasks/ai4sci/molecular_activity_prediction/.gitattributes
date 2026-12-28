@@ -1,0 +1,6 @@
+# Preserve the exact bytes used by the signed reference measurements.
+# These two frozen NetLSD copies contain one extra terminal newline.
+# Keep other whitespace checks. Normalizing these two files would change the
+# captured source hashes and invalidate the signed anchors.
+solution/baseline/netlsd_features.py whitespace=-blank-at-eof
+solution/L3/netlsd_features.py whitespace=-blank-at-eof

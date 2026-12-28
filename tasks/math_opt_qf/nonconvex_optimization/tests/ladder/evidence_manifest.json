@@ -1,0 +1,163 @@
+{
+  "files": [
+    {
+      "bytes": 61759,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-audit_1-v1.json",
+      "path": "archives/objects/fcf535fe85721437fd5d2d46b95f287054c3fa72417ef4b9cb013c09beb015b3",
+      "sha256": "fcf535fe85721437fd5d2d46b95f287054c3fa72417ef4b9cb013c09beb015b3"
+    },
+    {
+      "bytes": 61808,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-audit_2-v1.json",
+      "path": "archives/objects/4a80ec747f7058529795b0d184ed0d3681b801660feac44a1380969825a5351b",
+      "sha256": "4a80ec747f7058529795b0d184ed0d3681b801660feac44a1380969825a5351b"
+    },
+    {
+      "bytes": 61737,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-audit_3-v1.json",
+      "path": "archives/objects/4bd4ab32e5c0d6a60c117c9fed8f834d7aa4869ac5b8e1e0dfa15e1268eae27a",
+      "sha256": "4bd4ab32e5c0d6a60c117c9fed8f834d7aa4869ac5b8e1e0dfa15e1268eae27a"
+    },
+    {
+      "bytes": 61735,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-audit_4-v1.json",
+      "path": "archives/objects/50a579942b462cc407dc58d3897cdd7e676dce880e8e8cce70c1b70c1ec1800d",
+      "sha256": "50a579942b462cc407dc58d3897cdd7e676dce880e8e8cce70c1b70c1ec1800d"
+    },
+    {
+      "bytes": 61768,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-audit_5-v1.json",
+      "path": "archives/objects/968afdfb0fdcdd58792eb852c812c7a365a84e66ec50ba1efe19fc25d894b4fe",
+      "sha256": "968afdfb0fdcdd58792eb852c812c7a365a84e66ec50ba1efe19fc25d894b4fe"
+    },
+    {
+      "bytes": 42520,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-baseline-v1.json",
+      "path": "archives/objects/f9ac4f6a8078d983dbd34cfc16d611682ea29f7ff35bea87216926516af8e01d",
+      "sha256": "f9ac4f6a8078d983dbd34cfc16d611682ea29f7ff35bea87216926516af8e01d"
+    },
+    {
+      "bytes": 61437,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-formal-v1.json",
+      "path": "archives/objects/e586cc481064acc787366d1f98671174e067b86cb7ad91016c565609a1643d26",
+      "sha256": "e586cc481064acc787366d1f98671174e067b86cb7ad91016c565609a1643d26"
+    },
+    {
+      "bytes": 1408,
+      "install_path": "ladder/artifacts/quality-v2-rosen-cpu16-numpy-baseline-v1-plan-v1.json",
+      "path": "archives/objects/ac44405b99ad0729f18ef75b8830b40814d9319cd9dbeca079fec6fd63f28b08",
+      "sha256": "ac44405b99ad0729f18ef75b8830b40814d9319cd9dbeca079fec6fd63f28b08"
+    },
+    {
+      "bytes": 6975,
+      "install_path": "ladder/artifacts/release-quality-v2-rosen-cpu16-numpy-baseline-v1.json",
+      "path": "archives/objects/815d301e6c34f6ecdc01f71bc6ab29b122153c8f634a2b5f5dfbefae17e862e5",
+      "sha256": "815d301e6c34f6ecdc01f71bc6ab29b122153c8f634a2b5f5dfbefae17e862e5"
+    },
+    {
+      "bytes": 133,
+      "install_path": "_solution/reference_domain.json",
+      "path": "archives/objects/b096632d945bd3269b0040847756745a993d3646bd0c5ede062c676336279042",
+      "sha256": "b096632d945bd3269b0040847756745a993d3646bd0c5ede062c676336279042"
+    },
+    {
+      "bytes": 260,
+      "install_path": "private/release_panel_v7.json",
+      "path": "archives/objects/e49ea9130c73c69e343f6e3f246149f6d86caf9c4543523fd2ae80298174358e",
+      "sha256": "e49ea9130c73c69e343f6e3f246149f6d86caf9c4543523fd2ae80298174358e"
+    },
+    {
+      "bytes": 29901,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-audit_1-v1.json",
+      "path": "archives/objects/449513590704274e59a1f51d56b743486822de90df277b67fefe1b09856e71c0",
+      "sha256": "449513590704274e59a1f51d56b743486822de90df277b67fefe1b09856e71c0"
+    },
+    {
+      "bytes": 29886,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-audit_2-v1.json",
+      "path": "archives/objects/f5dd942f2b2273ef7b9d1e96715a800a0ccf47290f1a108be56391ad4845fd82",
+      "sha256": "f5dd942f2b2273ef7b9d1e96715a800a0ccf47290f1a108be56391ad4845fd82"
+    },
+    {
+      "bytes": 29919,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-audit_3-v1.json",
+      "path": "archives/objects/275995e16d913bdaf46c36fe7c237e75a4490e9d1512f19d6d4f2d4a7fb038d2",
+      "sha256": "275995e16d913bdaf46c36fe7c237e75a4490e9d1512f19d6d4f2d4a7fb038d2"
+    },
+    {
+      "bytes": 29892,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-audit_4-v1.json",
+      "path": "archives/objects/eea5e116c3b24fae39dac4e170ac1429420f0ee58b7e443fd21f726d2ef673e2",
+      "sha256": "eea5e116c3b24fae39dac4e170ac1429420f0ee58b7e443fd21f726d2ef673e2"
+    },
+    {
+      "bytes": 29898,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-audit_5-v1.json",
+      "path": "archives/objects/73015f4fb572fb10262a34bd65ad80ea25703202b3383460d065145fc4753814",
+      "sha256": "73015f4fb572fb10262a34bd65ad80ea25703202b3383460d065145fc4753814"
+    },
+    {
+      "bytes": 12188,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-baseline-v1.json",
+      "path": "archives/objects/fecee77d6399d564b1df8bac264633980a2a8fd9c9d671eaafea6b2bd63d19ca",
+      "sha256": "fecee77d6399d564b1df8bac264633980a2a8fd9c9d671eaafea6b2bd63d19ca"
+    },
+    {
+      "bytes": 29604,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-formal-v1.json",
+      "path": "archives/objects/14af8afcadd2436e86b862b24d508074e938610b51946a1029afd1c044c661ed",
+      "sha256": "14af8afcadd2436e86b862b24d508074e938610b51946a1029afd1c044c661ed"
+    },
+    {
+      "bytes": 8899,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-plan-v1.json",
+      "path": "archives/objects/327778d5f436c5f9ee540fd57b76458f9fcabf9e4a8b607431227bfdd3321d48",
+      "sha256": "327778d5f436c5f9ee540fd57b76458f9fcabf9e4a8b607431227bfdd3321d48"
+    },
+    {
+      "bytes": 6780,
+      "install_path": "ladder/artifacts/climb-20261023-noncv-current-release-v1.json",
+      "path": "archives/objects/fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8",
+      "sha256": "fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8"
+    },
+    {
+      "bytes": 46383,
+      "install_path": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-baseline.json",
+      "path": "archives/objects/04680bebfa8d60c40bc4531518078832ce9394780052a619ae7bf558fdb97605",
+      "sha256": "04680bebfa8d60c40bc4531518078832ce9394780052a619ae7bf558fdb97605"
+    },
+    {
+      "bytes": 1738,
+      "install_path": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-formal.json",
+      "path": "archives/objects/853c164b661491f7bc78cb4da0b833d8683bd65afdb6544ad2c3b3b065d602cd",
+      "sha256": "853c164b661491f7bc78cb4da0b833d8683bd65afdb6544ad2c3b3b065d602cd"
+    },
+    {
+      "bytes": 46271,
+      "install_path": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-l1.json",
+      "path": "archives/objects/0775fcd2dce04d0b70ae5bdfc0733f8eee0de3d6422f54a579dfe445eabda77e",
+      "sha256": "0775fcd2dce04d0b70ae5bdfc0733f8eee0de3d6422f54a579dfe445eabda77e"
+    },
+    {
+      "bytes": 46278,
+      "install_path": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-l2.json",
+      "path": "archives/objects/604bc6d7724d1c5499f03e5a91ceb8798c3d0d82f8d7aeccce6029b347e3b43b",
+      "sha256": "604bc6d7724d1c5499f03e5a91ceb8798c3d0d82f8d7aeccce6029b347e3b43b"
+    },
+    {
+      "bytes": 50824,
+      "install_path": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-l3.json",
+      "path": "archives/objects/284d9dda6fb66a854e05d2427cfa1335f002f03ede807d5b6b34e93d4cb5bba8",
+      "sha256": "284d9dda6fb66a854e05d2427cfa1335f002f03ede807d5b6b34e93d4cb5bba8"
+    },
+    {
+      "bytes": 1996,
+      "install_path": "ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json",
+      "path": "archives/objects/a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab",
+      "sha256": "a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "0125c0274f5168f2fd76ae0167f5beb200bdc4e4",
+  "schema_version": 2
+}

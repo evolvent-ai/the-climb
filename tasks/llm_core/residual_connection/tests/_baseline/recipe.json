@@ -1,0 +1,17 @@
+{
+ "lr": 0.003,
+ "schedule": "wsd",
+ "decay_frac": 0.2,
+ "warmup_steps": 500,
+ "weight_decay": 0.01,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "eps": 1e-08,
+ "grad_clip": 1.0,
+ "global_batch_tokens": 1048576,
+ "provisional": false,
+ "rule": "SmolLM2-135M published nanotron recipe adopted verbatim (warmup adapted 2000->500 for the short horizon)",
+ "note": "LOCKED at 3e-3 (2026-07-21). The mHC-reference NaNs at 3e-3/2.5e-3 that briefly unlocked this were a numerical bug in that reference (exp/divide Sinkhorn backward overflow at wide routing-logit spans; fixed via log-domain iteration + genuine-fp32 coeff path \u2014 see reference.md RESOLVED note). 2.5e-3 context runs quantify the lr tax (~+0.002 test BPB/arm)."
+}

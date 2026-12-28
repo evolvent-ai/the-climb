@@ -1,0 +1,95 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/conditional_independence_testing"
+description = "Design a conditional-independence test under bounded covariate shift and mixed variables using one declared approximately correct model-X route."
+keywords = ["statistical_simulation", "conditional_independence", "covariate_shift", "model_x", "mixed_variables", "robust_statistics"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "math_opt_qf"
+difficulty = "expert"
+tags = ["frontierstats", "statistics", "conditional_independence", "continuous_score"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[metadata.frontierstats]
+problem_number = 1
+scientific_level = 3
+scientific_scope = "bounded_pz_shift_mixed_variables_declared_approximate_model_x_route"
+ladder_semantics = "algorithmic_reference_anchors"
+scientific_claim = "simulation-calibrated validity and power over the disclosed DGP family; no distribution-free finite-sample theorem"
+implemented_frontier = "independent datasets; mixed dependence channels and signs within every formal family; bounded P(Z) tilt with invariant conditional SEM; fixed five-block private benchmark panel"
+held_out_semantics = "separate phase-namespaced private feedback and final panels from the same DGP distribution; public generator family; independent release qualification is maintainer evidence"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-conditional-independence-testing@sha256:1de73c6d378efef923ab525fe576d659cc34bb5edfd0a5e56a5896bd39895c92"
+gpus = 0
+gpu_types = []
+cpus = 4
+memory_mb = 16384
+storage_mb = 8192
+build_timeout_sec = 1800
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = [
+  "interface.py",
+  "conditional_generator.py",
+  "contract.py",
+  "evaluate.py",
+  "simulator.py",
+  "metrics.py",
+  "problem_description.txt",
+]
+
+[budgets]
+infer_wall_sec = 5400
+oracle_timeout_sec = 5520
+max_tests = 10
+
+[[inputs]]
+name = "frontierstats_cit_generator"
+type = "synthetic_generator"
+generator = "tests/hidden_generator.py"
+revision = "sha256:2400d1f14254541be3d8a72fa37adca89d6c9c601717598a210bf6d2f4486b87"
+phases = ["loop-test", "verifier"]
+note = "Feedback and final run separate phase-namespaced complete fixed panels from the same distribution and statistical screen. All generator families are public; root seeds, case parameters and truth remain grader-only."
+
+[[inputs]]
+name = "frontierstats_cit_v5_final_v2"
+type = "private_fixed_panel"
+generator = "tests/final_panel.py"
+revision = "sha256:789975d0d6a2759323888235f792b62dd1c8a026a2215010786a47b2aededce8"
+phases = ["loop-test", "verifier"]
+note = "Maintainer-owned 256-bit root artifact, absent from Git and baked only into the private digest-pinned grader image. The public revision is a one-way fingerprint over panel version, suite version, and root. Every participant receives the same 25,376-case five-block final panel."
+
+[[inputs]]
+name = "frontierstats_cit_v5_validity_reference"
+type = "fixed_evaluation_contract"
+generator = "solution/build_validity_contract.py"
+revision = "sha256:2fb448805cda94f5037ade1ea43a8a6058810b1c601d173df8f4b56e8e4ddef1"
+phases = ["loop-test", "verifier"]
+note = "Frozen 210-entry Bonferroni binomial rejection-count screen. Critical counts use only declared null sample sizes and thresholds, with familywise error 0.01. No reference score or panel realization sets an allowance; passing is not a universal validity certificate."

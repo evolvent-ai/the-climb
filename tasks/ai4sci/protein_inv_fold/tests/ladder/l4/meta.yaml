@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_upper_bound",
+  "method": {
+    "name": "L4",
+    "description": "Each pool composite is bounded by 1.0, so their equal-weight mean is also bounded by 1.0. Equality requires perfect native-sequence recovery and perfect refolding on both pools. This is a definitional bound and needs no run or signature. Sequence degeneracy and folding-model error make it loose, so horizon_index grows slowly above L3. The native sequence's own scTM and empirical recovery estimates are not universal upper bounds on optimized designs.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "composite_two_pool_mean",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7c9bc8a2c4490819c046e38152f45afea640e660917e05b7e215c912f5b1a802",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7c9bc8a2c4490819c046e38152f45afea640e660917e05b7e215c912f5b1a802"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  }
+}

@@ -1,0 +1,97 @@
+# L2 reference rung - MapDiff (Bai et al., Nat. Mach. Intell. 2025), SCALED DOWN
+# to the 2 h / 2 x H200 training wall.  Only width / depth / diffusion timesteps /
+# ensemble size are cut; all three stages of the method are present:
+#   stage 1  mask-prior pretraining          (train.pretrain_frac of the wall)
+#   stage 2  mask-prior-guided discrete diffusion
+#   stage 3  MC-dropout ensembling at inference (sample.ensemble_num)
+
+model:
+  hidden_dim: 128          # node width (paper egnn hidden_dim 128)
+  edge_dim: 128            # edge width
+  denoiser_layers: 6       # paper EGNN depth 6
+  prior_layers: 6          # paper IPA depth 6 (kept: measured headroom below)
+  k_neighbors: 30          # k-NN backbone graph degree
+  num_rbf: 16              # RBF bank per atom pair (25 pairs incl. virtual Cb)
+  relpos_k: 32             # relative sequence-position clamp
+  dropout: 0.1             # denoiser dropout (also the MC-dropout noise source)
+  prior_dropout: 0.2       # paper ipa_drop_out 0.2
+  augment_eps: 0.1         # gaussian coordinate noise during training
+
+diffusion:
+  timesteps: 500           # paper 500. Training draws ONE t per batch, so the
+                           # number of timesteps is free at train time; only the
+                           # reverse process pays, and that is bounded by
+                           # sample.ddim_stride below.
+  noise_type: marginal     # paper default: transition to the training AA marginal
+                           # (computed from the issued train split at run time)
+  min_mask_ratio: 0.4      # paper mask_prior.min_mask_ratio
+  dev_mask_ratio: 0.2      # paper mask_prior.dev_mask_ratio
+  fusion_temp: 1.0         # temperature of the entropy softmax that fuses the
+                           # denoiser and mask-prior logits
+  entropy_reduction: mean  # paper utils.get_entropy uses the MEAN over classes
+
+train:
+  ddp: true                # both cards; the wall is wall-clock, not GPU-hours
+  max_gpus: 2
+  lr: 0.0005               # paper train_diff.lr 5e-4
+  pretrain_lr: 0.0005      # paper train_mask_ipa.lr 5e-4
+  prior_lr_mult: 1.0       # prior LR multiplier during joint stage-2 training
+  mask_loss_weight: 1.0    # loss = CE(pred_x0) + w * CE(prior on re-masked set)
+  weight_decay: 0.0
+  grad_clip: 1.0
+  stop_check_every: 1      # steps between hard-wall checks (all_reduce'd across
+                           # ranks so they can never disagree); 1 = every step
+  warmup_steps: 200
+  lr_floor: 0.05           # cosine decays to 5% of base, on a WALL-CLOCK clock
+  # WHICH QUANTITY IS HELD FIXED DEPENDS ON THE OPTIMISER, and L2 is the OPPOSITE
+  # of L1 - do not unify them. L2 uses a cosine schedule on WALL-CLOCK progress,
+  # not step count, so it is indifferent to the global batch; what decides it is
+  # the PER-RANK batch, which sets the gradient noise per step, and 2500 is the
+  # measured optimum of the batch sweep (1250 -> 0.63166, 2500 -> 0.63766).
+  # Holding the global batch instead pushes per-rank down to 1250 - straight into
+  # that known-worse point. Measured on the sanctioned 600:
+  #   single card                         0.62738
+  #   2 cards, PER-RANK held (global x2)  0.62811   <- ships
+  #   2 cards, global held (per-rank /2)  0.62575
+  batch_tokens: 2500       # residues per rank per step (chains length-bucketed).
+                           # Deliberately modest: measured on one L20X the step is
+                           # kernel-launch bound (45-51 ms/step from 2.5k to 4k
+                           # tokens), so a smaller batch buys optimizer steps at
+                           # almost no wall cost - and diffusion quality tracks
+                           # STEPS, not epochs (solution/reference.md).
+  amp: true                # bf16 autocast (geometry featurisation stays fp32)
+  pretrain_frac: 0.25      # stage-1 share of the post-parse wall
+  wall_frac: 0.94          # hard deadline = wall_frac * wall_sec ...
+  save_reserve_sec: 45     # ... minus this reserve for the final checkpoint
+  parse_frac_cap: 0.18     # abandon the parse tail rather than eat the wall
+  parse_workers: 0         # 0 = min(32, cpu_count)
+  max_train_chains: 0      # 0 = every issued chain
+  val_chains: 400          # val chains parsed (validation only)
+  val_every_sec: 420       # stage-2 validation cadence
+  val_sample_chains: 48    # chains run through the full guided reverse process
+  val_ddim_stride: 50
+  val_ensemble: 1          # MC ensembling is for design time, not selection
+  min_len: 30
+  max_len: 500
+
+sample:
+  ensemble_num: 25         # MC-dropout ensemble size (paper 50). Measured on one
+                           # L20X: 4.0e3 residues/s at ensemble 8 / 10 reverse
+                           # steps, so the whole 1,882-chain pool (~318k residues)
+                           # costs ~5-8 min of the 5 h design wall at 25.
+  member_seqs: 0           # L2 rung as shipped: the 3-member slate was a measured defect (-0.0166).
+                           # an INDIVIDUAL MC-dropout trajectory rather than of the
+                           # ensemble mean.  Whole-sequence hypotheses are better
+                           # best-of-8 scTM candidates than per-position noise;
+                           # slot 0 is always the ensemble argmax (best recovery).
+  ddim_stride: 50          # 500 / 50 = 10 reverse steps per trajectory (paper
+                           # inference.yaml uses 5: ddim_steps 100 over T=500)
+  diverse_trajectory: true # sample (not argmax) the intermediate x_{t-1}
+  mc_dropout: true         # keep dropout stochastic at inference - stage 3
+  temperature: 0.12        # design 1 is the ensemble argmax; designs 2..N are
+                           # sampled at this temperature.  Low temperature
+                           # maximises mean NSR, some spread feeds best-of-8 scTM.
+  token_budget: 6000       # residues per design batch
+  max_batch: 16
+  amp: true
+  wall_sec: 16000          # soft budget; ensemble drops to 1 if projected over

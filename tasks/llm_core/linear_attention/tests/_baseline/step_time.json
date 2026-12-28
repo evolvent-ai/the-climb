@@ -1,0 +1,5 @@
+{
+  "step_ms": 813.8,
+  "run": "base_gla_s1_h200",
+  "note": "mean warm step_ms (steps > 100) of the starter (GLA) signing run on the task hardware (8xH200, mb32/ga2, seed 1); the step_time cap is 2.0x this reference."
+}

@@ -1,0 +1,48 @@
+{
+  "attributes": {
+    "authority": "precomputed",
+    "image_digest": "ghcr.io/evolvent-ai/task-nonconvex-optimization@sha256:14075a7dc04fd0a4d51e8d0c1ba7c98afbebf953c24bb5ace98e63fd414edf46",
+    "signature_file": "ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json",
+    "status": "released"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2ba9239833cc5d8f743840b5db68f6e1bd0d561a479e1c06c762878af0b66251",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/815d301e6c34f6ecdc01f71bc6ab29b122153c8f634a2b5f5dfbefae17e862e5",
+      "sha256:fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8:tests/ladder/artifacts/climb-20261023-noncv-current-release-v1.json",
+      "sha256:a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab:tests/ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete fixed-panel verifier measurement"
+    },
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json receipt bytes."
+  },
+  "method": {
+    "description": "Standalone SciPy 1.16.2 bound-constrained TNC from zero with exact gradients, maxCGit=50, eta=0.5, ftol=1e-15, gtol=1e-11, default scaling, and one conditional status-2 continuation with xtol=0 under the original query/deadline allocation. The fixed restart:false config retains the complete original policy.",
+    "name": "scipy_bound_constrained_truncated_newton",
+    "provenance": {
+      "artifact_sha256": "abb2b5b17cc4b9b4ed4659abf651c86c1c59fbd11e574a98d9516a1cb7ca6f3d",
+      "authors": "Stephen G. Nash",
+      "code_url": "https://github.com/scipy/scipy/blob/v1.16.2/scipy/optimize/_tnc.py",
+      "doi": "10.1137/0721052",
+      "paper_title": "Newton-Type Minimization via the Lanczos Method"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "class_balanced_normalized_regret_target_hitting_auc"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "Measured bundle in ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json sources.L2."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab",
+    "source_sha256": "abb2b5b17cc4b9b4ed4659abf651c86c1c59fbd11e574a98d9516a1cb7ca6f3d",
+    "value": 0.2529310185185185
+  },
+  "tier": "human_method_reference"
+}

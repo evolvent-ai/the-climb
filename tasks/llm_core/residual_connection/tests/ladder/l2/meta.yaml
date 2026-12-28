@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "full_attnres",
+    "description": "Full Attention Residuals over the embedding and every prior sublayer output; exact online softmax scheduling.",
+    "provenance": {
+      "arxiv_id": "2603.15031",
+      "authors": "Kimi Team (Moonshot AI)",
+      "code_commit": "85e22310fe5ee860b4a023de312d791de8a5a5e6",
+      "code_url": "https://github.com/MoonshotAI/Attention-Residuals",
+      "paper_title": "Attention Residuals",
+      "venue": "technical report 2026-03"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L2/topology.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ff5570be6886d3356bc75c661ff0f8d511720c011ed1592b0b81c8b9aaaf2120"
+  },
+  "score": {
+    "value": 0.89468,
+    "source_sha256": "1dea6258f14a9099a00ed6cbd222eca1e966c9a8f58e9b955601f2ee750f813b",
+    "signature_sha256": "542198fc98ca2dc7dafdded55237651f44e9866525a782d502249fdb005b793f",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ff5570be6886d3356bc75c661ff0f8d511720c011ed1592b0b81c8b9aaaf2120",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/542198fc98ca2dc7dafdded55237651f44e9866525a782d502249fdb005b793f",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ff5570be6886d3356bc75c661ff0f8d511720c011ed1592b0b81c8b9aaaf2120",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a467058da7a1483f3582298030b0b05fd2b3a086f4b9e3edc743db2380d0f88a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/542198fc98ca2dc7dafdded55237651f44e9866525a782d502249fdb005b793f"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a467058da7a1483f3582298030b0b05fd2b3a086f4b9e3edc743db2380d0f88a",
+      "kind": "maintainer_quality_reference_with_training_and_offline_measurement_exceptions"
+    },
+    "measurement_profile": {
+      "training_wall_seconds": 36000,
+      "hard_wall_seconds": 43200,
+      "evaluation_wall_seconds": 1200,
+      "ordinary_training_cap_accepted": false,
+      "ordinary_inference_600_status": "not_established",
+      "current_budget_note": "Historical cap flags reflect the initial tighter caps (7,200s train / 1.35x step / 600s eval); current task limits are 10,800s train / 2.1x step / 900s eval / +3.0% params.",
+      "micro_batch": 16,
+      "grad_accum": 4
+    },
+    "qualification": {
+      "kind": "current_reference_applicability_certificate_v1",
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/542198fc98ca2dc7dafdded55237651f44e9866525a782d502249fdb005b793f",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ff5570be6886d3356bc75c661ff0f8d511720c011ed1592b0b81c8b9aaaf2120",
+      "review_sha256": "cb448ca7ea2cd78308cf40b8a938807e02f68beea9fb76796f37d73c522a9649"
+    }
+  }
+}

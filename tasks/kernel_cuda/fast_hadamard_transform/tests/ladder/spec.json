@@ -1,0 +1,85 @@
+{
+  "metric": "arithmetic_mean_dao_l1_speedup",
+  "direction": "higher",
+  "ladder_mode": "rerun",
+  "tie_tolerance": 0.02,
+  "tie_tolerance_mode": "relative_to_anchor",
+  "correctness": {
+    "atol": 0.05,
+    "rtol": 0.01,
+    "required_matched_ratio": 1.0,
+    "all_workloads_required": true
+  },
+  "protocol": {
+    "hardware": "NVIDIA B200",
+    "warmup_runs": 10,
+    "iterations": 50,
+    "num_trials": 3,
+    "workloads": 88,
+    "groups": [
+      "decode",
+      "mixed",
+      "prefill"
+    ],
+    "timing": "Stock flashinfer-bench CUPTI kernel timing, L2 cache flushed, ambient clocks. Each leg co-measures its own denominator. Full public set with fresh operands; no hidden split."
+  },
+  "tie_tolerance_note": "Relative to the anchor being compared. Runtime ordering and L4 placement are recorded diagnostics.",
+  "horizon": {
+    "source": "none",
+    "value": 4.529354,
+    "type": "roofline",
+    "class": 1,
+    "gamma": 1.0,
+    "measured_live": false,
+    "formula": "mean_i(dao_l1_latency_i / max(compulsory_bytes_i/measured_hbm_bw, necessary_flops_i/measured_bf16_throughput, pinned_launch_floor))",
+    "signature_sha256": "157207d9b1782fee01f947a4cdcc7359ad952cbaa26064a1ce54e3e594cdf1af",
+    "evidence": "https://github.com/evolvent-ai/Hundred-Climbs/blob/e582bfedc259a80b1e5535d1bafe123c399a43a3/tasks/kernel_cuda/fast_hadamard_transform/tests/ladder/artifacts/l4_freeze_2026_09_10/l4.json",
+    "assumptions": "Dense materialized output, pinned launch floor and the recorded traffic/arithmetic model. Optimistic engineering target; not a universal algorithmic lower bound."
+  },
+  "release_gates": {
+    "numerics_and_determinism_calibrated": true,
+    "l1_l2_l3_b200_calibrated": true,
+    "human_anchors_signed": true,
+    "live_b200_calibration_verified": true,
+    "l4_fixed_finite_signed": true
+  },
+  "anchors": {
+    "l1": 1.0,
+    "l2": 2.084745,
+    "l3": 3.403801
+  },
+  "release_blocked": false,
+  "release_ready": true,
+  "baseline": {
+    "solution": "task-fht-l1-dao",
+    "description": "L1 is the denominator and therefore exactly 1.0. The slower starter defines the zero rung."
+  },
+  "coverage": {
+    "records": 88,
+    "distinct_shapes": 56,
+    "group_sizes": {
+      "decode": 29,
+      "mixed": 29,
+      "prefill": 30
+    },
+    "dimensions": [
+      4096,
+      8192,
+      16384,
+      32768,
+      7168,
+      14336,
+      28672
+    ],
+    "limits": "Equal weight per record, including repeated shapes with fresh tensors; synthetic rotation coverage."
+  },
+  "integrity": {
+    "warm_calls": 10,
+    "determinism": "Bitwise repeatability on the same input and a new allocation.",
+    "norm_relative_error_max": 0.01,
+    "gram_relative_frobenius_max": 0.02,
+    "rewrite": "Same tensor, fresh normal values; reject non-finite or stale output.",
+    "finite_scope": "Ten warm calls target caches active during the timing warmup; finite probing has residual limits."
+  },
+  "ladder_mode_justification": "Every final verification reruns the submitted implementation and all selected references on the same public workload and current GPU allocation. Recorded metadata scores describe historical calibration and do not set the live reward anchors."
+}

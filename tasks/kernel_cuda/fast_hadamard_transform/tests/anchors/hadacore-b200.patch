@@ -1,0 +1,498 @@
+diff --git a/kernels/cuda/inference/hadamard_transform/hadamard_transform.cpp b/kernels/cuda/inference/hadamard_transform/hadamard_transform.cpp
+index 52571b4..e5fb608 100644
+--- a/kernels/cuda/inference/hadamard_transform/hadamard_transform.cpp
++++ b/kernels/cuda/inference/hadamard_transform/hadamard_transform.cpp
+@@ -7,6 +7,7 @@ using namespace torch::indexing;
+ 
+ template <torch::ScalarType dtype>
+ void run_fht(void* a, void* out, uint32_t numel, uint32_t had_size, cudaStream_t stream);
++void run_fht_b200_28n_bf16(const void* src, void* tmp, void* dst, uint32_t num_tokens, uint32_t n, cudaStream_t stream);
+ 
+ constexpr bool is_power_of_two(uint32_t x) {
+     return x && !(x & (x - 1));
+@@ -54,7 +55,34 @@ torch::Tensor hadamard_transform(at::Tensor& in, bool inplace) {
+     return out.reshape(res_shape);
+ }
+ 
++torch::Tensor hadamard_transform_28N(at::Tensor& in, bool inplace) {
++    auto dtype = in.scalar_type();
++    TORCH_CHECK(dtype == torch::ScalarType::BFloat16, "Only bf16 supported for 28N");
++    TORCH_CHECK(in.is_cuda());
++    const int d = in.size(-1);
++    TORCH_CHECK(d % 28 == 0, "d must be divisible by 28, got ", d);
++    const int n = d / 28;
++    TORCH_CHECK(n == 256 || n == 512 || n == 1024, "Only 28*{256,512,1024} supported, got ", d);
++
++    const auto res_shape = in.sizes();
++    torch::Tensor x = in.reshape({-1, d});
++    if (!x.is_contiguous()) x = x.contiguous();
++    const uint32_t num_tokens = x.size(0);
++    torch::Tensor tmp = torch::empty_like(x);
++    torch::Tensor out = inplace ? x : torch::empty_like(x);
++
++    at::cuda::CUDAGuard device_guard{(char)x.get_device()};
++    auto stream = at::cuda::getCurrentCUDAStream().stream();
++    run_fht_b200_28n_bf16(x.data_ptr(), tmp.data_ptr(), out.data_ptr(), num_tokens, n, stream);
++    if (inplace && out.data_ptr() != in.data_ptr()) {
++        in.copy_(out.view(res_shape));
++        return in;
++    }
++    return out.reshape(res_shape);
++}
++
+ namespace py = pybind11;
+ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
+     m.def("hadamard_transform", &hadamard_transform, "A function to perform a fast Hadamard transform", py::arg("x"), py::arg("inplace")=false);
++    m.def("hadamard_transform_28N", &hadamard_transform_28N, "Factorized HadaCore B200 28N transform", py::arg("x"), py::arg("inplace")=false);
+ }
+\ No newline at end of file
+diff --git a/kernels/cuda/inference/hadamard_transform/hadamard_transform_cuda.cu b/kernels/cuda/inference/hadamard_transform/hadamard_transform_cuda.cu
+index 302567a..d6915f4 100644
+--- a/kernels/cuda/inference/hadamard_transform/hadamard_transform_cuda.cu
++++ b/kernels/cuda/inference/hadamard_transform/hadamard_transform_cuda.cu
+@@ -696,6 +696,8 @@ void __forceinline__ run_kernel(b16* a_mat, b16* out, int num_chunks, cudaStream
+     C10_CUDA_KERNEL_LAUNCH_CHECK();
+ }
+ 
++void run_fht_b200_pow2_bf16(const void* src, void* dst, uint32_t num_rows, uint32_t had_size, cudaStream_t stream);
++
+ template <torch::ScalarType dtype>
+ void run_fht(void* a_mat_ptr, void* out_ptr, uint32_t numel, uint32_t had_size, cudaStream_t stream) {
+     uint32_t num_chunks = numel / 256; // caller required to ensure divisible by 256
+@@ -737,13 +739,411 @@ void run_fht(void* a_mat_ptr, void* out_ptr, uint32_t numel, uint32_t had_size,
+             case (1<<9):  run_kernel<dtype, launch_configs_big[0][0], launch_configs_big[0][1], 9 , launch_configs_big[0][2]>(a_mat, out, num_chunks, stream); break;
+             case (1<<10): run_kernel<dtype, launch_configs_big[1][0], launch_configs_big[1][1], 10, launch_configs_big[1][2]>(a_mat, out, num_chunks, stream); break;
+             case (1<<11): run_kernel<dtype, launch_configs_big[2][0], launch_configs_big[2][1], 11, launch_configs_big[2][2]>(a_mat, out, num_chunks, stream); break;
+-            case (1<<12): run_kernel<dtype, launch_configs_big[3][0], launch_configs_big[3][1], 12, launch_configs_big[3][2]>(a_mat, out, num_chunks, stream); break;
+-            case (1<<13): run_kernel<dtype, launch_configs_big[4][0], launch_configs_big[4][1], 13, launch_configs_big[4][2]>(a_mat, out, num_chunks, stream); break;
+-            case (1<<14): run_kernel<dtype, launch_configs_big[5][0], launch_configs_big[5][1], 14, launch_configs_big[5][2]>(a_mat, out, num_chunks, stream); break;
+-            case (1<<15): run_kernel<dtype, launch_configs_big[6][0], launch_configs_big[6][1], 15, launch_configs_big[6][2]>(a_mat, out, num_chunks, stream); break;
++            case (1<<12):
++            case (1<<13):
++            case (1<<14):
++            case (1<<15):
++                if constexpr (dtype == torch::ScalarType::BFloat16) {
++                    run_fht_b200_pow2_bf16(a_mat_ptr, out_ptr, numel / had_size, had_size, stream);
++                } else if (had_size == (1<<12)) {
++                    run_kernel<dtype, launch_configs_big[3][0], launch_configs_big[3][1], 12, launch_configs_big[3][2]>(a_mat, out, num_chunks, stream);
++                } else if (had_size == (1<<13)) {
++                    run_kernel<dtype, launch_configs_big[4][0], launch_configs_big[4][1], 13, launch_configs_big[4][2]>(a_mat, out, num_chunks, stream);
++                } else if (had_size == (1<<14)) {
++                    run_kernel<dtype, launch_configs_big[5][0], launch_configs_big[5][1], 14, launch_configs_big[5][2]>(a_mat, out, num_chunks, stream);
++                } else {
++                    run_kernel<dtype, launch_configs_big[6][0], launch_configs_big[6][1], 15, launch_configs_big[6][2]>(a_mat, out, num_chunks, stream);
++                }
++                break;
+         }
+     }
+ }
+ 
+ template void run_fht<torch::ScalarType::Half>(void* a_mat_ptr, void* out_ptr, uint32_t numel, uint32_t had_size, cudaStream_t stream);
+-template void run_fht<torch::ScalarType::BFloat16>(void* a_mat_ptr, void* out_ptr, uint32_t numel, uint32_t had_size, cudaStream_t stream);
+\ No newline at end of file
++template void run_fht<torch::ScalarType::BFloat16>(void* a_mat_ptr, void* out_ptr, uint32_t numel, uint32_t had_size, cudaStream_t stream);
++
++// ============================================================================
++// B200 (SM100) tuned HadaCore BF16 kernels for d >= 4096 and factorized 28N.
++// Uses standard mma.sync.m16n8k16 tensor-core H_16 building blocks with FP32
++// accumulation, XOR-swizzled shared memory (1 CTA/row, 2-sync handoff), and
++// B200 SM100 occupancy-tuned launch configurations.
++// ============================================================================
++#include <cuda_bf16.h>
++
++namespace hadacore_b200 {
++
++__device__ __forceinline__ uint32_t pack_bf16x2_rn(float lo, float hi) {
++    uint32_t word;
++    asm("cvt.rn.bf16x2.f32 %0, %2, %1;" : "=r"(word) : "f"(lo), "f"(hi));
++    return word;
++}
++
++template <int Width>
++__device__ __forceinline__ int smem_swizzle(int row, int col) {
++    return row * Width + (col ^ ((row & 7) << 3));
++}
++
++__device__ __forceinline__ void had16_a_frag(uint32_t (&frag)[4]) {
++    const int lane = threadIdx.x & 31;
++    const int row = lane >> 2;
++    const int col = (lane & 3) * 2;
++    const uint32_t s0 = __popc(row & col) & 1u;
++    const uint32_t s1 = s0 ^ (row & 1u);
++    const uint32_t h = 0x3e803e80u | (s0 << 15) | (s1 << 31); // +/- 0.25 (H_16 / 4)
++    frag[0] = h;
++    frag[1] = h;
++    frag[2] = h;
++    frag[3] = h ^ 0x80008000u;
++}
++
++__device__ __forceinline__ void mma_m16n8k16_bf16(const uint32_t* a, uint32_t b0, uint32_t b1, float* c) {
++    asm volatile(
++        "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 "
++        "{%0,%1,%2,%3}, {%4,%5,%6,%7}, {%8,%9}, {%0,%1,%2,%3};"
++        : "+f"(c[0]), "+f"(c[1]), "+f"(c[2]), "+f"(c[3])
++        : "r"(a[0]), "r"(a[1]), "r"(a[2]), "r"(a[3]), "r"(b0), "r"(b1));
++}
++
++// Warp-level H_N / 16 using two m16n8k16 H_16/4 products (H_256/16) plus FP32 butterflies.
++template <int N>
++__device__ __forceinline__ void warp_fwht_bf16(const uint16_t* input, float (&val)[N / 256][8]) {
++    constexpr int Chunks = N / 256;
++    const int lane = threadIdx.x & 31;
++    uint32_t had[4];
++    had16_a_frag(had);
++
++    #pragma unroll
++    for (int chunk = 0; chunk < Chunks; ++chunk) {
++        const uint4 w = *reinterpret_cast<const uint4*>(input + chunk * 256 + lane * 8);
++        float lo[4] = {0.f, 0.f, 0.f, 0.f};
++        float hi[4] = {0.f, 0.f, 0.f, 0.f};
++        mma_m16n8k16_bf16(had, w.x, w.y, lo);
++        mma_m16n8k16_bf16(had, w.z, w.w, hi);
++
++        const uint32_t t0 = pack_bf16x2_rn(lo[0], lo[1]);
++        const uint32_t t1 = pack_bf16x2_rn(hi[0], hi[1]);
++        const uint32_t t2 = pack_bf16x2_rn(lo[2], lo[3]);
++        const uint32_t t3 = pack_bf16x2_rn(hi[2], hi[3]);
++        #pragma unroll
++        for (int i = 0; i < 8; ++i) val[chunk][i] = 0.f;
++        mma_m16n8k16_bf16(had, t0, t1, val[chunk]);
++        mma_m16n8k16_bf16(had, t2, t3, val[chunk] + 4);
++    }
++    #pragma unroll
++    for (int step = 1; step < Chunks; step <<= 1) {
++        #pragma unroll
++        for (int chunk = 0; chunk < Chunks; ++chunk) {
++            if (!(chunk & step)) {
++                #pragma unroll
++                for (int i = 0; i < 8; ++i) {
++                    const float a = val[chunk][i];
++                    const float b = val[chunk + step][i];
++                    val[chunk][i] = a + b;
++                    val[chunk + step][i] = a - b;
++                }
++            }
++        }
++    }
++}
++
++// 1-CTA/row B200 tensor-core FWHT for power-of-two d in {4096, 8192, 16384, 32768}.
++template <int D, int Threads>
++__global__ __launch_bounds__(Threads, 1024 / Threads)
++void pow2_b200_bf16_kernel(const uint16_t* __restrict__ x, uint16_t* __restrict__ y, float out_scale) {
++    constexpr int Tiles = D / 256;
++    constexpr int Groups = Tiles / 16;
++    constexpr int Warps = Threads / 32;
++    const int lane = threadIdx.x & 31;
++    const int warp = threadIdx.x >> 5;
++    const int row = lane >> 2;
++    const int pair = lane & 3;
++    const uint16_t* in_row = x + size_t(blockIdx.x) * D;
++    uint16_t* out_row = y + size_t(blockIdx.x) * D;
++    extern __shared__ uint16_t smem[];
++
++    #pragma unroll
++    for (int tile = warp; tile < Tiles; tile += Warps) {
++        float val[1][8];
++        warp_fwht_bf16<256>(in_row + tile * 256, val);
++        const uint4 packed = make_uint4(
++            pack_bf16x2_rn(val[0][0], val[0][1]),
++            pack_bf16x2_rn(val[0][4], val[0][5]),
++            pack_bf16x2_rn(val[0][2], val[0][3]),
++            pack_bf16x2_rn(val[0][6], val[0][7]));
++        *reinterpret_cast<uint4*>(smem + smem_swizzle<256>(tile, lane * 8)) = packed;
++    }
++    __syncthreads();
++
++    uint32_t had[4];
++    had16_a_frag(had);
++    #pragma unroll
++    for (int tile = warp; tile < 32; tile += Warps) {
++        float acc[Groups][4] = {};
++        const int col = tile * 8 + row;
++        #pragma unroll
++        for (int g = 0; g < Groups; ++g) {
++            const int a = g * 16 + pair * 2;
++            const uint32_t b0 = uint32_t(smem[smem_swizzle<256>(a, col)]) |
++                                (uint32_t(smem[smem_swizzle<256>(a + 1, col)]) << 16);
++            const uint32_t b1 = uint32_t(smem[smem_swizzle<256>(a + 8, col)]) |
++                                (uint32_t(smem[smem_swizzle<256>(a + 9, col)]) << 16);
++            mma_m16n8k16_bf16(had, b0, b1, acc[g]);
++        }
++        #pragma unroll
++        for (int step = 1; step < Groups; step <<= 1) {
++            #pragma unroll
++            for (int g = 0; g < Groups; ++g) {
++                if (!(g & step)) {
++                    #pragma unroll
++                    for (int i = 0; i < 4; ++i) {
++                        const float a = acc[g][i];
++                        const float b = acc[g + step][i];
++                        acc[g][i] = a + b;
++                        acc[g + step][i] = a - b;
++                    }
++                }
++            }
++        }
++        #pragma unroll
++        for (int g = 0; g < Groups; ++g) {
++            #pragma unroll
++            for (int half = 0; half < 2; ++half) {
++                const int out_r = g * 16 + row + half * 8;
++                *reinterpret_cast<uint32_t*>(smem + smem_swizzle<256>(out_r, tile * 8 + pair * 2)) =
++                    pack_bf16x2_rn(acc[g][half * 2] * out_scale, acc[g][half * 2 + 1] * out_scale);
++            }
++        }
++    }
++    __syncthreads();
++
++    for (int idx = threadIdx.x * 8; idx < D; idx += Threads * 8) {
++        const int r = idx >> 8;
++        const int c = idx & 255;
++        *reinterpret_cast<uint4*>(out_row + idx) =
++            *reinterpret_cast<const uint4*>(smem + smem_swizzle<256>(r, c));
++    }
++}
++
++template <int D, int Threads>
++void launch_pow2_b200(const uint16_t* x, uint16_t* y, uint32_t rows, cudaStream_t stream) {
++    constexpr int Bytes = D * sizeof(uint16_t);
++    auto kernel = pow2_b200_bf16_kernel<D, Threads>;
++    if constexpr (Bytes > 48 * 1024) {
++        static bool attr_set = [&]() {
++            C10_CUDA_CHECK(cudaFuncSetAttribute(
++                kernel, cudaFuncAttributeMaxDynamicSharedMemorySize, Bytes));
++            return true;
++        }();
++        (void)attr_set;
++    }
++    const float out_scale = 64.0f / sqrtf(float(D));
++    kernel<<<rows, Threads, Bytes, stream>>>(x, y, out_scale);
++    C10_CUDA_KERNEL_LAUNCH_CHECK();
++}
++
++// Factorized 28N Pass 1: warp-level tensor-core FWHT_N / sqrt(N) for N in {256, 512, 1024}.
++template <int N, int WarpsPerBlock>
++__global__ __launch_bounds__(WarpsPerBlock * 32)
++void fwht_sub_bf16_kernel(const uint16_t* __restrict__ x, uint16_t* __restrict__ y,
++                          uint32_t num_rows, float scale) {
++    const uint32_t row = blockIdx.x * WarpsPerBlock + (threadIdx.x >> 5);
++    if (row >= num_rows) return;
++    const int lane = threadIdx.x & 31;
++    const uint16_t* in_row = x + size_t(row) * N;
++    uint16_t* out_row = y + size_t(row) * N;
++
++    float val[N / 256][8];
++    warp_fwht_bf16<N>(in_row, val);
++    #pragma unroll
++    for (int chunk = 0; chunk < N / 256; ++chunk) {
++        const uint4 packed = make_uint4(
++            pack_bf16x2_rn(val[chunk][0] * scale, val[chunk][1] * scale),
++            pack_bf16x2_rn(val[chunk][4] * scale, val[chunk][5] * scale),
++            pack_bf16x2_rn(val[chunk][2] * scale, val[chunk][3] * scale),
++            pack_bf16x2_rn(val[chunk][6] * scale, val[chunk][7] * scale));
++        *reinterpret_cast<uint4*>(out_row + chunk * 256 + lane * 8) = packed;
++    }
++}
++
++// Dao had_28_will sign bitmask (bit k = 1 => -1, 0 => +1).
++__device__ __constant__ uint32_t kH28MinusMask[28] = {
++    0x0cd69e7eu, 0x09ad7c7du, 0x037ab8fbu, 0x06d571f7u,
++    0x0d8ae3efu, 0x0b3587dfu, 0x066b4f3fu, 0x0b467f43u,
++    0x06acbe87u, 0x0d593d8eu, 0x0ab27b9cu, 0x0564f7b8u,
++    0x0ac9aff0u, 0x05b31fe1u, 0x087fb325u, 0x00ff66cau,
++    0x01decd95u, 0x039ddb2au, 0x071bf654u, 0x0e17eca9u,
++    0x0c2fd9d2u, 0x0fcf1299u, 0x0fbe2532u, 0x0f7c4ae4u,
++    0x0ef8d549u, 0x0df1ea13u, 0x0be3d4a6u, 0x07e7a94cu,
++};
++
++__device__ __forceinline__ uint32_t h28_bf16_pair(int row, int col) {
++    if (row >= 28 || col >= 28) return 0u;
++    const uint32_t m = kH28MinusMask[row] >> col;
++    const uint32_t lo = 0x3f80u | ((m & 1u) << 15);
++    const uint32_t hi = (col + 1 < 28) ? (0x3f80u | (((m >> 1) & 1u) << 15)) : 0u;
++    return lo | (hi << 16);
++}
++
++// Factorized 28N Pass 2: tensor-core H_28 / sqrt(28) contraction along the 28-axis.
++// Each block processes TileCols = Warps * TilesPerWarp * 8 columns, amortizing the H_28
++// A-fragment construction across TilesPerWarp tiles per warp.
++template <int N, int Warps, int TilesPerWarp>
++__global__ __launch_bounds__(Warps * 32)
++void h28_tc_apply_bf16_kernel(const uint16_t* __restrict__ src,
++                              uint16_t* __restrict__ dst,
++                              uint32_t num_tokens) {
++    constexpr int Threads = Warps * 32;
++    constexpr int TileCols = Warps * TilesPerWarp * 8;
++    constexpr int Stride = TileCols + 8; // +8 bf16 padding avoids smem bank conflicts
++    constexpr int ColTiles = N / TileCols;
++    constexpr int VecsPerRow = TileCols / 8;
++    constexpr int TotalVecs = 28 * VecsPerRow;
++
++    const uint32_t token = blockIdx.x / ColTiles;
++    const uint32_t col_tile = blockIdx.x % ColTiles;
++    if (token >= num_tokens) return;
++
++    __shared__ uint16_t smem[28 * Stride];
++    const int tid = threadIdx.x;
++    const int col_off = col_tile * TileCols;
++    const size_t tok_base = size_t(token) * 28 * N + col_off;
++
++    #pragma unroll
++    for (int v = tid; v < TotalVecs; v += Threads) {
++        const int r = v / VecsPerRow;
++        const int c8 = (v % VecsPerRow) * 8;
++        *reinterpret_cast<uint4*>(smem + r * Stride + c8) =
++            *reinterpret_cast<const uint4*>(src + tok_base + size_t(r) * N + c8);
++    }
++    __syncthreads();
++
++    const int warp = tid >> 5;
++    const int lane = tid & 31;
++    const int g = lane >> 2;
++    const int t = lane & 3;
++
++    uint32_t a[2][2][4];
++    #pragma unroll
++    for (int om = 0; om < 2; ++om) {
++        #pragma unroll
++        for (int km = 0; km < 2; ++km) {
++            a[om][km][0] = h28_bf16_pair(om * 16 + g,     km * 16 + 2 * t);
++            a[om][km][1] = h28_bf16_pair(om * 16 + g + 8, km * 16 + 2 * t);
++            a[om][km][2] = h28_bf16_pair(om * 16 + g,     km * 16 + 2 * t + 8);
++            a[om][km][3] = h28_bf16_pair(om * 16 + g + 8, km * 16 + 2 * t + 8);
++        }
++    }
++
++    constexpr float inv_sqrt_28 = 0.1889822365046136f;
++    float c[TilesPerWarp][2][4];
++    #pragma unroll
++    for (int tp = 0; tp < TilesPerWarp; ++tp) {
++        const int wcol = (warp * TilesPerWarp + tp) * 8;
++        const int bcol = wcol + g;
++        #pragma unroll
++        for (int om = 0; om < 2; ++om)
++            #pragma unroll
++            for (int i = 0; i < 4; ++i) c[tp][om][i] = 0.f;
++        #pragma unroll
++        for (int km = 0; km < 2; ++km) {
++            uint32_t b0, b1;
++            const int r0 = km * 16 + 2 * t;
++            const int r8 = r0 + 8;
++            b0 = ((r0 < 28) ? uint32_t(smem[r0 * Stride + bcol]) : 0u) |
++                 (((r0 + 1 < 28) ? uint32_t(smem[(r0 + 1) * Stride + bcol]) : 0u) << 16);
++            b1 = ((r8 < 28) ? uint32_t(smem[r8 * Stride + bcol]) : 0u) |
++                 (((r8 + 1 < 28) ? uint32_t(smem[(r8 + 1) * Stride + bcol]) : 0u) << 16);
++            #pragma unroll
++            for (int om = 0; om < 2; ++om) {
++                mma_m16n8k16_bf16(a[om][km], b0, b1, c[tp][om]);
++            }
++        }
++    }
++    __syncthreads();
++
++    #pragma unroll
++    for (int tp = 0; tp < TilesPerWarp; ++tp) {
++        const int wcol = (warp * TilesPerWarp + tp) * 8;
++        #pragma unroll
++        for (int om = 0; om < 2; ++om) {
++            const int r0 = om * 16 + g;
++            const int r1 = om * 16 + g + 8;
++            if (r0 < 28) {
++                *reinterpret_cast<uint32_t*>(smem + r0 * Stride + wcol + 2 * t) =
++                    pack_bf16x2_rn(c[tp][om][0] * inv_sqrt_28, c[tp][om][1] * inv_sqrt_28);
++            }
++            if (r1 < 28) {
++                *reinterpret_cast<uint32_t*>(smem + r1 * Stride + wcol + 2 * t) =
++                    pack_bf16x2_rn(c[tp][om][2] * inv_sqrt_28, c[tp][om][3] * inv_sqrt_28);
++            }
++        }
++    }
++    __syncthreads();
++
++    #pragma unroll
++    for (int v = tid; v < TotalVecs; v += Threads) {
++        const int r = v / VecsPerRow;
++        const int c8 = (v % VecsPerRow) * 8;
++        *reinterpret_cast<uint4*>(dst + tok_base + size_t(r) * N + c8) =
++            *reinterpret_cast<const uint4*>(smem + r * Stride + c8);
++    }
++}
++
++template <int N>
++void launch_28n_b200(const uint16_t* x, uint16_t* t, uint16_t* y, uint32_t num_tokens, float sub_scale, cudaStream_t stream) {
++    const uint32_t sub_rows = num_tokens * 28;
++    if (num_tokens <= 32) {
++        // Maximize SM parallelism on small decode batches.
++        fwht_sub_bf16_kernel<N, 1><<<sub_rows, 32, 0, stream>>>(x, t, sub_rows, sub_scale);
++        C10_CUDA_KERNEL_LAUNCH_CHECK();
++        h28_tc_apply_bf16_kernel<N, 4, 1><<<num_tokens * (N / 32), 128, 0, stream>>>(t, y, num_tokens);
++    } else {
++        // Amortize H_28 fragment setup across 4 column tiles/warp on mixed/prefill batches.
++        constexpr int W = 4;
++        const uint32_t sub_blocks = (sub_rows + W - 1) / W;
++        fwht_sub_bf16_kernel<N, W><<<sub_blocks, W * 32, 0, stream>>>(x, t, sub_rows, sub_scale);
++        C10_CUDA_KERNEL_LAUNCH_CHECK();
++        h28_tc_apply_bf16_kernel<N, 4, 4><<<num_tokens * (N / 128), 128, 0, stream>>>(t, y, num_tokens);
++    }
++    C10_CUDA_KERNEL_LAUNCH_CHECK();
++}
++
++} // namespace hadacore_b200
++
++void run_fht_b200_pow2_bf16(const void* src, void* dst, uint32_t num_rows, uint32_t had_size, cudaStream_t stream) {
++    if (num_rows == 0) return;
++    const auto* x = reinterpret_cast<const uint16_t*>(src);
++    auto* y = reinterpret_cast<uint16_t*>(dst);
++    switch (had_size) {
++        case 4096:
++            if (num_rows <= 256) hadacore_b200::launch_pow2_b200<4096, 512>(x, y, num_rows, stream);
++            else hadacore_b200::launch_pow2_b200<4096, 128>(x, y, num_rows, stream);
++            break;
++        case 8192:
++            if (num_rows <= 256) hadacore_b200::launch_pow2_b200<8192, 1024>(x, y, num_rows, stream);
++            else hadacore_b200::launch_pow2_b200<8192, 256>(x, y, num_rows, stream);
++            break;
++        case 16384:
++            if (num_rows <= 256) hadacore_b200::launch_pow2_b200<16384, 1024>(x, y, num_rows, stream);
++            else hadacore_b200::launch_pow2_b200<16384, 512>(x, y, num_rows, stream);
++            break;
++        case 32768:
++            if (num_rows <= 32) hadacore_b200::launch_pow2_b200<32768, 1024>(x, y, num_rows, stream);
++            else hadacore_b200::launch_pow2_b200<32768, 512>(x, y, num_rows, stream);
++            break;
++        default: TORCH_CHECK(false, "unsupported B200 pow2 size: ", had_size);
++    }
++}
++
++void run_fht_b200_28n_bf16(const void* src, void* tmp, void* dst, uint32_t num_tokens, uint32_t n, cudaStream_t stream) {
++    if (num_tokens == 0) return;
++    const auto* x = reinterpret_cast<const uint16_t*>(src);
++    auto* t = reinterpret_cast<uint16_t*>(tmp);
++    auto* y = reinterpret_cast<uint16_t*>(dst);
++    switch (n) {
++        case 256:  hadacore_b200::launch_28n_b200<256>(x, t, y, num_tokens, 1.0f, stream); break;
++        case 512:  hadacore_b200::launch_28n_b200<512>(x, t, y, num_tokens, 0.7071067811865476f, stream); break;
++        case 1024: hadacore_b200::launch_28n_b200<1024>(x, t, y, num_tokens, 0.5f, stream); break;
++        default: TORCH_CHECK(false, "unsupported B200 28N sub-size: ", n);
++    }
++}
+diff --git a/kernels/cuda/inference/hadamard_transform/setup.py b/kernels/cuda/inference/hadamard_transform/setup.py
+index a36887d..a886091 100644
+--- a/kernels/cuda/inference/hadamard_transform/setup.py
++++ b/kernels/cuda/inference/hadamard_transform/setup.py
+@@ -3,12 +3,8 @@ from torch.utils.cpp_extension import BuildExtension, CUDAExtension
+ 
+ versions = [
+     "-gencode",
+-    "arch=compute_80,code=sm_80",
+-    "-gencode",
+-    "arch=compute_89,code=sm_89",
+-    "-gencode",
+-    "arch=compute_90,code=sm_90",
+-] # TODO: assumes installed CUDA toolkit supports sm_80 to sm_90
++    "arch=compute_100a,code=sm_100a",
++] # The Climb Bench B200 SM100a port.
+ 
+ setup(
+     name='faster_hadamard_transform',

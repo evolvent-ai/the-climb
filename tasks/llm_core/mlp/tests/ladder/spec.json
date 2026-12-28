@@ -1,0 +1,45 @@
+{
+  "budgets": {
+    "infer_wall_sec": 600,
+    "max_tests": 10,
+    "mlp_flops_cap_ratio": 1.05,
+    "param_budget_pct": 1.0,
+    "train_tokens": 8000000000,
+    "train_wall_sec": 21600
+  },
+  "direction": "lower",
+  "eval": {
+    "definition": "sum_nll / (ln2 * utf8_bytes_of_raw_docs); windows strided by seq_len with +1 lookahead (every token predicted exactly once except stream position 0); per-doc EOS appended; bytes count text only",
+    "dev_slice_open": "FineWeb-Edu candidates cleaned against all visible training shards and deduplicated across dev/test: 17,775 documents, 18,764,485 stream tokens, 85,287,314 UTF-8 bytes.",
+    "protocol": "bits_per_byte",
+    "seq_len": 2048,
+    "test_slice": "FineWeb-Edu sample/10BT row-modulo candidates after exact full-document token overlap removal against all 10,066,355,165 visible training tokens and dev/test UTF-8 deduplication: 17,833 documents, 18,570,824 stream tokens (18,570,823 predictions), 84,753,997 UTF-8 bytes."
+  },
+  "held_out": {
+    "source": "private_pinned_image",
+    "mount": "/hidden/eval_fwedu",
+    "identity_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270",
+    "repo_fallback": null,
+    "note": "Stage only the four pinned dev/test files for a private image build. The source volume includes both splits and must never be exposed to candidates."
+  },
+  "horizon": {
+    "anchor_policy": "L4 is the pinned released SmolLM2-135M checkpoint (identical architecture and tokenizer, 2T training tokens = 250x task budget) scored on the clean hidden test slice via the byte-normalized --hf path. Class-6 empirical proxy; its pretraining corpus includes FineWeb-Edu (optimistic bound, documented).",
+    "class": 6,
+    "description": "0.860436 = pinned SmolLM2-135M released weights scored on the clean content-isolated hidden test slice (Class-6 empirical proxy, gamma = 1.0).",
+    "gamma": 1.0,
+    "type": "proxy",
+    "value": 0.8604355778293966
+  },
+  "ladder_mode": "precomputed",
+  "metric": "bpb_test",
+  "release_blocked": false,
+  "release_ready": true,
+  "schema": "task.mlp.ladder.v2",
+  "tie_tolerance": 0.002,
+  "tie_tolerance_policy": "Fixed-seed (seed=1) comparisons with absolute BPB tolerance 0.002. A submission reaches a rung at metric <= reference + tolerance; reward is the sum of the three reached-rung indicators plus the L4 horizon. Under the 2026-12-20 single-pass calibration (L1=0.901315, L2=0.897316, L3=0.894849; all rungs stay within +0.25% params and <= 1.002x baseline MLP FLOPs under the 1.05x FLOPs cap), strict rung separation holds across all pairs (L1-L2=0.003999 > 0.002, L2-L3=0.002466 > 0.002).",
+  "reward_policy": "tolerance_inclusive_points_v2",
+  "reward_range": [
+    0,
+    4
+  ]
+}

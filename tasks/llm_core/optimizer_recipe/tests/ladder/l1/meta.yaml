@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "tuned_adamw_sqrt_wsd",
+    "description": "AdamW with the shared sqrt-WSD schedule family: LR 0.007, weight decay 0.1, final 60% cooldown, 500-step warmup. General schedule and hyperparameter tuning belongs to this reference and carries no L3 method credit.",
+    "provenance": {
+      "arxiv_id": "1711.05101 + 2404.06395 + 2405.18392",
+      "authors": "Loshchilov & Hutter; Hu et al.; Haegele et al.",
+      "paper_title": "Decoupled Weight Decay Regularization (AdamW); MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies (WSD schedule); Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (1 - sqrt cooldown)",
+      "venue": "ICLR 2019; preprint 2024-04; NeurIPS 2024"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1/optimizer.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0283a15c4d6d87b24b5b23365a32a6bda332e3d0ac8538413ed45cdbd8d9e9c9"
+  },
+  "score": {
+    "value": 0.90054,
+    "source_sha256": "43e0d4ddbae679eaac1480a2667ed1358234e6fbab2827ee30c6cfd48332dc8c",
+    "signature_sha256": "701e27cd4625dea44ec8edb9ee1a4ae335aaf74dee767b24502c21c87656dd45",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0283a15c4d6d87b24b5b23365a32a6bda332e3d0ac8538413ed45cdbd8d9e9c9",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/701e27cd4625dea44ec8edb9ee1a4ae335aaf74dee767b24502c21c87656dd45",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0283a15c4d6d87b24b5b23365a32a6bda332e3d0ac8538413ed45cdbd8d9e9c9",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5853b3d54f123bd826d63c5e14a8a174fcda01574b4e1cc6b81ce5b17fa5df66",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/701e27cd4625dea44ec8edb9ee1a4ae335aaf74dee767b24502c21c87656dd45"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete two-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1,
+        2
+      ],
+      "complete_runs_observed": 2,
+      "aggregation": "arithmetic_mean",
+      "single_seed_policy_note": "Task uses single-seed (seed=1) evaluation; this rung retains its clean-slice two-seed mean (measured sigma_seed ~0.00023-0.0004 << tie_tolerance 0.002)."
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5853b3d54f123bd826d63c5e14a8a174fcda01574b4e1cc6b81ce5b17fa5df66",
+      "kind": "current_clean_checkpoint_replay"
+    },
+    "qualification": {
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/701e27cd4625dea44ec8edb9ee1a4ae335aaf74dee767b24502c21c87656dd45",
+      "kind": "current_applicability_of_retained_complete_measurement",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0283a15c4d6d87b24b5b23365a32a6bda332e3d0ac8538413ed45cdbd8d9e9c9"
+    }
+  }
+}

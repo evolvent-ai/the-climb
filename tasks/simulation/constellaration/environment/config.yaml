@@ -1,0 +1,5 @@
+# Runtime config for solve.py: the fixed interface.py loads this file and
+# passes the mapping to solve(config). Put your method parameters here.
+# The starter solve() loads the JSON document named below, so hand-editing
+# /app/submission.json keeps working unchanged.
+submission_path: submission.json

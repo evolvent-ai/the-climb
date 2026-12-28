@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "L2",
+  "method": {
+    "name": "HadaCore B200 SM100a tuned tensor-core FWHT for 2^k dimensions and factorized tensor-core 28N.",
+    "description": "HadaCore commit 2391954b tuned for NVIDIA B200 (sm_100a) with XOR-swizzled 1-CTA/row BF16 tensor-core FWHT on d >= 4096 and a factorized two-pass tensor-core 28N path (FWHT_N + H_28 MMA), eliminating Dao 28N fallback.",
+    "provenance": {
+      "artifact_sha256": "9f332c59e9a9448adf19defbbef836b5be567474a44e433c50de6d9e3ca6b859",
+      "code_commit": "2391954b19988bd76cf3c2ea84c1ce74b68d568b",
+      "code_url": "https://github.com/meta-pytorch/applied-ai",
+      "patch": "tests/anchors/hadacore-b200.patch",
+      "date": "2026-12-06"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_dao_l1_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L2/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 2.084745,
+    "source_sha256": "9f332c59e9a9448adf19defbbef836b5be567474a44e433c50de6d9e3ca6b859",
+    "signature_sha256": "0917631f780be67cec38877ec2e9d3926a5788b76378f18610fa7d119e9d8d7b",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/baa9c26b01c57db62b9184fef43c6de76945cb90b3a564b9aa640ba1e64b7426",
+    "signature_definition": "SHA256 of the 2026-12-06 B200 CUPTI recalibration receipt bytes.",
+    "records": [],
+    "runs": {
+      "count": 1,
+      "unit": "complete 88-workload B200 CUPTI recalibration evaluation"
+    }
+  },
+  "attributes": {}
+}

@@ -1,0 +1,19 @@
+{
+  "correctness": 1,
+  "decision": "passed",
+  "evaluated_cases": 25376,
+  "execution_protocol": "production_jailed_reference_calibration",
+  "formal_report_sha256": "512108e60792d0b03051ca4c6992e19b77c7f22ec46eed2876d1af6761bb3f3d",
+  "image_digest_sha256": "7c3fc26652affeb8a777e7df4675124d2f4cc8aa8855d2c2f205329e7d1b8684",
+  "panel_fingerprint_sha256": "789975d0d6a2759323888235f792b62dd1c8a026a2215010786a47b2aededce8",
+  "reference_metrics": {
+    "L1": 0.514638671875,
+    "L2": 0.723857421875,
+    "L3": 0.8430468750000001,
+    "baseline": 0.0
+  },
+  "refs_monotonic": 1,
+  "schema_version": 1,
+  "task": "frontierstats-shift-robust-cit",
+  "task_toml_sha256": "e3f2369c500f777565740142793909c3007c583b7fb3e49e3f2b1e0da2799dce"
+}

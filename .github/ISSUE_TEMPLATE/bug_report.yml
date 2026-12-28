@@ -1,0 +1,102 @@
+name: Bug report
+description: Report a reproducible problem with The Climb
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve The Climb.
+
+        **Do not include API keys, personal access tokens (PATs), Modal Secrets, `.env` contents, or any other credentials in this report or its logs. Redact secrets before submitting.**
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe what happened and what you expected instead.
+      placeholder: Include the observed behavior, expected behavior, and impact.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reliable sequence of steps that reproduces the problem.
+      placeholder: |
+        1. Build or select ...
+        2. Run ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: task-path
+    attributes:
+      label: Task path
+      description: Repository-relative path to the affected task, if applicable.
+      placeholder: tasks/example/task-name
+    validations:
+      required: false
+
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend
+      description: Select the backend where the problem occurred.
+      options:
+        - local
+        - modal
+    validations:
+      required: true
+
+  - type: input
+    id: harbor-version
+    attributes:
+      label: Harbor version
+      description: Provide the Harbor version or commit used for this run.
+      placeholder: e.g. 0.25.0 or a commit SHA
+    validations:
+      required: true
+
+  - type: input
+    id: task-commit
+    attributes:
+      label: The Climb commit
+      description: Provide the output of `git rev-parse HEAD` for The Climb.
+      placeholder: Full commit SHA
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: Paste the exact command that triggered the problem, with all secrets redacted.
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: job-path-logs
+    attributes:
+      label: Job path and relevant logs
+      description: Provide the repository-relative job path and the smallest relevant log excerpt. Redact all credentials and sensitive values.
+      placeholder: |
+        Job path: jobs/YYYY-MM-DD__HH-MM-SS/
+
+        Relevant log excerpt:
+        ...
+      render: text
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: secret-check
+    attributes:
+      label: Secret safety check
+      options:
+        - label: I have removed API keys, PATs, Modal Secrets, `.env` contents, and other credentials from this report and its logs.
+          required: true

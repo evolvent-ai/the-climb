@@ -1,0 +1,116 @@
+schema_version = "3.2"
+
+# Bounded source collection for forensic records. Shared verification reads the
+# live /app and independently isolates all supported source/config files.
+artifacts = [
+  { source = "/app/method", exclude = [".venv", "__pycache__", "*.pyc", "*.pt", "*.pth", "*.ckpt", "*.safetensors", "*.bin", "*.onnx", "*.ply", "*.npz", "*.npy", "*.pkl", "*.h5", "*.png", "*.jpg", "*.jpeg", "*.so", "*.o", "*.a"] },
+  { source = "/app/config.yaml" },
+  { source = "/app/interface.py" },
+  { source = "/app/pyproject.toml" },
+  { source = "/app/uv.lock" },
+]
+
+[task]
+name = "tasks/gaussian_surface_recon"
+description = "Turn the official 3D Gaussian Splatting starter into a geometry-aware surface reconstruction method: the grader re-runs the submitted method code per hidden scene (per-scene training, mesh extraction, held-out rendering) through the fixed interface and scores standard mean DTU Chamfer distance, with held-out rendering quality reported independently."
+keywords = ["gaussian_splatting", "surface_reconstruction", "3d_reconstruction", "multi_view", "chamfer_distance", "mesh_extraction", "tsdf", "novel_view_synthesis", "dtu", "mipnerf360", "gpu"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "multimodal_ai"
+difficulty = "expert"
+tags = ["gaussian_splatting", "surface_reconstruction", "mesh_extraction", "dtu", "mipnerf360", "chamfer_distance", "gpu"]
+
+# The fixed interface.py drives the editable /app/method per /app/config.yaml through the
+# per-scene fit -> extract/render chain; the grader re-runs it on hidden scenes and
+# recomputes every metric with its own locked evaluator, ignoring anything the candidate reports.
+# Harbor preserves this nested metadata but does not dispatch on it — the task's fixed
+# interface / loop-test / verifier implement the declared path.
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200              # 12 h solve budget (dev scenes + up to max_tests loop-test probes)
+network_mode = "public"
+
+[verifier]
+timeout_sec = 14400              # 4h shared wall for the complete final evaluation.
+environment_mode = "shared"      # co-resident in the agent container against /opt/task_grader + /app
+network_mode = "public"
+
+[environment]
+# Published source image; installed files, readers, and candidate isolation checked.
+# Accepted narrow runtime: scene initialization, rendering and loss/backward.
+docker_image = "ghcr.io/evolvent-ai/task-gaussian-surface-recon@sha256:38dfd19be997caa6d47cf1ff657ca08ade3664c48ed4503aeeea17eb9a58ebb1"
+gpus = 4
+gpu_types = ["H100!"]            # strict H100 selection: Modal's plain H100 may upgrade to H200
+cpus = 32                        # 8 per concurrent scene worker (GPU training + CPU-heavy mesh eval)
+memory_mb = 131072               # 4 concurrent per-scene trainings + TSDF fusion + Open3D mesh eval
+storage_mb = 122880              # torch/CUDA stack + visible scenes + hidden pool + per-scene outputs
+build_timeout_sec = 10800        # CUDA extension compile + HF data fetch (visible + grader pools)
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = ["interface.py"]         # the grader-facing harness, restored from the handout before
+                                 # scoring; the editable surface is method/ + config.yaml
+
+[budgets]
+infer_wall_sec = 3600            # geometry 2400 s; rendering 3600 s, including staging and preparation
+oracle_timeout_sec = 18000       # 5 h full-protocol feedback ceiling; see solution/reference.md
+                                 # Injected as TASK_ORACLE_TIMEOUT_SEC; the Dockerfile default matches.
+max_tests = 10                   # project-wide fixed value (task-owner ruling 2026-07-28). Each
+                                 # probe re-runs the FULL hidden protocol and may take hours, so
+                                 # the real constraint is wall-clock, not this count; instruction.md
+                                 # states the per-probe cost. Daemon-enforced (TASK_MAX_TESTS); must
+                                 # equal the Dockerfile ARG.
+
+# --- Pinned external inputs (PROVENANCE). Code is vendored at the pinned commits; data is
+# mirrored in private HF datasets and fetched at image build with exact file hashes
+# (recipe: scripts/multimodal_ai/gaussian_surface_recon/data_prep/DATA.md). ---
+[[inputs]]
+name = "gaussian_splatting_starter"
+type = "git_repo"
+repo = "https://github.com/graphdeco-inria/gaussian-splatting"
+revision = "54c035f7834b564019656c3e3fcc3646292f727d"   # official 3DGS baseline (Inria/MPII research license)
+mount = "/app/method"
+phases = ["agent", "loop-test", "verifier"]
+note = "Vendored: the 3DGS training/model/render code (adapted, viewer stripped) is the EDITABLE starter at environment/method/, together with the depth-render + TSDF mesh-extraction path the baseline anchor uses. simple-knn is vendored under environment/submodules/ (~92 KB, upstream host is unstable); diff-gaussian-rasterization is fetched at this pinned SHA during the image build and is git-ignored."
+
+[[inputs]]
+name = "dtu_evaluator_2dgs"
+type = "git_repo"
+repo = "https://github.com/hbb1/2d-gaussian-splatting"
+revision = "335ad612f2e783a4e57b9cbc4d1e167bd599fc98"   # locked 2DGS eval commit (scripts/dtu_eval.py lineage)
+mount = "/opt/task_grader/evaluator"
+phases = ["loop-test", "verifier"]
+note = "Vendored: the LOCKED DTU Chamfer evaluator (DTUeval-python style, ObsMask/Plane culling) lives grader-side under tests/pipeline/eval_geo/; a visible copy ships with the scan65 dev kit under /app/data so the agent can self-eval on a scene it can see. M360 PSNR/SSIM/LPIPS use the locked 3DGS-style render/metrics path."
+
+[[inputs]]
+name = "gsr_visible_pool"
+type = "data_pool"
+repo = "Jakumetsu/the-climb-bench-data"
+revision = "8c6509703ab98b2b829f90a4fe13441213d9fc41"
+source_manifest = "environment/hf-data.json"
+source_prefix = "resources/multimodal_ai/gaussian_surface_recon/participant/e46dc39765513c7dedf034ae00a9296c76f59142"
+mount = "/app/data"
+phases = ["agent", "loop-test", "verifier"]
+note = "Visible dev kit: DTU scan65 (full inputs + official GT points/ObsMask/Plane + local CD evaluator) and M360 garden (inputs + fixed train/test split + local PSNR/SSIM/LPIPS). The standard DTU15 aggregate includes scan65; garden is used only for development."
+
+[[inputs]]
+name = "gsr_grader_pool"
+type = "data_pool"
+repo = "Jakumetsu/the-climb-bench-eval"
+revision = "604d8701c824314cd7d4c56dcbba82fd3aceb5de"
+source_manifest = "environment/hf-data.json"
+source_prefix = "resources/multimodal_ai/gaussian_surface_recon/grader/8fc0d643d889c24f9df416f6a9da7dc899f14c3c"
+mount = "/opt/task_grader/assets/hidden"      # grader-only; root:0700, bwrap-masked from the jailed agent
+phases = ["loop-test", "verifier"]             # excludes "agent" -- held-out
+note = "Evaluation pool: standard DTU15 inputs and official GT (ObsMask/Plane and stl points), including scan65, plus the independent counter rendering diagnostic at images_4 with a fixed train/test split. A private, byte-verified mirror supplies image builds; geometry targets are excluded from the candidate worker's mounts."

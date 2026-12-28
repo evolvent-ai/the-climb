@@ -1,0 +1,6 @@
+# EDITABLE submission config for generalizable-iqa.
+# interface.py reads it through the editable slots (train.py). It travels with your
+# submission and the verifier reproduces from it, so put your tunable knobs here rather
+# than hard-coding them. This trivial starter exposes one knob; add your own freely.
+
+ridge_lambda: 0.001   # L2 strength for the starter's linear head fit (train.py)

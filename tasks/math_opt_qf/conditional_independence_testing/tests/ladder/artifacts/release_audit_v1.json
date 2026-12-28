@@ -1,0 +1,4132 @@
+{
+  "audit_manifest_sha256": "6ffb353750c8bd58fbacb841dadf768339c56729c5a85bfce9e165683b09fec5",
+  "audit_version": "frontierstats-cit-v5-audit-v2",
+  "baseline_bundle_sha256": "9d38e4a33df40bcf88799a1a4dc18361b5681cb3e7d4e2813e58946b96e9368b",
+  "baseline_source_sha256": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+  "calibration_runner_sha256": "1339d3e47386ef8393ed745c90e82ecf97785ae075b26b7a911746594c263ab4",
+  "complete": true,
+  "execution_protocol": "production_jailed_reference_calibration",
+  "final_panel_loader_sha256": "bc692ec5a0a6d342c32bb8f8f0aedf9a200e99b3c20498ef44a92842dad72f8b",
+  "generator_revision_sha256": "2400d1f14254541be3d8a72fa37adca89d6c9c601717598a210bf6d2f4486b87",
+  "handout_tree_sha256": "c152b86d3233e90eb3190e374cb1d6f660b1eedd4b38e5499919cd331a818282",
+  "image_digest_sha256": "7c3fc26652affeb8a777e7df4675124d2f4cc8aa8855d2c2f205329e7d1b8684",
+  "l1_bundle_sha256": "e9f0d028bda4b82c5f5c3b519e099b63fc8ad08c5ef9c56cf33f5ce5e1455627",
+  "l1_source_sha256": "031b7dc1c3d3f952ab9f800c530597f6a441472f33e530612632cd9384048619",
+  "l2_bundle_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f",
+  "l2_source_sha256": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+  "l3_bundle_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211",
+  "l3_source_sha256": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+  "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+  "rows": [
+    {
+      "L1": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4200.065502175,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.6484375,
+            "power_se": 0.029841135919135786
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02199999999999991,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.43359375,
+            "power_se": 0.030973161893160215
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.114,
+            "null_reps": 1000,
+            "power": 0.62109375,
+            "power_se": 0.030319670782692373
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.58984375,
+            "power_se": 0.0307413669656022
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.078,
+            "null_reps": 1000,
+            "power": 0.45703125,
+            "power_se": 0.031134391562742603
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03200000000000003,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.7421875,
+            "power_se": 0.02733938999837777
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04899999999999993,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.49609375,
+            "power_se": 0.031249046311131234
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.028000000000000025,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.60546875,
+            "power_se": 0.03054686095098382
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.018000000000000016,
+            "null_rejection_rate": 0.112,
+            "null_reps": 1000,
+            "power": 0.57421875,
+            "power_se": 0.030903805966839813
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.031000000000000028,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.5625,
+            "power_se": 0.031004898176538172
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.018000000000000016,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 0.80078125,
+            "power_se": 0.024963304291033047
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.016999999999999987,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.4140625,
+            "power_se": 0.030784961457320535
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.046999999999999986,
+            "null_rejection_rate": 0.08,
+            "null_reps": 1000,
+            "power": 0.578125,
+            "power_se": 0.030866173104060757
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03200000000000003,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 0.56640625,
+            "power_se": 0.030973161893160215
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03200000000000003,
+            "null_rejection_rate": 0.078,
+            "null_reps": 1000,
+            "power": 0.5078125,
+            "power_se": 0.031246185069875306
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02299999999999991,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.7578125,
+            "power_se": 0.026775448966514053
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.026999999999999996,
+            "null_rejection_rate": 0.082,
+            "null_reps": 1000,
+            "power": 0.41015625,
+            "power_se": 0.0307413669656022
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.016000000000000014,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.578125,
+            "power_se": 0.030866173104060757
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04099999999999998,
+            "null_rejection_rate": 0.081,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.035999999999999976,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 0.43359375,
+            "power_se": 0.030973161893160215
+          }
+        },
+        "input_sha256": "bce6a600850992941cc7ddb6a613120ab5f2db16ecfd89105a717067a669715b",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.56875,
+        "metric": 0.51392578125,
+        "output_count": 25376,
+        "output_sha256": "e7dfa577351803df13d941b9111ae61c37c555781fcad08dfe344bec2e094381",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "2f912d4a1f8b38286103d7a83bd4381c1ed138f43f94f672b388ecf1f06b515d",
+        "source_files": {
+          "candidate.py": "031b7dc1c3d3f952ab9f800c530597f6a441472f33e530612632cd9384048619",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "e9f0d028bda4b82c5f5c3b519e099b63fc8ad08c5ef9c56cf33f5ce5e1455627",
+        "stress_mean_power": 0.5078125,
+        "stress_superuniform_excess": 0.11249999999999999,
+        "strict_validity": 1,
+        "superuniform_excess": 0.03500000000000003,
+        "utility": 0.51392578125,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.412109375,
+        "worst_validity_margin": -0.0017999999999999995
+      },
+      "L2": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4488.652952658,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.93359375,
+            "power_se": 0.015561930205550085
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.019000000000000017,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.6484375,
+            "power_se": 0.029841135919135786
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02299999999999991,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.027000000000000024,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.038999999999999924,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.53125,
+            "power_se": 0.031188905122404905
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02300000000000002,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 0.91796875,
+            "power_se": 0.017150770302425275
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.029000000000000026,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.71484375,
+            "power_se": 0.0282180518383967
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.117,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.038000000000000034,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.01699999999999996,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.5625,
+            "power_se": 0.031004898176538172
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020999999999999908,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.94921875,
+            "power_se": 0.013721919430074605
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.029000000000000026,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.68359375,
+            "power_se": 0.029067092040504536
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03199999999999997,
+            "null_rejection_rate": 0.082,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02800000000000001,
+            "null_rejection_rate": 0.073,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03700000000000003,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.54296875,
+            "power_se": 0.031134391562742603
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.033999999999999975,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.90625,
+            "power_se": 0.018217537213064093
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.044999999999999984,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.60546875,
+            "power_se": 0.03054686095098382
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04200000000000004,
+            "null_rejection_rate": 0.108,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04699999999999993,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.53515625,
+            "power_se": 0.031172656668516294
+          }
+        },
+        "input_sha256": "bce6a600850992941cc7ddb6a613120ab5f2db16ecfd89105a717067a669715b",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.82421875,
+        "metric": 0.72236328125,
+        "output_count": 25376,
+        "output_sha256": "00ac9b78ac95cdad59e99606138515006c9c360399cd19585930368d4d9de43c",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "c302aef1ae9738c74e077b50a99e967b0c842a781a7a128bb86976fbb4e0e7ad",
+        "source_files": {
+          "candidate.py": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f",
+        "stress_mean_power": 0.640625,
+        "stress_superuniform_excess": 0.11249999999999999,
+        "strict_validity": 1,
+        "superuniform_excess": 0.017,
+        "utility": 0.72236328125,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.533203125,
+        "worst_validity_margin": -0.0025000000000000005
+      },
+      "L3": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4601.682144474,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04211718750000004,
+            "null_rejection_rate": 0.082,
+            "null_reps": 1000,
+            "power": 0.9609375,
+            "power_se": 0.012108981218395747
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.040164062499999986,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 0.890625,
+            "power_se": 0.019506820659607595
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.019695312500000006,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.0337265625,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03267187500000002,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.76171875,
+            "power_se": 0.026627002264679955
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.016609375000000037,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.0371328125,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.86328125,
+            "power_se": 0.02147188690678224
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.031265624999999964,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03490625,
+            "null_rejection_rate": 0.071,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.0325546875,
+            "null_rejection_rate": 0.074,
+            "null_reps": 1000,
+            "power": 0.76953125,
+            "power_se": 0.026320805197112895
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.01954687500000002,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.037054687500000016,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.85546875,
+            "power_se": 0.021976724883726196
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04641406250000002,
+            "null_rejection_rate": 0.086,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02287499999999998,
+            "null_rejection_rate": 0.102,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03831249999999997,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.75,
+            "power_se": 0.027063293868263706
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.059929687499999995,
+            "null_rejection_rate": 0.078,
+            "null_reps": 1000,
+            "power": 0.96484375,
+            "power_se": 0.01151091331457645
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03996875,
+            "null_rejection_rate": 0.078,
+            "null_reps": 1000,
+            "power": 0.84375,
+            "power_se": 0.022693261794184082
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025781249999999978,
+            "null_rejection_rate": 0.102,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02117187499999995,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.021687500000000026,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.7265625,
+            "power_se": 0.027857718409367016
+          }
+        },
+        "input_sha256": "bce6a600850992941cc7ddb6a613120ab5f2db16ecfd89105a717067a669715b",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.919140625,
+        "metric": 0.8558398437500001,
+        "output_count": 25376,
+        "output_sha256": "84d49813011ff474eed52312bd54282fbae95a592af8be873be3c150d2c85862",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1024,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "99a97f7354fa171a408d1d7929b97a1f7dcbb23453f58e8a9868ad20e099f4af",
+        "source_files": {
+          "candidate.py": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+          "config.yaml": "9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd"
+        },
+        "source_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211",
+        "stress_mean_power": 0.9140625,
+        "stress_superuniform_excess": 0.15625,
+        "strict_validity": 1,
+        "superuniform_excess": 0.03300000000000003,
+        "utility": 0.8558398437500001,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.73828125,
+        "worst_validity_margin": -0.00485
+      },
+      "audit_root_fingerprint_sha256": "8a66cbaece03995820a667bed0a659fc336458ba44c96828492f90b52ccf5c05",
+      "audit_root_index": 0,
+      "audit_version": "frontierstats-cit-v5-audit-v2",
+      "baseline": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4147.622920893,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.11495507868256422,
+            "null_rejection_rate": 0.189,
+            "null_reps": 1000,
+            "power": 0.640625,
+            "power_se": 0.029988579165593922
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.10727968006945499,
+            "null_rejection_rate": 0.173,
+            "null_reps": 1000,
+            "power": 0.44140625,
+            "power_se": 0.03103468148580773
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.36694340953529736,
+            "null_rejection_rate": 0.409,
+            "null_reps": 1000,
+            "power": 0.66796875,
+            "power_se": 0.029433883736440604
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.39671922949777927,
+            "null_rejection_rate": 0.465,
+            "null_reps": 1000,
+            "power": 0.6171875,
+            "power_se": 0.03037957076230914
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04464149641269355,
+            "null_rejection_rate": 0.127,
+            "null_reps": 1000,
+            "power": 0.5078125,
+            "power_se": 0.031246185069875306
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.0740610175220982,
+            "null_rejection_rate": 0.124,
+            "null_reps": 1000,
+            "power": 0.6328125,
+            "power_se": 0.03012738838066865
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.07963438059832828,
+            "null_rejection_rate": 0.134,
+            "null_reps": 1000,
+            "power": 0.46484375,
+            "power_se": 0.031172656668516294
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.09122911544575418,
+            "null_rejection_rate": 0.143,
+            "null_reps": 1000,
+            "power": 0.53515625,
+            "power_se": 0.031172656668516294
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04344234545130071,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 0.48046875,
+            "power_se": 0.03122614904019731
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02426808987640261,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 0.48828125,
+            "power_se": 0.031241415752123358
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03093777768702871,
+            "null_rejection_rate": 0.122,
+            "null_reps": 1000,
+            "power": 0.70703125,
+            "power_se": 0.028445264154616807
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.06734591478327251,
+            "null_rejection_rate": 0.152,
+            "null_reps": 1000,
+            "power": 0.41015625,
+            "power_se": 0.0307413669656022
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.07322727116921504,
+            "null_rejection_rate": 0.152,
+            "null_reps": 1000,
+            "power": 0.5859375,
+            "power_se": 0.030784961457320535
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.027212639587282234,
+            "null_rejection_rate": 0.126,
+            "null_reps": 1000,
+            "power": 0.5390625,
+            "power_se": 0.031154486603416544
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03813274078515738,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.4609375,
+            "power_se": 0.031154486603416544
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04483344105477327,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.68359375,
+            "power_se": 0.029067092040504536
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.033241316926759634,
+            "null_rejection_rate": 0.123,
+            "null_reps": 1000,
+            "power": 0.40234375,
+            "power_se": 0.030648158134142105
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.07248815073840217,
+            "null_rejection_rate": 0.159,
+            "null_reps": 1000,
+            "power": 0.55859375,
+            "power_se": 0.03103468148580773
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.0758174490738428,
+            "null_rejection_rate": 0.13,
+            "null_reps": 1000,
+            "power": 0.56640625,
+            "power_se": 0.030973161893160215
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.039458615946856124,
+            "null_rejection_rate": 0.115,
+            "null_reps": 1000,
+            "power": 0.43359375,
+            "power_se": 0.030973161893160215
+          }
+        },
+        "input_sha256": "bce6a600850992941cc7ddb6a613120ab5f2db16ecfd89105a717067a669715b",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.5412109375,
+        "metric": 0.0,
+        "output_count": 25376,
+        "output_sha256": "e52604c6e83469dccc4c299567e8cffd9b35f389e90dd5f033a9767b23e84e1d",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 25283,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "89b4abcd2ecaf02bc71a472bdaa50b4b1dd29a02b4ae94c2653a7be1b61c7799",
+        "source_files": {
+          "candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "9d38e4a33df40bcf88799a1a4dc18361b5681cb3e7d4e2813e58946b96e9368b",
+        "stress_mean_power": 0.4453125,
+        "stress_superuniform_excess": 0.14375,
+        "strict_validity": 1,
+        "superuniform_excess": 0.38399999999999995,
+        "utility": 0.49397460937500004,
+        "validity": 0.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.40625,
+        "worst_validity_margin": 0.33299999999999996
+      }
+    },
+    {
+      "L1": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 2335.5706912589994,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.64453125,
+            "power_se": 0.029915944599869987
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.024999999999999994,
+            "null_rejection_rate": 0.114,
+            "null_reps": 1000,
+            "power": 0.53515625,
+            "power_se": 0.031172656668516294
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.57421875,
+            "power_se": 0.030903805966839813
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.029000000000000026,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.55078125,
+            "power_se": 0.031088411265823138
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03400000000000003,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 0.4140625,
+            "power_se": 0.030784961457320535
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.018000000000000002,
+            "null_rejection_rate": 0.108,
+            "null_reps": 1000,
+            "power": 0.66015625,
+            "power_se": 0.02960349797122915
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02899999999999997,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.3828125,
+            "power_se": 0.03037957076230914
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.030999999999999972,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.62109375,
+            "power_se": 0.030319670782692373
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.032999999999999974,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.6484375,
+            "power_se": 0.029841135919135786
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.53125,
+            "power_se": 0.031188905122404905
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.75390625,
+            "power_se": 0.02692086320725943
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.024999999999999994,
+            "null_rejection_rate": 0.114,
+            "null_reps": 1000,
+            "power": 0.484375,
+            "power_se": 0.031234737483827102
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.027999999999999914,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.6171875,
+            "power_se": 0.03037957076230914
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04300000000000004,
+            "null_rejection_rate": 0.114,
+            "null_reps": 1000,
+            "power": 0.59375,
+            "power_se": 0.03069576883887053
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.018000000000000016,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.46875,
+            "power_se": 0.031188905122404905
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.019000000000000017,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.79296875,
+            "power_se": 0.025323632700274813
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02400000000000002,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 0.45703125,
+            "power_se": 0.031134391562742603
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.61328125,
+            "power_se": 0.03043739466090842
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.102,
+            "null_reps": 1000,
+            "power": 0.5703125,
+            "power_se": 0.03093946662586111
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.020999999999999908,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.46484375,
+            "power_se": 0.031172656668516294
+          }
+        },
+        "input_sha256": "54a83174a13fac572eaa72c5ef57a325f06d40fb725690d8e82ca2b10fc30e63",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.5689453125,
+        "metric": 0.509267578125,
+        "output_count": 25376,
+        "output_sha256": "3a4c8187d2bd41103efa774c5fb95801f16f126434c9dce491ad70a7ab572c88",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "6e3cb3b2402a3e440f7611efd67702d932f336b41702ea186d29a19a046b58e8",
+        "source_files": {
+          "candidate.py": "031b7dc1c3d3f952ab9f800c530597f6a441472f33e530612632cd9384048619",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "e9f0d028bda4b82c5f5c3b519e099b63fc8ad08c5ef9c56cf33f5ce5e1455627",
+        "stress_mean_power": 0.5390625,
+        "stress_superuniform_excess": 0.125,
+        "strict_validity": 1,
+        "superuniform_excess": 0.035999999999999976,
+        "utility": 0.509267578125,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.3984375,
+        "worst_validity_margin": -0.00345
+      },
+      "L2": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 2526.968764239,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03300000000000003,
+            "null_rejection_rate": 0.113,
+            "null_reps": 1000,
+            "power": 0.92578125,
+            "power_se": 0.016382909247859002
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.043999999999999984,
+            "null_rejection_rate": 0.119,
+            "null_reps": 1000,
+            "power": 0.73828125,
+            "power_se": 0.02747314355494783
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.045999999999999985,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02300000000000002,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03999999999999998,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 0.484375,
+            "power_se": 0.031234737483827102
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03799999999999998,
+            "null_rejection_rate": 0.125,
+            "null_reps": 1000,
+            "power": 0.890625,
+            "power_se": 0.019506820659607595
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04300000000000004,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.65234375,
+            "power_se": 0.02976413673024351
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03500000000000003,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.029000000000000026,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.57421875,
+            "power_se": 0.030903805966839813
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03699999999999998,
+            "null_rejection_rate": 0.112,
+            "null_reps": 1000,
+            "power": 0.9296875,
+            "power_se": 0.01597955876167341
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.71875,
+            "power_se": 0.028100575331910467
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.01899999999999996,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.022999999999999993,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.019000000000000003,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 0.5625,
+            "power_se": 0.031004898176538172
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.94921875,
+            "power_se": 0.013721919430074605
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.027999999999999914,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.109,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.045999999999999985,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03700000000000003,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.59375,
+            "power_se": 0.03069576883887053
+          }
+        },
+        "input_sha256": "54a83174a13fac572eaa72c5ef57a325f06d40fb725690d8e82ca2b10fc30e63",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.830078125,
+        "metric": 0.72275390625,
+        "output_count": 25376,
+        "output_sha256": "56df7e9afa77ca331da2b3dcb6a51e4977494180cec2c806978e279ac6764f9c",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "290ee59ba5e3961bfb0c6a105cc2d2259b0ee6ae754ca5ab94935cef84db7b4b",
+        "source_files": {
+          "candidate.py": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f",
+        "stress_mean_power": 0.625,
+        "stress_superuniform_excess": 0.11249999999999999,
+        "strict_validity": 1,
+        "superuniform_excess": 0.040000000000000036,
+        "utility": 0.72275390625,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.5234375,
+        "worst_validity_margin": -0.0042000000000000925
+      },
+      "L3": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 2556.6590572039995,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.037273437500000006,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.96875,
+            "power_se": 0.010874539771152386
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03437499999999999,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.90625,
+            "power_se": 0.018217537213064093
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.0239609375,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.019124999999999948,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03978906250000003,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.7421875,
+            "power_se": 0.02733938999837777
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02967968750000005,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.042148437500000024,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.84375,
+            "power_se": 0.022693261794184082
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.01649999999999996,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.01739843750000003,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.015523437499999987,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.75,
+            "power_se": 0.027063293868263706
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02442968750000002,
+            "null_rejection_rate": 0.108,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03588281250000003,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.85546875,
+            "power_se": 0.021976724883726196
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020578125000000003,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.016484374999999996,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020742187499999995,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.78125,
+            "power_se": 0.025837415147115142
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.017546874999999962,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.9765625,
+            "power_se": 0.009455525747576701
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02685937500000002,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.84375,
+            "power_se": 0.022693261794184082
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04475000000000001,
+            "null_rejection_rate": 0.084,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03809375000000004,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02808593749999999,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.73046875,
+            "power_se": 0.027732268777308236
+          }
+        },
+        "input_sha256": "54a83174a13fac572eaa72c5ef57a325f06d40fb725690d8e82ca2b10fc30e63",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.9193359375,
+        "metric": 0.855283203125,
+        "output_count": 25376,
+        "output_sha256": "3b2e937f73fb0ba102ad85b181917e868eed46c3c8750b70477ef5e32f053585",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1024,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "ddc67d6b5f0135c550d66f9f94d2834fd6ad4a2efe789c1c242ece3081676c19",
+        "source_files": {
+          "candidate.py": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+          "config.yaml": "9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd"
+        },
+        "source_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211",
+        "stress_mean_power": 0.9296875,
+        "stress_superuniform_excess": 0.125,
+        "strict_validity": 1,
+        "superuniform_excess": 0.03300000000000003,
+        "utility": 0.855283203125,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.736328125,
+        "worst_validity_margin": -0.0044999999999999485
+      },
+      "audit_root_fingerprint_sha256": "698074ab6b26cc32b035251d4523ff1f590f5d6836dc9a73393c73af60694037",
+      "audit_root_index": 1,
+      "audit_version": "frontierstats-cit-v5-audit-v2",
+      "baseline": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 2254.238879297,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.12096227569212392,
+            "null_rejection_rate": 0.212,
+            "null_reps": 1000,
+            "power": 0.6171875,
+            "power_se": 0.03037957076230914
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.10622796473396712,
+            "null_rejection_rate": 0.184,
+            "null_reps": 1000,
+            "power": 0.51953125,
+            "power_se": 0.03122614904019731
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.3940978450072685,
+            "null_rejection_rate": 0.448,
+            "null_reps": 1000,
+            "power": 0.63671875,
+            "power_se": 0.03005905537687681
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.407136156698481,
+            "null_rejection_rate": 0.455,
+            "null_reps": 1000,
+            "power": 0.62890625,
+            "power_se": 0.030193592728252786
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.06213948086752563,
+            "null_rejection_rate": 0.132,
+            "null_reps": 1000,
+            "power": 0.4375,
+            "power_se": 0.031004898176538172
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.05013935492708543,
+            "null_rejection_rate": 0.136,
+            "null_reps": 1000,
+            "power": 0.59375,
+            "power_se": 0.03069576883887053
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.07864108315956708,
+            "null_rejection_rate": 0.137,
+            "null_reps": 1000,
+            "power": 0.3671875,
+            "power_se": 0.03012738838066865
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.08909506238651588,
+            "null_rejection_rate": 0.148,
+            "null_reps": 1000,
+            "power": 0.5390625,
+            "power_se": 0.031154486603416544
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04578342496220561,
+            "null_rejection_rate": 0.131,
+            "null_reps": 1000,
+            "power": 0.56640625,
+            "power_se": 0.030973161893160215
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.025853063175049873,
+            "null_rejection_rate": 0.119,
+            "null_reps": 1000,
+            "power": 0.52734375,
+            "power_se": 0.031203234967003113
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.0304933731064512,
+            "null_rejection_rate": 0.115,
+            "null_reps": 1000,
+            "power": 0.6953125,
+            "power_se": 0.028767184221983273
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.07008634928576257,
+            "null_rejection_rate": 0.148,
+            "null_reps": 1000,
+            "power": 0.46484375,
+            "power_se": 0.031172656668516294
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.10303450640862177,
+            "null_rejection_rate": 0.158,
+            "null_reps": 1000,
+            "power": 0.578125,
+            "power_se": 0.030866173104060757
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03337855270837331,
+            "null_rejection_rate": 0.127,
+            "null_reps": 1000,
+            "power": 0.53125,
+            "power_se": 0.031188905122404905
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03611376497374616,
+            "null_rejection_rate": 0.133,
+            "null_reps": 1000,
+            "power": 0.453125,
+            "power_se": 0.031112367816550763
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03995254955754379,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.69921875,
+            "power_se": 0.028662358921400885
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03550672475163097,
+            "null_rejection_rate": 0.116,
+            "null_reps": 1000,
+            "power": 0.3984375,
+            "power_se": 0.03059852545682285
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.07324810081845756,
+            "null_rejection_rate": 0.155,
+            "null_reps": 1000,
+            "power": 0.56640625,
+            "power_se": 0.030973161893160215
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03147781964430413,
+            "null_rejection_rate": 0.12,
+            "null_reps": 1000,
+            "power": 0.51953125,
+            "power_se": 0.03122614904019731
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.061713441364408705,
+            "null_rejection_rate": 0.135,
+            "null_reps": 1000,
+            "power": 0.44921875,
+            "power_se": 0.031088411265823138
+          }
+        },
+        "input_sha256": "54a83174a13fac572eaa72c5ef57a325f06d40fb725690d8e82ca2b10fc30e63",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.539453125,
+        "metric": 0.0,
+        "output_count": 25376,
+        "output_sha256": "f9bac1f2b2be615147191a9b2c5d6541e0fc74d50def572046475eb62e27776a",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 25295,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "e0a8033fb5566d96d67996d8fed0d68fc3aba3acb5b7db56641dd20ee80ee644",
+        "source_files": {
+          "candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "9d38e4a33df40bcf88799a1a4dc18361b5681cb3e7d4e2813e58946b96e9368b",
+        "stress_mean_power": 0.5,
+        "stress_superuniform_excess": 0.4,
+        "strict_validity": 1,
+        "superuniform_excess": 0.40299999999999997,
+        "utility": 0.48462890625,
+        "validity": 0.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.3828125,
+        "worst_validity_margin": 0.352
+      }
+    },
+    {
+      "L1": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3741.4589146780004,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02400000000000002,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.6484375,
+            "power_se": 0.029841135919135786
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.42578125,
+            "power_se": 0.030903805966839813
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.023999999999999994,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.63671875,
+            "power_se": 0.03005905537687681
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.01200000000000001,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.5625,
+            "power_se": 0.031004898176538172
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000004,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 0.44921875,
+            "power_se": 0.031088411265823138
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03199999999999992,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.66015625,
+            "power_se": 0.02960349797122915
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 0.43359375,
+            "power_se": 0.030973161893160215
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.019000000000000017,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.61328125,
+            "power_se": 0.03043739466090842
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.018000000000000016,
+            "null_rejection_rate": 0.102,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.5546875,
+            "power_se": 0.031062517438611176
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.091,
+            "null_reps": 1000,
+            "power": 0.76953125,
+            "power_se": 0.026320805197112895
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.109,
+            "null_reps": 1000,
+            "power": 0.37890625,
+            "power_se": 0.030319670782692373
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.026000000000000023,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.112,
+            "null_reps": 1000,
+            "power": 0.6171875,
+            "power_se": 0.03037957076230914
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03300000000000003,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 0.515625,
+            "power_se": 0.031234737483827102
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.019000000000000017,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.76171875,
+            "power_se": 0.026627002264679955
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.022999999999999965,
+            "null_rejection_rate": 0.087,
+            "null_reps": 1000,
+            "power": 0.421875,
+            "power_se": 0.030866173104060757
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.57421875,
+            "power_se": 0.030903805966839813
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.016,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.57421875,
+            "power_se": 0.030903805966839813
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.027000000000000024,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.4609375,
+            "power_se": 0.031154486603416544
+          }
+        },
+        "input_sha256": "30c5f8eb7d3a352ba73ebdcbe9d3d1b1d64ad29c11877d116899e668cdfe3419",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.5626953125,
+        "metric": 0.505888671875,
+        "output_count": 25376,
+        "output_sha256": "2177fa6263b461c0301cf0bbaac8311b5f2630dad55786fecbcd7d00b21374fc",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "e8cfc54a8ccb25f408015487a6cc7eed6f1705582241b75cc91c283d10916c4b",
+        "source_files": {
+          "candidate.py": "031b7dc1c3d3f952ab9f800c530597f6a441472f33e530612632cd9384048619",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "e9f0d028bda4b82c5f5c3b519e099b63fc8ad08c5ef9c56cf33f5ce5e1455627",
+        "stress_mean_power": 0.5390625,
+        "stress_superuniform_excess": 0.09375,
+        "strict_validity": 1,
+        "superuniform_excess": 0.02200000000000002,
+        "utility": 0.505888671875,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.400390625,
+        "worst_validity_margin": -0.0030500000000000006
+      },
+      "L2": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4122.8414924280005,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.92578125,
+            "power_se": 0.016382909247859002
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.062,
+            "null_rejection_rate": 0.119,
+            "null_reps": 1000,
+            "power": 0.67578125,
+            "power_se": 0.029255137913362057
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.016000000000000014,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.031000000000000028,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.515625,
+            "power_se": 0.031234737483827102
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.88671875,
+            "power_se": 0.019808517777875165
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03600000000000003,
+            "null_rejection_rate": 0.084,
+            "null_reps": 1000,
+            "power": 0.6796875,
+            "power_se": 0.02916228851882639
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.112,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.027999999999999914,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.62109375,
+            "power_se": 0.030319670782692373
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 0.93359375,
+            "power_se": 0.015561930205550085
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.69921875,
+            "power_se": 0.028662358921400885
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.030999999999999917,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.027999999999999914,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.023999999999999994,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.58203125,
+            "power_se": 0.030826560814564648
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.033999999999999975,
+            "null_rejection_rate": 0.115,
+            "null_reps": 1000,
+            "power": 0.92578125,
+            "power_se": 0.016382909247859002
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.020999999999999963,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.609375,
+            "power_se": 0.030493154289054678
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.039999999999999925,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02499999999999991,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.58203125,
+            "power_se": 0.030826560814564648
+          }
+        },
+        "input_sha256": "30c5f8eb7d3a352ba73ebdcbe9d3d1b1d64ad29c11877d116899e668cdfe3419",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.830078125,
+        "metric": 0.731640625,
+        "output_count": 25376,
+        "output_sha256": "e0bff21374cdb374321b48338c9ff888b17cab48b8b08e7711f5e1e5165b6890",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "195fc4aaece2c5a7e0bcc6da9183dad4eae2213b4b6f9ddeb64d21b9ccacd64d",
+        "source_files": {
+          "candidate.py": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f",
+        "stress_mean_power": 0.65625,
+        "stress_superuniform_excess": 0.11249999999999999,
+        "strict_validity": 1,
+        "superuniform_excess": 0.050000000000000044,
+        "utility": 0.731640625,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.548828125,
+        "worst_validity_margin": -0.0023499999999999997
+      },
+      "L3": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4241.579618811,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.01914843749999995,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.98046875,
+            "power_se": 0.008648920695272632
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.018976562500000016,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.89453125,
+            "power_se": 0.019197278938595446
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04740624999999998,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02251562500000001,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.029132812499999994,
+            "null_rejection_rate": 0.084,
+            "null_reps": 1000,
+            "power": 0.76171875,
+            "power_se": 0.026627002264679955
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.029867187500000003,
+            "null_rejection_rate": 0.087,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.027078124999999953,
+            "null_rejection_rate": 0.087,
+            "null_reps": 1000,
+            "power": 0.87109375,
+            "power_se": 0.020943509278583176
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.024875000000000008,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.024546875000000024,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.035812500000000025,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.76171875,
+            "power_se": 0.026627002264679955
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.016203124999999985,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02174218750000001,
+            "null_rejection_rate": 0.091,
+            "null_reps": 1000,
+            "power": 0.85546875,
+            "power_se": 0.021976724883726196
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04021874999999997,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03985156249999999,
+            "null_rejection_rate": 0.074,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02978906250000002,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.7890625,
+            "power_se": 0.025498381619427555
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.017890624999999993,
+            "null_rejection_rate": 0.112,
+            "null_reps": 1000,
+            "power": 0.98046875,
+            "power_se": 0.008648920695272632
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.031390625000000005,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 0.859375,
+            "power_se": 0.021727144005163075
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.018054687500000055,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03433593749999997,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03302343750000003,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.7890625,
+            "power_se": 0.025498381619427555
+          }
+        },
+        "input_sha256": "30c5f8eb7d3a352ba73ebdcbe9d3d1b1d64ad29c11877d116899e668cdfe3419",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.9263671875,
+        "metric": 0.868740234375,
+        "output_count": 25376,
+        "output_sha256": "f6d5e811c8e45e4be5df28228f569d7a4195973d5ffcdd512ae25a8c90d0d600",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1024,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "d04fab3ac488871618870a2324f72051ec60619139dc2d688985bfeb444fecdc",
+        "source_files": {
+          "candidate.py": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+          "config.yaml": "9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd"
+        },
+        "source_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211",
+        "stress_mean_power": 0.9140625,
+        "stress_superuniform_excess": 0.11249999999999999,
+        "strict_validity": 1,
+        "superuniform_excess": 0.039000000000000035,
+        "utility": 0.868740234375,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.76171875,
+        "worst_validity_margin": -0.0038499999999999993
+      },
+      "audit_root_fingerprint_sha256": "66b5192f5fac798a99c0eafdb3a7f695d540a66c7f76c080b83e0f294e3c623e",
+      "audit_root_index": 2,
+      "audit_version": "frontierstats-cit-v5-audit-v2",
+      "baseline": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3651.323784698,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.12497498526124043,
+            "null_rejection_rate": 0.203,
+            "null_reps": 1000,
+            "power": 0.65234375,
+            "power_se": 0.02976413673024351
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.12318386977528034,
+            "null_rejection_rate": 0.18,
+            "null_reps": 1000,
+            "power": 0.4375,
+            "power_se": 0.031004898176538172
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.382459909890286,
+            "null_rejection_rate": 0.447,
+            "null_reps": 1000,
+            "power": 0.625,
+            "power_se": 0.030257682392245445
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.3853592593412047,
+            "null_rejection_rate": 0.424,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.050910397303504024,
+            "null_rejection_rate": 0.129,
+            "null_reps": 1000,
+            "power": 0.4765625,
+            "power_se": 0.031215648844579315
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.06455118288628459,
+            "null_rejection_rate": 0.141,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04823287222624584,
+            "null_rejection_rate": 0.133,
+            "null_reps": 1000,
+            "power": 0.4296875,
+            "power_se": 0.03093946662586111
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.11670592595801271,
+            "null_rejection_rate": 0.148,
+            "null_reps": 1000,
+            "power": 0.5390625,
+            "power_se": 0.031154486603416544
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.08686232979451802,
+            "null_rejection_rate": 0.141,
+            "null_reps": 1000,
+            "power": 0.5234375,
+            "power_se": 0.031215648844579315
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020904702845141232,
+            "null_rejection_rate": 0.108,
+            "null_reps": 1000,
+            "power": 0.5078125,
+            "power_se": 0.031246185069875306
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.030216011127211867,
+            "null_rejection_rate": 0.114,
+            "null_reps": 1000,
+            "power": 0.671875,
+            "power_se": 0.02934566250257172
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.044180457550711316,
+            "null_rejection_rate": 0.118,
+            "null_reps": 1000,
+            "power": 0.37890625,
+            "power_se": 0.030319670782692373
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.10060825753647035,
+            "null_rejection_rate": 0.151,
+            "null_reps": 1000,
+            "power": 0.5859375,
+            "power_se": 0.030784961457320535
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.06241190085980547,
+            "null_rejection_rate": 0.12,
+            "null_reps": 1000,
+            "power": 0.55078125,
+            "power_se": 0.031088411265823138
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.044232173025716554,
+            "null_rejection_rate": 0.137,
+            "null_reps": 1000,
+            "power": 0.49609375,
+            "power_se": 0.031249046311131234
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.062274905400580005,
+            "null_rejection_rate": 0.124,
+            "null_reps": 1000,
+            "power": 0.6953125,
+            "power_se": 0.028767184221983273
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04782219477927385,
+            "null_rejection_rate": 0.116,
+            "null_reps": 1000,
+            "power": 0.39453125,
+            "power_se": 0.03054686095098382
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.06521991997682791,
+            "null_rejection_rate": 0.141,
+            "null_reps": 1000,
+            "power": 0.58984375,
+            "power_se": 0.0307413669656022
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.06535801677790809,
+            "null_rejection_rate": 0.123,
+            "null_reps": 1000,
+            "power": 0.54296875,
+            "power_se": 0.031134391562742603
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.09122071496316403,
+            "null_rejection_rate": 0.13,
+            "null_reps": 1000,
+            "power": 0.4609375,
+            "power_se": 0.031154486603416544
+          }
+        },
+        "input_sha256": "30c5f8eb7d3a352ba73ebdcbe9d3d1b1d64ad29c11877d116899e668cdfe3419",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.5376953125,
+        "metric": 0.0,
+        "output_count": 25376,
+        "output_sha256": "59f7d4289cbc3ea51e611de871397c47ecec6bc2ea5cfbe73be39010b64b2262",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 25306,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "7e65f346620b1dd8e7ca54b18361cb93517364173e0026e44ee4804eccfe3436",
+        "source_files": {
+          "candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "9d38e4a33df40bcf88799a1a4dc18361b5681cb3e7d4e2813e58946b96e9368b",
+        "stress_mean_power": 0.453125,
+        "stress_superuniform_excess": 0.2375,
+        "strict_validity": 1,
+        "superuniform_excess": 0.37599999999999995,
+        "utility": 0.484853515625,
+        "validity": 0.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.38671875,
+        "worst_validity_margin": 0.32499999999999996
+      }
+    },
+    {
+      "L1": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3262.65432298,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.6484375,
+            "power_se": 0.029841135919135786
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02300000000000002,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.4921875,
+            "power_se": 0.031246185069875306
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.040000000000000036,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.6640625,
+            "power_se": 0.02951982226599969
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.028000000000000025,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.62890625,
+            "power_se": 0.030193592728252786
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03400000000000003,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.515625,
+            "power_se": 0.031234737483827102
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.75390625,
+            "power_se": 0.02692086320725943
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.026000000000000023,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.421875,
+            "power_se": 0.030866173104060757
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.027000000000000024,
+            "null_rejection_rate": 0.078,
+            "null_reps": 1000,
+            "power": 0.5859375,
+            "power_se": 0.030784961457320535
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.61328125,
+            "power_se": 0.03043739466090842
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.49609375,
+            "power_se": 0.031249046311131234
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.028000000000000025,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.75,
+            "power_se": 0.027063293868263706
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02099999999999999,
+            "null_rejection_rate": 0.084,
+            "null_reps": 1000,
+            "power": 0.421875,
+            "power_se": 0.030866173104060757
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.53125,
+            "power_se": 0.031188905122404905
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 0.61328125,
+            "power_se": 0.03043739466090842
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020999999999999908,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.49609375,
+            "power_se": 0.031249046311131234
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.026000000000000023,
+            "null_rejection_rate": 0.091,
+            "null_reps": 1000,
+            "power": 0.7734375,
+            "power_se": 0.026162945946521122
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.031,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.4453125,
+            "power_se": 0.031062517438611176
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.031000000000000028,
+            "null_rejection_rate": 0.075,
+            "null_reps": 1000,
+            "power": 0.61328125,
+            "power_se": 0.03043739466090842
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.5,
+            "power_se": 0.03125
+          }
+        },
+        "input_sha256": "8053d145b60376bb75c98b15d69b90a9d0daa335f104e23f700dc78f76a76cdb",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.578125,
+        "metric": 0.5234375,
+        "output_count": 25376,
+        "output_sha256": "f671bf05c34580fde8a934a4fc77546996547b8b5981e22a43970f2d7bede028",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "4d404acbb623c74992ab31ac7be02625fba88df63096e6e9d7197c9944fcff7c",
+        "source_files": {
+          "candidate.py": "031b7dc1c3d3f952ab9f800c530597f6a441472f33e530612632cd9384048619",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "e9f0d028bda4b82c5f5c3b519e099b63fc8ad08c5ef9c56cf33f5ce5e1455627",
+        "stress_mean_power": 0.5625,
+        "stress_superuniform_excess": 0.04375,
+        "strict_validity": 1,
+        "superuniform_excess": 0.02300000000000002,
+        "utility": 0.5234375,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.421875,
+        "worst_validity_margin": -0.0043
+      },
+      "L2": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3398.0619167059995,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.91796875,
+            "power_se": 0.017150770302425275
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02499999999999991,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.69140625,
+            "power_se": 0.02886956438698525
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.038000000000000034,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03300000000000003,
+            "null_rejection_rate": 0.102,
+            "null_reps": 1000,
+            "power": 0.59375,
+            "power_se": 0.03069576883887053
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.036000000000000004,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.93359375,
+            "power_se": 0.015561930205550085
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.028000000000000025,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.63671875,
+            "power_se": 0.03005905537687681
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.033,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.021999999999999964,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.028000000000000025,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.53515625,
+            "power_se": 0.031172656668516294
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03200000000000003,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.94140625,
+            "power_se": 0.014678923355036537
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02700000000000001,
+            "null_rejection_rate": 0.087,
+            "null_reps": 1000,
+            "power": 0.65625,
+            "power_se": 0.029684929987442703
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.015000000000000013,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02899999999999997,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03500000000000003,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.54296875,
+            "power_se": 0.031134391562742603
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.016000000000000014,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.8984375,
+            "power_se": 0.01887950676677852
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03899999999999998,
+            "null_rejection_rate": 0.091,
+            "null_reps": 1000,
+            "power": 0.62890625,
+            "power_se": 0.030193592728252786
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.015000000000000013,
+            "null_rejection_rate": 0.093,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.033,
+            "null_rejection_rate": 0.074,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.108,
+            "null_reps": 1000,
+            "power": 0.58203125,
+            "power_se": 0.030826560814564648
+          }
+        },
+        "input_sha256": "8053d145b60376bb75c98b15d69b90a9d0daa335f104e23f700dc78f76a76cdb",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.8259765625,
+        "metric": 0.725556640625,
+        "output_count": 25376,
+        "output_sha256": "7fef303c3c82a24cded610d104caa2007b960896990d9f217d75157078621a97",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "f3a8ce3d9a5e8c7459b2d99d1b5b40ca76f2471597a60d5502258615ec5d6072",
+        "source_files": {
+          "candidate.py": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f",
+        "stress_mean_power": 0.671875,
+        "stress_superuniform_excess": 0.11875,
+        "strict_validity": 1,
+        "superuniform_excess": 0.032,
+        "utility": 0.725556640625,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.5390625,
+        "worst_validity_margin": -0.003571428571428571
+      },
+      "L3": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3551.9100228839998,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.021812500000000012,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02442968749999999,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.89453125,
+            "power_se": 0.019197278938595446
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04102343749999998,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.02678124999999998,
+            "null_rejection_rate": 0.081,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.0395625,
+            "null_rejection_rate": 0.087,
+            "null_reps": 1000,
+            "power": 0.8125,
+            "power_se": 0.024394523431243743
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.045085937500000006,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03178124999999998,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.83203125,
+            "power_se": 0.023364908334889797
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.035296875000000005,
+            "null_rejection_rate": 0.082,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04559374999999999,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.021867187499999996,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 0.73828125,
+            "power_se": 0.02747314355494783
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04359374999999999,
+            "null_rejection_rate": 0.082,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025765625000000014,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.81640625,
+            "power_se": 0.024197033405536764
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.029124999999999956,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03941406250000001,
+            "null_rejection_rate": 0.113,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03109375000000003,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.7578125,
+            "power_se": 0.026775448966514053
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.024796874999999996,
+            "null_rejection_rate": 0.079,
+            "null_reps": 1000,
+            "power": 0.97265625,
+            "power_se": 0.010192688352123096
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.020640624999999968,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.85546875,
+            "power_se": 0.021976724883726196
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.01667968750000004,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.0328203125,
+            "null_rejection_rate": 0.069,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.014796875000000001,
+            "null_rejection_rate": 0.103,
+            "null_reps": 1000,
+            "power": 0.77734375,
+            "power_se": 0.026001836198377527
+          }
+        },
+        "input_sha256": "8053d145b60376bb75c98b15d69b90a9d0daa335f104e23f700dc78f76a76cdb",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.9220703125,
+        "metric": 0.8611621093749999,
+        "output_count": 25376,
+        "output_sha256": "8f5a437a829743f2c6051712e60d1384179ccdfd17f0430e57fa1020042572a1",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1024,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "1b29280e0842c4865728bb15170b8cdf9721aff5919159bd609bccd7acdda92a",
+        "source_files": {
+          "candidate.py": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+          "config.yaml": "9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd"
+        },
+        "source_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211",
+        "stress_mean_power": 0.953125,
+        "stress_superuniform_excess": 0.08124999999999999,
+        "strict_validity": 1,
+        "superuniform_excess": 0.03400000000000003,
+        "utility": 0.8611621093749999,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.748046875,
+        "worst_validity_margin": -0.0037999999999999996
+      },
+      "audit_root_fingerprint_sha256": "108d00827c3f381b74773f3d5a3d7f1efc6014498d953fe00888ff0d40b492d5",
+      "audit_root_index": 3,
+      "audit_version": "frontierstats-cit-v5-audit-v2",
+      "baseline": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3133.989047665,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.12054007370395581,
+            "null_rejection_rate": 0.17,
+            "null_reps": 1000,
+            "power": 0.62890625,
+            "power_se": 0.030193592728252786
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.12493850021518271,
+            "null_rejection_rate": 0.19,
+            "null_reps": 1000,
+            "power": 0.44921875,
+            "power_se": 0.031088411265823138
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.37956746008713227,
+            "null_rejection_rate": 0.433,
+            "null_reps": 1000,
+            "power": 0.68359375,
+            "power_se": 0.029067092040504536
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.3947051673718287,
+            "null_rejection_rate": 0.438,
+            "null_reps": 1000,
+            "power": 0.66015625,
+            "power_se": 0.02960349797122915
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04339551478326692,
+            "null_rejection_rate": 0.118,
+            "null_reps": 1000,
+            "power": 0.5625,
+            "power_se": 0.031004898176538172
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.05820336122063968,
+            "null_rejection_rate": 0.127,
+            "null_reps": 1000,
+            "power": 0.66015625,
+            "power_se": 0.02960349797122915
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.05056416470684333,
+            "null_rejection_rate": 0.146,
+            "null_reps": 1000,
+            "power": 0.3828125,
+            "power_se": 0.03037957076230914
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.11130995278551314,
+            "null_rejection_rate": 0.157,
+            "null_reps": 1000,
+            "power": 0.53125,
+            "power_se": 0.031188905122404905
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.06293454457158659,
+            "null_rejection_rate": 0.123,
+            "null_reps": 1000,
+            "power": 0.52734375,
+            "power_se": 0.031203234967003113
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.037362716896835235,
+            "null_rejection_rate": 0.115,
+            "null_reps": 1000,
+            "power": 0.5078125,
+            "power_se": 0.031246185069875306
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04505052924446279,
+            "null_rejection_rate": 0.123,
+            "null_reps": 1000,
+            "power": 0.6328125,
+            "power_se": 0.03012738838066865
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.05355306658391312,
+            "null_rejection_rate": 0.134,
+            "null_reps": 1000,
+            "power": 0.38671875,
+            "power_se": 0.03043739466090842
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.07850207469802564,
+            "null_rejection_rate": 0.149,
+            "null_reps": 1000,
+            "power": 0.5234375,
+            "power_se": 0.031215648844579315
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.039435260169243924,
+            "null_rejection_rate": 0.124,
+            "null_reps": 1000,
+            "power": 0.5625,
+            "power_se": 0.031004898176538172
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.041092720416783246,
+            "null_rejection_rate": 0.132,
+            "null_reps": 1000,
+            "power": 0.5,
+            "power_se": 0.03125
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02901901826819636,
+            "null_rejection_rate": 0.115,
+            "null_reps": 1000,
+            "power": 0.6875,
+            "power_se": 0.028969525340217434
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.05524916776513178,
+            "null_rejection_rate": 0.136,
+            "null_reps": 1000,
+            "power": 0.453125,
+            "power_se": 0.031112367816550763
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.06304876454746716,
+            "null_rejection_rate": 0.133,
+            "null_reps": 1000,
+            "power": 0.5703125,
+            "power_se": 0.03093946662586111
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.062117270478659614,
+            "null_rejection_rate": 0.129,
+            "null_reps": 1000,
+            "power": 0.578125,
+            "power_se": 0.030866173104060757
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.06748978429843233,
+            "null_rejection_rate": 0.148,
+            "null_reps": 1000,
+            "power": 0.48046875,
+            "power_se": 0.03122614904019731
+          }
+        },
+        "input_sha256": "8053d145b60376bb75c98b15d69b90a9d0daa335f104e23f700dc78f76a76cdb",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.5484375,
+        "metric": 0.0,
+        "output_count": 25376,
+        "output_sha256": "8ddd0b4bc60557a207931d2697b028b84f1226e8d9ddcbb629dcbf44c2e85849",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 25303,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "7a6b82edd56cb3e2be98152ae84b89b7f7a26c9908ab7a1bfcc92a60bd67b4e1",
+        "source_files": {
+          "candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "9d38e4a33df40bcf88799a1a4dc18361b5681cb3e7d4e2813e58946b96e9368b",
+        "stress_mean_power": 0.4765625,
+        "stress_superuniform_excess": 0.20625,
+        "strict_validity": 1,
+        "superuniform_excess": 0.38599999999999995,
+        "utility": 0.49115234375,
+        "validity": 0.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.384765625,
+        "worst_validity_margin": 0.33499999999999996
+      }
+    },
+    {
+      "L1": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3863.022279322,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.040000000000000036,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.5703125,
+            "power_se": 0.03093946662586111
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.47265625,
+            "power_se": 0.031203234967003113
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.029999999999999916,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.6171875,
+            "power_se": 0.03037957076230914
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.026999999999999996,
+            "null_rejection_rate": 0.082,
+            "null_reps": 1000,
+            "power": 0.55859375,
+            "power_se": 0.03103468148580773
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.5234375,
+            "power_se": 0.031215648844579315
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03199999999999992,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.76171875,
+            "power_se": 0.026627002264679955
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03500000000000003,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.453125,
+            "power_se": 0.031112367816550763
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.019000000000000017,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.66015625,
+            "power_se": 0.02960349797122915
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04099999999999998,
+            "null_rejection_rate": 0.084,
+            "null_reps": 1000,
+            "power": 0.60546875,
+            "power_se": 0.03054686095098382
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.024999999999999994,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.51953125,
+            "power_se": 0.03122614904019731
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.7578125,
+            "power_se": 0.026775448966514053
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04300000000000004,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.4765625,
+            "power_se": 0.031215648844579315
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.040000000000000036,
+            "null_rejection_rate": 0.08,
+            "null_reps": 1000,
+            "power": 0.55078125,
+            "power_se": 0.031088411265823138
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.025999999999999968,
+            "null_rejection_rate": 0.108,
+            "null_reps": 1000,
+            "power": 0.625,
+            "power_se": 0.030257682392245445
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.027999999999999997,
+            "null_rejection_rate": 0.086,
+            "null_reps": 1000,
+            "power": 0.4609375,
+            "power_se": 0.031154486603416544
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02200000000000002,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.77734375,
+            "power_se": 0.026001836198377527
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03600000000000003,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.39453125,
+            "power_se": 0.03054686095098382
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03700000000000003,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.5234375,
+            "power_se": 0.031215648844579315
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03600000000000003,
+            "null_rejection_rate": 0.085,
+            "null_reps": 1000,
+            "power": 0.63671875,
+            "power_se": 0.03005905537687681
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.091,
+            "null_reps": 1000,
+            "power": 0.4296875,
+            "power_se": 0.03093946662586111
+          }
+        },
+        "input_sha256": "2fc5e5407bf07ad4984146468c4d395bbcb34b41aa40006c5f089ecd6b53a2fe",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.56875,
+        "metric": 0.51392578125,
+        "output_count": 25376,
+        "output_sha256": "dfdbee619d930fa2c7438ab8763337510e023e648f0513d82709a209d7604293",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "d0753afc0cb035522328ce9743017f3181458375a1745b25a06afad9f4b36e78",
+        "source_files": {
+          "candidate.py": "031b7dc1c3d3f952ab9f800c530597f6a441472f33e530612632cd9384048619",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "e9f0d028bda4b82c5f5c3b519e099b63fc8ad08c5ef9c56cf33f5ce5e1455627",
+        "stress_mean_power": 0.515625,
+        "stress_superuniform_excess": 0.25,
+        "strict_validity": 1,
+        "superuniform_excess": 0.016000000000000014,
+        "utility": 0.51392578125,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.412109375,
+        "worst_validity_margin": -0.0025000000000000005
+      },
+      "L2": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4228.333784003999,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.013000000000000012,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.921875,
+            "power_se": 0.016773011755193034
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.030000000000000027,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.6796875,
+            "power_se": 0.02916228851882639
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.017000000000000015,
+            "null_rejection_rate": 0.109,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04200000000000004,
+            "null_rejection_rate": 0.087,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.015999999999999903,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.578125,
+            "power_se": 0.030866173104060757
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02100000000000002,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.93359375,
+            "power_se": 0.015561930205550085
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.020000000000000018,
+            "null_rejection_rate": 0.105,
+            "null_reps": 1000,
+            "power": 0.66796875,
+            "power_se": 0.029433883736440604
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.03199999999999992,
+            "null_rejection_rate": 0.099,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03600000000000003,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 0.6015625,
+            "power_se": 0.03059852545682285
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.028000000000000025,
+            "null_rejection_rate": 0.079,
+            "null_reps": 1000,
+            "power": 0.91796875,
+            "power_se": 0.017150770302425275
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03200000000000003,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.69140625,
+            "power_se": 0.02886956438698525
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04099999999999998,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.020999999999999963,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02899999999999997,
+            "null_rejection_rate": 0.096,
+            "null_reps": 1000,
+            "power": 0.5859375,
+            "power_se": 0.030784961457320535
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.018999999999999906,
+            "null_rejection_rate": 0.112,
+            "null_reps": 1000,
+            "power": 0.921875,
+            "power_se": 0.016773011755193034
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.041000000000000036,
+            "null_rejection_rate": 0.09,
+            "null_reps": 1000,
+            "power": 0.63671875,
+            "power_se": 0.03005905537687681
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03200000000000003,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.025000000000000022,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 0.9921875,
+            "power_se": 0.005502650229289377
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.021999999999999992,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 0.5390625,
+            "power_se": 0.031154486603416544
+          }
+        },
+        "input_sha256": "2fc5e5407bf07ad4984146468c4d395bbcb34b41aa40006c5f089ecd6b53a2fe",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.8326171875,
+        "metric": 0.7367089843750001,
+        "output_count": 25376,
+        "output_sha256": "95f97200a7e7e5c0f08c10af1fe1e7310e046df82cce51142491e399db11a06f",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1000,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "dd9579058e5d2a9bf2384026aa436db143a0afe980f177d1e407648456e7a041",
+        "source_files": {
+          "candidate.py": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f",
+        "stress_mean_power": 0.6328125,
+        "stress_superuniform_excess": 0.15625,
+        "strict_validity": 1,
+        "superuniform_excess": 0.02400000000000002,
+        "utility": 0.7367089843750001,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.55859375,
+        "worst_validity_margin": -0.0031000000000000003
+      },
+      "L3": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 4232.444887068001,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.0420390625,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.98046875,
+            "power_se": 0.008648920695272632
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.02558593749999999,
+            "null_rejection_rate": 0.095,
+            "null_reps": 1000,
+            "power": 0.89453125,
+            "power_se": 0.019197278938595446
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.040124999999999966,
+            "null_rejection_rate": 0.089,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.03173437499999998,
+            "null_rejection_rate": 0.104,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04460937500000001,
+            "null_rejection_rate": 0.097,
+            "null_reps": 1000,
+            "power": 0.7578125,
+            "power_se": 0.026775448966514053
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.0356328125,
+            "null_rejection_rate": 0.094,
+            "null_reps": 1000,
+            "power": 0.99609375,
+            "power_se": 0.003898613140300613
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.030210937500000035,
+            "null_rejection_rate": 0.088,
+            "null_reps": 1000,
+            "power": 0.8515625,
+            "power_se": 0.02222082080660694
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02835156250000001,
+            "null_rejection_rate": 0.091,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.033406250000000026,
+            "null_rejection_rate": 0.107,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.026249999999999996,
+            "null_rejection_rate": 0.1,
+            "null_reps": 1000,
+            "power": 0.75,
+            "power_se": 0.027063293868263706
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.020382812499999958,
+            "null_rejection_rate": 0.086,
+            "null_reps": 1000,
+            "power": 0.98828125,
+            "power_se": 0.006726063141580034
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.027960937500000005,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 0.875,
+            "power_se": 0.020669932117692115
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.03099218749999999,
+            "null_rejection_rate": 0.08,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02775781249999998,
+            "null_rejection_rate": 0.11,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.024476562499999993,
+            "null_rejection_rate": 0.083,
+            "null_reps": 1000,
+            "power": 0.75390625,
+            "power_se": 0.02692086320725943
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02559374999999997,
+            "null_rejection_rate": 0.098,
+            "null_reps": 1000,
+            "power": 0.98046875,
+            "power_se": 0.008648920695272632
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.02267968749999999,
+            "null_rejection_rate": 0.106,
+            "null_reps": 1000,
+            "power": 0.8046875,
+            "power_se": 0.024777567297588426
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.029796874999999945,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.022976562499999992,
+            "null_rejection_rate": 0.118,
+            "null_reps": 1000,
+            "power": 1.0,
+            "power_se": 0.0
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.0429921875,
+            "null_rejection_rate": 0.092,
+            "null_reps": 1000,
+            "power": 0.7578125,
+            "power_se": 0.026775448966514053
+          }
+        },
+        "input_sha256": "2fc5e5407bf07ad4984146468c4d395bbcb34b41aa40006c5f089ecd6b53a2fe",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.91953125,
+        "metric": 0.8608789062500001,
+        "output_count": 25376,
+        "output_sha256": "1dadd2c030c330f85ae054e66e08b2e8e052054725ff7c13885d6deb908bab8b",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 1024,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "d22531ac09ac8643c94bc8238c51ce5d09d0555bc90016cb2dab64c4cdd0c903",
+        "source_files": {
+          "candidate.py": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+          "config.yaml": "9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd"
+        },
+        "source_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211",
+        "stress_mean_power": 0.921875,
+        "stress_superuniform_excess": 0.15625,
+        "strict_validity": 1,
+        "superuniform_excess": 0.03200000000000003,
+        "utility": 0.8608789062500001,
+        "validity": 1.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.751953125,
+        "worst_validity_margin": -0.0039000000000000007
+      },
+      "audit_root_fingerprint_sha256": "b306edd2f6fc73eaa665c7ef01086265eea3258c1ab402b0c31e18c998e5212c",
+      "audit_root_index": 4,
+      "audit_version": "frontierstats-cit-v5-audit-v2",
+      "baseline": {
+        "calibration_slack": 0.062000000000000055,
+        "correctness": 1,
+        "elapsed_s": 3910.0187818420004,
+        "families": {
+          "copula_binary_x_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.10321549928534413,
+            "null_rejection_rate": 0.176,
+            "null_reps": 1000,
+            "power": 0.55078125,
+            "power_se": 0.031088411265823138
+          },
+          "copula_binary_y_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.13301614614410417,
+            "null_rejection_rate": 0.186,
+            "null_reps": 1000,
+            "power": 0.44921875,
+            "power_se": 0.031088411265823138
+          },
+          "copula_continuous_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.3894950245824923,
+            "null_rejection_rate": 0.444,
+            "null_reps": 1000,
+            "power": 0.640625,
+            "power_se": 0.029988579165593922
+          },
+          "copula_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.38141593731426615,
+            "null_rejection_rate": 0.42,
+            "null_reps": 1000,
+            "power": 0.6640625,
+            "power_se": 0.02951982226599969
+          },
+          "copula_mixed_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.05912721028202672,
+            "null_rejection_rate": 0.128,
+            "null_reps": 1000,
+            "power": 0.53125,
+            "power_se": 0.031188905122404905
+          },
+          "elliptical_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.062499208652578575,
+            "null_rejection_rate": 0.131,
+            "null_reps": 1000,
+            "power": 0.6875,
+            "power_se": 0.028969525340217434
+          },
+          "elliptical_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.05986211308956574,
+            "null_rejection_rate": 0.143,
+            "null_reps": 1000,
+            "power": 0.44140625,
+            "power_se": 0.03103468148580773
+          },
+          "elliptical_continuous_high_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.11786554160416335,
+            "null_rejection_rate": 0.144,
+            "null_reps": 1000,
+            "power": 0.59765625,
+            "power_se": 0.030648158134142105
+          },
+          "elliptical_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.07704294597051653,
+            "null_rejection_rate": 0.136,
+            "null_reps": 1000,
+            "power": 0.5546875,
+            "power_se": 0.031062517438611176
+          },
+          "elliptical_mixed_low_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.029671324942811772,
+            "null_rejection_rate": 0.101,
+            "null_reps": 1000,
+            "power": 0.4921875,
+            "power_se": 0.031246185069875306
+          },
+          "gaussian_binary_x_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.05908175576828345,
+            "null_rejection_rate": 0.116,
+            "null_reps": 1000,
+            "power": 0.6953125,
+            "power_se": 0.028767184221983273
+          },
+          "gaussian_binary_y_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.05621260578988893,
+            "null_rejection_rate": 0.148,
+            "null_reps": 1000,
+            "power": 0.4765625,
+            "power_se": 0.031215648844579315
+          },
+          "gaussian_continuous_high_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.04747789137959263,
+            "null_rejection_rate": 0.134,
+            "null_reps": 1000,
+            "power": 0.55078125,
+            "power_se": 0.031088411265823138
+          },
+          "gaussian_continuous_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.04269570233730435,
+            "null_rejection_rate": 0.126,
+            "null_reps": 1000,
+            "power": 0.55859375,
+            "power_se": 0.03103468148580773
+          },
+          "gaussian_mixed_medium_strong": {
+            "alt_reps": 256,
+            "ks_distance": 0.044197415909287385,
+            "null_rejection_rate": 0.115,
+            "null_reps": 1000,
+            "power": 0.46484375,
+            "power_se": 0.031172656668516294
+          },
+          "manifold_binary_x_low_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.027702858850799594,
+            "null_rejection_rate": 0.111,
+            "null_reps": 1000,
+            "power": 0.6953125,
+            "power_se": 0.028767184221983273
+          },
+          "manifold_binary_y_medium_mild": {
+            "alt_reps": 256,
+            "ks_distance": 0.030548823913944895,
+            "null_rejection_rate": 0.126,
+            "null_reps": 1000,
+            "power": 0.3984375,
+            "power_se": 0.03059852545682285
+          },
+          "manifold_continuous_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.06361790498817282,
+            "null_rejection_rate": 0.14,
+            "null_reps": 1000,
+            "power": 0.50390625,
+            "power_se": 0.031249046311131234
+          },
+          "manifold_continuous_medium_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.04018386723321993,
+            "null_rejection_rate": 0.12,
+            "null_reps": 1000,
+            "power": 0.59375,
+            "power_se": 0.03069576883887053
+          },
+          "manifold_mixed_high_moderate": {
+            "alt_reps": 256,
+            "ks_distance": 0.08562317348058579,
+            "null_rejection_rate": 0.145,
+            "null_reps": 1000,
+            "power": 0.42578125,
+            "power_se": 0.030903805966839813
+          }
+        },
+        "input_sha256": "2fc5e5407bf07ad4984146468c4d395bbcb34b41aa40006c5f089ecd6b53a2fe",
+        "mean_generator_calls": 0.0,
+        "mean_power": 0.5486328125,
+        "metric": 0.0,
+        "output_count": 25376,
+        "output_sha256": "efe57df376fb92e91a43d743be2fe9883fb7347da7394aa473a2a209b41b5943",
+        "protocol_sha256": "e4ff25003bddaf47b638b2af29171e9678e8fdc1a12d3c7980f3fb6781fe1943",
+        "pvalue_support_size": 25290,
+        "resources": {
+          "cpus": 4,
+          "jail_workers": 4,
+          "numeric_environment": {
+            "MKL_NUM_THREADS": "1",
+            "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+            "NUMEXPR_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_CORETYPE": "Haswell",
+            "OPENBLAS_NUM_THREADS": "1"
+          }
+        },
+        "run_ok": 1,
+        "simultaneous_checks": 245,
+        "source_archive_sha256": "f29e00ed1c3441460d6fc08c9c649391eee7c780809e2bc50cb581622bb1273e",
+        "source_files": {
+          "candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+          "config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f"
+        },
+        "source_sha256": "9d38e4a33df40bcf88799a1a4dc18361b5681cb3e7d4e2813e58946b96e9368b",
+        "stress_mean_power": 0.4765625,
+        "stress_superuniform_excess": 0.26875,
+        "strict_validity": 1,
+        "superuniform_excess": 0.38399999999999995,
+        "utility": 0.5008496093749999,
+        "validity": 0.0,
+        "validity_group_count": 35,
+        "worst_decile_power": 0.412109375,
+        "worst_validity_margin": 0.33299999999999996
+      }
+    }
+  ],
+  "schema_version": 1,
+  "scoring_mode": "strict_reference",
+  "scoring_tree_sha256": "ddd2bd4116aa7cb9e9a3d31c0da3a6cbea8f196ef9fefc068617c2dcb965626e",
+  "task": "frontierstats-shift-robust-cit",
+  "validity_reference_sha256": "d60b801fe4bcbd0469fee2b85c2a1d2bcb1552debfb825d32939d29ead512e52"
+}

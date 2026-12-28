@@ -1,0 +1,4 @@
+# Preserve pinned upstream source and hash-bound raw receipts byte-for-byte.
+environment/vendor/** -whitespace
+tests/_handout/vendor/** -whitespace
+tests/ladder/artifacts/**/console.log -whitespace

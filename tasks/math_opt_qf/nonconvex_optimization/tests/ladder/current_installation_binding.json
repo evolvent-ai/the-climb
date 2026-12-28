@@ -1,0 +1,554 @@
+{
+  "current_protocol": {
+    "contract": {
+      "aggregation": {
+        "case_failure": "zero_for_failed_case",
+        "case_weighting": "equal_within_stratum",
+        "stratum_weighting": "equal",
+        "suite_failure": "fail_closed_on_missing_cases_integrity_harness_or_complete_wall_budget"
+      },
+      "direction": "higher",
+      "error_contract": {
+        "candidate_case_failure": "zero_for_that_case_with_all_expected_cases_processed",
+        "health_fields": [
+          "complete",
+          "failed_cases",
+          "all_cases_ok"
+        ],
+        "reference_case_failure": "reference_panel_ineligible",
+        "suite_fatal": [
+          "missing_expected_case",
+          "input_or_source_integrity",
+          "executor_setup",
+          "trusted_oracle",
+          "complete_evaluation_deadline"
+        ]
+      },
+      "evaluations_per_dimension": 100,
+      "held_out": {
+        "loop_test_count": 36,
+        "loop_test_panel_policy": "disjoint_fixed_feedback_panel",
+        "release_count": 36,
+        "release_panel_fingerprint_sha256": "726bea2772a8361f50f69a473d350f0872b76a7808c7197984d8442a709fe4ff",
+        "release_panel_policy": "fixed_private_versioned",
+        "release_panel_version": "qiang-rosenbrock-v7-final-v1",
+        "repetitions_per_stratum": 2,
+        "strata": [
+          "D640-C2-A0",
+          "D640-C2-A2",
+          "D640-C2-A5",
+          "D640-C4-A0",
+          "D640-C4-A2",
+          "D640-C4-A5",
+          "D2560-C2-A0",
+          "D2560-C2-A2",
+          "D2560-C2-A5",
+          "D2560-C4-A0",
+          "D2560-C4-A2",
+          "D2560-C4-A5",
+          "D10240-C2-A0",
+          "D10240-C2-A2",
+          "D10240-C2-A5",
+          "D10240-C4-A0",
+          "D10240-C4-A2",
+          "D10240-C4-A5"
+        ],
+        "suite_version": "rosenbrock-v7"
+      },
+      "horizon": {
+        "gamma": 1.0,
+        "type": "theoretical_bound",
+        "value": 1.0
+      },
+      "instance_distribution": {
+        "affine_beta_zero_policy": "exact_identity_warp_with_inner_rotation_bypassed",
+        "asymmetry_betas": [
+          0.0,
+          0.2,
+          0.5
+        ],
+        "axis_ratio_log10_jitter": 0.25,
+        "block_sizes": [
+          24,
+          32,
+          40,
+          48
+        ],
+        "coordinate_transform": "conjugated_bbob_asymmetric",
+        "families": [
+          "transformed_rosenbrock",
+          "transformed_quartic_valley",
+          "transformed_levy_like"
+        ],
+        "nonlinear_map": "W(u)=Q_in.T*T_asy(Q_in*u)",
+        "objective": "f_star+a*G(1+Q_out*(W(x-shift)/axis_scale))",
+        "optimal_value_range": [
+          -50.0,
+          50.0
+        ],
+        "regularity": "C1_not_generally_C2_at_zero",
+        "rotation_policy": "independently_drawn_permuted_variable_width_orthogonal_blocks",
+        "spectrum_kinds": [
+          "log_linear",
+          "log_random",
+          "edge_clustered"
+        ]
+      },
+      "instance_wall_sec_by_dimension": {
+        "10240": 210,
+        "2560": 120,
+        "640": 60
+      },
+      "ladder_mode": "precomputed",
+      "max_query_budget": 6000,
+      "metric": "class_balanced_normalized_regret_target_hitting_auc",
+      "rerun": {
+        "baseline_mode": "fixed_signed_release",
+        "cpus_per_arm": 4,
+        "reference_python": "/opt/task-reference-venv/bin/python3",
+        "score_authority": "precomputed"
+      },
+      "target_hit_credit": "inclusive_remaining_query_fraction",
+      "target_log10_exponents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "tie_tolerance": 0.01,
+      "time_limit_sec": 5100,
+      "time_limit_sec_per_instance": 210
+    },
+    "files": {
+      "_handout/.gitignore": "461ba1a916c69dff2144b2119c0946d8c2867dc08138b3a72d137c60fff28e07",
+      "_handout/config.yaml": "2e6e763042cf94a91fee42c60800944d923614844df7e2cdcc3df2f23fb39e18",
+      "_handout/evaluate.py": "37d2ac09a81ecf71aea893fb9b866d048b6c4597ac0e6746b2ade4f0548b8420",
+      "_handout/generate_visible_instances.py": "df098ec5a2e85862ecad3099523a49f41b8b9bd13d34c423974e6f2b9b701a02",
+      "_handout/interface.py": "464a78ab5c6fea6f96b38ea1b290c35b879be38c99bb9dc01903499f77268cfb",
+      "_handout/landscapes.py": "2b36d1b64feda5144ea4be44ad6b21cced7a182910f02d5afdd2d7454874d3ba",
+      "_handout/numpy_policy.py": "98bf1d60e1ecb110b5a79cae6869f67131cf63cf1df3d642c18f353f9b650431",
+      "_handout/optimizer.py": "8cebc024392f900cee5e9c6e577cefe9448f2793fb8e0ebeb97e4f0f4ae3fc2e",
+      "_handout/pyproject.toml": "cb332544d809f4dedeec446ddfd46afda75e11bee9d41eab82b7302104e99412",
+      "_handout/uv.lock": "b06dad187997f52379cead45baf71fbe88d72f301f19afb3a5e521dd8fbf2643",
+      "_solution/reference_bundle.py": "112fe465e9aa7bde244ac2d122ae12f671233ac83e2c96426ddcd80d9b677979",
+      "evaluation_budget.py": "a119a78e70205d59503e45a337abe9184212087217a8371cd51c2fc2a6ecda9b",
+      "final_panel.py": "3819e45df2d8bd7617b2cd48c61893929bbf85c254fcca3ebe96c1c8f4720792",
+      "fixed_suite.py": "66254d6bd868966cd191e4a065802d7942cf87070ef0ceeca809b58edbbd0fc0",
+      "holdout.py": "b0bb655a9af160fb2e1b486fb20a4e24fd39e486b5322c2ec84af4eb17217ca3",
+      "infra/candidate_exec.py": "a215522fda61ba2bc2e2693e116508bad296568f02643adfca96c5b315c69802",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "infra/rerun_ladder.py": "2341dcccaf4bfcbf7d5ee8745c41018e63a45ba2a442758c2dcc72b427c8fae3",
+      "infra/snapshot_restore.py": "f9e654f47ed1ad5ab5a4f41f6d65ed342ae321706b79e87384c4b4879d6c2a05",
+      "landscape_core.py": "2b36d1b64feda5144ea4be44ad6b21cced7a182910f02d5afdd2d7454874d3ba",
+      "loop_test_cli.py": "0d690a3f8d8b94e3ce12e6ed9cdc42ffa1b55534aa7bf8a535a79047bacbaa28",
+      "numpy_policy.py": "98bf1d60e1ecb110b5a79cae6869f67131cf63cf1df3d642c18f353f9b650431",
+      "pipeline/__init__.py": "0d42187bb2207c8292b1f576dab8c424d44b5b7ca61eb337c9bdfd78a7ff6faa",
+      "pipeline/step_1_submission.py": "45132779e5c5ba87db795ba6a76a9e12ab8396e1c623d4bb33d6bb4cdb457224",
+      "pipeline/step_2_runner.py": "5de536d4152c3b3403df9f74bc48b054ab16baf9b355d8f65afe9008caae3163",
+      "pipeline/step_3_scorer.py": "88a50f9d598d39c720276e38259e0f26968673fad21dadbbdce84cff1462ae52",
+      "private/release_panel_v7.json": "e49ea9130c73c69e343f6e3f246149f6d86caf9c4543523fd2ae80298174358e",
+      "test.sh": "f27372dc1e9bab5c5534693ebaca2ddf5efd16460b1eaa9022b4993bf34538d0",
+      "verify.py": "390f470a5a392f3e209103d08725516ee283e302088eac49b658ce62136b5caf"
+    }
+  },
+  "current_spec": {
+    "aggregation": {
+      "case_failure": "zero_for_failed_case",
+      "case_weighting": "equal_within_stratum",
+      "stratum_weighting": "equal",
+      "suite_failure": "fail_closed_on_missing_cases_integrity_harness_or_complete_wall_budget"
+    },
+    "baseline": {
+      "authority": "signed_release",
+      "measurement_sha256": "04680bebfa8d60c40bc4531518078832ce9394780052a619ae7bf558fdb97605",
+      "signature_file": "ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json",
+      "signature_sha256": "a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab",
+      "source": "release_calibration",
+      "source_sha256": "24652b271457eebcc1702b46f025cb07b0fc3f306967f7c65778955590624f07",
+      "value": 0.09278860398860399
+    },
+    "direction": "higher",
+    "error_contract": {
+      "candidate_case_failure": "zero_for_that_case_with_all_expected_cases_processed",
+      "health_fields": [
+        "complete",
+        "failed_cases",
+        "all_cases_ok"
+      ],
+      "reference_case_failure": "reference_panel_ineligible",
+      "suite_fatal": [
+        "missing_expected_case",
+        "input_or_source_integrity",
+        "executor_setup",
+        "trusted_oracle",
+        "complete_evaluation_deadline"
+      ]
+    },
+    "evaluations_per_dimension": 100,
+    "held_out": {
+      "loop_test_count": 36,
+      "loop_test_panel_policy": "disjoint_fixed_feedback_panel",
+      "release_count": 36,
+      "release_panel_fingerprint_sha256": "726bea2772a8361f50f69a473d350f0872b76a7808c7197984d8442a709fe4ff",
+      "release_panel_policy": "fixed_private_versioned",
+      "release_panel_version": "qiang-rosenbrock-v7-final-v1",
+      "repetitions_per_stratum": 2,
+      "strata": [
+        "D640-C2-A0",
+        "D640-C2-A2",
+        "D640-C2-A5",
+        "D640-C4-A0",
+        "D640-C4-A2",
+        "D640-C4-A5",
+        "D2560-C2-A0",
+        "D2560-C2-A2",
+        "D2560-C2-A5",
+        "D2560-C4-A0",
+        "D2560-C4-A2",
+        "D2560-C4-A5",
+        "D10240-C2-A0",
+        "D10240-C2-A2",
+        "D10240-C2-A5",
+        "D10240-C4-A0",
+        "D10240-C4-A2",
+        "D10240-C4-A5"
+      ],
+      "suite_version": "rosenbrock-v7"
+    },
+    "historical_release_anchors": {
+      "baseline": {
+        "authority": "historical_signed_release",
+        "measurement_sha256": "fecee77d6399d564b1df8bac264633980a2a8fd9c9d671eaafea6b2bd63d19ca",
+        "signature_file": "ladder/artifacts/climb-20261023-noncv-current-release-v1.json",
+        "signature_sha256": "fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8",
+        "source": "release_calibration",
+        "source_sha256": "24652b271457eebcc1702b46f025cb07b0fc3f306967f7c65778955590624f07",
+        "value": 0.25900923076923077
+      },
+      "evidence": {
+        "audit_1": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-audit_1-v1.json",
+          "sha256": "449513590704274e59a1f51d56b743486822de90df277b67fefe1b09856e71c0"
+        },
+        "audit_2": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-audit_2-v1.json",
+          "sha256": "f5dd942f2b2273ef7b9d1e96715a800a0ccf47290f1a108be56391ad4845fd82"
+        },
+        "audit_3": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-audit_3-v1.json",
+          "sha256": "275995e16d913bdaf46c36fe7c237e75a4490e9d1512f19d6d4f2d4a7fb038d2"
+        },
+        "audit_4": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-audit_4-v1.json",
+          "sha256": "eea5e116c3b24fae39dac4e170ac1429420f0ee58b7e443fd21f726d2ef673e2"
+        },
+        "audit_5": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-audit_5-v1.json",
+          "sha256": "73015f4fb572fb10262a34bd65ad80ea25703202b3383460d065145fc4753814"
+        },
+        "baseline": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-baseline-v1.json",
+          "sha256": "fecee77d6399d564b1df8bac264633980a2a8fd9c9d671eaafea6b2bd63d19ca"
+        },
+        "formal": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-formal-v1.json",
+          "sha256": "14af8afcadd2436e86b862b24d508074e938610b51946a1029afd1c044c661ed"
+        },
+        "plan": {
+          "file": "ladder/artifacts/climb-20261023-noncv-current-plan-v1.json",
+          "sha256": "327778d5f436c5f9ee540fd57b76458f9fcabf9e4a8b607431227bfdd3321d48"
+        }
+      },
+      "ladder_mode": "rerun",
+      "signature_file": "ladder/artifacts/climb-20261023-noncv-current-release-v1.json",
+      "signature_sha256": "fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8"
+    },
+    "horizon": {
+      "gamma": 1.0,
+      "type": "theoretical_bound",
+      "value": 1.0
+    },
+    "instance_distribution": {
+      "affine_beta_zero_policy": "exact_identity_warp_with_inner_rotation_bypassed",
+      "asymmetry_betas": [
+        0.0,
+        0.2,
+        0.5
+      ],
+      "axis_ratio_log10_jitter": 0.25,
+      "block_sizes": [
+        24,
+        32,
+        40,
+        48
+      ],
+      "coordinate_transform": "conjugated_bbob_asymmetric",
+      "families": [
+        "transformed_rosenbrock",
+        "transformed_quartic_valley",
+        "transformed_levy_like"
+      ],
+      "nonlinear_map": "W(u)=Q_in.T*T_asy(Q_in*u)",
+      "objective": "f_star+a*G(1+Q_out*(W(x-shift)/axis_scale))",
+      "optimal_value_range": [
+        -50.0,
+        50.0
+      ],
+      "regularity": "C1_not_generally_C2_at_zero",
+      "rotation_policy": "independently_drawn_permuted_variable_width_orthogonal_blocks",
+      "spectrum_kinds": [
+        "log_linear",
+        "log_random",
+        "edge_clustered"
+      ]
+    },
+    "instance_wall_sec_by_dimension": {
+      "10240": 210,
+      "2560": 120,
+      "640": 60
+    },
+    "ladder_mode": "precomputed",
+    "ladder_mode_justification": "Candidate evaluation runs on the blind private final panel with four CPUs. Reference anchors (baseline, L1, L2, L3) are precomputed and signed from release calibration on the identical evaluator, panel, sources, and query budgets.",
+    "max_query_budget": 6000,
+    "metric": "class_balanced_normalized_regret_target_hitting_auc",
+    "query_budget_by_dimension": {
+      "10240": 2500,
+      "2560": 4000,
+      "640": 6000
+    },
+    "release_blocked": false,
+    "release_blocker": "",
+    "release_evidence": {
+      "L1": {
+        "file": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-l1.json",
+        "sha256": "0775fcd2dce04d0b70ae5bdfc0733f8eee0de3d6422f54a579dfe445eabda77e"
+      },
+      "L2": {
+        "file": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-l2.json",
+        "sha256": "604bc6d7724d1c5499f03e5a91ceb8798c3d0d82f8d7aeccce6029b347e3b43b"
+      },
+      "L3": {
+        "file": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-l3.json",
+        "sha256": "284d9dda6fb66a854e05d2427cfa1335f002f03ede807d5b6b34e93d4cb5bba8"
+      },
+      "baseline": {
+        "file": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-baseline.json",
+        "sha256": "04680bebfa8d60c40bc4531518078832ce9394780052a619ae7bf558fdb97605"
+      },
+      "formal": {
+        "file": "ladder/artifacts/opt-nonconvex-20261218-781b746a9339-formal.json",
+        "sha256": "853c164b661491f7bc78cb4da0b833d8683bd65afdb6544ad2c3b3b065d602cd"
+      }
+    },
+    "release_note": "Four fixed-panel measurements provide the release anchors.",
+    "release_ready": true,
+    "rerun": {
+      "baseline_mode": "fixed_signed_release",
+      "cpus_per_arm": 4,
+      "reference_python": "/opt/task-reference-venv/bin/python3",
+      "score_authority": "precomputed",
+      "signature_file": "ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json",
+      "signature_sha256": "a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab"
+    },
+    "schema_version": 3,
+    "target_hit_credit": "inclusive_remaining_query_fraction",
+    "target_log10_exponents": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "test_oracle": {
+      "note": "Candidate loop-test runs on the disjoint frozen feedback panel. Final verification evaluates the blind final panel against precomputed signed anchors.",
+      "rung_anchors": {
+        "baseline": 0.09278860398860399,
+        "l1": 0.20050879629629628,
+        "l2": 0.2529310185185185,
+        "l3": 0.6440476851851852
+      }
+    },
+    "tie_tolerance": 0.01,
+    "time_limit_sec": 5100,
+    "time_limit_sec_per_instance": 210
+  },
+  "historical_protocol": {
+    "contract": {
+      "aggregation": {
+        "case_failure": "zero_for_failed_case",
+        "case_weighting": "equal_within_stratum",
+        "stratum_weighting": "equal",
+        "suite_failure": "fail_closed_on_missing_cases_integrity_harness_or_complete_wall_budget"
+      },
+      "direction": "higher",
+      "error_contract": {
+        "candidate_case_failure": "zero_for_that_case_with_all_expected_cases_processed",
+        "health_fields": [
+          "complete",
+          "failed_cases",
+          "all_cases_ok"
+        ],
+        "reference_case_failure": "reference_panel_ineligible",
+        "suite_fatal": [
+          "missing_expected_case",
+          "input_or_source_integrity",
+          "executor_setup",
+          "trusted_oracle",
+          "complete_evaluation_deadline"
+        ]
+      },
+      "evaluations_per_dimension": 100,
+      "held_out": {
+        "loop_test_count": 36,
+        "loop_test_panel_policy": "disjoint_fixed_feedback_panel",
+        "release_count": 36,
+        "release_panel_fingerprint_sha256": "726bea2772a8361f50f69a473d350f0872b76a7808c7197984d8442a709fe4ff",
+        "release_panel_policy": "fixed_private_versioned",
+        "release_panel_version": "qiang-rosenbrock-v7-final-v1",
+        "repetitions_per_stratum": 2,
+        "strata": [
+          "D640-C2-A0",
+          "D640-C2-A2",
+          "D640-C2-A5",
+          "D640-C4-A0",
+          "D640-C4-A2",
+          "D640-C4-A5",
+          "D2560-C2-A0",
+          "D2560-C2-A2",
+          "D2560-C2-A5",
+          "D2560-C4-A0",
+          "D2560-C4-A2",
+          "D2560-C4-A5",
+          "D10240-C2-A0",
+          "D10240-C2-A2",
+          "D10240-C2-A5",
+          "D10240-C4-A0",
+          "D10240-C4-A2",
+          "D10240-C4-A5"
+        ],
+        "suite_version": "rosenbrock-v7"
+      },
+      "horizon": {
+        "gamma": 1.0,
+        "type": "theoretical_bound",
+        "value": 1.0
+      },
+      "instance_distribution": {
+        "affine_beta_zero_policy": "exact_identity_warp_with_inner_rotation_bypassed",
+        "asymmetry_betas": [
+          0.0,
+          0.2,
+          0.5
+        ],
+        "axis_ratio_log10_jitter": 0.25,
+        "block_sizes": [
+          24,
+          32,
+          40,
+          48
+        ],
+        "coordinate_transform": "conjugated_bbob_asymmetric",
+        "families": [
+          "transformed_rosenbrock",
+          "transformed_quartic_valley",
+          "transformed_levy_like"
+        ],
+        "nonlinear_map": "W(u)=Q_in.T*T_asy(Q_in*u)",
+        "objective": "f_star+a*G(1+Q_out*(W(x-shift)/axis_scale))",
+        "optimal_value_range": [
+          -50.0,
+          50.0
+        ],
+        "regularity": "C1_not_generally_C2_at_zero",
+        "rotation_policy": "independently_drawn_permuted_variable_width_orthogonal_blocks",
+        "spectrum_kinds": [
+          "log_linear",
+          "log_random",
+          "edge_clustered"
+        ]
+      },
+      "instance_wall_sec_by_dimension": {
+        "10240": 210,
+        "2560": 120,
+        "640": 60
+      },
+      "ladder_mode": "precomputed",
+      "max_query_budget": 6000,
+      "metric": "class_balanced_normalized_regret_target_hitting_auc",
+      "rerun": {
+        "baseline_mode": "fixed_signed_release",
+        "cpus_per_arm": 4,
+        "reference_python": "/opt/task-reference-venv/bin/python3",
+        "score_authority": "precomputed"
+      },
+      "target_hit_credit": "inclusive_remaining_query_fraction",
+      "target_log10_exponents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "tie_tolerance": 0.01,
+      "time_limit_sec": 5100,
+      "time_limit_sec_per_instance": 210
+    },
+    "files": {
+      "_handout/.gitignore": "461ba1a916c69dff2144b2119c0946d8c2867dc08138b3a72d137c60fff28e07",
+      "_handout/config.yaml": "2e6e763042cf94a91fee42c60800944d923614844df7e2cdcc3df2f23fb39e18",
+      "_handout/evaluate.py": "37d2ac09a81ecf71aea893fb9b866d048b6c4597ac0e6746b2ade4f0548b8420",
+      "_handout/generate_visible_instances.py": "df098ec5a2e85862ecad3099523a49f41b8b9bd13d34c423974e6f2b9b701a02",
+      "_handout/interface.py": "464a78ab5c6fea6f96b38ea1b290c35b879be38c99bb9dc01903499f77268cfb",
+      "_handout/landscapes.py": "2b36d1b64feda5144ea4be44ad6b21cced7a182910f02d5afdd2d7454874d3ba",
+      "_handout/numpy_policy.py": "98bf1d60e1ecb110b5a79cae6869f67131cf63cf1df3d642c18f353f9b650431",
+      "_handout/optimizer.py": "8cebc024392f900cee5e9c6e577cefe9448f2793fb8e0ebeb97e4f0f4ae3fc2e",
+      "_handout/pyproject.toml": "cb332544d809f4dedeec446ddfd46afda75e11bee9d41eab82b7302104e99412",
+      "_handout/uv.lock": "b06dad187997f52379cead45baf71fbe88d72f301f19afb3a5e521dd8fbf2643",
+      "_solution/reference_bundle.py": "112fe465e9aa7bde244ac2d122ae12f671233ac83e2c96426ddcd80d9b677979",
+      "evaluation_budget.py": "a119a78e70205d59503e45a337abe9184212087217a8371cd51c2fc2a6ecda9b",
+      "final_panel.py": "3819e45df2d8bd7617b2cd48c61893929bbf85c254fcca3ebe96c1c8f4720792",
+      "fixed_suite.py": "66254d6bd868966cd191e4a065802d7942cf87070ef0ceeca809b58edbbd0fc0",
+      "holdout.py": "b0bb655a9af160fb2e1b486fb20a4e24fd39e486b5322c2ec84af4eb17217ca3",
+      "infra/candidate_exec.py": "a215522fda61ba2bc2e2693e116508bad296568f02643adfca96c5b315c69802",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "infra/rerun_ladder.py": "c46a4e24c396bc1afe94e8d896757e7079f800d5e002d2bae907b9909d9f7e3f",
+      "infra/snapshot_restore.py": "f9e654f47ed1ad5ab5a4f41f6d65ed342ae321706b79e87384c4b4879d6c2a05",
+      "landscape_core.py": "2b36d1b64feda5144ea4be44ad6b21cced7a182910f02d5afdd2d7454874d3ba",
+      "loop_test_cli.py": "0d690a3f8d8b94e3ce12e6ed9cdc42ffa1b55534aa7bf8a535a79047bacbaa28",
+      "numpy_policy.py": "98bf1d60e1ecb110b5a79cae6869f67131cf63cf1df3d642c18f353f9b650431",
+      "pipeline/__init__.py": "0d42187bb2207c8292b1f576dab8c424d44b5b7ca61eb337c9bdfd78a7ff6faa",
+      "pipeline/step_1_submission.py": "45132779e5c5ba87db795ba6a76a9e12ab8396e1c623d4bb33d6bb4cdb457224",
+      "pipeline/step_2_runner.py": "5de536d4152c3b3403df9f74bc48b054ab16baf9b355d8f65afe9008caae3163",
+      "pipeline/step_3_scorer.py": "88a50f9d598d39c720276e38259e0f26968673fad21dadbbdce84cff1462ae52",
+      "private/release_panel_v7.json": "e49ea9130c73c69e343f6e3f246149f6d86caf9c4543523fd2ae80298174358e",
+      "test.sh": "f27372dc1e9bab5c5534693ebaca2ddf5efd16460b1eaa9022b4993bf34538d0",
+      "verify.py": "89e390d39b1caf320b50caadb9e03fc9360907625f497f3955a3a34845498c77"
+    }
+  },
+  "schema_version": 1
+}

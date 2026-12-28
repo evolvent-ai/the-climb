@@ -1,0 +1,19 @@
+{
+ "frame": {
+  "global_batch_tokens": 1048576,
+  "seq_len": 2048,
+  "micro_batch_default": 64,
+  "grad_accum_default": 1,
+  "seed_default": 1,
+  "compile": "compile-full",
+  "total_tokens": 8000000000
+ },
+ "baseline_optimizer": {
+  "spec": "adamw",
+  "opt_hparams": {},
+  "defaults": "SmolLM2-135M recipe: lr 3e-3, wd 0.01, betas (0.9, 0.95), eps 1e-8, clip 1.0, warmup 500, WSD linear decay over the final 20%",
+  "signed": "bpb_test 0.91255 (seed 1, 100_full_base_s1) / 0.91297 (seed 2, 101_full_base_s2) -> mean 0.91276"
+ },
+ "provisional": false,
+ "note": "Unlike residual_connection, the OPTIMIZER (update rule + all lr-family hyperparameters) is the editable surface here, so the verifier takes the recipe from the submission's declarations (meta.json config.optimizer + config.opt_hparams + seed + batch split), not from this file. This file documents the frozen FRAME (batch/budget/data/compile) and the starter recipe; the step-time cap reference lives in step_time.json."
+}

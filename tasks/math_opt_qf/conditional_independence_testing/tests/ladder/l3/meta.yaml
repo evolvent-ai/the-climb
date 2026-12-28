@@ -1,0 +1,55 @@
+{
+  "attributes": {
+    "runnable_source_sha256": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+    "signature_file": "ladder/artifacts/l3_release_v1.json",
+    "source_bundle_sha256": "c32376a64c24cbe311e859b24b57ab1266a208c4c25969c1d5209eaec07e2211"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@3fa8f03ba1c20c9ccef59320496f6038bdd3b3dc/archives/objects/b8871b47a646a3473645870232c85e11aaa392ecc3f5b40f940e9cc9a0333e8a",
+    "records": [
+      "sha256:9d4bb7a210794b51e392e916b55167124f130531da352e08492a2599078c854b:tests/ladder/artifacts/l3_release_v1.json",
+      "sha256:512108e60792d0b03051ca4c6992e19b77c7f22ec46eed2876d1af6761bb3f3d:tests/ladder/artifacts/release_fixed_v1.json",
+      "sha256:290df8ed930f556db64bbb55a4ee7c5d58b673d3279753f7d28a7aa4e982c6c3:tests/ladder/artifacts/release_audit_v1.json",
+      "sha256:26d5f35440dd164c7b53711964f5e25133f2589c66684c67c8eceed3da680377:tests/ladder/artifacts/oracle_e2e_v1.json",
+      "sha256:4286b88284794211cc4011c07bf4ae8e21d94744ae44228aa29e58d6ac011a90:tests/ladder/artifacts/nop_e2e_v1.json",
+      "sha256:2913a6a3d3abc858abf057486128c04fcf2c6608ca77ae4617a770c7c0737fd5:tests/ladder/artifacts/agent_calibration_v1.json",
+      "sha256:a137c59cfbd2b7552dd55a07d5d1b518414d0411cff6b4d5bc7c328ea0bf14e5:tests/ladder/artifacts/l3_independent_review.json"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent full generated audit roots"
+    },
+    "signature_definition": "SHA256 of the exact installed rung receipt bytes."
+  },
+  "method": {
+    "description": "Select covariate terms symmetrically, fit conditional moments and combine three residual contrasts with a seeded sign bootstrap.",
+    "name": "Pooled adaptive residual contrasts with a wild bootstrap",
+    "provenance": {
+      "type": "human_edited_reference",
+      "artifact_sha256": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+      "source_rule_sha256": "8c6a7c0ab205eadd2bab8dce06b74214aa77ded64251cc8fbf27efaa0da33102",
+      "archive_pins_sha256": "ca631ff43aed36aa8dadcafc2a7cec508591b86b5b1b2569464b0e2e059dc2ed",
+      "independent_review": {
+        "decision": "approved",
+        "file": "ladder/artifacts/l3_independent_review.json",
+        "sha256": "a137c59cfbd2b7552dd55a07d5d1b518414d0411cff6b4d5bc7c328ea0bf14e5"
+      }
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "null_screen_gated_family_power"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "SHA256 of the installed reference candidate.py bytes."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "9d4bb7a210794b51e392e916b55167124f130531da352e08492a2599078c854b",
+    "source_sha256": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+    "value": 0.8430468750000001
+  },
+  "tier": "agent_sota"
+}

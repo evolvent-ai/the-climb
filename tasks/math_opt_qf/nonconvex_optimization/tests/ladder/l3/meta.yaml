@@ -1,0 +1,51 @@
+{
+  "attributes": {
+    "authority": "precomputed",
+    "image_digest": "ghcr.io/evolvent-ai/task-nonconvex-optimization@sha256:14075a7dc04fd0a4d51e8d0c1ba7c98afbebf953c24bb5ace98e63fd414edf46",
+    "signature_file": "ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json",
+    "status": "released"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b26e13b5e528115137cfe3d765323794701776e57a0b53516f7a4f756e06fcce",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/815d301e6c34f6ecdc01f71bc6ab29b122153c8f634a2b5f5dfbefae17e862e5",
+      "sha256:fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8:tests/ladder/artifacts/climb-20261023-noncv-current-release-v1.json",
+      "sha256:a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab:tests/ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete fixed-panel verifier measurement"
+    },
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json receipt bytes."
+  },
+  "method": {
+    "description": "Estimate block structure and local geometry from gradient differences, then refine with projected quasi-Newton updates under the same oracle budget.",
+    "name": "gradient_difference_geometry_and_projected_quasi_newton",
+    "provenance": {
+      "artifact_sha256": "9f32766074fe88f59aaf94548faac53aa100c960cebdb660ae172131bb960c5e",
+      "date": "2026-12-17",
+      "date_scope": "independent source verification",
+      "model": "GPT-6.2 Astra",
+      "model_scope": "algorithm source attribution",
+      "prompt_scope": "reconstructed public integration brief",
+      "prompt_sha256": "c188c16bbed6ddb3d39fda1a0b8d952770a66f0deafe00caddd63d9876ede8d2",
+      "type": "agent_reference_maintainer_reviewed_integration"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "class_balanced_normalized_regret_target_hitting_auc"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "Measured bundle in ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json sources.L3."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab",
+    "source_sha256": "9f32766074fe88f59aaf94548faac53aa100c960cebdb660ae172131bb960c5e",
+    "value": 0.6440476851851852
+  },
+  "tier": "agent_sota"
+}

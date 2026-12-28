@@ -1,0 +1,49 @@
+{
+  "metric": "mean_srocc_7datasets",
+  "direction": "higher",
+  "tie_tolerance": 0.01,
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "References are freshly trained offline through the same clean capture, public inputs, candidate executor and scoring protocol. Signed anchors record the default-seed measurements; five training seeds assess ordering. Final verification rebuilds and scores only the candidate. Recalibrate and re-sign when reference source, dependencies, pixels, labels or the protocol change.",
+  "l3_pending": false,
+  "fixed_test_seed": 20260926,
+  "families": [
+    "koniq",
+    "kadid",
+    "csiq",
+    "livew",
+    "agiqa",
+    "pipal",
+    "spaq"
+  ],
+  "scorer_wall_budget_sec": 1800.0,
+  "scorer_wall_budget_note": "Cumulative 1800-second budget for all seven test families; no per-image cutoff.",
+  "reproduce_budget_sec": 5400.0,
+  "reproduce_budget_note": "Fresh isolated fit from captured source, immutable public KonIQ data and declared general-purpose initialization; 5400-second fit cap inside the 7200-second verifier budget.",
+  "hidden_source": {
+    "type": "tests_assets",
+    "description": "Refreshed 3179-image seven-family test pool, seed 20260926, built by tests/prepare_pool.py. Every legacy seed-12345 test filename and exact encoded byte sequence is excluded. tests/pool_manifest.json pins all source archives and prepared pixel/MOS/name files. Feedback, final grading and signed references use this complete identical pool."
+  },
+  "horizon": {
+    "tier": "L4",
+    "type": "proxy",
+    "class": 6,
+    "gamma": 1.0,
+    "stretch_cap": 0.85,
+    "stretch_gap": 0.2,
+    "floor_gap": 0.05,
+    "rationale": "Class-6 empirical stretch proxy: max(L3+0.05, min(0.85,L3+0.20)), with linear gamma=1. It is an aspirational target, not a theorem or a known noise ceiling. No nontrivial upper bound has been established for this exact protocol."
+  },
+  "test_oracle": {
+    "rung_anchors": {
+      "note": "Baseline is the distributed ridge starter after clean training. L1 SIND, L2 official single-KonIQ LIQE, L3 two-encoder SigLIP2-SO400M-NaFlex + DINOv3-L/16 ensemble. Release signatures and receipt hashes are recorded in tests/ladder/l*/meta.yaml.",
+      "baseline": 0.150945,
+      "l1": 0.740625,
+      "l2": 0.767778,
+      "l3": 0.823587
+    },
+    "note": "Ten loop-test calls evaluate the current model on exactly the final fixed pool. Return two-decimal per-content-type SROCC and valid; final grading additionally rebuilds from clean source. Reference selection and historical limitations are recorded in solution/reference.md."
+  },
+  "release_ready": true,
+  "release_blocked": false,
+  "release_note": "L1 and L2 are anchored to the five-seed default-seed calibration on the fixed seed-20260926 pool; L3 is anchored to a complete training and scoring run on the same pool with adjacent gaps above 0.01."
+}

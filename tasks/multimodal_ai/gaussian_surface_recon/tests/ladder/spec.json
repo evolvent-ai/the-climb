@@ -1,0 +1,72 @@
+{
+    "metric": "mean_cd",
+    "direction": "lower",
+    "tie_tolerance": 0.005,
+    "tie_tolerance_note": "Maximum of 0.005 mm and the larger complete five-seed CD range of the two human references; fixed before L3 comparison.",
+    "ladder_mode": "precomputed",
+    "ladder_mode_justification": "Geometry quality is calibrated offline over five training seeds on the pinned data, evaluator, H100 allocation and per-scene caps. Candidate methods are always measured live. Reference records bind source, protocol, data/runtime manifests and the complete seed set; numerical protocol or source changes require remeasurement.",
+    "release_ready": true,
+    "release_blocked": false,
+    "release_note": "Five full training seeds and 2026-10-07 Harbor nop/oracle acceptance passed across all 16 scenes; preserved evidence applies through the bound source and installation successors.",
+    "l3_pending": false,
+    "l3_pending_note": "Five full-protocol H100 repeats of the frozen GSS hybrid extraction and projective refinement source passed the source, runtime, budget and ordering gates against strengthened width4 GSS.",
+    "hidden_source": {
+        "type": "tests_benchmarks",
+        "description": "Fixed evaluation pool baked under grader-owned /opt/task_grader/assets/hidden: the standard DTU15 inputs and official geometry targets, including visible development scan65, plus the independent counter rendering split at images_4. Candidate workers receive only the inputs required by the fixed interface. Layout and provenance are documented in tests/assets/hidden_layout.md and scripts/multimodal_ai/gaussian_surface_recon/data_prep/DATA.md."
+    },
+    "horizon": {
+        "tier": "L4",
+        "type": "theoretical_bound",
+        "value": 0.0,
+        "gamma": 1.0,
+        "rationale": "Chamfer distance is nonnegative; zero is its exact lower bound."
+    },
+    "scoring": {
+        "note": "Primary metric: equal-weight mean DTU Chamfer distance in millimetres, lower is better, with the locked community evaluator and no ICP. Each failed object scene contributes 20 mm (the endpoint of the evaluator max_dist interval). Rendering PSNR/SSIM/LPIPS are independent diagnostics and never affect this metric. The same failure-accounted mean is returned by loop-test.",
+        "failed_object_cd": 20.0,
+        "rendering_diagnostic_only": true
+    },
+    "per_scene_wall_sec": {
+        "geometry": 2400,
+        "rendering": 3600
+    },
+    "per_scene_wall_sec_note": "Whole per-scene cap, including input staging, scene-specific initialization, fitting and extraction/rendering. Human recipes must fit without reducing their prescribed training. The cap and worker allocation are included in each measurement receipt.",
+    "scene_parallel_gpus": 4,
+    "scene_parallel_gpus_note": "How many scenes step_2_runner.run_scenes dispatches concurrently (one per GPU, CUDA_VISIBLE_DEVICES pinned 0..N-1, longest-first). Keep == task.toml [environment].gpus.",
+    "dtu_hidden_scans": [
+        24,
+        37,
+        40,
+        55,
+        63,
+        65,
+        69,
+        83,
+        97,
+        105,
+        106,
+        110,
+        114,
+        118,
+        122
+    ],
+    "dtu_hidden_scans_note": "Standard DTU15, including visible development scan65. The same complete set is used by feedback, final verification and reference calibration; feedback exposes only aggregates.",
+    "m360_hidden_scenes": [
+        "counter"
+    ],
+    "m360_hidden_scenes_note": "Independent rendering diagnostic on one indoor scene at images_4. This resolution differs from the usual paper setting; the diagnostic is not a paper-comparable Mip-NeRF360 aggregate. garden remains visible development data.",
+    "artifact_max_mb": 32.0,
+    "fixed_test_seed": 12345,
+    "test_oracle": {
+        "rung_anchors": {
+            "note": "Median full-protocol DTU15 CD over training seeds 0 through 4. Signed records bind the retained source, measurement, data and runtime receipts.",
+            "baseline": 2.689997,
+            "l1": 0.481648,
+            "l2": 0.451621,
+            "l3": 0.445902
+        },
+        "note": "loop-test and verify use the same production driver, full scene set, evaluator seed and per-scene caps. Feedback reports the failure-accounted mean object CD and independent rendering means, rounded to coarse raw measurements. No reference scores or per-scene results are returned."
+    },
+    "baseline_tolerance": 0.0859700000000001,
+    "baseline_tolerance_note": "Maximum of 0.005 mm and the complete starter five-seed CD range. The first reward interval begins below the starter median by this allowance; human anchors are unchanged."
+}

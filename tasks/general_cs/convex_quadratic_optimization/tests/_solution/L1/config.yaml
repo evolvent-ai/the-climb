@@ -1,0 +1,1 @@
+{"gamma_multiplier": 1.0, "restart_every": 400, "row_normalization": "row_scale", "check_every": 20, "gap_tolerance": 1e-14, "diagnostics": true}

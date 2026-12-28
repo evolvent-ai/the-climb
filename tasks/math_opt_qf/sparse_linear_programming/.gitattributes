@@ -1,0 +1,12 @@
+# Preserve the exact bytes authenticated by upstream and calibration receipts.
+# Imported source/data retain upstream whitespace and line endings.
+environment/vendor/** -text -whitespace linguist-vendored
+environment/data/public/** -text -whitespace linguist-generated
+solution/L1/hpr_lp/** -text -whitespace linguist-vendored
+solution/L2/source/** -text -whitespace linguist-vendored
+solution/L3/source/** -text -whitespace linguist-generated
+tests/ladder/calibration-v1/** -text linguist-generated
+tests/ladder/measurements/** -text linguist-generated
+solution/validation/*/** -text linguist-generated
+# Native failure logs are retained byte-for-byte, including trailing newlines.
+solution/validation/*/trial/exception.txt -whitespace

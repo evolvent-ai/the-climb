@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_upper_bound",
+  "method": {
+    "name": "L4",
+    "description": "Both P2 and P3 are capped at one before averaging. This score bound does not establish the existence of a feasible design attaining one.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "final_score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/simulation/constellaration/tests/pipeline/step_3_scorer.py",
+    "signature_definition": null,
+    "records": [
+      "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/simulation/constellaration/tests/pipeline/step_3_scorer.py#final_score",
+      "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/simulation/constellaration/tests/pipeline/step_3_scorer.py#_clamp01"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "analytic score bound"
+    }
+  },
+  "attributes": {
+    "type": "theoretical_bound",
+    "class": 1,
+    "horizon_class": 1,
+    "horizon_type": "theoretical_bound",
+    "gamma": 1.0,
+    "bound_kind": "score_definition",
+    "proof_sha256": "0fe99ef1dca96076aa3f3de5ec3812dc716459e8f28230aa26ee277bd6e57fe1",
+    "scorer_sha256": "0bf32c13a3a634e5bf19b5ae9f85ed6103fa51a3534d4cf128f76cda6c3f1547"
+  }
+}

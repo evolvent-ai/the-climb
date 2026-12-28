@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_bound",
+  "method": {
+    "name": "lossless_chain_ceiling_gamma_plus_1",
+    "description": "Class-1 theoretical upper bound on mean accepted length per verification round for chain speculative decoding with draft length gamma_draft = 7 under lossless rejection sampling: tau_max = gamma_draft + 1 = 8.0 (achieved iff the drafter matches the target distribution identically at every slot, accepting all 7 draft tokens plus 1 bonus token). Replaces the retired 4.5602 (= 1.2 x September L3) proxy convention.",
+    "provenance": {
+      "type": "theoretical_bound"
+    }
+  },
+  "metric": {
+    "name": "tau_macro",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 8.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/95c469bcd8ac54443cdfa01b0f40cdcda57ace61368107ca91c40eaf29e698ab",
+    "signature_definition": "Exact mathematical ceiling tau_max = gamma_draft + 1 = 7 + 1 = 8.0 for chain speculative decoding under lossless rejection sampling.",
+    "records": [],
+    "runs": {
+      "count": 0,
+      "unit": "analytical theoretical upper bound"
+    }
+  },
+  "attributes": {
+    "type": "theoretical_bound",
+    "class": 1,
+    "gamma": 1.0,
+    "formula": "tau_max = gamma_draft + 1 = 7 + 1 = 8.0",
+    "selection": {
+      "kind": "theoretical_upper_bound",
+      "superseded_proxy_value": 4.5602
+    }
+  }
+}

@@ -1,0 +1,43 @@
+# Candidate dependencies; grading uses its own immutable environment.
+[project]
+name = "generalizable-iqa"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # --- pinned core (torch first; CUDA-12.4 wheels pinned via the index below) ---
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "numpy==1.26.4",
+    "scipy==1.13.0",
+    "pillow==10.3.0",
+    # --- classical-feature toolkit (available to a hand-crafted scorer) ---
+    "scikit-image==0.22.0",
+    "opencv-python-headless==4.9.0.80",
+    "scikit-learn==1.4.2",
+    "pywavelets==1.6.0",
+    # Hub fetches pinned public source archives during test-pool reconstruction.
+    # A separate build stage installs the manifest-verified private pool mirrors.
+    # The agent may also use this client to obtain a foundation encoder.
+    "huggingface_hub==0.25.2",
+    "hf-transfer==0.1.9",
+    "clip",
+    "pyyaml==6.0.2",
+    "setuptools==70.2.0",
+    "torch-ema==0.3",
+]
+
+# --- torch/torchvision CUDA-12.4 wheels. The default PyPI torch is CPU/other-CUDA; pin
+#     the explicit PyTorch index so the pins resolve to the cu124 build the image's
+#     nvidia/cuda:12.4.1 runtime expects. ---
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+clip = { git = "https://github.com/openai/CLIP", rev = "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6" }
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+
+[tool.uv]
+package = false

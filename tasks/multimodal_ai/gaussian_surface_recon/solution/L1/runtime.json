@@ -1,0 +1,44 @@
+{
+  "packages": [
+    "transformers==4.49.0",
+    "huggingface-hub==0.36.2",
+    "natsort==8.4.0",
+    "yacs==0.1.8",
+    "pytorch-msssim==1.0.0"
+  ],
+  "repositories": {
+    "geosvr": {
+      "url": "https://github.com/Fictionarry/GeoSVR.git",
+      "commit": "44bf7e74471e4cbeb2a11a7f86870208a2861bd1"
+    },
+    "ssim": {
+      "url": "https://github.com/rahul-goel/fused-ssim.git",
+      "commit": "3006269823fc28110ba44686a172cbd59ec01bc3"
+    }
+  },
+  "extensions": [
+    {
+      "repository": "geosvr",
+      "path": "cuda"
+    },
+    {
+      "repository": "ssim",
+      "path": ".",
+      "rename": [
+        "fused_ssim",
+        "geosvr_fused_ssim"
+      ]
+    }
+  ],
+  "weights": [
+    {
+      "repository": "depth-anything/Depth-Anything-V2-Large-hf",
+      "revision": "7581137eff8d4e94f6e796d3baea0e9fa79b22d2",
+      "path": "/models/depth-anything-v2-large",
+      "patterns": [
+        "*.json",
+        "*.safetensors"
+      ]
+    }
+  ]
+}

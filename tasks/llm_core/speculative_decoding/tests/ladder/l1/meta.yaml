@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "dflash_block7",
+    "description": "DFlash (block diffusion drafter), using DeepSpec's published config/dflash implementation: 5 draft layers over the frozen target's 5 hidden-state taps, gamma=7 MASK slots filled in one parallel forward with bidirectional attention inside the block, CE-only objective with exp(-k/4) position decay; no markov head or confidence head. 83.9M trainable (395.1M with the frozen embed/lm_head copies).\n",
+    "provenance": {
+      "arxiv_id": "2602.06036",
+      "authors": "Zhang et al. (z-lab)",
+      "code_commit": "005e03b81cec38b7da6399833d609ee89a2587f2",
+      "code_url": "https://github.com/deepseek-ai/DeepSpec",
+      "paper_title": "DFlash: Block Diffusion for Flash Speculative Decoding",
+      "venue": "ICML 2026"
+    }
+  },
+  "metric": {
+    "name": "tau_macro",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a905663dd12061a8249173f4bc5c85754773d6500f782980b091b9c0a10c3911"
+  },
+  "score": {
+    "value": 2.995749381682912,
+    "source_sha256": "37408a4f2c5d73aa1fd725c5b67ccfc3d05c6b9747ea45e4d20ebffb936021d9",
+    "signature_sha256": "c09d8fbec00f742d0e0e282a9b828543610dc6650e1e5a94f2739a8ccba8574c",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c09d8fbec00f742d0e0e282a9b828543610dc6650e1e5a94f2739a8ccba8574c",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c09d8fbec00f742d0e0e282a9b828543610dc6650e1e5a94f2739a8ccba8574c",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a905663dd12061a8249173f4bc5c85754773d6500f782980b091b9c0a10c3911",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/78bf01e92bee2d357a3fc2e89594f3104c775a1620f496b24d180c951482c3eb",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c09d8fbec00f742d0e0e282a9b828543610dc6650e1e5a94f2739a8ccba8574c"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-seed (seed=1) full-580 hidden evaluation under current arithmetic"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/78bf01e92bee2d357a3fc2e89594f3104c775a1620f496b24d180c951482c3eb",
+      "kind": "single_seed_current_validation",
+      "original_selected_seed1_value": 2.995749381682912,
+      "original_selected_seed1_record": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a905663dd12061a8249173f4bc5c85754773d6500f782980b091b9c0a10c3911",
+      "historical_three_seed_mean": 2.96958062850714
+    },
+    "experiment": {
+      "required_training_seeds": [
+        1
+      ],
+      "complete_count": 1,
+      "aggregation": "single_seed"
+    },
+    "measurement": {
+      "training_seeds": [
+        1
+      ],
+      "prompt_count": 580,
+      "evaluation_sampling_seed": 980406,
+      "training_hardware": "8-GPU node",
+      "evaluation_hardware": "4xH200",
+      "numerical_scope": "Current positive ledger-q and residual-mass arithmetic on the selected seed-1 checkpoint."
+    },
+    "qualification": {
+      "kind": "single_seed_current_validation",
+      "signature_definition": "SHA-256 of the exact original immutable calibration JSON bytes; current seed-1 score matches the validated 4xH200 checkpoint receipt.",
+      "source_and_recipe_bridge_review_sha256": "17221fae1e853811ab1c5c6b4ec646903691eadff82d15bbd3ea46372d54c8fd",
+      "historical_reuse_review_sha256": "625aec0206e9af82422a3fffb5398db3f33e3135f35dc7701a239bac1ff8c2d8"
+    },
+    "current_validation": {
+      "kind": "current_full580_selected_checkpoint_evaluation",
+      "training_seed": 1,
+      "value": 2.995749381682912,
+      "checkpoint_sha256": "ccaa5a7db7bba0792e5642d7551235100757ed295434ca135bd7df2b69f61a70",
+      "evaluation_hardware": "4xH200",
+      "image": "ghcr.io/evolvent-ai/task-speculative-decoding@sha256:73ff3bdd0fe60e06b8ad70598493d5e03e9a2bc0c931dd719c949634b8a4bba8",
+      "numerical_scope": "Current positive ledger-q and residual-mass arithmetic.",
+      "review_sha256": "b364416388308ce96a38ac07a78ea05bf84792a935686e4992685066b2e4df5b"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "tier": "L0",
+  "method": {
+    "name": "eager_pytorch_starter",
+    "description": "Correctness-first eager PyTorch starter.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "arithmetic_mean_flashinfer_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L0/solution.json",
+    "source_definition": null
+  },
+  "score": {
+    "value": null,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": false
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1d4c36dde604308a9d854c9bd07035614ded8a1405a694523e1dd04d5247b4c6",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1d4c36dde604308a9d854c9bd07035614ded8a1405a694523e1dd04d5247b4c6"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "frozen reference measurements"
+    }
+  },
+  "attributes": {}
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "tier": "physical_bound",
+  "method": {
+    "name": "L4",
+    "description": "L4",
+    "provenance": {
+      "type": "physical_bound"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_dao_l1_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 4.529354,
+    "source_sha256": null,
+    "signature_sha256": "157207d9b1782fee01f947a4cdcc7359ad952cbaa26064a1ce54e3e594cdf1af",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f10e4e0426ef3825c0bc4f2116f6ca9554dad2f23d7fa2fb69008409b2a3c8d2",
+    "signature_definition": "SHA256 of the original physical-bound calibration receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/157207d9b1782fee01f947a4cdcc7359ad952cbaa26064a1ce54e3e594cdf1af"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "physical-bound calibration readings"
+    }
+  },
+  "attributes": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "physical_bound",
+    "formula": "mean_i(dao_l1_latency_i / max(compulsory_bytes_i/measured_hbm_bw, necessary_flops_i/measured_bf16_throughput, pinned_launch_floor))",
+    "measured_live": false,
+    "pinned_launch_floor_ms": 0.001785
+  }
+}

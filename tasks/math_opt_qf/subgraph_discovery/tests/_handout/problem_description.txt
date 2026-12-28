@@ -1,0 +1,123 @@
+# Anomalous-Subgraph Localization
+
+Implement `/app/candidate.py`:
+
+```python
+def solve(instance: dict, seed: int, config: dict, evaluate_candidate) -> dict:
+    ...
+```
+
+## Observations and search
+
+An instance has `n` vertices, observed target `edges`, eight independent
+background-only graphs in `background_edges`, one scalar auxiliary attribute
+per vertex, `alpha = 0.10`, and `search_budget = 4`. Backgrounds include
+independent-Bernoulli expected-degree and degree-corrected block models with
+unknown vertex weights and block structure.
+
+`selection_mask_seed` identifies the observed dyads. Reconstruct their mask as:
+
+```python
+rng = np.random.default_rng(instance["selection_mask_seed"])
+upper = np.triu(rng.random((n, n)) < 0.5, 1)
+selection_mask = upper | upper.T
+```
+
+A zero target edge on an observed dyad is an observed absence. A dyad outside
+this mask is withheld. All eight visible background graphs use the same mask.
+Search may adapt arbitrarily to these observations and the auxiliary attribute.
+The total wall budget governs local computation.
+
+## One confirmation batch
+
+Call `evaluate_candidate(supports)` at most once, after choosing the complete
+batch. `supports` is a list of 1–4 distinct supports; each support is a list of
+2–n unique integer vertex indices. For example:
+
+```python
+supports = [[1, 4, 7], [2, 3, 8, 9]]
+response = evaluate_candidate(supports)
+for support, test in zip(supports, response["tests"]):
+    if test["rejected"]:
+        ...
+```
+
+The response has one `tests` entry per support, with `p_value`,
+`adjusted_p_value`, `rejected`, `excess_edges`, `z_score`, and `size`.
+`calls_used` records the number of supports; `calls_remaining` is zero.
+A second batch is rejected. Invalid output or execution makes the entire
+candidate evaluation score zero, even if other cases succeeded.
+
+Confirmation uses complementary target dyads and eight private independent
+null graphs. On each dyad it conditions on the total edges across these nine
+graphs, then draws 999 exact conditional target counts. Its tie-conservative
+rank p-value includes the observed count. The adjusted p-value is
+`min(1, len(supports) * p_value)`, and `rejected` means this is at most alpha.
+Nonempty output requires at least one rejected support in the batch. The
+reported set may refine the detected support using visible-data membership
+estimates. These tests control any nonempty report on global-null graphs for
+a procedure fixed independently of the evaluated panel. They do not certify
+vertex-level false discovery rates under alternatives.
+
+Return `{"selected": [...], "confidence": [...]}`. Confidence must contain one
+finite number in `[0, 1]` per vertex. `selected` must equal exactly the unique
+vertices whose confidence is at least `1 - alpha`. Confidence is a membership
+score, not a posterior probability or an e-value. Runtime, truth and callback
+counts reported by the candidate are ignored; the parent records actual counts.
+
+## Evaluation and score
+
+The primary score is the mean Jaccard overlap `|selected ∩ planted| /
+|selected ∪ planted|`, first averaged within each alternative macro stratum,
+then equally across the four alternative strata. Empty reports score zero on
+alternatives. Recall, precision, F1, false discovery proportion, stability,
+callback use and runtime are diagnostics. A minimum mean Jaccard of 0.05 and
+successful execution are required for a positive score.
+
+There are 648 cases in each of five core strata: two null backgrounds,
+connected dense communities, cliques, and shifted blocks. Each covers three
+structural variants and three graph scales, with three signal bands for
+alternatives. Larger controls add 480 ER null graphs at n=1,000 (degrees
+10 through 100) and 180 communities at n=2,000 (degrees 30/40/50, community
+fractions 0.01/0.05/0.10/0.20/0.30, within/outside probability ratio 10).
+The larger planted communities are sampled conditional on connectivity.
+
+The ordinary panel has 3,900 cases. A balanced 650-case screen is a subset;
+survivors complete the remaining 3,250 cases, 63 repeated-seed stability cases
+and 80 public diagnostic cases. The full candidate evaluation has 4,043 cases.
+All 124 scientific cells retain a 1:5 screen-to-confirmation split. ER null
+controls have 48 replications per degree cell to preserve error-rate precision;
+paper-community cells have 12 replications each.
+Three primary null macro strata check the complete procedure's nonempty-report
+rate against the fixed nominal 0.10. A valid binomial upper-tail bound for
+independent heterogeneous Bernoulli observations is used in its guaranteed
+crossing region, with Bonferroni across three groups. The screen/final checks
+spend 0.01/0.04 probability of falsely detecting a violation. Fine family/scale
+rates and simultaneous confidence bounds are also reported. Passing adequacy
+is not certification that an upper confidence bound is below 0.10. Reference
+results do not change the nominal threshold.
+
+Loop-test and final evaluate identical cases, seeds, budgets, screen, scoring,
+stability and public diagnostics. Loop-test returns aggregate feedback; final
+compares a signed calibration baseline and live references. Repeated loop-test
+feedback uses one fixed panel; statistical independence claims concern methods fixed before an
+independent panel is evaluated.
+
+## Resources and development
+
+Each candidate evaluation uses four CPUs. The candidate work budget is 5,100
+seconds; loop-test has a 5,340-second outer limit and final has a 7,200-second total wall
+limit, including setup and cleanup. Final runs the candidate and three references concurrently on disjoint
+four-CPU allocations, for 16 CPUs and 65,536 MB of memory in total. The starter
+baseline is measured once during release calibration and stored in signed
+release data. Healthy complete candidate evaluations target 30–60 minutes.
+Failed or statistically rejected procedures may stop early.
+Ten loop-test calls are allowed during the 12-hour research session.
+
+Stop background numerical jobs before timing-sensitive loop-test calls. Background
+work from the agent phase is stopped before final evaluation. A four-CPU
+affinity allocation may share physical hardware with other work.
+
+Use `python /app/evaluate.py --reps 8` for public development. You may edit
+`candidate.py`, `config.yaml`, and add helper modules. Fixed interface, generator,
+calibration and scoring files are restored before loop-test and final reruns.

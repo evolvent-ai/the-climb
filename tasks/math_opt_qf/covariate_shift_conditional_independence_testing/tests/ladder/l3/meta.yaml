@@ -1,0 +1,52 @@
+{
+  "attributes": {
+    "runnable_source_sha256": "96d7949cfd58040268e178c07a4596464c1151fef26f6395887f410123b8c481",
+    "signature_file": "ladder/artifacts/l3_release_v1.json"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/31235fdc16808aefb7f144169425a6d4039e3bbb5c3a1449d97fefed51b6c8f6",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/320dfbdfe017e62ea7281d808c87ae0fb7e7dc3dc28ab21208d09beb6d03eccb",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/8bc48720c086803aae201bdc28e31a5d5ba5811ce709d9834c93244d3e50e8ee",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/ad47be8c5eaf5d4d43cd5585cf91be318c16be2610b2affc131167e4a8b5af76",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/eb1e2b555c06b9ee01713db5f0fc48318d8b476824d4e30325c1b8b610eb2a75",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/6eb761f04919772abfdfefe6460a0d069603afb5154abe466a037855b06a6436",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/057260854ee0b19b8eb5c5dc68640813bd6ad3919f34871b602a942d4ea941c4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/49ff8f28490fd64efbcfde21683a235a87cf92610c6b0cda5c2517d11a32a48f"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent full generated audit roots"
+    },
+    "signature_definition": "SHA256 of the original release receipt bytes at hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/320dfbdfe017e62ea7281d808c87ae0fb7e7dc3dc28ab21208d09beb6d03eccb"
+  },
+  "method": {
+    "description": "Fit covariate-dependent exposure scales on source observations. Rotate target residuals and rank a joint contrast.",
+    "name": "Source-fitted scale model and target residual rotations",
+    "provenance": {
+      "artifact_sha256": "96d7949cfd58040268e178c07a4596464c1151fef26f6395887f410123b8c481",
+      "type": "reference_candidate",
+      "independent_review": {
+        "decision": "approved",
+        "file": "ladder/artifacts/l3_independent_review.json",
+        "sha256": "6eb761f04919772abfdfefe6460a0d069603afb5154abe466a037855b06a6436"
+      }
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "route_validity_gated_cit_utility"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "SHA256 of the installed reference candidate.py bytes."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "320dfbdfe017e62ea7281d808c87ae0fb7e7dc3dc28ab21208d09beb6d03eccb",
+    "source_sha256": "96d7949cfd58040268e178c07a4596464c1151fef26f6395887f410123b8c481",
+    "value": 0.9200230279454921
+  },
+  "tier": "agent_sota"
+}

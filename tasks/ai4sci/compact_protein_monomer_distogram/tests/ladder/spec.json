@@ -1,0 +1,99 @@
+{
+  "schema": "task.compact_protein_monomer_distogram.ladder.v3",
+  "metric": "distogram_ce",
+  "direction": "lower",
+  "tie_tolerance": 0.01,
+  "ladder_mode": "precomputed",
+  "baseline_metric": 1.800659891233777,
+  "baseline_metric_source": "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/826263ee72594e9b639ac815e3520374b23d8715891c6271785daeefc14c6685",
+  "official_hidden_data": {
+    "source": "committed_grader_side_holdout",
+    "registry": "mini_protenix_monomer_distogram_hidden_v4",
+    "revision": "sha256:72ecddc60097a7209bb8d610a1288fdd542ad77c36635631f927417b8bd635cc",
+    "registry_build_manifest_sha256": "72ecddc60097a7209bb8d610a1288fdd542ad77c36635631f927417b8bd635cc",
+    "eval_npz_sha256": "3d6b474ed0f0e871a07a7cbfcd03da595237deb930f58a487832f11d714ed4b5",
+    "path": "tests/hidden/eval.npz",
+    "fallback": "none: a missing or invalid holdout fails closed",
+    "status": "validated_single_assembly_monomers_20261019",
+    "build_record": {
+      "builder": "datatools/encode.py; exact frozen replay: datatools/rebuild_frozen.py",
+      "crops": 576,
+      "crop_len": 253,
+      "derivation": "Original hidden membership, re-encoded from per-member pinned mmCIF sources using biological assembly 1.",
+      "released_window": "(2021-09-30, 2026-05-31]",
+      "coverage_valid_pair_fraction": {
+        "min": 0.890985,
+        "mean": 0.999001,
+        "threshold": 0.75
+      },
+      "train_hidden_cluster_overlap": 0,
+      "valid_pairs_per_noise": 12484342,
+      "valid_pairs_4_noise": 49937368
+    },
+    "rationale": "The original full-pool experimental-monomer selection is retained. Actual initial public release, method, resolution, entry/entity sequence and selected polymer were rechecked. The same inherited RCSB 40% cluster labels have train/hidden overlap zero; the original cluster file and candidate index were not reconstructed.",
+    "identity_note": "The fixed corrected registry defines the current data and deterministic noise identity. Current reference measurements use these exact bytes; earlier corpus measurements remain historical evidence."
+  },
+  "horizon": {
+    "type": "oracle",
+    "value": 0.0,
+    "gamma": 1.0,
+    "rationale": "L4 is the verifier-side distogram-label oracle. For each hidden clean crop and valid non-self C-beta residue pair, the oracle emits a one-hot distribution on the true distogram bin computed from hidden backbone_coords. Cross entropy is non-negative, so the infimum is 0.0. This is source:none, not runnable code, and is unreachable by an agent because it requires hidden clean labels."
+  },
+  "status": "train_eval_signed_full_pool",
+  "release_ready": true,
+  "release_blocked": false,
+  "release_blockers": [],
+  "evaluator_transport_migration_2026_08_02": {
+    "reason": "Align tests/ with origin/main infra/coresident/AUTHORING.md: the grader re-runs candidate code in plain subprocesses and the outer JailedTerminus2 harness remains the sole agent-side wall.",
+    "origin_main_commit": "567db7a70fd65a3730e1e7ae69607cd05c50ecc7",
+    "origin_authoring_sha256": "38338065cf2afcc9f12f549aaaf7207aaf986129b76092f2dff32a56153f0616",
+    "historical_evaluator_sha256": "1b63e11691a05f1b194a4a47459eef04daa05026f369bebb56a22f0bc04e22f4",
+    "release_evaluator_sha256": "bfca971f4fdf2af9a693f972e180854e214e805881be873e986970f592e79a9f",
+    "metric_core_sha256": "ee0ce4a5e88c02a64e91a2d3bd29fc86d9bbfde5ef6e74bc2482f3f2f7dc7690",
+    "transport_only": true,
+    "scientific_contract_unchanged": true,
+    "historical_scores_reused": true,
+    "evidence": "archive entry: solution/calibration/evaluator-no-jail-migration-20260802/transport-equivalence.json"
+  },
+  "evaluator_transport_migration_2026_10_10": {
+    "reason": "Move the graded re-run of agent code (canonical retrain and per-chunk predict) from plain root subprocesses into the shared candidate executor infra/coresident/candidate_exec.py: unprivileged user, no network route, clean tree read-only, grader paths absent, only the checkpoint or exchange directory writable. Required by docs/spec.zh.html and docs/task_building.md. The metric core and the noise contract are unchanged.",
+    "historical_evaluator_sha256": "bfca971f4fdf2af9a693f972e180854e214e805881be873e986970f592e79a9f",
+    "release_evaluator_sha256": "c05d7030325aace870c560c57de8bbfbb1cae6177a63017186a44c30ae2204e5",
+    "release_runner_sha256": "9528b49f8e3ac1d53b7e71ded464e4d2676852eb82f68f69d0f52704c01255a8",
+    "metric_core_sha256": "ee0ce4a5e88c02a64e91a2d3bd29fc86d9bbfde5ef6e74bc2482f3f2f7dc7690",
+    "transport_only": true,
+    "scientific_contract_unchanged": true,
+    "historical_scores_reused": true,
+    "evidence": "archive entry: solution/calibration/evaluator-candidate-exec-migration-20261010/transport-equivalence.json"
+  },
+  "reference_status": "Current-data reference experiments on the fixed corrected corpus: three full training-and-scoring runs each for baseline, L1, and L2, and one complete 5000-second four-member ensemble training-and-scoring run for L3. L4 remains the analytic zero-CE bound.",
+  "reference_data_status": "valid",
+  "reference_data_status_note": "Baseline, L1, and L2 use full-precision medians across three complete seed runs (seeds 0/1/2) on the fixed 2044-member training shard and 576-crop hidden registry; L3 uses a complete 5000-second four-member ensemble training-and-scoring evaluation on the same shard, registry, noise grid, and evaluator.",
+  "historical_evidence": "proposal_records/ai4sci/compact_protein_monomer_distogram/reference_evidence/archive.json; paths marked archive entry are original paths in its fixed private index.",
+  "current_references": {
+    "evidence": "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/0c1ad978445e82060aa872d5c64fe99934d399a21a5916f047d2e747e519c55d",
+    "baseline_l1_l2_seeds": [
+      0,
+      1,
+      2
+    ],
+    "runs": {
+      "baseline": 3,
+      "L1": 3,
+      "L2": 3,
+      "L3": 1
+    },
+    "budgets": {
+      "baseline": "300 steps",
+      "L1": "17500 steps",
+      "L2": "35500 steps",
+      "L3": "5000 s (4 members)"
+    },
+    "anchors": {
+      "baseline": 1.800659891233777,
+      "L1": 0.9175589557496875,
+      "L2": 0.6798667516341519,
+      "L3": 0.610222
+    }
+  }
+}

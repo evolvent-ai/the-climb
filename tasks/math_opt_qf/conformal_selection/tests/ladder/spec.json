@@ -1,0 +1,74 @@
+{
+  "aggregation": {
+    "cell": "outcome/shift/design/q",
+    "pooled_fdr": "equal_family_then_equal_setting_weights_per_independent_block",
+    "power": "0.8 * equal_family_macro_recall + 0.2 * minimum_cell_recall",
+    "runtime": "hard_wall_only",
+    "stability": "diagnostic_only"
+  },
+  "baseline": {
+    "source": "signed_formal_calibration",
+    "value": 0.09161623018376876
+  },
+  "direction": "higher",
+  "error_contract": {
+    "checks": 90,
+    "confidence_upper": "inverted_lower_tail_betting_evalue",
+    "familywise_alpha": 0.01,
+    "independence_scope": "procedure_frozen_before_panel",
+    "nominal_q": [
+      0.05,
+      0.1
+    ],
+    "pass_meaning": "no_detected_violation",
+    "reference_relative_allowance": false,
+    "risk": "E[FDP]",
+    "test": "fixed_mixture_betting_evalue"
+  },
+  "execution": {
+    "baseline_measurements": 1,
+    "cpus_per_evaluation": 16,
+    "dataset_workers": 16,
+    "dependency_mode": "immutable_image_runtime",
+    "python": "/opt/frontierstats-venv/bin/python"
+  },
+  "held_out": {
+    "datasets_per_stratum": 2560,
+    "independent_primary_datasets": 112640,
+    "panel_version": "frontierstats-conformal-quality-v2",
+    "provisional_replication_count": false,
+    "q_levels": [
+      0.05,
+      0.1
+    ],
+    "replication_rationale": "Frozen after the public 74-check detection-power study and complete 64-replicate runtime comparison. Of 1280/1600/1920/2560, only 2560 met power minus five Monte Carlo standard errors >= 0.90 for a 25% FDR excess under Beta concentration 5 at both q levels. Full independent statistical and runtime qualification is required.",
+    "stability_datasets_per_stratum": 32,
+    "strata": 44,
+    "total_procedure_executions": 114048
+  },
+  "historical_installation_binding": {
+    "file": "ladder/current_installation_binding.json",
+    "sha256": "3187edad0463038d878919077290b212128120c347bc62b6458c317744171c92"
+  },
+  "horizon": {
+    "class": 3,
+    "description": "Perfect-information recall upper bound",
+    "gamma": 1.0,
+    "type": "theoretical_bound",
+    "value": 1.0
+  },
+  "ladder_mode": "precomputed",
+  "metric": "nominal_fdr_gated_macro_and_worst_recall",
+  "precomputed_rationale": "Seeded selections and fixed simulation utility with no continuous runtime term; immutable-image calibration binds full source, inputs, resource budget and numerical dispatch.",
+  "release_blocked": false,
+  "release_blocker": null,
+  "release_ready": true,
+  "schema_version": 3,
+  "scientific_scope": "unknown_covariate_shift_without_target_labels",
+  "signing": {
+    "file": "ladder/artifacts/release-quality-v2.json",
+    "sha256": "52653e36bda71b722a049b130e016dd5040dd593fbdab756248225d81512ffe6"
+  },
+  "tie_tolerance": 0.003,
+  "time_limit_sec": 6900
+}

@@ -1,0 +1,11 @@
+{
+  "audit_version": "frontierstats-covariate-shift-cit-l2-audit-v4-independent-seeds",
+  "root_fingerprints_sha256": [
+    "087b6592c7bd2ba89ab57e59525e359fd55ab417540797c4a01de55655c221bf",
+    "bb9bba197c095eb87d5f76c03beb52f278d7162dae9ec7f240b2088fca30f7c8",
+    "4fa9e468cca4e4cf49b0355b6380b714f81ee14b790654429be972585f8b9245",
+    "ac90c57a80aa1dca583447b00a67778bac93ef560f04a70a1be02f0ac285afc3",
+    "ebc6098907c5fa284e4d0cbac7cfc1d5793b649b2197e4485929454ba94dd8f5"
+  ],
+  "schema_version": 1
+}

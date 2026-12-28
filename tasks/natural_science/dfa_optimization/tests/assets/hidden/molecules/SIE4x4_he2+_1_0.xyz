@@ -1,0 +1,4 @@
+2
+charge=1 multiplicity=2 basis=def2-QZVPPD pyscf_spin_2S=1
+He  0.0000000000  0.0000000000  -0.5371018700
+He  0.0000000000  0.0000000000  0.5371018700

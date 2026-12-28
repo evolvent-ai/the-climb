@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "mhc",
+    "description": "mHC with four streams, dynamic routing and a 20-iteration log-domain Sinkhorn projection.",
+    "provenance": {
+      "arxiv_id": "2512.24880",
+      "authors": "DeepSeek-AI",
+      "paper_title": "mHC: Manifold-Constrained Hyper-Connections",
+      "venue": "preprint 2025-12"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1/topology.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/09763c8e4773b8f825d4914dd7c1f799e5d6fc70feebfd2f176042fb0e01a6dd"
+  },
+  "score": {
+    "value": 0.89756,
+    "source_sha256": "eb8a445d916f4d48479ecd7d78647a28499c9aa5daf5971ace5d3e2b1826566e",
+    "signature_sha256": "ce59e599df0dbb10689aa0d7203a2035b773bdf945ad7a0c02c2103ab96321fe",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/09763c8e4773b8f825d4914dd7c1f799e5d6fc70feebfd2f176042fb0e01a6dd",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/ce59e599df0dbb10689aa0d7203a2035b773bdf945ad7a0c02c2103ab96321fe",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/09763c8e4773b8f825d4914dd7c1f799e5d6fc70feebfd2f176042fb0e01a6dd",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a467058da7a1483f3582298030b0b05fd2b3a086f4b9e3edc743db2380d0f88a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/ce59e599df0dbb10689aa0d7203a2035b773bdf945ad7a0c02c2103ab96321fe"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a467058da7a1483f3582298030b0b05fd2b3a086f4b9e3edc743db2380d0f88a",
+      "kind": "maintainer_quality_reference_with_training_and_offline_measurement_exceptions"
+    },
+    "measurement_profile": {
+      "training_wall_seconds": 36000,
+      "hard_wall_seconds": 43200,
+      "evaluation_wall_seconds": 1200,
+      "ordinary_training_cap_accepted": false,
+      "ordinary_inference_600_status": "failed",
+      "current_budget_note": "Historical cap flags reflect the initial tighter caps (7,200s train / 1.35x step / 600s eval); current task limits are 10,800s train / 2.1x step / 900s eval / +3.0% params.",
+      "micro_batch": 64,
+      "grad_accum": 1
+    },
+    "qualification": {
+      "kind": "current_reference_applicability_certificate_v1",
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/ce59e599df0dbb10689aa0d7203a2035b773bdf945ad7a0c02c2103ab96321fe",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/09763c8e4773b8f825d4914dd7c1f799e5d6fc70feebfd2f176042fb0e01a6dd",
+      "review_sha256": "cb448ca7ea2cd78308cf40b8a938807e02f68beea9fb76796f37d73c522a9649"
+    }
+  }
+}

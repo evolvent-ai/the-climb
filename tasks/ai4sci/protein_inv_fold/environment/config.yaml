@@ -1,0 +1,53 @@
+# Submitted run configuration - EDITABLE, and the ONLY channel for method
+# parameters. The fixed interface.py parses this file and hands it to train()
+# and design() as a dict. The grader passes no other knobs on the command line.
+#
+# Everything here is yours to change, add to, or restructure. Keys your code
+# does not read are simply ignored.
+#
+# The optional `run:` block below redirects paths and budgets for local
+# `python interface.py train` / `python interface.py design` runs. During
+# scoring the grader replaces this block in a generated config and passes
+# that file with --config. Method parameters belong in `model` / `train` /
+# `sample`, outside the reserved block.
+#
+# run:
+#   manifest:     /data/cath/manifests/train.json
+#   val_manifest: /data/cath/manifests/val.json
+#   data_root:    /data/cath
+#   out_dir:      /app/runs/latest
+#   wall_sec:     7200
+#   seed:         0
+#   backbones:    /app/runs/my_bundle.json   # `design` needs this or --backbones
+
+model:
+  hidden_dim: 128          # node/edge feature width
+  num_encoder_layers: 3    # message-passing depth
+  k_neighbors: 30          # k-NN graph degree; drives edge count -> memory & compute
+  dropout: 0.1
+  augment_eps: 0.1         # gaussian noise on backbone coords during training
+
+train:
+  lr: 0.001
+  batch_tokens: 6000       # residues per batch (chains are bucketed by length)
+  max_epochs: 200          # NOTE: measured 2026-08-18, this cap binds LONG before the
+                           # 2h wall (200 epochs = 2,397 s on 1xL20X, 33% of the wall).
+                           # Raise it if you want the wall to be the real stop.
+  weight_decay: 0.0
+  grad_clip: 1.0
+  amp: true                # bf16 autocast
+  val_every_epochs: 5
+  val_limit: 200           # val chains used for the curve that selects the checkpoint;
+                           # drawn strided over the sorted split, not the head
+  max_len: 500             # skip longer chains at train time (eval is unaffected)
+
+sample:
+  temperature: 0.1         # low temperature maximises recovery; higher adds the
+                           # diversity that best-of-8 scTM rewards. This trade-off
+                           # is real - see instruction.md "Metric".
+  num_candidates: 8        # candidates generated per backbone before selection.
+                           # Setting this above --num-seqs enables rejection
+                           # sampling; the grader enforces a wall, so more is not
+                           # free.
+  select: first            # 'first' = submit the first num_seqs candidates.
+                           # Any selection policy you implement goes here.

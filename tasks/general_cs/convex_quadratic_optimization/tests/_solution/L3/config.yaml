@@ -1,0 +1,4 @@
+time_margin_s: 4.0
+max_iterations: 64
+cg_iterations: 12
+cg_tolerance: 0.003

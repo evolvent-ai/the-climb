@@ -1,0 +1,193 @@
+{
+  "hash_contract": {
+    "canonical_json": "UTF-8 json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(',', ':'))",
+    "collection": "sha256(concat(ASCII(base10 source_index) || NUL || ASCII(canonical_boundary_sha256) || LF)) in declared order"
+  },
+  "output": {
+    "canonical_submission_sha256": "a42603358f496809d2ccc5d7b2c5dbb93601cbec16a188fa31dec1ca3f6a5cc4",
+    "canonical_submission_size_bytes": 109769,
+    "p2_count": 1,
+    "p3_count": 32,
+    "serialization": "fixed interface.py::canonical_submission_bytes"
+  },
+  "rows": {
+    "p2": {
+      "boundary_count": 1,
+      "boundary_json_utf8_sha256": "39118285c8e99c15b7961c21622a1175d1fbe6d8e37973554c32db8785ae6ee6",
+      "canonical_boundary_sha256": "3649f7e2d3497a3bb2367b0619e44c20e381434591ed9535dbce588a55b481e1",
+      "canonical_collection_sha256": "ee2db98ef882e8bf5994f0c325ee4c087a8536a5f1c93ff3fc4b9ab7c5cda894",
+      "decoded_row_canonical_sha256": "e7b0fb2612779a99c88f39dafcaf887759df69d56cacb6fb387a1cce67e39b29",
+      "observed_identity": {
+        "evaluated": true,
+        "problem_type": "simple_to_build",
+        "result_filename": "simple_to_build/2026-07-10T17-20-55.306560_simple_to_build_results.json",
+        "submission_time": "2026-07-10T17:20:55.306560",
+        "user_label_observed_unauthenticated": "davidkh"
+      },
+      "path": "simple_to_build/2026-07-10T17-20-55.306560_simple_to_build_results.json",
+      "raw_sha256": "8630e2ed88e7a15999b27aca2195daa16be8511cc6325d7cb9e85b09da21b15d",
+      "size_bytes": 6049
+    },
+    "p3": {
+      "boundary_count": 200,
+      "boundary_json_utf8_sha256": "d1fea0635bc141ccae953742052b6c853bf082ec5a7942faa2fc1e4023fc6c48",
+      "canonical_collection_sha256": "967193322c01e8fef581e2b82eb62da5d5563d9c53cd210ed37c64c22072ca28",
+      "decoded_row_canonical_sha256": "db0355137a2c08be18cf51518dbb4678212c16b12444c3f5d5f59635083547e9",
+      "observed_identity": {
+        "evaluated": true,
+        "problem_type": "mhd_stable",
+        "result_filename": "mhd_stable/2026-07-10T20-51-16.398744_mhd_stable_results.json",
+        "submission_time": "2026-07-10T20:51:16.398744",
+        "user_label_observed_unauthenticated": "davidkh"
+      },
+      "path": "mhd_stable/2026-07-10T20-51-16.398744_mhd_stable_results.json",
+      "raw_sha256": "cfa46bb1d125e78c343e2c60b8645bc220e6b330e8400ebf353a1a3d4f0ffb52",
+      "size_bytes": 433812
+    }
+  },
+  "schema_version": "constellaration-public-reference/v1",
+  "selection": {
+    "canonical_collection_sha256": "eabf10926662e1b0fff1bfd9acfc5c824e7fabe4c33acbc5a6f99c5064e52850",
+    "k": 32,
+    "records": [
+      {
+        "canonical_boundary_sha256": "594887e2af585d691e121b1da1d8fbc865272338630216f258f5469752fc2308",
+        "source_index": 100
+      },
+      {
+        "canonical_boundary_sha256": "30425e0e8c39abb7182bd29726a440b4e844e2ece5505627f361a9b6b81c9822",
+        "source_index": 6
+      },
+      {
+        "canonical_boundary_sha256": "fa7f3a3050436158f4956b2ba4b3a9f10f6e4d3c9ad3df42f86e81a16022c39a",
+        "source_index": 168
+      },
+      {
+        "canonical_boundary_sha256": "b86ae7a835c8697d11ab20f7866e6e5d86f5c1087a53e08979070ad97f82ec6d",
+        "source_index": 59
+      },
+      {
+        "canonical_boundary_sha256": "09a7ff5f4a8342927b9217587a97df2524928e24c576ee932e192fa8f21497eb",
+        "source_index": 138
+      },
+      {
+        "canonical_boundary_sha256": "aaadb894969ec88a138ffafbb88b79c612158e832cacd4a10c2214820e611fa1",
+        "source_index": 180
+      },
+      {
+        "canonical_boundary_sha256": "84a1a817f47db30a6696e2a33c0fedc7d0827d2d0b8e8309ba4ef3ffc929814c",
+        "source_index": 31
+      },
+      {
+        "canonical_boundary_sha256": "54dd3ce9c21ccd0eac74423a5c162d0b9f7c825a6a8321013398bed5e23c0004",
+        "source_index": 0
+      },
+      {
+        "canonical_boundary_sha256": "0305ae439f630960156f1c731cccc0c3e6c91bdf885c6d54e08ba2ad05ee2459",
+        "source_index": 78
+      },
+      {
+        "canonical_boundary_sha256": "4b31d3943e5e12582fae24882abf4792600182760c942427f7bfb780501c4bce",
+        "source_index": 119
+      },
+      {
+        "canonical_boundary_sha256": "625050326a42dcea6b6fa7957d9e37b4826c987fa265f6e095c479027c51945e",
+        "source_index": 156
+      },
+      {
+        "canonical_boundary_sha256": "662c11a73385e91824b70fa79c30d648be3ec2664b3f7560ce781271fb9e3922",
+        "source_index": 48
+      },
+      {
+        "canonical_boundary_sha256": "3e9fdeb22d6aa6e95f65995f48850065fd033d3c69cda33b8b7b6185c2f00ea4",
+        "source_index": 19
+      },
+      {
+        "canonical_boundary_sha256": "72f1d2c662d17be05ba916006bad9c7092358307fcf0976ea1faf922fa52c1d7",
+        "source_index": 92
+      },
+      {
+        "canonical_boundary_sha256": "10d876252d38acecd5f415defb7f4ca653b266892db17a30bd20a2efa9a11084",
+        "source_index": 130
+      },
+      {
+        "canonical_boundary_sha256": "4f4a08fd52944c0d4aa231bca033c28bcecb0f588bc5757eb63f25787e3c7947",
+        "source_index": 111
+      },
+      {
+        "canonical_boundary_sha256": "dcf9451df396962f97d3c143f5e35b4b7d866a2ac965959193c29f6997afb50f",
+        "source_index": 150
+      },
+      {
+        "canonical_boundary_sha256": "d606868e479ee15468dc9fefba8651cbc44df1c1b0486516428989b109c5f8aa",
+        "source_index": 64
+      },
+      {
+        "canonical_boundary_sha256": "ed28a1fbc8c96c28f3d80231d91209a5f3aff88a90876de7693d08d6d76325d6",
+        "source_index": 162
+      },
+      {
+        "canonical_boundary_sha256": "bf389e307ba952a002fefc4ae873ea7423dd01eb4ebf2df681e3a8f2a4c2683c",
+        "source_index": 41
+      },
+      {
+        "canonical_boundary_sha256": "1eb82026c6581618bf56ace4a0b87cc2c665dff6c43bfce6cda5547aa208de56",
+        "source_index": 13
+      },
+      {
+        "canonical_boundary_sha256": "fff61c858079899e6f673fee81f79f02e371fdb154298cbb73496cdc54b9d288",
+        "source_index": 24
+      },
+      {
+        "canonical_boundary_sha256": "73418ad52a216d07879a6e2205a9c09d36d8fd9ecfbf5f140d0fc733d5256f51",
+        "source_index": 144
+      },
+      {
+        "canonical_boundary_sha256": "2f7ae5949ba9e34a35565eefd31309d0cf67728431d7c90d337ad998068142d8",
+        "source_index": 172
+      },
+      {
+        "canonical_boundary_sha256": "57682da0d1c219a64fd1a8b23724de61a6b14799f6c16abb6273e10da4854539",
+        "source_index": 50
+      },
+      {
+        "canonical_boundary_sha256": "a3ab70ec2a46c731ebf2b57f0f070764e359f5d55d35cc91432bbd9a8769371f",
+        "source_index": 124
+      },
+      {
+        "canonical_boundary_sha256": "26c3755c4d9941444994955fea04e45bbee08593292861876708b6233cbf5641",
+        "source_index": 103
+      },
+      {
+        "canonical_boundary_sha256": "f4c9c7cd460fea51e3ba8c1c0003b7f7e7aaeda4ec6373fbfee7641eefd5907e",
+        "source_index": 35
+      },
+      {
+        "canonical_boundary_sha256": "9fbda03f408239184287d6d7ffac2425953ced8868dd108defbba11e6d313777",
+        "source_index": 165
+      },
+      {
+        "canonical_boundary_sha256": "054ea32f79cd0f07f9bc12cc781e489ebd6565d9fc58804389f30aa9d7b3bc66",
+        "source_index": 45
+      },
+      {
+        "canonical_boundary_sha256": "a258e9ecdd068fa0d57e28951db56d803db544ff2fb5a6351aa61a1e68f27b1d",
+        "source_index": 158
+      },
+      {
+        "canonical_boundary_sha256": "9d716fe8a3335db62239a49b39acc775a88c8bea354866ad6cfd24e972e5be28",
+        "source_index": 98
+      }
+    ],
+    "selection_basis": "fixed greedy max-marginal-hypervolume indices derived from the scalar-only in-image audit; not a global K-subset optimality claim",
+    "source_boundary_count": 200
+  },
+  "source": {
+    "attribution_scope": "observed_unauthenticated_leaderboard_label_only",
+    "dataset_id": "proxima-fusion/constellaration-bench-results",
+    "license_audit_summary": "public access and immutable addressing verified; no explicit off-platform redistribution grant found; release retains metadata only and fetches through the source service",
+    "license_state": "explicit_off_platform_redistribution_not_proved",
+    "origin": "https://huggingface.co",
+    "revision": "adc1dd08bc10739a4cc2176d884f46b23aad04eb"
+  }
+}

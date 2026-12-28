@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "tier": "empirical_lower_proxy",
+  "method": {
+    "name": "smollm2_135m_external",
+    "description": "L4 = HuggingFaceTB/SmolLM2-135M released weights scored on the hidden fineweb-edu test slice via the byte-normalized --hf eval path. The model is architecture- and tokenizer-identical to the task backbone (scripts/check_hf_port.py: bit-exact logit match when its weights are loaded into the climb GPT) but trained on 2T tokens \u2014 a mock of \"this architecture, trained to completion\". 250x the task's token budget makes it effectively unreachable; its training corpus includes fineweb-edu, so the bound is optimistic (documented, acceptable for a horizon mock).\n",
+    "provenance": {
+      "arxiv_id": "2502.02737",
+      "authors": "HuggingFace TB (Allal et al.)",
+      "code_commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "code_url": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M",
+      "paper_title": "SmolLM2: When Smol Goes Big \u2014 Data-Centric Training of a Small Language Model",
+      "venue": "preprint 2025-02"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a2a2d5b09c5f8e24c03bbd306d898065331a06b12c7b51ccff607edbc3754751"
+  },
+  "score": {
+    "value": 0.8604355778293966,
+    "source_sha256": "63940b8c168cc08a469cb70800e3e7e51eaaf56e67115931509367f0a5d9c7c0",
+    "signature_sha256": "9338d5f0f25790861338ecc25a5ee559769c46a7d79d86088172305746ff2634",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a2a2d5b09c5f8e24c03bbd306d898065331a06b12c7b51ccff607edbc3754751",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/9338d5f0f25790861338ecc25a5ee559769c46a7d79d86088172305746ff2634",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a2a2d5b09c5f8e24c03bbd306d898065331a06b12c7b51ccff607edbc3754751",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2061754a3123c0a516cf89cafd022b05d1eb026238ed5088d01588c92e057adc",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/9338d5f0f25790861338ecc25a5ee559769c46a7d79d86088172305746ff2634"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "released-weight full hidden evaluations"
+    }
+  },
+  "attributes": {
+    "class": 6,
+    "type": "proxy",
+    "gamma": 1.0,
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2061754a3123c0a516cf89cafd022b05d1eb026238ed5088d01588c92e057adc",
+      "kind": "measured_released_weight_horizon"
+    },
+    "qualification": {
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/9338d5f0f25790861338ecc25a5ee559769c46a7d79d86088172305746ff2634",
+      "kind": "current_applicability_of_retained_complete_measurement",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a2a2d5b09c5f8e24c03bbd306d898065331a06b12c7b51ccff607edbc3754751"
+    }
+  }
+}

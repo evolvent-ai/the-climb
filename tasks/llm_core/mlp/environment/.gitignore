@@ -1,0 +1,20 @@
+# Build-context staging mirror for the co-resident loop-test layer (populated by
+# `climb build-image` from repo infra/coresident/ + ../tests/). NOT
+# source — never commit it: it would duplicate the grader (incl. the hidden
+# slice plumbing) into the agent-visible handout tree.
+_task/
+
+# uv-managed virtualenv (built by `uv sync` from pyproject.toml + uv.lock). The
+# task env lives at /opt/mlp-venv (UV_PROJECT_ENVIRONMENT), but guard against
+# a stray /app/.venv too.
+.venv/
+/opt/mlp-venv/
+
+# Python / uv caches
+__pycache__/
+*.pyc
+*.pyo
+.uv-cache/
+
+# Reconstructed from upstream gitlinks and build/upstreams.json.
+vendor/

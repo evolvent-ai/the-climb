@@ -1,0 +1,28 @@
+{
+  "benchmark_split": "New deterministic task split; not a reproduction of a paper's published split",
+  "cell_type": "HeLa",
+  "cell_type_evidence": "LNPDB annotation",
+  "data_license": "MIT (LNPDB repository)",
+  "data_path": "evancollins1__LNPDB/data/LNPDB_for_LiON/LNPDB.csv",
+  "data_sha256": "3493f27306419facd0958589030ed37f272f05c81ad47dd7bc1b8ce0284a57b3",
+  "data_url": "https://raw.githubusercontent.com/evancollins1/LNPDB/fc7c38933b445eb54985014f2b8917606462eec1/data/LNPDB_for_LiON/LNPDB.csv",
+  "evidence_level": "secondary_curated_database; primary row-level measurements not independently verified",
+  "limitations": [
+    "The database describes figure digitization and within-context standardization; exact extraction error is unavailable.",
+    "Published target values are retained; they are not AGILE mTP or raw instrument counts.",
+    "Fit any model normalization on the issued training split only.",
+    "Primary compound identities are not independently verified; source identifier retains the database's 2024 suffix."
+  ],
+  "native_target_description": "LNPDB publication/context-standardized luminescence score; retain the published numeric value",
+  "paper_authors": "Xue et al.",
+  "paper_doi": "10.1021/jacs.4c10265",
+  "paper_title": "Multiarm-assisted design of dendron-like degradable ionizable lipids facilitates systemic mRNA delivery to the spleen",
+  "paper_venue": "Journal of the American Chemical Society",
+  "paper_year": 2025,
+  "raw_smiles_column": "IL_SMILES",
+  "raw_target_column": "Experiment_value",
+  "reporter": "FLuc mRNA",
+  "reporter_evidence": "LNPDB annotation",
+  "structure_scope": "270 internally consistent deposited full-product graphs",
+  "target_transform": "identity"
+}

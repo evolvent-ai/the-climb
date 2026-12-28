@@ -1,0 +1,22 @@
+Test whether X is independent of Y conditional on Z in a shifted target population.
+
+Input:
+- source.x, source.z: source observations for P(X|Z) nuisance learning
+- target.x, target.y, target.z: target observations defining the hypothesis
+- feature_types: all formal X, Y, and Z coordinates are continuous
+- generator_budget: maximum metered scalar draws from the fixed generator service
+- alpha: nominal target-population rejection level
+
+Candidate API:
+solve(instance, seed, config, generator) -> {"p_value": finite float in [0, 1]}
+
+The candidate seed and the conditional-generator seed are drawn independently.
+The candidate receives only the former through `solve`; the generator service
+uses the latter for its own reproducible sampling stream.
+
+The formal source-to-target change is only a bounded tilt of P(Z), with density
+ratio in [0.45, 1.55] and invariant P(X|Z). One approximately correct nonlinear
+model-X route is declared in advance. Mixed variables, route uncertainty,
+simultaneous generator misspecification, and full double robustness are outside
+this scientific Level 2 task. Hidden truth, family, pair identity, and roots stay
+grader-only. Internal solution/L1--L3 files are algorithmic benchmark rungs.

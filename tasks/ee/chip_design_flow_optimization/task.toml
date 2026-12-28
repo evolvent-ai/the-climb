@@ -1,0 +1,67 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".git", "**/.git", "**/__pycache__", "OpenROAD-flow-scripts/flow/results", "OpenROAD-flow-scripts/flow/reports", "OpenROAD-flow-scripts/flow/logs", "OpenROAD-flow-scripts/flow/objects", "dev_runs"] }]
+
+[task]
+name = "tasks/chip_design_flow_optimization"
+description = "Research budgeted multi-objective chip design flow optimization through RTL-to-GDS parameter tuning on a fixed Ibex design and SKY130HD implementation flow."
+keywords = ["eda", "openroad", "rtl-to-gds", "physical-design", "bayesian-optimization", "multi-fidelity", "hypervolume"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "ee"
+difficulty = "expert"
+tags = ["digital-ic", "flow-tuning", "openroad", "multi-objective-optimization"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-chip-design-flow-optimization@sha256:7c4a869846df1ed128aa94350078e7014107ba5dfd29c78c9d0c7fc4f48173ac"
+gpus = 0
+gpu_types = []
+# Four independent physical evaluations, each using eight tool threads.
+cpus = 32
+memory_mb = 65536
+storage_mb = 131072
+build_timeout_sec = 7200
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = ["interface.py", "parameter_domain.json"]
+
+[budgets]
+oracle_timeout_sec = 7200
+max_tests = 10
+
+[[inputs]]
+name = "OpenROAD-flow-scripts"
+type = "source_repo"
+revision = "ce8d36a7fef0ab9c47d183bcf078bce0f60f5a54"
+ported_from = "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts"
+phases = ["agent", "test", "verifier"]
+note = "Full upstream flow/AutoTuner engineering workspace at /app/OpenROAD-flow-scripts; the optional FIFO example is excluded under the redistribution manifest. Trusted independent flow, tools and public SKY130HD assets live at /opt/flow. See the versioned toolchain manifest and adapter sources."
+
+[[inputs]]
+name = "ibex-sky130hd"
+type = "source_repo"
+revision = "ce8d36a7fef0ab9c47d183bcf078bce0f60f5a54"
+ported_from = "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/ce8d36a7fef0ab9c47d183bcf078bce0f60f5a54/flow/designs/sky130hd/ibex"
+phases = ["agent", "test", "verifier"]
+note = "Fixed full ibex_core RTL, a task-calibrated 15 ns core_clock constraint with 0.2-period input/output delays, and TT/25C/1.8V SKY130HD library. Public physical oracle; no hidden design dataset."

@@ -1,0 +1,114 @@
+{
+  "protocol": "per benchmark: first CAP rows in file order (rows with a non-empty string list `turns`, first turn only), then split by original index parity: even -> dev (open), odd -> hidden (grader-side)",
+  "cap": 150,
+  "benchmarks": {
+    "gsm8k": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "e2b4ae2571a6b73c21007ccc41960b60c38a558ce367ffd0348ddd40edf15267"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "78a75ed06f649a9db9fe40a37f484ec0895faace1d14ecd31b9307f8cc197956"
+      }
+    },
+    "math500": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "e8aa7f1ceeb39b76e4f62cb5527d2bfde925f5749da609abe0bd58db545b31a1"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "dd28be4ab19408097f63a120b6dee8fecfbecc89804d2c58705081b46fd2bf77"
+      }
+    },
+    "aime25": {
+      "source_rows": null,
+      "capped": 30,
+      "dev": {
+        "n": 15,
+        "sha256": "1aa4b0061a0989357d54c0b8cbd27b7b7004051180edc01c930a0cde5ab56212"
+      },
+      "hidden": {
+        "n": 15,
+        "sha256": "ca5ab4e4a351a64e6e324284adcdb87f5375bf593749775e27598695300584fb"
+      }
+    },
+    "humaneval": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "c272a481f09f8830fc1c6bd35b11ffc70c856a6a167d3fb53c548f398bfb8ce4"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "1695b835b481436e37d0cc730fc205f16cc5502b1021a9256f5fda9e9331a9fb"
+      }
+    },
+    "mbpp": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "ebdc34706682c8ce30c30840ecd19486aa42eb825074f17a480a5b6c4ac02862"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "a379c817506102d41717fdc79ec58c398d3d9368a7b71a4c3da4b8f5d77117d2"
+      }
+    },
+    "livecodebench": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "ede0f0c02f9c135d6539c23c6a04af70108424642f72365523cf3e748e08933f"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "073f5e3bdd1f83642fe7983c77b19237dcd6f0a7aec2b081ffbcce1744ce94a4"
+      }
+    },
+    "mt-bench": {
+      "source_rows": null,
+      "capped": 80,
+      "dev": {
+        "n": 40,
+        "sha256": "a79810bc5e2b0b040adcfe8227a8a24ed56fcea68d78ee9797ce921fdf9e1405"
+      },
+      "hidden": {
+        "n": 40,
+        "sha256": "9ecae20eefe5187fbf22f5f1997773d1158a293bcc97fdde0d23f5a4adbb2960"
+      }
+    },
+    "alpaca": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "3e3c37f14b728e6a251476f7ac5de71be751db4e968c31bd109d8df2d7dc0204"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "6924063cf8dcd27443739f1b7f7405639584e8705ddb47045bd8ad1c12aee3d8"
+      }
+    },
+    "arena-hard-v2": {
+      "source_rows": null,
+      "capped": 150,
+      "dev": {
+        "n": 75,
+        "sha256": "fa3fbd6989ac0490e8047b52977ddfaec00787e024db556b56415e4f9298269e"
+      },
+      "hidden": {
+        "n": 75,
+        "sha256": "b1b66a3ca71d77179bc0245dba63fdf4f79782e27dc725857c511340451d7ca8"
+      }
+    }
+  }
+}

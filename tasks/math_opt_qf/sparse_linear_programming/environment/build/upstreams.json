@@ -1,0 +1,2383 @@
+{
+  "upstreams": [
+    {
+      "name": "cupdlpx",
+      "repository": "https://github.com/MIT-Lu-Lab/cuPDLPx.git",
+      "commit": "3a6e31059c1554dd74e6e61277c6008610bacf41",
+      "tree": "c491bd97c7e0e782921be2e41ceeb3277e800130",
+      "submodule": "upstream/cupdlpx",
+      "patch": "cupdlpx.patch",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": {
+        ".clang-format": {
+          "source": ".clang-format",
+          "upstream_sha256": "8558dc110f4808985b0ae02a0585c20eca56131f02100ab519c76a3aaba08763",
+          "installed_sha256": "8558dc110f4808985b0ae02a0585c20eca56131f02100ab519c76a3aaba08763",
+          "mode": "0664"
+        },
+        ".github/workflows/build.yml": {
+          "source": ".github/workflows/build.yml",
+          "upstream_sha256": "73896badda0371cf82f56822f34af6b52fc6afe5e952f2074b58b835a760ab6b",
+          "installed_sha256": "73896badda0371cf82f56822f34af6b52fc6afe5e952f2074b58b835a760ab6b",
+          "mode": "0664"
+        },
+        ".github/workflows/check-clang-format.yml": {
+          "source": ".github/workflows/check-clang-format.yml",
+          "upstream_sha256": "f7f5bdad532d4ceba44ec89abca9992c36d6a3250892e4539494027223d44480",
+          "installed_sha256": "f7f5bdad532d4ceba44ec89abca9992c36d6a3250892e4539494027223d44480",
+          "mode": "0664"
+        },
+        ".github/workflows/spelling.yml": {
+          "source": ".github/workflows/spelling.yml",
+          "upstream_sha256": "af1654497d382eec60c4c1191530df9d2f9765a028185ed271a3fbce14e88b19",
+          "installed_sha256": "af1654497d382eec60c4c1191530df9d2f9765a028185ed271a3fbce14e88b19",
+          "mode": "0664"
+        },
+        ".gitignore": {
+          "source": ".gitignore",
+          "upstream_sha256": "08dab068254bafa807d62eaba050d013e3126c1862477dddc9abe20a667e7c47",
+          "installed_sha256": "08dab068254bafa807d62eaba050d013e3126c1862477dddc9abe20a667e7c47",
+          "mode": "0664"
+        },
+        "CMakeLists.txt": {
+          "source": "CMakeLists.txt",
+          "upstream_sha256": "6bc8419c4d743d5175adf2dfb54bada72baf5dee1916fdb3fb0e38ccc992dd7f",
+          "installed_sha256": "6bc8419c4d743d5175adf2dfb54bada72baf5dee1916fdb3fb0e38ccc992dd7f",
+          "mode": "0664"
+        },
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "f1bfd79e7628563cd8a18679c64e88b242cfd3959de4919cfce390692a00fb37",
+          "installed_sha256": "f1bfd79e7628563cd8a18679c64e88b242cfd3959de4919cfce390692a00fb37",
+          "mode": "0664"
+        },
+        "README.md": {
+          "source": "README.md",
+          "upstream_sha256": "d51a72dc3348c3b972b432e4e367be39bda464ad028cfd0fa4c7e66adefcabdc",
+          "installed_sha256": "d51a72dc3348c3b972b432e4e367be39bda464ad028cfd0fa4c7e66adefcabdc",
+          "mode": "0664"
+        },
+        "docs/C_API.md": {
+          "source": "docs/C_API.md",
+          "upstream_sha256": "3c5b8591e485b4ed49671088b4afeeecbf85e998efbb7ea32865c6344315bdf1",
+          "installed_sha256": "3c5b8591e485b4ed49671088b4afeeecbf85e998efbb7ea32865c6344315bdf1",
+          "mode": "0664"
+        },
+        "include/cupdlpx.h": {
+          "source": "include/cupdlpx.h",
+          "upstream_sha256": "623df0cd9cb6537d711c8453c02c95661722988d404ffda56b4a7be04d0e096f",
+          "installed_sha256": "623df0cd9cb6537d711c8453c02c95661722988d404ffda56b4a7be04d0e096f",
+          "mode": "0664"
+        },
+        "include/cupdlpx_types.h": {
+          "source": "include/cupdlpx_types.h",
+          "upstream_sha256": "780a45ea903faa4d6d75087648b495f20ba36b0bc3cb6acdbc89cc0de5216c28",
+          "installed_sha256": "780a45ea903faa4d6d75087648b495f20ba36b0bc3cb6acdbc89cc0de5216c28",
+          "mode": "0664"
+        },
+        "include/mps_parser.h": {
+          "source": "include/mps_parser.h",
+          "upstream_sha256": "9af50234ab4f7a31b3eb7019cee114ae45fec889528ed29c1fa0381e49bfcac2",
+          "installed_sha256": "9af50234ab4f7a31b3eb7019cee114ae45fec889528ed29c1fa0381e49bfcac2",
+          "mode": "0664"
+        },
+        "internal/cuda_to_hip.h": {
+          "source": "internal/cuda_to_hip.h",
+          "upstream_sha256": "1aaa0471589c97835e49f4358f8e4440f98cef1387e65aa2a4af7047600fa297",
+          "installed_sha256": "1aaa0471589c97835e49f4358f8e4440f98cef1387e65aa2a4af7047600fa297",
+          "mode": "0664"
+        },
+        "internal/cusparse_compat.h": {
+          "source": "internal/cusparse_compat.h",
+          "upstream_sha256": "edd4d8f226134ce571a6ddf0940dff997bdc15df9413f1dc407c5457d3118ae0",
+          "installed_sha256": "edd4d8f226134ce571a6ddf0940dff997bdc15df9413f1dc407c5457d3118ae0",
+          "mode": "0664"
+        },
+        "internal/feasibility_polish.h": {
+          "source": "internal/feasibility_polish.h",
+          "upstream_sha256": "041cca2a33f203ada15f4e100f93e0ab42478b4c509304f8ef79249552c8dcbc",
+          "installed_sha256": "041cca2a33f203ada15f4e100f93e0ab42478b4c509304f8ef79249552c8dcbc",
+          "mode": "0664"
+        },
+        "internal/internal_types.h": {
+          "source": "internal/internal_types.h",
+          "upstream_sha256": "078d1ba9689838b839313672a2ea351eb5316f0f5a17f5ac94ad9f95dafd801d",
+          "installed_sha256": "078d1ba9689838b839313672a2ea351eb5316f0f5a17f5ac94ad9f95dafd801d",
+          "mode": "0664"
+        },
+        "internal/preconditioner.h": {
+          "source": "internal/preconditioner.h",
+          "upstream_sha256": "651e4e89008c19d7095a2ce1e80ca013e9072797a05533f1cede4e20440d064d",
+          "installed_sha256": "651e4e89008c19d7095a2ce1e80ca013e9072797a05533f1cede4e20440d064d",
+          "mode": "0664"
+        },
+        "internal/presolve.h": {
+          "source": "internal/presolve.h",
+          "upstream_sha256": "321335c0df3630e9edeca9efca395540f26a473dba2115dbd0b95e26fa6d8b95",
+          "installed_sha256": "321335c0df3630e9edeca9efca395540f26a473dba2115dbd0b95e26fa6d8b95",
+          "mode": "0664"
+        },
+        "internal/solver.h": {
+          "source": "internal/solver.h",
+          "upstream_sha256": "094382bd65fee497e7014909a7234839085a1f615408b4bb016d80e3123e3986",
+          "installed_sha256": "094382bd65fee497e7014909a7234839085a1f615408b4bb016d80e3123e3986",
+          "mode": "0664"
+        },
+        "internal/utils.h": {
+          "source": "internal/utils.h",
+          "upstream_sha256": "a905a2dece9ac688dd77ce759fcbecd4172314550208a8bfb4b744d62266b5ec",
+          "installed_sha256": "a905a2dece9ac688dd77ce759fcbecd4172314550208a8bfb4b744d62266b5ec",
+          "mode": "0664"
+        },
+        "pyproject.toml": {
+          "source": "pyproject.toml",
+          "upstream_sha256": "33321d78ad342b313bcfeeecb6305ba1df0b5d3f459d0fab1d3e33098165f5bc",
+          "installed_sha256": "33321d78ad342b313bcfeeecb6305ba1df0b5d3f459d0fab1d3e33098165f5bc",
+          "mode": "0664"
+        },
+        "pytest.ini": {
+          "source": "pytest.ini",
+          "upstream_sha256": "66350ea838d2eed5383a4eff89081a47d4c295397a2817bd2aee6ec130ff64ca",
+          "installed_sha256": "66350ea838d2eed5383a4eff89081a47d4c295397a2817bd2aee6ec130ff64ca",
+          "mode": "0664"
+        },
+        "python/README.md": {
+          "source": "python/README.md",
+          "upstream_sha256": "874d9d2abfaa464bec37efcb269ed42590f1191bda332e880fa35ff186af48e2",
+          "installed_sha256": "874d9d2abfaa464bec37efcb269ed42590f1191bda332e880fa35ff186af48e2",
+          "mode": "0664"
+        },
+        "python/cupdlpx/PDLP.py": {
+          "source": "python/cupdlpx/PDLP.py",
+          "upstream_sha256": "bdacd3b69cdd6bb560e2e2ffe54424f284b77d619123c2ff38cd408771ac5e45",
+          "installed_sha256": "bdacd3b69cdd6bb560e2e2ffe54424f284b77d619123c2ff38cd408771ac5e45",
+          "mode": "0664"
+        },
+        "python/cupdlpx/__init__.py": {
+          "source": "python/cupdlpx/__init__.py",
+          "upstream_sha256": "612655bc897f2dd6f2d31700a0eab9e64e5c1405edc33bc8c3607ad7d4d9f0fd",
+          "installed_sha256": "612655bc897f2dd6f2d31700a0eab9e64e5c1405edc33bc8c3607ad7d4d9f0fd",
+          "mode": "0664"
+        },
+        "python/cupdlpx/_core.py": {
+          "source": "python/cupdlpx/_core.py",
+          "upstream_sha256": "5c77d5b4421b85077a06c001bec5a4c52218dfb09f4510fbc2e739ef70c738a9",
+          "installed_sha256": "5c77d5b4421b85077a06c001bec5a4c52218dfb09f4510fbc2e739ef70c738a9",
+          "mode": "0664"
+        },
+        "python/cupdlpx/model.py": {
+          "source": "python/cupdlpx/model.py",
+          "upstream_sha256": "96bfe7de1882606f52ca1061c51de986a53b3808ca369710d55b82960bd27797",
+          "installed_sha256": "96bfe7de1882606f52ca1061c51de986a53b3808ca369710d55b82960bd27797",
+          "mode": "0664"
+        },
+        "python_bindings/CMakeLists.txt": {
+          "source": "python_bindings/CMakeLists.txt",
+          "upstream_sha256": "2115e064cf7b799a40857cf0dc552dcd76abdfd5b32bd244968009ff8d2dd7de",
+          "installed_sha256": "2115e064cf7b799a40857cf0dc552dcd76abdfd5b32bd244968009ff8d2dd7de",
+          "mode": "0664"
+        },
+        "python_bindings/_core_bindings.cpp": {
+          "source": "python_bindings/_core_bindings.cpp",
+          "upstream_sha256": "2fc49a7bf3e46177a99b9fc5c3f09cb127742243aab0fdf2937732f07ab2fdb4",
+          "installed_sha256": "2fc49a7bf3e46177a99b9fc5c3f09cb127742243aab0fdf2937732f07ab2fdb4",
+          "mode": "0664"
+        },
+        "src/cli.c": {
+          "source": "src/cli.c",
+          "upstream_sha256": "56c5adff47a916a113b95b0e17e5270ce7d4b903a63b64ce0923e9be0ce2cd75",
+          "installed_sha256": "56c5adff47a916a113b95b0e17e5270ce7d4b903a63b64ce0923e9be0ce2cd75",
+          "mode": "0664"
+        },
+        "src/cupdlpx.c": {
+          "source": "src/cupdlpx.c",
+          "upstream_sha256": "01fb3904cd5a266f8157a9f0d4e427eeda88c6cf48dab9dd9714188a40859189",
+          "installed_sha256": "01fb3904cd5a266f8157a9f0d4e427eeda88c6cf48dab9dd9714188a40859189",
+          "mode": "0664"
+        },
+        "src/feasibility_polish.cu": {
+          "source": "src/feasibility_polish.cu",
+          "upstream_sha256": "1efbaab37520ff32890d0bb37347e1f7c9de5d31f4f0dcb498a47674dea2aff3",
+          "installed_sha256": "1efbaab37520ff32890d0bb37347e1f7c9de5d31f4f0dcb498a47674dea2aff3",
+          "mode": "0664"
+        },
+        "src/mps_parser.c": {
+          "source": "src/mps_parser.c",
+          "upstream_sha256": "b48712c5b3400a98c050e247dbb7584aab0e6b050025ccbde6d7fa8ac29f8a80",
+          "installed_sha256": "b48712c5b3400a98c050e247dbb7584aab0e6b050025ccbde6d7fa8ac29f8a80",
+          "mode": "0664"
+        },
+        "src/preconditioner.cu": {
+          "source": "src/preconditioner.cu",
+          "upstream_sha256": "18eaa023f587520d88a3d2261361e7acb758fda9dcdde21267844962db719de0",
+          "installed_sha256": "18eaa023f587520d88a3d2261361e7acb758fda9dcdde21267844962db719de0",
+          "mode": "0664"
+        },
+        "src/presolve.c": {
+          "source": "src/presolve.c",
+          "upstream_sha256": "c8f68eca81733167675dbbfa437f40216790867ea8e12f629156b191e8e2f03f",
+          "installed_sha256": "c8f68eca81733167675dbbfa437f40216790867ea8e12f629156b191e8e2f03f",
+          "mode": "0664"
+        },
+        "src/solver.cu": {
+          "source": "src/solver.cu",
+          "upstream_sha256": "4cfc4f8a124fdd15a2f83260262ef6938592ee90575d5c0d192e6922f970c7f3",
+          "installed_sha256": "4cfc4f8a124fdd15a2f83260262ef6938592ee90575d5c0d192e6922f970c7f3",
+          "mode": "0664"
+        },
+        "src/spmv_backend.cu": {
+          "source": "src/spmv_backend.cu",
+          "upstream_sha256": "b6e6d6b85833bc4e95e54f3e028255c37e5ae995343a9f380f8ea26f0a62f614",
+          "installed_sha256": "b6e6d6b85833bc4e95e54f3e028255c37e5ae995343a9f380f8ea26f0a62f614",
+          "mode": "0664"
+        },
+        "src/utils.cu": {
+          "source": "src/utils.cu",
+          "upstream_sha256": "6504ef5ca2fdd971e77591e3ec8756cfcdbd2d2e4834a2c810f4af20aea62ce0",
+          "installed_sha256": "6504ef5ca2fdd971e77591e3ec8756cfcdbd2d2e4834a2c810f4af20aea62ce0",
+          "mode": "0664"
+        },
+        "test/conftest.py": {
+          "source": "test/conftest.py",
+          "upstream_sha256": "101d1187e3872cd580baff7c1833a4a561007cfd9bb653710e306fc92aef449c",
+          "installed_sha256": "101d1187e3872cd580baff7c1833a4a561007cfd9bb653710e306fc92aef449c",
+          "mode": "0664"
+        },
+        "test/test.sh": {
+          "source": "test/test.sh",
+          "upstream_sha256": "24e67f8aed37505aeccc7e344ac3171bfbf93e9132e5cc867033701b4abc1cf1",
+          "installed_sha256": "24e67f8aed37505aeccc7e344ac3171bfbf93e9132e5cc867033701b4abc1cf1",
+          "mode": "0775"
+        },
+        "test/test_basic.py": {
+          "source": "test/test_basic.py",
+          "upstream_sha256": "cc8e0dbdce7a4f3431178eb9effd9e0cbf13996320cf3236bd88025a717a13e0",
+          "installed_sha256": "cc8e0dbdce7a4f3431178eb9effd9e0cbf13996320cf3236bd88025a717a13e0",
+          "mode": "0664"
+        },
+        "test/test_feasibility_polishing.py": {
+          "source": "test/test_feasibility_polishing.py",
+          "upstream_sha256": "a395f356a2c94d6f162a351164ab64fc37378e43fc311e95216149a7983dbb5d",
+          "installed_sha256": "a395f356a2c94d6f162a351164ab64fc37378e43fc311e95216149a7983dbb5d",
+          "mode": "0664"
+        },
+        "test/test_infeasible_unbounded.py": {
+          "source": "test/test_infeasible_unbounded.py",
+          "upstream_sha256": "44f70c7999226aa8e985d46c81dabfc4ff23a1efda2c5a8afcced3eed878223e",
+          "installed_sha256": "44f70c7999226aa8e985d46c81dabfc4ff23a1efda2c5a8afcced3eed878223e",
+          "mode": "0664"
+        },
+        "test/test_interface.c": {
+          "source": "test/test_interface.c",
+          "upstream_sha256": "d757d1b2e896a4f39e843a70542f27f8bb0cbb6de31463d8c70dc8b4c0eb0cee",
+          "installed_sha256": "d757d1b2e896a4f39e843a70542f27f8bb0cbb6de31463d8c70dc8b4c0eb0cee",
+          "mode": "0664"
+        },
+        "test/test_limit.py": {
+          "source": "test/test_limit.py",
+          "upstream_sha256": "2c2be21bab83e5ee0f56390a9a30b3e2df66d8068a1439d59cb6a0042b71b156",
+          "installed_sha256": "2c2be21bab83e5ee0f56390a9a30b3e2df66d8068a1439d59cb6a0042b71b156",
+          "mode": "0664"
+        },
+        "test/test_matrix_formats.py": {
+          "source": "test/test_matrix_formats.py",
+          "upstream_sha256": "39386c17de21bbad529915822f27ffaaf6becd8e936a26d719c6848d6101cbb8",
+          "installed_sha256": "39386c17de21bbad529915822f27ffaaf6becd8e936a26d719c6848d6101cbb8",
+          "mode": "0664"
+        },
+        "test/test_numerical.py": {
+          "source": "test/test_numerical.py",
+          "upstream_sha256": "38346316e18250cd803ee0450ce2fb19ca3d06b806d3f41248c592ea98097ad9",
+          "installed_sha256": "38346316e18250cd803ee0450ce2fb19ca3d06b806d3f41248c592ea98097ad9",
+          "mode": "0664"
+        },
+        "test/test_presolve.py": {
+          "source": "test/test_presolve.py",
+          "upstream_sha256": "32fb7c9d17336afd7d35d39886ce37ce9be1ce4308e18c7ae75ca6b3cb43c793",
+          "installed_sha256": "32fb7c9d17336afd7d35d39886ce37ce9be1ce4308e18c7ae75ca6b3cb43c793",
+          "mode": "0664"
+        },
+        "test/test_read_mps.py": {
+          "source": "test/test_read_mps.py",
+          "upstream_sha256": "a5b1e10c434775c6969e64b1d29994f320825325b0105873ad9190b0abcc9134",
+          "installed_sha256": "a5b1e10c434775c6969e64b1d29994f320825325b0105873ad9190b0abcc9134",
+          "mode": "0664"
+        },
+        "test/test_warm_start.py": {
+          "source": "test/test_warm_start.py",
+          "upstream_sha256": "5113f86221d90585b96baccb462171f7645f0a8023615aeda6306c4e023e55ce",
+          "installed_sha256": "5113f86221d90585b96baccb462171f7645f0a8023615aeda6306c4e023e55ce",
+          "mode": "0664"
+        }
+      },
+      "metadata": {
+        "LICENSE": "f1bfd79e7628563cd8a18679c64e88b242cfd3959de4919cfce390692a00fb37"
+      },
+      "destination": "."
+    },
+    {
+      "name": "pslp",
+      "repository": "https://github.com/dance858/PSLP.git",
+      "commit": "91404985d5fcf560637ec522e1356c3ed1c43357",
+      "tree": "2b8acf5abfecbb53936948ab173a814debb6ad77",
+      "submodule": "upstream/pslp",
+      "patch": "pslp.patch",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": {
+        ".clang-format": {
+          "source": ".clang-format",
+          "upstream_sha256": "25e11d8e461fac14cae799bde3fa6c2d6afdd10c9c259d9e4eb435e3d82374ac",
+          "installed_sha256": "25e11d8e461fac14cae799bde3fa6c2d6afdd10c9c259d9e4eb435e3d82374ac",
+          "mode": "0664"
+        },
+        ".github/workflows/buildcpp.yml": {
+          "source": ".github/workflows/buildcpp.yml",
+          "upstream_sha256": "459c8893825b8f354d58f636b3cfebaef3ff094ad24ee5b9ebdc8800d57750e9",
+          "installed_sha256": "459c8893825b8f354d58f636b3cfebaef3ff094ad24ee5b9ebdc8800d57750e9",
+          "mode": "0664"
+        },
+        ".github/workflows/cmake.yml": {
+          "source": ".github/workflows/cmake.yml",
+          "upstream_sha256": "6a35bfe0b9ad2fac2dc2990c059549a3f2511dc3725a18637cf2840e569befeb",
+          "installed_sha256": "6a35bfe0b9ad2fac2dc2990c059549a3f2511dc3725a18637cf2840e569befeb",
+          "mode": "0664"
+        },
+        ".github/workflows/coverage.yml": {
+          "source": ".github/workflows/coverage.yml",
+          "upstream_sha256": "14183b59984e54519ef13d34634707f7d58ba9e231953cf472f4baae40160a5a",
+          "installed_sha256": "14183b59984e54519ef13d34634707f7d58ba9e231953cf472f4baae40160a5a",
+          "mode": "0664"
+        },
+        ".github/workflows/formatting.yml": {
+          "source": ".github/workflows/formatting.yml",
+          "upstream_sha256": "e21a557dfc60ae33b0dd04a337dc4960e33d76257fcbb0761a2deaae2407d3d3",
+          "installed_sha256": "e21a557dfc60ae33b0dd04a337dc4960e33d76257fcbb0761a2deaae2407d3d3",
+          "mode": "0664"
+        },
+        ".github/workflows/sanitizer.yml": {
+          "source": ".github/workflows/sanitizer.yml",
+          "upstream_sha256": "78c34eecd4bea412a99ab43acfa5ee663c18ded08e51817182a7df85aa8c40c6",
+          "installed_sha256": "78c34eecd4bea412a99ab43acfa5ee663c18ded08e51817182a7df85aa8c40c6",
+          "mode": "0664"
+        },
+        ".github/workflows/valgrind.yml": {
+          "source": ".github/workflows/valgrind.yml",
+          "upstream_sha256": "8bf3bad14f7bd8ecd16dd7bb3890db51ab2ee8eef06ffc08dcdf8416d39131a7",
+          "installed_sha256": "8bf3bad14f7bd8ecd16dd7bb3890db51ab2ee8eef06ffc08dcdf8416d39131a7",
+          "mode": "0664"
+        },
+        ".gitignore": {
+          "source": ".gitignore",
+          "upstream_sha256": "7102dfaf1ce9757968e31ba412c7a35894ff152dee920a045ad98ca00871ec22",
+          "installed_sha256": "7102dfaf1ce9757968e31ba412c7a35894ff152dee920a045ad98ca00871ec22",
+          "mode": "0664"
+        },
+        "CMakeLists.txt": {
+          "source": "CMakeLists.txt",
+          "upstream_sha256": "9d645aa300e40e2a49ca3680a46f9cbdd9429bb24016783207c96b1a155f3fe7",
+          "installed_sha256": "9d645aa300e40e2a49ca3680a46f9cbdd9429bb24016783207c96b1a155f3fe7",
+          "mode": "0664"
+        },
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "24191b0a317aaea6c3c6f6a7a665d443ca127d714b956bdd03bd22d9afe5e945",
+          "installed_sha256": "24191b0a317aaea6c3c6f6a7a665d443ca127d714b956bdd03bd22d9afe5e945",
+          "mode": "0664"
+        },
+        "README.md": {
+          "source": "README.md",
+          "upstream_sha256": "8a6ce5eab2d65ed9be4c3387ebca878f75e436128d61ae3c466413c85f118a79",
+          "installed_sha256": "8a6ce5eab2d65ed9be4c3387ebca878f75e436128d61ae3c466413c85f118a79",
+          "mode": "0664"
+        },
+        "cmake/AddInstallRPATHSupport.cmake": {
+          "source": "cmake/AddInstallRPATHSupport.cmake",
+          "upstream_sha256": "d9e353e566b9a5815da6e330c45a7d3d5644ac307d1a087ed87e61c1864afbab",
+          "installed_sha256": "d9e353e566b9a5815da6e330c45a7d3d5644ac307d1a087ed87e61c1864afbab",
+          "mode": "0664"
+        },
+        "cmake/AddUninstallTarget.cmake": {
+          "source": "cmake/AddUninstallTarget.cmake",
+          "upstream_sha256": "94699605d96a774b1746e363b9893b4a7ae39b190e3760a725be50ee39ef1354",
+          "installed_sha256": "94699605d96a774b1746e363b9893b4a7ae39b190e3760a725be50ee39ef1354",
+          "mode": "0664"
+        },
+        "cmake/InstallBasicPackageFiles.cmake": {
+          "source": "cmake/InstallBasicPackageFiles.cmake",
+          "upstream_sha256": "0d40e28c4509e68f262ddd03d71c5c2c500abecdceeb77cbaa3011023e0ac500",
+          "installed_sha256": "0d40e28c4509e68f262ddd03d71c5c2c500abecdceeb77cbaa3011023e0ac500",
+          "mode": "0664"
+        },
+        "cmake/PSLPConfig.cmake.in": {
+          "source": "cmake/PSLPConfig.cmake.in",
+          "upstream_sha256": "f9d51b222c581e2f7163072b26e1dee0565e8d036d33f2080689874452c3f2e0",
+          "installed_sha256": "f9d51b222c581e2f7163072b26e1dee0565e8d036d33f2080689874452c3f2e0",
+          "mode": "0664"
+        },
+        "include/PSLP/PSLP_API.h": {
+          "source": "include/PSLP/PSLP_API.h",
+          "upstream_sha256": "41809e7d7ee4ea7deaf7ec2729e9dac092e97d069cd7e8135ef29a60810a1fcd",
+          "installed_sha256": "41809e7d7ee4ea7deaf7ec2729e9dac092e97d069cd7e8135ef29a60810a1fcd",
+          "mode": "0664"
+        },
+        "include/PSLP/PSLP_sol.h": {
+          "source": "include/PSLP/PSLP_sol.h",
+          "upstream_sha256": "b7aa1468c0e3782f501fa8f3ef74b1d64011f6361985e9f8d9b7c9f9c8ead55c",
+          "installed_sha256": "b7aa1468c0e3782f501fa8f3ef74b1d64011f6361985e9f8d9b7c9f9c8ead55c",
+          "mode": "0664"
+        },
+        "include/PSLP/PSLP_stats.h": {
+          "source": "include/PSLP/PSLP_stats.h",
+          "upstream_sha256": "4bcfc95a4bef2aa9e12976ce30dc8a9055bfb0246ebdf25e8b1baf957582eb31",
+          "installed_sha256": "4bcfc95a4bef2aa9e12976ce30dc8a9055bfb0246ebdf25e8b1baf957582eb31",
+          "mode": "0664"
+        },
+        "include/PSLP/PSLP_status.h": {
+          "source": "include/PSLP/PSLP_status.h",
+          "upstream_sha256": "cf27d8d23edf869e496957976db8328026920aac8a1a44bbcde2cc8db4438ae7",
+          "installed_sha256": "cf27d8d23edf869e496957976db8328026920aac8a1a44bbcde2cc8db4438ae7",
+          "mode": "0664"
+        },
+        "include/core/Activity.h": {
+          "source": "include/core/Activity.h",
+          "upstream_sha256": "591a16b84644153138e688fc8360377b0ead9c254b6808f5ab84d1660c0d2c07",
+          "installed_sha256": "591a16b84644153138e688fc8360377b0ead9c254b6808f5ab84d1660c0d2c07",
+          "mode": "0664"
+        },
+        "include/core/Bounds.h": {
+          "source": "include/core/Bounds.h",
+          "upstream_sha256": "11dcc6c71c76b5f11e4b4901beb48a591dbca1eb6b0bc647dccdae19c2aaef9a",
+          "installed_sha256": "11dcc6c71c76b5f11e4b4901beb48a591dbca1eb6b0bc647dccdae19c2aaef9a",
+          "mode": "0664"
+        },
+        "include/core/Constraints.h": {
+          "source": "include/core/Constraints.h",
+          "upstream_sha256": "4f7aaa55929faf70f1867215d02d2f77b22affa423208a7c61fc1ad581fe6ae1",
+          "installed_sha256": "4f7aaa55929faf70f1867215d02d2f77b22affa423208a7c61fc1ad581fe6ae1",
+          "mode": "0664"
+        },
+        "include/core/CoreTransformations.h": {
+          "source": "include/core/CoreTransformations.h",
+          "upstream_sha256": "7ed0b080f8841dce5445d46ed060a1a0a31b758ac34812b3ba8057dc0c6b2d40",
+          "installed_sha256": "7ed0b080f8841dce5445d46ed060a1a0a31b758ac34812b3ba8057dc0c6b2d40",
+          "mode": "0664"
+        },
+        "include/core/Debugger.h": {
+          "source": "include/core/Debugger.h",
+          "upstream_sha256": "208f3c68758612672ef3f2369739a135697f1c180347c477d2a90f5ff1d22917",
+          "installed_sha256": "208f3c68758612672ef3f2369739a135697f1c180347c477d2a90f5ff1d22917",
+          "mode": "0664"
+        },
+        "include/core/Locks.h": {
+          "source": "include/core/Locks.h",
+          "upstream_sha256": "126f9b562bf7e2e43e6826c60407f5b9a2cc7600deb61de2d190ce62a748b98c",
+          "installed_sha256": "126f9b562bf7e2e43e6826c60407f5b9a2cc7600deb61de2d190ce62a748b98c",
+          "mode": "0664"
+        },
+        "include/core/Matrix.h": {
+          "source": "include/core/Matrix.h",
+          "upstream_sha256": "61e5acb6c8e238a9dec3332de8f6b60af23017dea40d588fdbc751ae1d866d23",
+          "installed_sha256": "61e5acb6c8e238a9dec3332de8f6b60af23017dea40d588fdbc751ae1d866d23",
+          "mode": "0664"
+        },
+        "include/core/Numerics.h": {
+          "source": "include/core/Numerics.h",
+          "upstream_sha256": "fe1f5c2dd89f04a535f5b93a768d394375d2ef563f6756f1b646662033b9b34f",
+          "installed_sha256": "fe1f5c2dd89f04a535f5b93a768d394375d2ef563f6756f1b646662033b9b34f",
+          "mode": "0664"
+        },
+        "include/core/Postsolver.h": {
+          "source": "include/core/Postsolver.h",
+          "upstream_sha256": "eece3d19cb497797b416b99b484e8aa95f71235f5c099b8b2cbc7bc4f519e5fc",
+          "installed_sha256": "eece3d19cb497797b416b99b484e8aa95f71235f5c099b8b2cbc7bc4f519e5fc",
+          "mode": "0664"
+        },
+        "include/core/Problem.h": {
+          "source": "include/core/Problem.h",
+          "upstream_sha256": "4be54d21f398312e2797f5e86b1db2546e47c7cbcec34a40798add80271af811",
+          "installed_sha256": "4be54d21f398312e2797f5e86b1db2546e47c7cbcec34a40798add80271af811",
+          "mode": "0664"
+        },
+        "include/core/RowColViews.h": {
+          "source": "include/core/RowColViews.h",
+          "upstream_sha256": "6b59f88421ed29d31e5faa39d89b2e138fbae8c8cffd8a82b498856ed6d0c6ec",
+          "installed_sha256": "6b59f88421ed29d31e5faa39d89b2e138fbae8c8cffd8a82b498856ed6d0c6ec",
+          "mode": "0664"
+        },
+        "include/core/State.h": {
+          "source": "include/core/State.h",
+          "upstream_sha256": "f31ecbf9350be21eaae74216bf1a9b3ca70cff6601c68622541c4f0461d8a4f5",
+          "installed_sha256": "f31ecbf9350be21eaae74216bf1a9b3ca70cff6601c68622541c4f0461d8a4f5",
+          "mode": "0664"
+        },
+        "include/core/Tags.h": {
+          "source": "include/core/Tags.h",
+          "upstream_sha256": "2b33e70083eda09855b3aa50b575659cd07607b6544841872827339cd4de045b",
+          "installed_sha256": "2b33e70083eda09855b3aa50b575659cd07607b6544841872827339cd4de045b",
+          "mode": "0664"
+        },
+        "include/core/Workspace.h": {
+          "source": "include/core/Workspace.h",
+          "upstream_sha256": "e01d0829939416fb8e4d44d5f95e6a1408b236cfbc0e16aafb83994d2a79e0ca",
+          "installed_sha256": "e01d0829939416fb8e4d44d5f95e6a1408b236cfbc0e16aafb83994d2a79e0ca",
+          "mode": "0664"
+        },
+        "include/core/debug_macros.h": {
+          "source": "include/core/debug_macros.h",
+          "upstream_sha256": "33d89c571bce1712c15098e6c39621e0cf2c7805f8fb919cae8d9dec00727a8b",
+          "installed_sha256": "33d89c571bce1712c15098e6c39621e0cf2c7805f8fb919cae8d9dec00727a8b",
+          "mode": "0664"
+        },
+        "include/core/glbopts.h": {
+          "source": "include/core/glbopts.h",
+          "upstream_sha256": "70f8123669ffec0d615e7666821b254f0ac19ec115080ef5564eff9880b57e86",
+          "installed_sha256": "70f8123669ffec0d615e7666821b254f0ac19ec115080ef5564eff9880b57e86",
+          "mode": "0664"
+        },
+        "include/core/pslp_thread.h": {
+          "source": "include/core/pslp_thread.h",
+          "upstream_sha256": "ff4ea4a16fb14abc7ce0dc6e9a6b4783a1366a629ae7f470e23cd2691bd99db6",
+          "installed_sha256": "ff4ea4a16fb14abc7ce0dc6e9a6b4783a1366a629ae7f470e23cd2691bd99db6",
+          "mode": "0664"
+        },
+        "include/core/radix_sort.h": {
+          "source": "include/core/radix_sort.h",
+          "upstream_sha256": "d7a7d28b9596b9df100916ec5544f3e6a79dec1ef3f765dbbdf50fe6a682a400",
+          "installed_sha256": "d7a7d28b9596b9df100916ec5544f3e6a79dec1ef3f765dbbdf50fe6a682a400",
+          "mode": "0664"
+        },
+        "include/core/utils.h": {
+          "source": "include/core/utils.h",
+          "upstream_sha256": "cc7b263b62074c432aef78de0d61c4b664459520559a826843fc45f516cec236",
+          "installed_sha256": "cc7b263b62074c432aef78de0d61c4b664459520559a826843fc45f516cec236",
+          "mode": "0664"
+        },
+        "include/data_structures/Binary_search.h": {
+          "source": "include/data_structures/Binary_search.h",
+          "upstream_sha256": "79f7d2355ef94dcc49e99d72ff65a100f6e54ca58750252c4f98f14f85967ff1",
+          "installed_sha256": "79f7d2355ef94dcc49e99d72ff65a100f6e54ca58750252c4f98f14f85967ff1",
+          "mode": "0664"
+        },
+        "include/data_structures/Memory_wrapper.h": {
+          "source": "include/data_structures/Memory_wrapper.h",
+          "upstream_sha256": "5f93777f38f340c9c9e2ff7f056be34cbbe3b8f2689a6956b158b164316367e9",
+          "installed_sha256": "5f93777f38f340c9c9e2ff7f056be34cbbe3b8f2689a6956b158b164316367e9",
+          "mode": "0664"
+        },
+        "include/data_structures/PSLP_warnings.h": {
+          "source": "include/data_structures/PSLP_warnings.h",
+          "upstream_sha256": "4dc820e49338c315370aa42e81b66818ef5ee5fd6b2030b4d71ca4f5e18f95fc",
+          "installed_sha256": "4dc820e49338c315370aa42e81b66818ef5ee5fd6b2030b4d71ca4f5e18f95fc",
+          "mode": "0664"
+        },
+        "include/data_structures/Vec_macros.h": {
+          "source": "include/data_structures/Vec_macros.h",
+          "upstream_sha256": "b1807049663766a80a4e488ed141808ab87a45c2a83f95589975c224415c2367",
+          "installed_sha256": "b1807049663766a80a4e488ed141808ab87a45c2a83f95589975c224415c2367",
+          "mode": "0664"
+        },
+        "include/data_structures/dVec.h": {
+          "source": "include/data_structures/dVec.h",
+          "upstream_sha256": "aa86c3047a08ef66a7cd6bdf7b9fc9b13c7c2d739787e08e1ce6f9f264bf31cb",
+          "installed_sha256": "aa86c3047a08ef66a7cd6bdf7b9fc9b13c7c2d739787e08e1ce6f9f264bf31cb",
+          "mode": "0664"
+        },
+        "include/data_structures/iVec.h": {
+          "source": "include/data_structures/iVec.h",
+          "upstream_sha256": "5068f43eb76cf365b525fc68b691b6f080e63bbeb148e712810edce3dde06306",
+          "installed_sha256": "5068f43eb76cf365b525fc68b691b6f080e63bbeb148e712810edce3dde06306",
+          "mode": "0664"
+        },
+        "include/data_structures/u16Vec.h": {
+          "source": "include/data_structures/u16Vec.h",
+          "upstream_sha256": "5ad3f17e2305a87351549bca504a83b3a0ec02d25af7d0dcb45902d0fcb00237",
+          "installed_sha256": "5ad3f17e2305a87351549bca504a83b3a0ec02d25af7d0dcb45902d0fcb00237",
+          "mode": "0664"
+        },
+        "include/explorers/DTonsEq.h": {
+          "source": "include/explorers/DTonsEq.h",
+          "upstream_sha256": "a9f2823983766eddd81c368ccf704cdcb2b4a0fb099e57a12bbb89c73a063e7e",
+          "installed_sha256": "a9f2823983766eddd81c368ccf704cdcb2b4a0fb099e57a12bbb89c73a063e7e",
+          "mode": "0664"
+        },
+        "include/explorers/Parallel_cols.h": {
+          "source": "include/explorers/Parallel_cols.h",
+          "upstream_sha256": "b42f211123bdc28cdfa9a7055c943d51b991f1e83de45fb43c3cd5470fe2aad5",
+          "installed_sha256": "b42f211123bdc28cdfa9a7055c943d51b991f1e83de45fb43c3cd5470fe2aad5",
+          "mode": "0664"
+        },
+        "include/explorers/Parallel_rows.h": {
+          "source": "include/explorers/Parallel_rows.h",
+          "upstream_sha256": "401ea772310c87f2b7bafc87386c0ba8b4246d3ceaec011778b05f75a9658c7e",
+          "installed_sha256": "401ea772310c87f2b7bafc87386c0ba8b4246d3ceaec011778b05f75a9658c7e",
+          "mode": "0664"
+        },
+        "include/explorers/Primal_propagation.h": {
+          "source": "include/explorers/Primal_propagation.h",
+          "upstream_sha256": "1155d615bb1385d5acc76e73a236076a4d9707b1f43dea499f86fa2512d73125",
+          "installed_sha256": "1155d615bb1385d5acc76e73a236076a4d9707b1f43dea499f86fa2512d73125",
+          "mode": "0664"
+        },
+        "include/explorers/SimpleReductions.h": {
+          "source": "include/explorers/SimpleReductions.h",
+          "upstream_sha256": "444018d936a91b700e1cd660c6b1b515407badba69c7f44a83f7592566aea5cd",
+          "installed_sha256": "444018d936a91b700e1cd660c6b1b515407badba69c7f44a83f7592566aea5cd",
+          "mode": "0664"
+        },
+        "include/explorers/Simple_dual_fix.h": {
+          "source": "include/explorers/Simple_dual_fix.h",
+          "upstream_sha256": "55a80f9f77a3003b49b056d873d52986fe556fbc5b55e3559861fda3d3c76761",
+          "installed_sha256": "55a80f9f77a3003b49b056d873d52986fe556fbc5b55e3559861fda3d3c76761",
+          "mode": "0664"
+        },
+        "include/explorers/StonCols.h": {
+          "source": "include/explorers/StonCols.h",
+          "upstream_sha256": "13bb9a0d5319996a8bb39a121043cf1c21c7b82bb66bc02f4506cd05583245f1",
+          "installed_sha256": "13bb9a0d5319996a8bb39a121043cf1c21c7b82bb66bc02f4506cd05583245f1",
+          "mode": "0664"
+        },
+        "include/explorers/Timer.h": {
+          "source": "include/explorers/Timer.h",
+          "upstream_sha256": "362ac07c7e5e1ac48aa3253bd6001e51c655f30d17085d71533e8c6cf7bc67e7",
+          "installed_sha256": "362ac07c7e5e1ac48aa3253bd6001e51c655f30d17085d71533e8c6cf7bc67e7",
+          "mode": "0664"
+        },
+        "src/core/Activity.c": {
+          "source": "src/core/Activity.c",
+          "upstream_sha256": "afc79d05bbe7ac81aca49a0f2d94551312a412b0f35cb7b0557801727bc4fec1",
+          "installed_sha256": "afc79d05bbe7ac81aca49a0f2d94551312a412b0f35cb7b0557801727bc4fec1",
+          "mode": "0664"
+        },
+        "src/core/Constraints.c": {
+          "source": "src/core/Constraints.c",
+          "upstream_sha256": "f66b709aa7387a281d54c96ef8ba90eb0f2097550ee587fe9c1620133a564e15",
+          "installed_sha256": "f66b709aa7387a281d54c96ef8ba90eb0f2097550ee587fe9c1620133a564e15",
+          "mode": "0664"
+        },
+        "src/core/CoreTransformation.c": {
+          "source": "src/core/CoreTransformation.c",
+          "upstream_sha256": "8b89108264825574eabcadbbf8acda20aedb2df3f2ee9259c5905d95a998826e",
+          "installed_sha256": "8b89108264825574eabcadbbf8acda20aedb2df3f2ee9259c5905d95a998826e",
+          "mode": "0664"
+        },
+        "src/core/Debugger.c": {
+          "source": "src/core/Debugger.c",
+          "upstream_sha256": "814c824d4dc4289e614ee8b2a370c7b42290146abb8a7787d0ebf72fa5b9d128",
+          "installed_sha256": "814c824d4dc4289e614ee8b2a370c7b42290146abb8a7787d0ebf72fa5b9d128",
+          "mode": "0664"
+        },
+        "src/core/Locks.c": {
+          "source": "src/core/Locks.c",
+          "upstream_sha256": "e15c44559b2769630317555269e4ab2e5503468e4aa28f40a42a3598a116413c",
+          "installed_sha256": "e15c44559b2769630317555269e4ab2e5503468e4aa28f40a42a3598a116413c",
+          "mode": "0664"
+        },
+        "src/core/Matrix.c": {
+          "source": "src/core/Matrix.c",
+          "upstream_sha256": "e97dc1c6d685990557613e9500ebb9180a5e7d5dc44d7beda6aa216d63b16fdf",
+          "installed_sha256": "e97dc1c6d685990557613e9500ebb9180a5e7d5dc44d7beda6aa216d63b16fdf",
+          "mode": "0664"
+        },
+        "src/core/Postsolver.c": {
+          "source": "src/core/Postsolver.c",
+          "upstream_sha256": "6094faa5a7206f9e3c2941d074b585f807a02c05870c5ccde5b4850411763c60",
+          "installed_sha256": "6094faa5a7206f9e3c2941d074b585f807a02c05870c5ccde5b4850411763c60",
+          "mode": "0664"
+        },
+        "src/core/Presolver.c": {
+          "source": "src/core/Presolver.c",
+          "upstream_sha256": "322ff407cc1a3d8c7ee526a349a760e3ed3e329ab6c447f578069130e3e664a9",
+          "installed_sha256": "322ff407cc1a3d8c7ee526a349a760e3ed3e329ab6c447f578069130e3e664a9",
+          "mode": "0664"
+        },
+        "src/core/Problem.c": {
+          "source": "src/core/Problem.c",
+          "upstream_sha256": "5dcfe0b32194d041ec774f870df612004a00f6d8c5afe94ccba05d7705190457",
+          "installed_sha256": "5dcfe0b32194d041ec774f870df612004a00f6d8c5afe94ccba05d7705190457",
+          "mode": "0664"
+        },
+        "src/core/State.c": {
+          "source": "src/core/State.c",
+          "upstream_sha256": "47b388763f689673ddadd66fc8d57b046709af679964198c780862d08e944af8",
+          "installed_sha256": "47b388763f689673ddadd66fc8d57b046709af679964198c780862d08e944af8",
+          "mode": "0664"
+        },
+        "src/core/Tags.c": {
+          "source": "src/core/Tags.c",
+          "upstream_sha256": "633c5c7646f73e57c623aaed42044760f8684caf65839d8d6cd9644ea7513a96",
+          "installed_sha256": "633c5c7646f73e57c623aaed42044760f8684caf65839d8d6cd9644ea7513a96",
+          "mode": "0664"
+        },
+        "src/core/Workspace.c": {
+          "source": "src/core/Workspace.c",
+          "upstream_sha256": "0e7e16b861ef338206f1eedfafba3e1fde9a60f1aacddbd37497c67c2f33a430",
+          "installed_sha256": "0e7e16b861ef338206f1eedfafba3e1fde9a60f1aacddbd37497c67c2f33a430",
+          "mode": "0664"
+        },
+        "src/core/radix_sort.c": {
+          "source": "src/core/radix_sort.c",
+          "upstream_sha256": "81bca5d8a645947ec40beca367593c4a284286406987697b0c3d50370dabe743",
+          "installed_sha256": "81bca5d8a645947ec40beca367593c4a284286406987697b0c3d50370dabe743",
+          "mode": "0664"
+        },
+        "src/core/utils.c": {
+          "source": "src/core/utils.c",
+          "upstream_sha256": "51a1f000132743e30f7e671a635611dfad9fc5e05c0757499eb2b40b50fbb334",
+          "installed_sha256": "51a1f000132743e30f7e671a635611dfad9fc5e05c0757499eb2b40b50fbb334",
+          "mode": "0664"
+        },
+        "src/explorers/DtonsEq.c": {
+          "source": "src/explorers/DtonsEq.c",
+          "upstream_sha256": "96359751a1a5eae2f0833f36c0f6c8680a4cb5f0e08795dece60bdda815dfc7f",
+          "installed_sha256": "96359751a1a5eae2f0833f36c0f6c8680a4cb5f0e08795dece60bdda815dfc7f",
+          "mode": "0664"
+        },
+        "src/explorers/Parallel_cols.c": {
+          "source": "src/explorers/Parallel_cols.c",
+          "upstream_sha256": "ab9576781e0a7659a957cd70027f258e8afbbc60a60a7fb85d9e63b8989ec3d1",
+          "installed_sha256": "ab9576781e0a7659a957cd70027f258e8afbbc60a60a7fb85d9e63b8989ec3d1",
+          "mode": "0664"
+        },
+        "src/explorers/Parallel_rows.c": {
+          "source": "src/explorers/Parallel_rows.c",
+          "upstream_sha256": "ccdfb76435598bc38c5a5ac609e36788efe884cfc6ec1ae72b980ff922d18d84",
+          "installed_sha256": "ccdfb76435598bc38c5a5ac609e36788efe884cfc6ec1ae72b980ff922d18d84",
+          "mode": "0664"
+        },
+        "src/explorers/Primal_propagation.c": {
+          "source": "src/explorers/Primal_propagation.c",
+          "upstream_sha256": "55e21900f93aa8f6489e48fe26e36c1917474f578a59cf183e4207bd3f9f7bae",
+          "installed_sha256": "55e21900f93aa8f6489e48fe26e36c1917474f578a59cf183e4207bd3f9f7bae",
+          "mode": "0664"
+        },
+        "src/explorers/SimpleReductions.c": {
+          "source": "src/explorers/SimpleReductions.c",
+          "upstream_sha256": "f1b62a31b8831d5b6411f72c03996ecbce2e91d43894db0a4fba6394e79974f5",
+          "installed_sha256": "f1b62a31b8831d5b6411f72c03996ecbce2e91d43894db0a4fba6394e79974f5",
+          "mode": "0664"
+        },
+        "src/explorers/Simple_dual_fix.c": {
+          "source": "src/explorers/Simple_dual_fix.c",
+          "upstream_sha256": "9e72d837e4a7bf35db1aec26932645ae3db32bd3483ba441db08c924697552b9",
+          "installed_sha256": "9e72d837e4a7bf35db1aec26932645ae3db32bd3483ba441db08c924697552b9",
+          "mode": "0664"
+        },
+        "src/explorers/StonCols.c": {
+          "source": "src/explorers/StonCols.c",
+          "upstream_sha256": "c6ff226d56fb3410fc59de39d405fe8c6e86af3ce0c6353266d66bbe235a7a77",
+          "installed_sha256": "c6ff226d56fb3410fc59de39d405fe8c6e86af3ce0c6353266d66bbe235a7a77",
+          "mode": "0664"
+        },
+        "tests/all_tests.c": {
+          "source": "tests/all_tests.c",
+          "upstream_sha256": "6bc37858778023ab54f26b2ea365b59a452f9eb7e67d4f8cfcd1fe93d2777c9e",
+          "installed_sha256": "6bc37858778023ab54f26b2ea365b59a452f9eb7e67d4f8cfcd1fe93d2777c9e",
+          "mode": "0664"
+        },
+        "tests/minunit.h": {
+          "source": "tests/minunit.h",
+          "upstream_sha256": "9d5c2479211b4aad57cc0114941f8915d1a0f017df11498719388660d592bf82",
+          "installed_sha256": "9d5c2479211b4aad57cc0114941f8915d1a0f017df11498719388660d592bf82",
+          "mode": "0664"
+        },
+        "tests/test_Constraints.h": {
+          "source": "tests/test_Constraints.h",
+          "upstream_sha256": "621e190b1e465b8737c951f03717a8e4c04159f017939ad7bc6a2415ad6a91b3",
+          "installed_sha256": "621e190b1e465b8737c951f03717a8e4c04159f017939ad7bc6a2415ad6a91b3",
+          "mode": "0664"
+        },
+        "tests/test_CoreTransformations.h": {
+          "source": "tests/test_CoreTransformations.h",
+          "upstream_sha256": "1c94e25717cefb2ad745371168462fb98b275d81f2efeb10c9f24cdb4aaeaef0",
+          "installed_sha256": "1c94e25717cefb2ad745371168462fb98b275d81f2efeb10c9f24cdb4aaeaef0",
+          "mode": "0664"
+        },
+        "tests/test_Matrix.h": {
+          "source": "tests/test_Matrix.h",
+          "upstream_sha256": "0e1b74a93217acd9a4c2f91f75f4fa2ebe01defeaec1dee0b26e7f42ee8744f2",
+          "installed_sha256": "0e1b74a93217acd9a4c2f91f75f4fa2ebe01defeaec1dee0b26e7f42ee8744f2",
+          "mode": "0664"
+        },
+        "tests/test_Parallel_cols.h": {
+          "source": "tests/test_Parallel_cols.h",
+          "upstream_sha256": "1616f138e673fd0e2eccea76e7ba27ce35c7191988e12726981d4aa9a2a863ab",
+          "installed_sha256": "1616f138e673fd0e2eccea76e7ba27ce35c7191988e12726981d4aa9a2a863ab",
+          "mode": "0664"
+        },
+        "tests/test_Parallel_rows.h": {
+          "source": "tests/test_Parallel_rows.h",
+          "upstream_sha256": "2f079f68fd190b40d0e1731dd9b51bd33dec779bba2e6cfcf37d4a4744420a64",
+          "installed_sha256": "2f079f68fd190b40d0e1731dd9b51bd33dec779bba2e6cfcf37d4a4744420a64",
+          "mode": "0664"
+        },
+        "tests/test_Presolver.h": {
+          "source": "tests/test_Presolver.h",
+          "upstream_sha256": "45a7a9f295ce91fb893d15f50441fd58190f877ecef31e6dca48b8d5e71f564c",
+          "installed_sha256": "45a7a9f295ce91fb893d15f50441fd58190f877ecef31e6dca48b8d5e71f564c",
+          "mode": "0664"
+        },
+        "tests/test_SimpleReductions.h": {
+          "source": "tests/test_SimpleReductions.h",
+          "upstream_sha256": "1564de0dec1a2db8a4831f699aa85209d12f4382729a7e438ab6b8b41a24f05c",
+          "installed_sha256": "1564de0dec1a2db8a4831f699aa85209d12f4382729a7e438ab6b8b41a24f05c",
+          "mode": "0664"
+        },
+        "tests/test_cpp.cpp": {
+          "source": "tests/test_cpp.cpp",
+          "upstream_sha256": "87e459ef8359dd9ab73f6f6918ed9f8f60d53c9a926bc1ea791a7b3dccf14ba7",
+          "installed_sha256": "87e459ef8359dd9ab73f6f6918ed9f8f60d53c9a926bc1ea791a7b3dccf14ba7",
+          "mode": "0664"
+        },
+        "tests/test_domain_propagation.h": {
+          "source": "tests/test_domain_propagation.h",
+          "upstream_sha256": "330c991c037aad45e1970230bc17befe687f6c9c36ecd64a687f2628717e91b3",
+          "installed_sha256": "330c991c037aad45e1970230bc17befe687f6c9c36ecd64a687f2628717e91b3",
+          "mode": "0664"
+        },
+        "tests/test_dton.h": {
+          "source": "tests/test_dton.h",
+          "upstream_sha256": "bb2abd5c53835e615c3d95cb603bc7047c9494dc7ab2890748d1b78574d6e067",
+          "installed_sha256": "bb2abd5c53835e615c3d95cb603bc7047c9494dc7ab2890748d1b78574d6e067",
+          "mode": "0664"
+        },
+        "tests/test_iVec.h": {
+          "source": "tests/test_iVec.h",
+          "upstream_sha256": "095d3c2257f8cb35eeff10449b20c76872cbbd8f9fefec73a52310fb6a6bd4da",
+          "installed_sha256": "095d3c2257f8cb35eeff10449b20c76872cbbd8f9fefec73a52310fb6a6bd4da",
+          "mode": "0664"
+        },
+        "tests/test_macros.c": {
+          "source": "tests/test_macros.c",
+          "upstream_sha256": "50b3cf41e5f3beb09b49b51fb48c89211879c6f1cd0b27dbc9891616af1dfdd5",
+          "installed_sha256": "50b3cf41e5f3beb09b49b51fb48c89211879c6f1cd0b27dbc9891616af1dfdd5",
+          "mode": "0664"
+        },
+        "tests/test_macros.h": {
+          "source": "tests/test_macros.h",
+          "upstream_sha256": "ca9e7f1805fe28d8c3fcce77531ef0bcd693a661f1c21f15a4a6cfe0435ded87",
+          "installed_sha256": "ca9e7f1805fe28d8c3fcce77531ef0bcd693a661f1c21f15a4a6cfe0435ded87",
+          "mode": "0664"
+        },
+        "tests/test_pathological.h": {
+          "source": "tests/test_pathological.h",
+          "upstream_sha256": "a7d782a429c032b7de953cab83e21b583f7a287901a6fc3ea0664cd89da2f6cd",
+          "installed_sha256": "a7d782a429c032b7de953cab83e21b583f7a287901a6fc3ea0664cd89da2f6cd",
+          "mode": "0664"
+        },
+        "tests/test_postsolve.h": {
+          "source": "tests/test_postsolve.h",
+          "upstream_sha256": "85cf8cd9a96d0ec381eaa5661c5a0b55e1efdb97696faf3e7b434891ff9e1805",
+          "installed_sha256": "85cf8cd9a96d0ec381eaa5661c5a0b55e1efdb97696faf3e7b434891ff9e1805",
+          "mode": "0664"
+        },
+        "tests/test_radix_sort.h": {
+          "source": "tests/test_radix_sort.h",
+          "upstream_sha256": "3370022721fa2185402c732712ff6eea849823981a9ba8b488ad4a917d2460f1",
+          "installed_sha256": "3370022721fa2185402c732712ff6eea849823981a9ba8b488ad4a917d2460f1",
+          "mode": "0664"
+        },
+        "tests/test_ston.h": {
+          "source": "tests/test_ston.h",
+          "upstream_sha256": "6122268438a28902d8d24002c3a6edf31d5023ee1f6255456679fb9814cb99b5",
+          "installed_sha256": "6122268438a28902d8d24002c3a6edf31d5023ee1f6255456679fb9814cb99b5",
+          "mode": "0664"
+        }
+      },
+      "metadata": {
+        "LICENSE": "24191b0a317aaea6c3c6f6a7a665d443ca127d714b956bdd03bd22d9afe5e945"
+      },
+      "destination": "pslp"
+    },
+    {
+      "name": "zlib",
+      "repository": "https://github.com/madler/zlib.git",
+      "commit": "09155eaa2f9270dc4ed1fa13e2b4b2613e6e4851",
+      "tree": "d3a52201dd6412c63e435c8596d47c0cc1ce3989",
+      "submodule": "upstream/zlib",
+      "patch": "zlib.patch",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "files": {
+        ".github/workflows/cmake.yml": {
+          "source": ".github/workflows/cmake.yml",
+          "upstream_sha256": "cda470eaf474a5cb0c201932fe3fa1d1c8e4017f28b79a6dacab86d219102e8d",
+          "installed_sha256": "cda470eaf474a5cb0c201932fe3fa1d1c8e4017f28b79a6dacab86d219102e8d",
+          "mode": "0664"
+        },
+        ".github/workflows/configure.yml": {
+          "source": ".github/workflows/configure.yml",
+          "upstream_sha256": "8041bf9248953515d6ab2f4a7c60e6765c7ca6359ee735b26fb72ff465a1f82c",
+          "installed_sha256": "8041bf9248953515d6ab2f4a7c60e6765c7ca6359ee735b26fb72ff465a1f82c",
+          "mode": "0664"
+        },
+        ".github/workflows/fuzz.yml": {
+          "source": ".github/workflows/fuzz.yml",
+          "upstream_sha256": "fee8a19fb4d1631df2d80201d5d38f3cece904c0e922b0259e943002892f2724",
+          "installed_sha256": "fee8a19fb4d1631df2d80201d5d38f3cece904c0e922b0259e943002892f2724",
+          "mode": "0664"
+        },
+        ".gitignore": {
+          "source": ".gitignore",
+          "upstream_sha256": "40e88442ca877df77462f01cb81dc8c640d5119121255f26aa965ecce9cc6c0c",
+          "installed_sha256": "40e88442ca877df77462f01cb81dc8c640d5119121255f26aa965ecce9cc6c0c",
+          "mode": "0664"
+        },
+        "CMakeLists.txt": {
+          "source": "CMakeLists.txt",
+          "upstream_sha256": "6d8d825cf84013f94222fd4a61e6d8ca9a62a7d391af48259c17ec8919c08d31",
+          "installed_sha256": "6d8d825cf84013f94222fd4a61e6d8ca9a62a7d391af48259c17ec8919c08d31",
+          "mode": "0664"
+        },
+        "ChangeLog": {
+          "source": "ChangeLog",
+          "upstream_sha256": "e6fed9987017f53a18bf9eef883789577fc78feb3591bfbe3d68c3dd93d92aeb",
+          "installed_sha256": "e6fed9987017f53a18bf9eef883789577fc78feb3591bfbe3d68c3dd93d92aeb",
+          "mode": "0664"
+        },
+        "FAQ": {
+          "source": "FAQ",
+          "upstream_sha256": "cb12ab4d50782541bf5fa0b1e9cb0bd5b18c7c7d0a665ec57b027e0d9e1c8917",
+          "installed_sha256": "cb12ab4d50782541bf5fa0b1e9cb0bd5b18c7c7d0a665ec57b027e0d9e1c8917",
+          "mode": "0664"
+        },
+        "INDEX": {
+          "source": "INDEX",
+          "upstream_sha256": "3b4e325d47ae66456d43fcf143ba21ab67a02a4f81be7ef2da480ba30d774266",
+          "installed_sha256": "3b4e325d47ae66456d43fcf143ba21ab67a02a4f81be7ef2da480ba30d774266",
+          "mode": "0664"
+        },
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+          "installed_sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+          "mode": "0664"
+        },
+        "Makefile": {
+          "source": "Makefile",
+          "upstream_sha256": "ef23b08ce01239843f1ded3f373bfc432627a477d62f945cbf63b2ac03db118a",
+          "installed_sha256": "ef23b08ce01239843f1ded3f373bfc432627a477d62f945cbf63b2ac03db118a",
+          "mode": "0664"
+        },
+        "Makefile.in": {
+          "source": "Makefile.in",
+          "upstream_sha256": "10b2136be8df2b80ccb141205c70e3f0031be82698907fe8f7caa89fdceca5b6",
+          "installed_sha256": "10b2136be8df2b80ccb141205c70e3f0031be82698907fe8f7caa89fdceca5b6",
+          "mode": "0664"
+        },
+        "README": {
+          "source": "README",
+          "upstream_sha256": "b9b5cb6c619ae9553f87336c8bb0760662d55db66b21b08a62b360a72e6a0abe",
+          "installed_sha256": "b9b5cb6c619ae9553f87336c8bb0760662d55db66b21b08a62b360a72e6a0abe",
+          "mode": "0664"
+        },
+        "adler32.c": {
+          "source": "adler32.c",
+          "upstream_sha256": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211",
+          "installed_sha256": "9cd1443a24ff2a3053961695bd432035c58347386a420d3388232376ebabe211",
+          "mode": "0664"
+        },
+        "amiga/Makefile.pup": {
+          "source": "amiga/Makefile.pup",
+          "upstream_sha256": "a65cb3cd40b1b8ec77e288974dd9dc53d91ed78bbe495e94ccc84ddd423edf1f",
+          "installed_sha256": "a65cb3cd40b1b8ec77e288974dd9dc53d91ed78bbe495e94ccc84ddd423edf1f",
+          "mode": "0664"
+        },
+        "amiga/Makefile.sas": {
+          "source": "amiga/Makefile.sas",
+          "upstream_sha256": "0e63cf88b505a1a04327bb666af3a985c5e11835c0c00aed4058c0dcc315d60e",
+          "installed_sha256": "0e63cf88b505a1a04327bb666af3a985c5e11835c0c00aed4058c0dcc315d60e",
+          "mode": "0664"
+        },
+        "compress.c": {
+          "source": "compress.c",
+          "upstream_sha256": "86f802c16a965e7a28737e3730b4e576c5ba40981753967e3e30916f4dc1b4b1",
+          "installed_sha256": "86f802c16a965e7a28737e3730b4e576c5ba40981753967e3e30916f4dc1b4b1",
+          "mode": "0664"
+        },
+        "configure": {
+          "source": "configure",
+          "upstream_sha256": "f0e7860c4bf84a247cba10973188f68f8140c60f719556d53c019dd54ba24050",
+          "installed_sha256": "f0e7860c4bf84a247cba10973188f68f8140c60f719556d53c019dd54ba24050",
+          "mode": "0775"
+        },
+        "contrib/README.contrib": {
+          "source": "contrib/README.contrib",
+          "upstream_sha256": "b925ae08d371b33c4b5ffd67c707150729a476caf47cfe2eafc002291f23f931",
+          "installed_sha256": "b925ae08d371b33c4b5ffd67c707150729a476caf47cfe2eafc002291f23f931",
+          "mode": "0664"
+        },
+        "contrib/ada/buffer_demo.adb": {
+          "source": "contrib/ada/buffer_demo.adb",
+          "upstream_sha256": "469cf566a6965767fee6b987a239ed8cedcc66614940d45a9b434331fbb435ce",
+          "installed_sha256": "469cf566a6965767fee6b987a239ed8cedcc66614940d45a9b434331fbb435ce",
+          "mode": "0664"
+        },
+        "contrib/ada/mtest.adb": {
+          "source": "contrib/ada/mtest.adb",
+          "upstream_sha256": "41b6f31684770334afdc4375871eb1408542f37a823a073556fdbfdb63753160",
+          "installed_sha256": "41b6f31684770334afdc4375871eb1408542f37a823a073556fdbfdb63753160",
+          "mode": "0664"
+        },
+        "contrib/ada/read.adb": {
+          "source": "contrib/ada/read.adb",
+          "upstream_sha256": "fa5b989aef0c5715a3fcb15de93985f7f10aeb0a7f5716745c95ed820eb9af9c",
+          "installed_sha256": "fa5b989aef0c5715a3fcb15de93985f7f10aeb0a7f5716745c95ed820eb9af9c",
+          "mode": "0664"
+        },
+        "contrib/ada/readme.txt": {
+          "source": "contrib/ada/readme.txt",
+          "upstream_sha256": "2cb6c99547bf527648342723a2183f503ef64182bc19a506976815725a207438",
+          "installed_sha256": "2cb6c99547bf527648342723a2183f503ef64182bc19a506976815725a207438",
+          "mode": "0664"
+        },
+        "contrib/ada/test.adb": {
+          "source": "contrib/ada/test.adb",
+          "upstream_sha256": "ad2b2f61e0603044065887849e2cca394cfe37d3ba08d3cd368f670462b9296e",
+          "installed_sha256": "ad2b2f61e0603044065887849e2cca394cfe37d3ba08d3cd368f670462b9296e",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib-streams.adb": {
+          "source": "contrib/ada/zlib-streams.adb",
+          "upstream_sha256": "f45988e2bac76eb25a0dc981f46576e7432c35dde1790bbc2b650f0090b7fa72",
+          "installed_sha256": "f45988e2bac76eb25a0dc981f46576e7432c35dde1790bbc2b650f0090b7fa72",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib-streams.ads": {
+          "source": "contrib/ada/zlib-streams.ads",
+          "upstream_sha256": "2dae2309e863a6ea44731773aabac5fd5f5436b6dcfcf53fd7e6389556ca8c3c",
+          "installed_sha256": "2dae2309e863a6ea44731773aabac5fd5f5436b6dcfcf53fd7e6389556ca8c3c",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib-thin.adb": {
+          "source": "contrib/ada/zlib-thin.adb",
+          "upstream_sha256": "03d89244ee5ec9771d9b5050e586c609f851af551b2e64eb151f1d5be0b63ae9",
+          "installed_sha256": "03d89244ee5ec9771d9b5050e586c609f851af551b2e64eb151f1d5be0b63ae9",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib-thin.ads": {
+          "source": "contrib/ada/zlib-thin.ads",
+          "upstream_sha256": "631ef170bde16c3ca8d412b54a0e519815b80197d208f8f393e6fe017bb0968e",
+          "installed_sha256": "631ef170bde16c3ca8d412b54a0e519815b80197d208f8f393e6fe017bb0968e",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib.adb": {
+          "source": "contrib/ada/zlib.adb",
+          "upstream_sha256": "8168ac962cd775e1f3dc35dc95a038eb370034c9b1f8cb1511d4bcd6b297a1f5",
+          "installed_sha256": "8168ac962cd775e1f3dc35dc95a038eb370034c9b1f8cb1511d4bcd6b297a1f5",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib.ads": {
+          "source": "contrib/ada/zlib.ads",
+          "upstream_sha256": "9340f4cfaeafca0efce7a649ef5e9b42a8bcafc5dbdc4abff41f9a19ee08c3cc",
+          "installed_sha256": "9340f4cfaeafca0efce7a649ef5e9b42a8bcafc5dbdc4abff41f9a19ee08c3cc",
+          "mode": "0664"
+        },
+        "contrib/ada/zlib.gpr": {
+          "source": "contrib/ada/zlib.gpr",
+          "upstream_sha256": "859bb69dce38dbe9dca06753cf7ae7bd16d48f4fece8b87582dab8e30681d3de",
+          "installed_sha256": "859bb69dce38dbe9dca06753cf7ae7bd16d48f4fece8b87582dab8e30681d3de",
+          "mode": "0664"
+        },
+        "contrib/blast/Makefile": {
+          "source": "contrib/blast/Makefile",
+          "upstream_sha256": "17d5d26c24bf51cad51045a38ffb73cc3539d29e89885aa249fcfd45a8659d5c",
+          "installed_sha256": "17d5d26c24bf51cad51045a38ffb73cc3539d29e89885aa249fcfd45a8659d5c",
+          "mode": "0664"
+        },
+        "contrib/blast/README": {
+          "source": "contrib/blast/README",
+          "upstream_sha256": "baa763ae03d88ef7ece6eb80d9a099b43d0b57639d6d281e1c7c6ca79d81daba",
+          "installed_sha256": "baa763ae03d88ef7ece6eb80d9a099b43d0b57639d6d281e1c7c6ca79d81daba",
+          "mode": "0664"
+        },
+        "contrib/blast/blast.c": {
+          "source": "contrib/blast/blast.c",
+          "upstream_sha256": "1ab3e479d342bfc144167b808fb00142264bc50f24a110ca88cc774e351c218e",
+          "installed_sha256": "1ab3e479d342bfc144167b808fb00142264bc50f24a110ca88cc774e351c218e",
+          "mode": "0664"
+        },
+        "contrib/blast/blast.h": {
+          "source": "contrib/blast/blast.h",
+          "upstream_sha256": "9c1c422b76311d4cb06863ffc056668b6240f3dd998bc02e89ee590d482bfdc2",
+          "installed_sha256": "9c1c422b76311d4cb06863ffc056668b6240f3dd998bc02e89ee590d482bfdc2",
+          "mode": "0664"
+        },
+        "contrib/blast/test.pk": {
+          "source": "contrib/blast/test.pk",
+          "upstream_sha256": "5f5c262c545574a5c221132d5ef832478d222d70b015341795b3860204140d7c",
+          "installed_sha256": "5f5c262c545574a5c221132d5ef832478d222d70b015341795b3860204140d7c",
+          "mode": "0664"
+        },
+        "contrib/blast/test.txt": {
+          "source": "contrib/blast/test.txt",
+          "upstream_sha256": "9679b2c98e1283222d0782b25a1c198dc64ba9ebd1addd6dc6f643a45947cda3",
+          "installed_sha256": "9679b2c98e1283222d0782b25a1c198dc64ba9ebd1addd6dc6f643a45947cda3",
+          "mode": "0664"
+        },
+        "contrib/delphi/ZLib.pas": {
+          "source": "contrib/delphi/ZLib.pas",
+          "upstream_sha256": "b8681c26a9782bf9bf03524f3ddd10c815adb017200f58811947e22f4babf213",
+          "installed_sha256": "b8681c26a9782bf9bf03524f3ddd10c815adb017200f58811947e22f4babf213",
+          "mode": "0664"
+        },
+        "contrib/delphi/ZLibConst.pas": {
+          "source": "contrib/delphi/ZLibConst.pas",
+          "upstream_sha256": "84bcc580bdf397e570f86f3f5a5b8c7bf537828f30b4b72648b81911f6bf5095",
+          "installed_sha256": "84bcc580bdf397e570f86f3f5a5b8c7bf537828f30b4b72648b81911f6bf5095",
+          "mode": "0664"
+        },
+        "contrib/delphi/readme.txt": {
+          "source": "contrib/delphi/readme.txt",
+          "upstream_sha256": "f7420ed2de77d4b498eefbbe6402a1d17dc2d411735289c78a265c7f10fdaee5",
+          "installed_sha256": "f7420ed2de77d4b498eefbbe6402a1d17dc2d411735289c78a265c7f10fdaee5",
+          "mode": "0664"
+        },
+        "contrib/delphi/zlibd32.mak": {
+          "source": "contrib/delphi/zlibd32.mak",
+          "upstream_sha256": "850e91b6c9ea05de61a411cbda16fa0f10118cd88bb32c4b7226988776f8d511",
+          "installed_sha256": "850e91b6c9ea05de61a411cbda16fa0f10118cd88bb32c4b7226988776f8d511",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib.build": {
+          "source": "contrib/dotzlib/DotZLib.build",
+          "upstream_sha256": "b96137097669644ecb9f42cdd3399d1fce9c512788374609303f7e50abf597f0",
+          "installed_sha256": "b96137097669644ecb9f42cdd3399d1fce9c512788374609303f7e50abf597f0",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib.chm": {
+          "source": "contrib/dotzlib/DotZLib.chm",
+          "upstream_sha256": "20d0e3edd57f849143255a7f0df1cd59d41db464a72c0d5ab42846438a729579",
+          "installed_sha256": "20d0e3edd57f849143255a7f0df1cd59d41db464a72c0d5ab42846438a729579",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib.sln": {
+          "source": "contrib/dotzlib/DotZLib.sln",
+          "upstream_sha256": "a979198c5b8d144c1ac8f993bfb6f4085d135aa58ca9dcf63ebabf52b5c695f7",
+          "installed_sha256": "a979198c5b8d144c1ac8f993bfb6f4085d135aa58ca9dcf63ebabf52b5c695f7",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/AssemblyInfo.cs": {
+          "source": "contrib/dotzlib/DotZLib/AssemblyInfo.cs",
+          "upstream_sha256": "314afcfb339ea95f5431047b7ab24631b11c3532c7ce5dc2094ed0cf80a7c16d",
+          "installed_sha256": "314afcfb339ea95f5431047b7ab24631b11c3532c7ce5dc2094ed0cf80a7c16d",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/ChecksumImpl.cs": {
+          "source": "contrib/dotzlib/DotZLib/ChecksumImpl.cs",
+          "upstream_sha256": "e4cf46b6615009e9b56ad197cba0f5435a1b49cf61af325fd0f793754302130d",
+          "installed_sha256": "e4cf46b6615009e9b56ad197cba0f5435a1b49cf61af325fd0f793754302130d",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/CircularBuffer.cs": {
+          "source": "contrib/dotzlib/DotZLib/CircularBuffer.cs",
+          "upstream_sha256": "be84c9736fe7bdc2bfae70466d8fff582504e928d5b5e110fd758090090c8cb7",
+          "installed_sha256": "be84c9736fe7bdc2bfae70466d8fff582504e928d5b5e110fd758090090c8cb7",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/CodecBase.cs": {
+          "source": "contrib/dotzlib/DotZLib/CodecBase.cs",
+          "upstream_sha256": "b373f1f0c08565bf362c41969881a2f25be449eb894a477659231d6d3b86c07a",
+          "installed_sha256": "b373f1f0c08565bf362c41969881a2f25be449eb894a477659231d6d3b86c07a",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/Deflater.cs": {
+          "source": "contrib/dotzlib/DotZLib/Deflater.cs",
+          "upstream_sha256": "06ba6696a3c15c53ba5fd5a1c2bf50b51f217010228fc1e4c8495ee578f480de",
+          "installed_sha256": "06ba6696a3c15c53ba5fd5a1c2bf50b51f217010228fc1e4c8495ee578f480de",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/DotZLib.cs": {
+          "source": "contrib/dotzlib/DotZLib/DotZLib.cs",
+          "upstream_sha256": "9837fe993fd631233cc5e53ff084d86754b97f05ec77c54b0764c2706f186134",
+          "installed_sha256": "9837fe993fd631233cc5e53ff084d86754b97f05ec77c54b0764c2706f186134",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/DotZLib.csproj": {
+          "source": "contrib/dotzlib/DotZLib/DotZLib.csproj",
+          "upstream_sha256": "21606db31dfef6410dd438b73f1db68856eacabcce6c0f0411fc4f17e17001f3",
+          "installed_sha256": "21606db31dfef6410dd438b73f1db68856eacabcce6c0f0411fc4f17e17001f3",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/GZipStream.cs": {
+          "source": "contrib/dotzlib/DotZLib/GZipStream.cs",
+          "upstream_sha256": "7c4e8bf7e0b51f04bd3f457bead842aee133388d18ec8e210295899ad2327cbf",
+          "installed_sha256": "7c4e8bf7e0b51f04bd3f457bead842aee133388d18ec8e210295899ad2327cbf",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/Inflater.cs": {
+          "source": "contrib/dotzlib/DotZLib/Inflater.cs",
+          "upstream_sha256": "9016ca73818f5b6a28791abc3af6da7c4d2773b6a3804f593f6d5737a62b99ad",
+          "installed_sha256": "9016ca73818f5b6a28791abc3af6da7c4d2773b6a3804f593f6d5737a62b99ad",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/DotZLib/UnitTests.cs": {
+          "source": "contrib/dotzlib/DotZLib/UnitTests.cs",
+          "upstream_sha256": "7fe035731bfc26c1811ff2c355da86310415f77f7eb96cc777c68e105b1e265e",
+          "installed_sha256": "7fe035731bfc26c1811ff2c355da86310415f77f7eb96cc777c68e105b1e265e",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/LICENSE_1_0.txt": {
+          "source": "contrib/dotzlib/LICENSE_1_0.txt",
+          "upstream_sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+          "installed_sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951",
+          "mode": "0664"
+        },
+        "contrib/dotzlib/readme.txt": {
+          "source": "contrib/dotzlib/readme.txt",
+          "upstream_sha256": "bdb18e0114d3b5683749cf08cedbdf6b502e5abd344418b858e339839561e66c",
+          "installed_sha256": "bdb18e0114d3b5683749cf08cedbdf6b502e5abd344418b858e339839561e66c",
+          "mode": "0664"
+        },
+        "contrib/gcc_gvmat64/gvmat64.S": {
+          "source": "contrib/gcc_gvmat64/gvmat64.S",
+          "upstream_sha256": "22ff411b8b1d1b04aeaa8418b68245400267dc43c6f44104f6ccd37f0daee89f",
+          "installed_sha256": "22ff411b8b1d1b04aeaa8418b68245400267dc43c6f44104f6ccd37f0daee89f",
+          "mode": "0664"
+        },
+        "contrib/infback9/README": {
+          "source": "contrib/infback9/README",
+          "upstream_sha256": "890288f02bb3b1f9cc654b87a07fcea695f90f6b9bd672d25bf6be1da2ec1688",
+          "installed_sha256": "890288f02bb3b1f9cc654b87a07fcea695f90f6b9bd672d25bf6be1da2ec1688",
+          "mode": "0664"
+        },
+        "contrib/infback9/infback9.c": {
+          "source": "contrib/infback9/infback9.c",
+          "upstream_sha256": "c236f4e5ef216f5ebc66f95ccbf9d399a19ad3838444065308b8d859cb42dc74",
+          "installed_sha256": "c236f4e5ef216f5ebc66f95ccbf9d399a19ad3838444065308b8d859cb42dc74",
+          "mode": "0664"
+        },
+        "contrib/infback9/infback9.h": {
+          "source": "contrib/infback9/infback9.h",
+          "upstream_sha256": "c89d926607c1afa1830c17f807de368d2f1afe2d1e7df426763f6d4bf5950379",
+          "installed_sha256": "c89d926607c1afa1830c17f807de368d2f1afe2d1e7df426763f6d4bf5950379",
+          "mode": "0664"
+        },
+        "contrib/infback9/inffix9.h": {
+          "source": "contrib/infback9/inffix9.h",
+          "upstream_sha256": "84a2ba4727767c18af6505f0e81d9c814489c8b9ed330a25dad433db72997e43",
+          "installed_sha256": "84a2ba4727767c18af6505f0e81d9c814489c8b9ed330a25dad433db72997e43",
+          "mode": "0664"
+        },
+        "contrib/infback9/inflate9.h": {
+          "source": "contrib/infback9/inflate9.h",
+          "upstream_sha256": "32a907676cc36e27d0fdc0d99adb83a0b23f20ab61896269216d40fecf08d349",
+          "installed_sha256": "32a907676cc36e27d0fdc0d99adb83a0b23f20ab61896269216d40fecf08d349",
+          "mode": "0664"
+        },
+        "contrib/infback9/inftree9.c": {
+          "source": "contrib/infback9/inftree9.c",
+          "upstream_sha256": "ab2f596d59ad2af40e338ea08387a29f876d7affd7f0c38b69e288457add2491",
+          "installed_sha256": "ab2f596d59ad2af40e338ea08387a29f876d7affd7f0c38b69e288457add2491",
+          "mode": "0664"
+        },
+        "contrib/infback9/inftree9.h": {
+          "source": "contrib/infback9/inftree9.h",
+          "upstream_sha256": "4c5ea6be11b4f9d0bf7ab42f7b3da2ac0cfeb555def8147158d6192b2b4620c8",
+          "installed_sha256": "4c5ea6be11b4f9d0bf7ab42f7b3da2ac0cfeb555def8147158d6192b2b4620c8",
+          "mode": "0664"
+        },
+        "contrib/iostream/test.cpp": {
+          "source": "contrib/iostream/test.cpp",
+          "upstream_sha256": "0f3c77e013949eb9c91e6b690ea894e19d97944d6b0885b82806fc3ad99680cf",
+          "installed_sha256": "0f3c77e013949eb9c91e6b690ea894e19d97944d6b0885b82806fc3ad99680cf",
+          "mode": "0664"
+        },
+        "contrib/iostream/zfstream.cpp": {
+          "source": "contrib/iostream/zfstream.cpp",
+          "upstream_sha256": "8ebb9b3d521cc3392953f27658cf1f6dcb763216079f69a1518ec5ca0e42a63b",
+          "installed_sha256": "8ebb9b3d521cc3392953f27658cf1f6dcb763216079f69a1518ec5ca0e42a63b",
+          "mode": "0664"
+        },
+        "contrib/iostream/zfstream.h": {
+          "source": "contrib/iostream/zfstream.h",
+          "upstream_sha256": "4369c35e66f63f52ca4a5e1759bf720507ccabb8f3f132e2f18e68686c812401",
+          "installed_sha256": "4369c35e66f63f52ca4a5e1759bf720507ccabb8f3f132e2f18e68686c812401",
+          "mode": "0664"
+        },
+        "contrib/iostream2/zstream.h": {
+          "source": "contrib/iostream2/zstream.h",
+          "upstream_sha256": "d0343e0c57ff58008b6f29643d289c72713aa2d653fe3dcd2e939fc77e7e20b6",
+          "installed_sha256": "d0343e0c57ff58008b6f29643d289c72713aa2d653fe3dcd2e939fc77e7e20b6",
+          "mode": "0664"
+        },
+        "contrib/iostream2/zstream_test.cpp": {
+          "source": "contrib/iostream2/zstream_test.cpp",
+          "upstream_sha256": "f789df183cc58b78751985466380c656308490a9036eb48a7ef79704c3d3f229",
+          "installed_sha256": "f789df183cc58b78751985466380c656308490a9036eb48a7ef79704c3d3f229",
+          "mode": "0664"
+        },
+        "contrib/iostream3/README": {
+          "source": "contrib/iostream3/README",
+          "upstream_sha256": "43ec48ecbd95a8c45db20b107fac73b740bb11595a4737329188f06b713972cc",
+          "installed_sha256": "43ec48ecbd95a8c45db20b107fac73b740bb11595a4737329188f06b713972cc",
+          "mode": "0664"
+        },
+        "contrib/iostream3/TODO": {
+          "source": "contrib/iostream3/TODO",
+          "upstream_sha256": "af5ebc83fb88f69706c8af896733784753dead147687e1c046f410c0997fd88b",
+          "installed_sha256": "af5ebc83fb88f69706c8af896733784753dead147687e1c046f410c0997fd88b",
+          "mode": "0664"
+        },
+        "contrib/iostream3/test.cc": {
+          "source": "contrib/iostream3/test.cc",
+          "upstream_sha256": "8e17fc48dfdbc6e268838b8b427491b5843b6d18bc97caa6924de9fad7abe3da",
+          "installed_sha256": "8e17fc48dfdbc6e268838b8b427491b5843b6d18bc97caa6924de9fad7abe3da",
+          "mode": "0664"
+        },
+        "contrib/iostream3/zfstream.cc": {
+          "source": "contrib/iostream3/zfstream.cc",
+          "upstream_sha256": "8cdd67ed0b13c192c11e5ea90e9d5782d6627eb303fbc4aa5ebda2531ec00ff8",
+          "installed_sha256": "8cdd67ed0b13c192c11e5ea90e9d5782d6627eb303fbc4aa5ebda2531ec00ff8",
+          "mode": "0664"
+        },
+        "contrib/iostream3/zfstream.h": {
+          "source": "contrib/iostream3/zfstream.h",
+          "upstream_sha256": "1bd74778fac45ee090dfc0f182a23e8a849152deb630606884b2635987b357b1",
+          "installed_sha256": "1bd74778fac45ee090dfc0f182a23e8a849152deb630606884b2635987b357b1",
+          "mode": "0664"
+        },
+        "contrib/minizip/Makefile": {
+          "source": "contrib/minizip/Makefile",
+          "upstream_sha256": "0f59cf07531cf34cb359f9dbe26d8207a2bbbdad618557894eb629925f7e8899",
+          "installed_sha256": "0f59cf07531cf34cb359f9dbe26d8207a2bbbdad618557894eb629925f7e8899",
+          "mode": "0664"
+        },
+        "contrib/minizip/Makefile.am": {
+          "source": "contrib/minizip/Makefile.am",
+          "upstream_sha256": "2313a3480a2c3745fa7ce216829cd0367058907d3a0902e5832c66c84a2fdfc6",
+          "installed_sha256": "2313a3480a2c3745fa7ce216829cd0367058907d3a0902e5832c66c84a2fdfc6",
+          "mode": "0664"
+        },
+        "contrib/minizip/MiniZip64_Changes.txt": {
+          "source": "contrib/minizip/MiniZip64_Changes.txt",
+          "upstream_sha256": "c371d1672b1ec23c6fe0c600543e0c96374400b4d434447ff2596f21255079f1",
+          "installed_sha256": "c371d1672b1ec23c6fe0c600543e0c96374400b4d434447ff2596f21255079f1",
+          "mode": "0664"
+        },
+        "contrib/minizip/MiniZip64_info.txt": {
+          "source": "contrib/minizip/MiniZip64_info.txt",
+          "upstream_sha256": "122719c32ef1763a5f6ba9c8cdefc1d78a76f7156b09e7b6f69b73f968e0dac3",
+          "installed_sha256": "122719c32ef1763a5f6ba9c8cdefc1d78a76f7156b09e7b6f69b73f968e0dac3",
+          "mode": "0664"
+        },
+        "contrib/minizip/configure.ac": {
+          "source": "contrib/minizip/configure.ac",
+          "upstream_sha256": "b035e3bc9042e1c1448127514bf2a9bb705239c6396ab5094c2ec59246640e60",
+          "installed_sha256": "b035e3bc9042e1c1448127514bf2a9bb705239c6396ab5094c2ec59246640e60",
+          "mode": "0664"
+        },
+        "contrib/minizip/crypt.h": {
+          "source": "contrib/minizip/crypt.h",
+          "upstream_sha256": "5c978923cff1e80f76baf437eed699d5b4ad1bf515008d669475d3dd0d89ef70",
+          "installed_sha256": "5c978923cff1e80f76baf437eed699d5b4ad1bf515008d669475d3dd0d89ef70",
+          "mode": "0664"
+        },
+        "contrib/minizip/ioapi.c": {
+          "source": "contrib/minizip/ioapi.c",
+          "upstream_sha256": "6dff11ded396f5e3147c632a639423e80ced6705bf7bf75d21cda0c571fdf86b",
+          "installed_sha256": "6dff11ded396f5e3147c632a639423e80ced6705bf7bf75d21cda0c571fdf86b",
+          "mode": "0664"
+        },
+        "contrib/minizip/ioapi.h": {
+          "source": "contrib/minizip/ioapi.h",
+          "upstream_sha256": "3c2890ce5d08b7c22c8789d2dc32771f5f4c302fb30d21bcea3c85dc0ff7be64",
+          "installed_sha256": "3c2890ce5d08b7c22c8789d2dc32771f5f4c302fb30d21bcea3c85dc0ff7be64",
+          "mode": "0664"
+        },
+        "contrib/minizip/iowin32.c": {
+          "source": "contrib/minizip/iowin32.c",
+          "upstream_sha256": "882383d1ee9df8c5f236411734b51e96f5e29c38496d4e531f2beb3d07f682ef",
+          "installed_sha256": "882383d1ee9df8c5f236411734b51e96f5e29c38496d4e531f2beb3d07f682ef",
+          "mode": "0664"
+        },
+        "contrib/minizip/iowin32.h": {
+          "source": "contrib/minizip/iowin32.h",
+          "upstream_sha256": "4feed64c3c5f5cff2d8a0431233766b61d4e06a9f232482cb41272ed1ca487df",
+          "installed_sha256": "4feed64c3c5f5cff2d8a0431233766b61d4e06a9f232482cb41272ed1ca487df",
+          "mode": "0664"
+        },
+        "contrib/minizip/make_vms.com": {
+          "source": "contrib/minizip/make_vms.com",
+          "upstream_sha256": "65736d9c4888f2373d3db0a13864d150c5040453f5bc2a5c8784379a7ea67590",
+          "installed_sha256": "65736d9c4888f2373d3db0a13864d150c5040453f5bc2a5c8784379a7ea67590",
+          "mode": "0664"
+        },
+        "contrib/minizip/miniunz.c": {
+          "source": "contrib/minizip/miniunz.c",
+          "upstream_sha256": "df5802df5a8071dc3b6b451281e8f32eeefcffe8fcd32fbdd06bc874063c4497",
+          "installed_sha256": "df5802df5a8071dc3b6b451281e8f32eeefcffe8fcd32fbdd06bc874063c4497",
+          "mode": "0664"
+        },
+        "contrib/minizip/miniunzip.1": {
+          "source": "contrib/minizip/miniunzip.1",
+          "upstream_sha256": "66d8684392167091ef0fe01598d6a0daa26e7e448e2df6c3cb257487735b83f7",
+          "installed_sha256": "66d8684392167091ef0fe01598d6a0daa26e7e448e2df6c3cb257487735b83f7",
+          "mode": "0664"
+        },
+        "contrib/minizip/minizip.1": {
+          "source": "contrib/minizip/minizip.1",
+          "upstream_sha256": "5404596e8e5587a52f563906119f32ceee30a6d97a966afa5c7afbe4d373e210",
+          "installed_sha256": "5404596e8e5587a52f563906119f32ceee30a6d97a966afa5c7afbe4d373e210",
+          "mode": "0664"
+        },
+        "contrib/minizip/minizip.c": {
+          "source": "contrib/minizip/minizip.c",
+          "upstream_sha256": "6d7d7daffc713ba15a9768143471902c5bfd661a19287172f3870bc9ed2d5665",
+          "installed_sha256": "6d7d7daffc713ba15a9768143471902c5bfd661a19287172f3870bc9ed2d5665",
+          "mode": "0664"
+        },
+        "contrib/minizip/minizip.pc.in": {
+          "source": "contrib/minizip/minizip.pc.in",
+          "upstream_sha256": "8b6670b42d8e5e519e1cc89db093efc07ba23cb1ddfedd3c93ff2df08c3ce8ac",
+          "installed_sha256": "8b6670b42d8e5e519e1cc89db093efc07ba23cb1ddfedd3c93ff2df08c3ce8ac",
+          "mode": "0664"
+        },
+        "contrib/minizip/mztools.c": {
+          "source": "contrib/minizip/mztools.c",
+          "upstream_sha256": "3d6027270a2b6ed5ca19a339d7488f682c69798e3977d2278d379b7f14f17b63",
+          "installed_sha256": "3d6027270a2b6ed5ca19a339d7488f682c69798e3977d2278d379b7f14f17b63",
+          "mode": "0664"
+        },
+        "contrib/minizip/mztools.h": {
+          "source": "contrib/minizip/mztools.h",
+          "upstream_sha256": "6f82c52279e8f79165f4446be652e5741a49992ac58632470335aa34c564072a",
+          "installed_sha256": "6f82c52279e8f79165f4446be652e5741a49992ac58632470335aa34c564072a",
+          "mode": "0664"
+        },
+        "contrib/minizip/unzip.c": {
+          "source": "contrib/minizip/unzip.c",
+          "upstream_sha256": "efaeb10e58d96e5e632101001544b2ec5192e52fb3908d453d0646790ecdaba3",
+          "installed_sha256": "efaeb10e58d96e5e632101001544b2ec5192e52fb3908d453d0646790ecdaba3",
+          "mode": "0664"
+        },
+        "contrib/minizip/unzip.h": {
+          "source": "contrib/minizip/unzip.h",
+          "upstream_sha256": "67830a45a9150e4fe68eda9d005e85d5526c6fc739536820aa943db386763c2e",
+          "installed_sha256": "67830a45a9150e4fe68eda9d005e85d5526c6fc739536820aa943db386763c2e",
+          "mode": "0664"
+        },
+        "contrib/minizip/zip.c": {
+          "source": "contrib/minizip/zip.c",
+          "upstream_sha256": "c1ca457e689bcd000d9e2221f55c93ca50493df44e67ed3808035eca084828f2",
+          "installed_sha256": "c1ca457e689bcd000d9e2221f55c93ca50493df44e67ed3808035eca084828f2",
+          "mode": "0664"
+        },
+        "contrib/minizip/zip.h": {
+          "source": "contrib/minizip/zip.h",
+          "upstream_sha256": "db2ac821dd967b5eab5db0f95d45827b2527ca95d8edcf696cffce9bbe88fe1d",
+          "installed_sha256": "db2ac821dd967b5eab5db0f95d45827b2527ca95d8edcf696cffce9bbe88fe1d",
+          "mode": "0664"
+        },
+        "contrib/pascal/example.pas": {
+          "source": "contrib/pascal/example.pas",
+          "upstream_sha256": "d842d456ecb6ff80e34cee2da31deb2072cc69ca837497bea8b8bee203403474",
+          "installed_sha256": "d842d456ecb6ff80e34cee2da31deb2072cc69ca837497bea8b8bee203403474",
+          "mode": "0664"
+        },
+        "contrib/pascal/readme.txt": {
+          "source": "contrib/pascal/readme.txt",
+          "upstream_sha256": "02f997c37991ddae0cb986039f7b4f6fc816b3fd0ffd332cad371d04c12cf1b9",
+          "installed_sha256": "02f997c37991ddae0cb986039f7b4f6fc816b3fd0ffd332cad371d04c12cf1b9",
+          "mode": "0664"
+        },
+        "contrib/pascal/zlibd32.mak": {
+          "source": "contrib/pascal/zlibd32.mak",
+          "upstream_sha256": "850e91b6c9ea05de61a411cbda16fa0f10118cd88bb32c4b7226988776f8d511",
+          "installed_sha256": "850e91b6c9ea05de61a411cbda16fa0f10118cd88bb32c4b7226988776f8d511",
+          "mode": "0664"
+        },
+        "contrib/pascal/zlibpas.pas": {
+          "source": "contrib/pascal/zlibpas.pas",
+          "upstream_sha256": "335766c9ebcc3f786b9a67e55879c7c525aeca3f14e1ea331b53e32cfbd98074",
+          "installed_sha256": "335766c9ebcc3f786b9a67e55879c7c525aeca3f14e1ea331b53e32cfbd98074",
+          "mode": "0664"
+        },
+        "contrib/puff/Makefile": {
+          "source": "contrib/puff/Makefile",
+          "upstream_sha256": "d9d738030464aaae354196c14fd928adf591832fce7d71ac1977c1d8d4923a4b",
+          "installed_sha256": "d9d738030464aaae354196c14fd928adf591832fce7d71ac1977c1d8d4923a4b",
+          "mode": "0664"
+        },
+        "contrib/puff/README": {
+          "source": "contrib/puff/README",
+          "upstream_sha256": "c5b9852fb11e0d6b6e916e5134cf034524d901b95368972133e0381e480eb479",
+          "installed_sha256": "c5b9852fb11e0d6b6e916e5134cf034524d901b95368972133e0381e480eb479",
+          "mode": "0664"
+        },
+        "contrib/puff/puff.c": {
+          "source": "contrib/puff/puff.c",
+          "upstream_sha256": "433f7f4495481dd95576dbb548b1bcfc5ca129d30421695fa609f5f6c14908b6",
+          "installed_sha256": "433f7f4495481dd95576dbb548b1bcfc5ca129d30421695fa609f5f6c14908b6",
+          "mode": "0664"
+        },
+        "contrib/puff/puff.h": {
+          "source": "contrib/puff/puff.h",
+          "upstream_sha256": "969b7be2a930db0cdcb19b0e5b29ae6741f5a8f663b6dba6d647e12ec60cfa8e",
+          "installed_sha256": "969b7be2a930db0cdcb19b0e5b29ae6741f5a8f663b6dba6d647e12ec60cfa8e",
+          "mode": "0664"
+        },
+        "contrib/puff/pufftest.c": {
+          "source": "contrib/puff/pufftest.c",
+          "upstream_sha256": "d24e31c1d277d07c268f34e9490050c6b53c68b128da3efbb1d05fc5b31004f7",
+          "installed_sha256": "d24e31c1d277d07c268f34e9490050c6b53c68b128da3efbb1d05fc5b31004f7",
+          "mode": "0664"
+        },
+        "contrib/puff/zeros.raw": {
+          "source": "contrib/puff/zeros.raw",
+          "upstream_sha256": "b7b0887089f7af1f6d1e0b4c0a1e8eddd10223b23554299455c6c9be71b653a3",
+          "installed_sha256": "b7b0887089f7af1f6d1e0b4c0a1e8eddd10223b23554299455c6c9be71b653a3",
+          "mode": "0664"
+        },
+        "contrib/testzlib/testzlib.c": {
+          "source": "contrib/testzlib/testzlib.c",
+          "upstream_sha256": "753dbb39c5d2f0fffac0406c1c94fd1da7b0251d679e4d137b0708901dfd61d8",
+          "installed_sha256": "753dbb39c5d2f0fffac0406c1c94fd1da7b0251d679e4d137b0708901dfd61d8",
+          "mode": "0664"
+        },
+        "contrib/testzlib/testzlib.txt": {
+          "source": "contrib/testzlib/testzlib.txt",
+          "upstream_sha256": "2359bbdc84eb8a04e0f1cd16cd81a2896e957f2ad58dab3ca78ef55b7d0dc577",
+          "installed_sha256": "2359bbdc84eb8a04e0f1cd16cd81a2896e957f2ad58dab3ca78ef55b7d0dc577",
+          "mode": "0664"
+        },
+        "contrib/untgz/Makefile": {
+          "source": "contrib/untgz/Makefile",
+          "upstream_sha256": "8f5ab1564813e091cea8f1bb63da32fd80ac763d029277b0cabf50f60aceefe1",
+          "installed_sha256": "8f5ab1564813e091cea8f1bb63da32fd80ac763d029277b0cabf50f60aceefe1",
+          "mode": "0664"
+        },
+        "contrib/untgz/Makefile.msc": {
+          "source": "contrib/untgz/Makefile.msc",
+          "upstream_sha256": "d0f537de11d9e0e36e2a98b3971c537265f4b533b4c48797094365ad9ae8388b",
+          "installed_sha256": "d0f537de11d9e0e36e2a98b3971c537265f4b533b4c48797094365ad9ae8388b",
+          "mode": "0664"
+        },
+        "contrib/untgz/untgz.c": {
+          "source": "contrib/untgz/untgz.c",
+          "upstream_sha256": "f96c1e8529eb10d723b4547aa965741d72a46f2b1d5c9a2c193bd3f5e2c2a45e",
+          "installed_sha256": "f96c1e8529eb10d723b4547aa965741d72a46f2b1d5c9a2c193bd3f5e2c2a45e",
+          "mode": "0664"
+        },
+        "contrib/vstudio/readme.txt": {
+          "source": "contrib/vstudio/readme.txt",
+          "upstream_sha256": "1b4cabf444579920c5b844063afcf1cd6cd642d8f7299f572b39c4db84d4e497",
+          "installed_sha256": "1b4cabf444579920c5b844063afcf1cd6cd642d8f7299f572b39c4db84d4e497",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/miniunz.vcxproj": {
+          "source": "contrib/vstudio/vc10/miniunz.vcxproj",
+          "upstream_sha256": "dd607d43c64581172c20c22112821924dfe862f56b2e5eb8780bdd0714d9527b",
+          "installed_sha256": "dd607d43c64581172c20c22112821924dfe862f56b2e5eb8780bdd0714d9527b",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/miniunz.vcxproj.filters": {
+          "source": "contrib/vstudio/vc10/miniunz.vcxproj.filters",
+          "upstream_sha256": "4b8466bf00c70b81c31cc903e756e04151fd90fdcbe102f3568a2c8b6190ea27",
+          "installed_sha256": "4b8466bf00c70b81c31cc903e756e04151fd90fdcbe102f3568a2c8b6190ea27",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/minizip.vcxproj": {
+          "source": "contrib/vstudio/vc10/minizip.vcxproj",
+          "upstream_sha256": "af73f2cf8ae51e65e85342faeb40849a2310c97bc77def42b38d7070460a6cf0",
+          "installed_sha256": "af73f2cf8ae51e65e85342faeb40849a2310c97bc77def42b38d7070460a6cf0",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/minizip.vcxproj.filters": {
+          "source": "contrib/vstudio/vc10/minizip.vcxproj.filters",
+          "upstream_sha256": "f2815f9e3386c393d0a351632823b221ef9689da1f422ecaa561dba2a612fb0a",
+          "installed_sha256": "f2815f9e3386c393d0a351632823b221ef9689da1f422ecaa561dba2a612fb0a",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/testzlib.vcxproj": {
+          "source": "contrib/vstudio/vc10/testzlib.vcxproj",
+          "upstream_sha256": "c21e64259bf9efe97e1103212e7a6e1b7372b50067b4ba14cfa678e1f491095f",
+          "installed_sha256": "c21e64259bf9efe97e1103212e7a6e1b7372b50067b4ba14cfa678e1f491095f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/testzlib.vcxproj.filters": {
+          "source": "contrib/vstudio/vc10/testzlib.vcxproj.filters",
+          "upstream_sha256": "a7caddbac3ba90b5d482e6d926ef35cc40dc3553ed3776ef6b68a528fd5b0631",
+          "installed_sha256": "a7caddbac3ba90b5d482e6d926ef35cc40dc3553ed3776ef6b68a528fd5b0631",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/testzlibdll.vcxproj": {
+          "source": "contrib/vstudio/vc10/testzlibdll.vcxproj",
+          "upstream_sha256": "3f317d8964f17901c3e68bff5deaec10b6ccc50a572235999e8097292692984c",
+          "installed_sha256": "3f317d8964f17901c3e68bff5deaec10b6ccc50a572235999e8097292692984c",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/testzlibdll.vcxproj.filters": {
+          "source": "contrib/vstudio/vc10/testzlibdll.vcxproj.filters",
+          "upstream_sha256": "29c9535775aa76320ee4efd001d41961faf6c58cedd8b29d3986e85f73d2f6fb",
+          "installed_sha256": "29c9535775aa76320ee4efd001d41961faf6c58cedd8b29d3986e85f73d2f6fb",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlib.rc": {
+          "source": "contrib/vstudio/vc10/zlib.rc",
+          "upstream_sha256": "a26851b1f9b6cd09611a73494944b02931a3552cd7f2614f3d2ad6932c9231e8",
+          "installed_sha256": "a26851b1f9b6cd09611a73494944b02931a3552cd7f2614f3d2ad6932c9231e8",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlibstat.vcxproj": {
+          "source": "contrib/vstudio/vc10/zlibstat.vcxproj",
+          "upstream_sha256": "50402ab8c63f746c034d6ce51d9612aff5b6af9aa27790cffa4b7deed4b30eb8",
+          "installed_sha256": "50402ab8c63f746c034d6ce51d9612aff5b6af9aa27790cffa4b7deed4b30eb8",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlibstat.vcxproj.filters": {
+          "source": "contrib/vstudio/vc10/zlibstat.vcxproj.filters",
+          "upstream_sha256": "eeb1de64c252c46b822f73f272127f6f9f0570ef22d234e093070ba95a4dde24",
+          "installed_sha256": "eeb1de64c252c46b822f73f272127f6f9f0570ef22d234e093070ba95a4dde24",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlibvc.def": {
+          "source": "contrib/vstudio/vc10/zlibvc.def",
+          "upstream_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "installed_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlibvc.sln": {
+          "source": "contrib/vstudio/vc10/zlibvc.sln",
+          "upstream_sha256": "e659860f705f31b87ea9139a3cb4ebe1561e120bce495383a54614fc82b49990",
+          "installed_sha256": "e659860f705f31b87ea9139a3cb4ebe1561e120bce495383a54614fc82b49990",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlibvc.vcxproj": {
+          "source": "contrib/vstudio/vc10/zlibvc.vcxproj",
+          "upstream_sha256": "efad8cb150c0e5122f8c700d95c5de659dff92b171917c66bdbd082fff500b58",
+          "installed_sha256": "efad8cb150c0e5122f8c700d95c5de659dff92b171917c66bdbd082fff500b58",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc10/zlibvc.vcxproj.filters": {
+          "source": "contrib/vstudio/vc10/zlibvc.vcxproj.filters",
+          "upstream_sha256": "c801732b7c7017796add50d2b71a228f99f95a46650baad307ff7e8358a2bfb0",
+          "installed_sha256": "c801732b7c7017796add50d2b71a228f99f95a46650baad307ff7e8358a2bfb0",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/miniunz.vcxproj": {
+          "source": "contrib/vstudio/vc11/miniunz.vcxproj",
+          "upstream_sha256": "746e4c11fb8af4bcd6a9d68ba81ed1dc366a5de3bed56b291ee969ad733a7bb0",
+          "installed_sha256": "746e4c11fb8af4bcd6a9d68ba81ed1dc366a5de3bed56b291ee969ad733a7bb0",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/minizip.vcxproj": {
+          "source": "contrib/vstudio/vc11/minizip.vcxproj",
+          "upstream_sha256": "340617cae9cf4fcb003308021d3782ec3639e60d62d79a3aafc0a50bb55b061e",
+          "installed_sha256": "340617cae9cf4fcb003308021d3782ec3639e60d62d79a3aafc0a50bb55b061e",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/testzlib.vcxproj": {
+          "source": "contrib/vstudio/vc11/testzlib.vcxproj",
+          "upstream_sha256": "99eadfdf2e41bc036141c174c4d0035d87572ce5795dcc28f39133f818a79d08",
+          "installed_sha256": "99eadfdf2e41bc036141c174c4d0035d87572ce5795dcc28f39133f818a79d08",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/testzlibdll.vcxproj": {
+          "source": "contrib/vstudio/vc11/testzlibdll.vcxproj",
+          "upstream_sha256": "583bdef522b0176829f0d8139ea2a88b9cbc14379d1334f3a863989ed3df9b67",
+          "installed_sha256": "583bdef522b0176829f0d8139ea2a88b9cbc14379d1334f3a863989ed3df9b67",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/zlib.rc": {
+          "source": "contrib/vstudio/vc11/zlib.rc",
+          "upstream_sha256": "a26851b1f9b6cd09611a73494944b02931a3552cd7f2614f3d2ad6932c9231e8",
+          "installed_sha256": "a26851b1f9b6cd09611a73494944b02931a3552cd7f2614f3d2ad6932c9231e8",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/zlibstat.vcxproj": {
+          "source": "contrib/vstudio/vc11/zlibstat.vcxproj",
+          "upstream_sha256": "b07f792843d05ac883391075bc3b9625437490d8d40944ad359aa2134a09a3aa",
+          "installed_sha256": "b07f792843d05ac883391075bc3b9625437490d8d40944ad359aa2134a09a3aa",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/zlibvc.def": {
+          "source": "contrib/vstudio/vc11/zlibvc.def",
+          "upstream_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "installed_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/zlibvc.sln": {
+          "source": "contrib/vstudio/vc11/zlibvc.sln",
+          "upstream_sha256": "27389b515997defd080519f95aff87e89fcbe8b26d73c5ebb73c544cfef4d60e",
+          "installed_sha256": "27389b515997defd080519f95aff87e89fcbe8b26d73c5ebb73c544cfef4d60e",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc11/zlibvc.vcxproj": {
+          "source": "contrib/vstudio/vc11/zlibvc.vcxproj",
+          "upstream_sha256": "d02d014ef957119a6fd0ab243c892b74d1592b117750b95fed21097c8ed922d9",
+          "installed_sha256": "d02d014ef957119a6fd0ab243c892b74d1592b117750b95fed21097c8ed922d9",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/miniunz.vcxproj": {
+          "source": "contrib/vstudio/vc12/miniunz.vcxproj",
+          "upstream_sha256": "1494af54570f6e93852932956d49a8c25e57b5abc1ac979945605ca9143df9f8",
+          "installed_sha256": "1494af54570f6e93852932956d49a8c25e57b5abc1ac979945605ca9143df9f8",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/minizip.vcxproj": {
+          "source": "contrib/vstudio/vc12/minizip.vcxproj",
+          "upstream_sha256": "9bf128ed6760ca5f019006f178b1c65f4c7ff122dba8d297b64b0eb72feeb120",
+          "installed_sha256": "9bf128ed6760ca5f019006f178b1c65f4c7ff122dba8d297b64b0eb72feeb120",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/testzlib.vcxproj": {
+          "source": "contrib/vstudio/vc12/testzlib.vcxproj",
+          "upstream_sha256": "be88bc1220c0447c2379fdab3ac88055f58a8a788d3e9cec494342187e760eaf",
+          "installed_sha256": "be88bc1220c0447c2379fdab3ac88055f58a8a788d3e9cec494342187e760eaf",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/testzlibdll.vcxproj": {
+          "source": "contrib/vstudio/vc12/testzlibdll.vcxproj",
+          "upstream_sha256": "93416510256935d79625dc9fd349cfce6968c062d42a138bec404a26b2f92f5e",
+          "installed_sha256": "93416510256935d79625dc9fd349cfce6968c062d42a138bec404a26b2f92f5e",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/zlib.rc": {
+          "source": "contrib/vstudio/vc12/zlib.rc",
+          "upstream_sha256": "63b4717b0c31938189c99ac18a010de41fb541fd8e67e972937d4b99a9e417c4",
+          "installed_sha256": "63b4717b0c31938189c99ac18a010de41fb541fd8e67e972937d4b99a9e417c4",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/zlibstat.vcxproj": {
+          "source": "contrib/vstudio/vc12/zlibstat.vcxproj",
+          "upstream_sha256": "faa229a851c76b77d65bb4742d8369efe566652bb6a1447d1e3539f289b5313d",
+          "installed_sha256": "faa229a851c76b77d65bb4742d8369efe566652bb6a1447d1e3539f289b5313d",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/zlibvc.def": {
+          "source": "contrib/vstudio/vc12/zlibvc.def",
+          "upstream_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "installed_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/zlibvc.sln": {
+          "source": "contrib/vstudio/vc12/zlibvc.sln",
+          "upstream_sha256": "162e0faa80a56d89eea71a0b89377708eec2faa0dc72091cc0abb07fbdea49a0",
+          "installed_sha256": "162e0faa80a56d89eea71a0b89377708eec2faa0dc72091cc0abb07fbdea49a0",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc12/zlibvc.vcxproj": {
+          "source": "contrib/vstudio/vc12/zlibvc.vcxproj",
+          "upstream_sha256": "8ac8cb2d29b880a738011d29d0511af9b14f321bed90f674109c446f4108d442",
+          "installed_sha256": "8ac8cb2d29b880a738011d29d0511af9b14f321bed90f674109c446f4108d442",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/miniunz.vcxproj": {
+          "source": "contrib/vstudio/vc14/miniunz.vcxproj",
+          "upstream_sha256": "0312511d4a30cea979c4e36edf994a537ed8a9d924f6b5c536cbcd094773c11f",
+          "installed_sha256": "0312511d4a30cea979c4e36edf994a537ed8a9d924f6b5c536cbcd094773c11f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/minizip.vcxproj": {
+          "source": "contrib/vstudio/vc14/minizip.vcxproj",
+          "upstream_sha256": "9e7bb7a6ac723e4b2db900627c366f9bb93a351381995d9c69a50c0126f64233",
+          "installed_sha256": "9e7bb7a6ac723e4b2db900627c366f9bb93a351381995d9c69a50c0126f64233",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/testzlib.vcxproj": {
+          "source": "contrib/vstudio/vc14/testzlib.vcxproj",
+          "upstream_sha256": "88667873d9d61d65016b9501ca925532eb55f56230e5911d3e2a01cd8a9fb2a4",
+          "installed_sha256": "88667873d9d61d65016b9501ca925532eb55f56230e5911d3e2a01cd8a9fb2a4",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/testzlibdll.vcxproj": {
+          "source": "contrib/vstudio/vc14/testzlibdll.vcxproj",
+          "upstream_sha256": "69f544898b4275cd3d8e19b8f1f8cb39c1cb98a30cdb033242e4b94c57bfa150",
+          "installed_sha256": "69f544898b4275cd3d8e19b8f1f8cb39c1cb98a30cdb033242e4b94c57bfa150",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/zlib.rc": {
+          "source": "contrib/vstudio/vc14/zlib.rc",
+          "upstream_sha256": "63b4717b0c31938189c99ac18a010de41fb541fd8e67e972937d4b99a9e417c4",
+          "installed_sha256": "63b4717b0c31938189c99ac18a010de41fb541fd8e67e972937d4b99a9e417c4",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/zlibstat.vcxproj": {
+          "source": "contrib/vstudio/vc14/zlibstat.vcxproj",
+          "upstream_sha256": "5629eb0cc30674a39aa3636f1cdd190393b0dbd4c69a35e36ad85b6340055605",
+          "installed_sha256": "5629eb0cc30674a39aa3636f1cdd190393b0dbd4c69a35e36ad85b6340055605",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/zlibvc.def": {
+          "source": "contrib/vstudio/vc14/zlibvc.def",
+          "upstream_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "installed_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/zlibvc.sln": {
+          "source": "contrib/vstudio/vc14/zlibvc.sln",
+          "upstream_sha256": "47a50bbde8ca6336cecd8c0e4b65e515fc46ae84c7b61008ac9864162f777286",
+          "installed_sha256": "47a50bbde8ca6336cecd8c0e4b65e515fc46ae84c7b61008ac9864162f777286",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc14/zlibvc.vcxproj": {
+          "source": "contrib/vstudio/vc14/zlibvc.vcxproj",
+          "upstream_sha256": "09f496a2ad3afdd5e3f36b7285440369dcac4559656edc00ed7a74c7ec9fa10f",
+          "installed_sha256": "09f496a2ad3afdd5e3f36b7285440369dcac4559656edc00ed7a74c7ec9fa10f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/miniunz.vcproj": {
+          "source": "contrib/vstudio/vc9/miniunz.vcproj",
+          "upstream_sha256": "7db9b2ef5ff05d3de4ba633feab10e85d45434c865d520ffa1974421904996f3",
+          "installed_sha256": "7db9b2ef5ff05d3de4ba633feab10e85d45434c865d520ffa1974421904996f3",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/minizip.vcproj": {
+          "source": "contrib/vstudio/vc9/minizip.vcproj",
+          "upstream_sha256": "7797a9ad3c0056f3a3cf8fcde7618acd1d151c65d15f841fccd8d9d878ae7bb0",
+          "installed_sha256": "7797a9ad3c0056f3a3cf8fcde7618acd1d151c65d15f841fccd8d9d878ae7bb0",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/testzlib.vcproj": {
+          "source": "contrib/vstudio/vc9/testzlib.vcproj",
+          "upstream_sha256": "8df405917800adccee6bad2116022c2c82d661b37ea40ea16405fe4dbcb4b69f",
+          "installed_sha256": "8df405917800adccee6bad2116022c2c82d661b37ea40ea16405fe4dbcb4b69f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/testzlibdll.vcproj": {
+          "source": "contrib/vstudio/vc9/testzlibdll.vcproj",
+          "upstream_sha256": "cde6806f5c81d1fc311f9921c17ba56f8e386d097783a6a90875d385837c47e7",
+          "installed_sha256": "cde6806f5c81d1fc311f9921c17ba56f8e386d097783a6a90875d385837c47e7",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/zlib.rc": {
+          "source": "contrib/vstudio/vc9/zlib.rc",
+          "upstream_sha256": "a26851b1f9b6cd09611a73494944b02931a3552cd7f2614f3d2ad6932c9231e8",
+          "installed_sha256": "a26851b1f9b6cd09611a73494944b02931a3552cd7f2614f3d2ad6932c9231e8",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/zlibstat.vcproj": {
+          "source": "contrib/vstudio/vc9/zlibstat.vcproj",
+          "upstream_sha256": "d393d418d827ad9fb9c6516f1a7620371d15e3f5afef8ba60b51e50acc7199e9",
+          "installed_sha256": "d393d418d827ad9fb9c6516f1a7620371d15e3f5afef8ba60b51e50acc7199e9",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/zlibvc.def": {
+          "source": "contrib/vstudio/vc9/zlibvc.def",
+          "upstream_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "installed_sha256": "9f50ac53a9c4182158603bea4070c1e01bf2711ef16196fade98572d56f5051f",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/zlibvc.sln": {
+          "source": "contrib/vstudio/vc9/zlibvc.sln",
+          "upstream_sha256": "26e58d4b2cfcd941c367fb2a18537b3b9f002f2ac1278b700ea1129c50501452",
+          "installed_sha256": "26e58d4b2cfcd941c367fb2a18537b3b9f002f2ac1278b700ea1129c50501452",
+          "mode": "0664"
+        },
+        "contrib/vstudio/vc9/zlibvc.vcproj": {
+          "source": "contrib/vstudio/vc9/zlibvc.vcproj",
+          "upstream_sha256": "eaca98fcf166738b59fcdbd179dac9f98f985c6ba49212b186343a998816f081",
+          "installed_sha256": "eaca98fcf166738b59fcdbd179dac9f98f985c6ba49212b186343a998816f081",
+          "mode": "0664"
+        },
+        "crc32.c": {
+          "source": "crc32.c",
+          "upstream_sha256": "8fd16f0a7714d51c89c2eb37eb98ec15e8a4dc57ba343e7b7398b19144039fda",
+          "installed_sha256": "8fd16f0a7714d51c89c2eb37eb98ec15e8a4dc57ba343e7b7398b19144039fda",
+          "mode": "0664"
+        },
+        "crc32.h": {
+          "source": "crc32.h",
+          "upstream_sha256": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e",
+          "installed_sha256": "9a2223575183ac2ee8a247f20bf3ac066e8bd0140369556bdbdffc777435749e",
+          "mode": "0664"
+        },
+        "deflate.c": {
+          "source": "deflate.c",
+          "upstream_sha256": "45a600ccf05e0fc45398295daae9852a355f6f738723df8c1b0702a429f9915b",
+          "installed_sha256": "45a600ccf05e0fc45398295daae9852a355f6f738723df8c1b0702a429f9915b",
+          "mode": "0664"
+        },
+        "deflate.h": {
+          "source": "deflate.h",
+          "upstream_sha256": "9bb51bbb95c4b6ff2c8c1a4425d44d880699b8a481a84d60a3047cd96d174904",
+          "installed_sha256": "9bb51bbb95c4b6ff2c8c1a4425d44d880699b8a481a84d60a3047cd96d174904",
+          "mode": "0664"
+        },
+        "doc/algorithm.txt": {
+          "source": "doc/algorithm.txt",
+          "upstream_sha256": "992590931e982c0765286c2d83f6e9ff0a95aabb08e28c30c52bae3e8c4bd5ad",
+          "installed_sha256": "992590931e982c0765286c2d83f6e9ff0a95aabb08e28c30c52bae3e8c4bd5ad",
+          "mode": "0664"
+        },
+        "doc/crc-doc.1.0.pdf": {
+          "source": "doc/crc-doc.1.0.pdf",
+          "upstream_sha256": "064f9252d6e2e15ea56c2bd18e160e5c9c84bcd137c11a7af497aaa511ace998",
+          "installed_sha256": "064f9252d6e2e15ea56c2bd18e160e5c9c84bcd137c11a7af497aaa511ace998",
+          "mode": "0664"
+        },
+        "doc/rfc1950.txt": {
+          "source": "doc/rfc1950.txt",
+          "upstream_sha256": "8f0475a5c984657bf26277f73df9456c9b97f175084f0c1748f1eb1f0b9b10b9",
+          "installed_sha256": "8f0475a5c984657bf26277f73df9456c9b97f175084f0c1748f1eb1f0b9b10b9",
+          "mode": "0664"
+        },
+        "doc/rfc1951.txt": {
+          "source": "doc/rfc1951.txt",
+          "upstream_sha256": "5ebf4b5b7fe1c3a0c0ab9aa3ac8c0f3853a7dc484905e76e03b0b0f301350009",
+          "installed_sha256": "5ebf4b5b7fe1c3a0c0ab9aa3ac8c0f3853a7dc484905e76e03b0b0f301350009",
+          "mode": "0664"
+        },
+        "doc/rfc1952.txt": {
+          "source": "doc/rfc1952.txt",
+          "upstream_sha256": "164ef0897b4cbec63abf1b57f069f3599bd0fb7c72c2a4dee21bd7e03ec9af67",
+          "installed_sha256": "164ef0897b4cbec63abf1b57f069f3599bd0fb7c72c2a4dee21bd7e03ec9af67",
+          "mode": "0664"
+        },
+        "doc/txtvsbin.txt": {
+          "source": "doc/txtvsbin.txt",
+          "upstream_sha256": "d1549fb75137f03102798f70fd34ff76285e717ddd520dd82274c1c0510eacf0",
+          "installed_sha256": "d1549fb75137f03102798f70fd34ff76285e717ddd520dd82274c1c0510eacf0",
+          "mode": "0664"
+        },
+        "examples/README.examples": {
+          "source": "examples/README.examples",
+          "upstream_sha256": "1bc1c677bbebe1aa5e85015bb62f0cf3fcdbf95652d30494159bee6166c1854a",
+          "installed_sha256": "1bc1c677bbebe1aa5e85015bb62f0cf3fcdbf95652d30494159bee6166c1854a",
+          "mode": "0664"
+        },
+        "examples/enough.c": {
+          "source": "examples/enough.c",
+          "upstream_sha256": "c14a257c60bbe0d65bb54746dd97774a1853ef9e3f78db118a27d8bc0d26d738",
+          "installed_sha256": "c14a257c60bbe0d65bb54746dd97774a1853ef9e3f78db118a27d8bc0d26d738",
+          "mode": "0664"
+        },
+        "examples/fitblk.c": {
+          "source": "examples/fitblk.c",
+          "upstream_sha256": "bec64da6fc0c9a2a37a96722e8b88ca09059148e5be5ecbb486bdba5339e228a",
+          "installed_sha256": "bec64da6fc0c9a2a37a96722e8b88ca09059148e5be5ecbb486bdba5339e228a",
+          "mode": "0664"
+        },
+        "examples/gun.c": {
+          "source": "examples/gun.c",
+          "upstream_sha256": "3bfd36b06284ba97d6105b8a6a5d18b2b34b75b3a1285f16d018680fb174915f",
+          "installed_sha256": "3bfd36b06284ba97d6105b8a6a5d18b2b34b75b3a1285f16d018680fb174915f",
+          "mode": "0664"
+        },
+        "examples/gzappend.c": {
+          "source": "examples/gzappend.c",
+          "upstream_sha256": "6de91c8305e37560117bff44136abff72b16b028c0bda0bbac7ea07e4988b0ce",
+          "installed_sha256": "6de91c8305e37560117bff44136abff72b16b028c0bda0bbac7ea07e4988b0ce",
+          "mode": "0664"
+        },
+        "examples/gzjoin.c": {
+          "source": "examples/gzjoin.c",
+          "upstream_sha256": "90b9d6c39a5fc91cf1cc9b96b025a508a8015dc502cd9374c754b44078593f57",
+          "installed_sha256": "90b9d6c39a5fc91cf1cc9b96b025a508a8015dc502cd9374c754b44078593f57",
+          "mode": "0664"
+        },
+        "examples/gzlog.c": {
+          "source": "examples/gzlog.c",
+          "upstream_sha256": "196872021c96099fd30c880ac2cccd1350fdbd81179731f3914153a26ebf72e9",
+          "installed_sha256": "196872021c96099fd30c880ac2cccd1350fdbd81179731f3914153a26ebf72e9",
+          "mode": "0664"
+        },
+        "examples/gzlog.h": {
+          "source": "examples/gzlog.h",
+          "upstream_sha256": "681f280437f867820bf39880e2f4fc641d402879e399ba2e6a31d73feefe8edc",
+          "installed_sha256": "681f280437f867820bf39880e2f4fc641d402879e399ba2e6a31d73feefe8edc",
+          "mode": "0664"
+        },
+        "examples/gznorm.c": {
+          "source": "examples/gznorm.c",
+          "upstream_sha256": "e5a8f5c3b107f27212f7d5fbfcf072a337a1b4ea32929ae31c168997438a5cc0",
+          "installed_sha256": "e5a8f5c3b107f27212f7d5fbfcf072a337a1b4ea32929ae31c168997438a5cc0",
+          "mode": "0664"
+        },
+        "examples/zlib_how.html": {
+          "source": "examples/zlib_how.html",
+          "upstream_sha256": "bada2526c34e9da7c9682a7216c0b0d7ac26f49195f98d3ef56f14ae9b438177",
+          "installed_sha256": "bada2526c34e9da7c9682a7216c0b0d7ac26f49195f98d3ef56f14ae9b438177",
+          "mode": "0664"
+        },
+        "examples/zpipe.c": {
+          "source": "examples/zpipe.c",
+          "upstream_sha256": "68140a82582ede938159630bca0fb13a93b4bf1cb2e85b08943c26242cf8f3a6",
+          "installed_sha256": "68140a82582ede938159630bca0fb13a93b4bf1cb2e85b08943c26242cf8f3a6",
+          "mode": "0664"
+        },
+        "examples/zran.c": {
+          "source": "examples/zran.c",
+          "upstream_sha256": "c1cbde4c5bc05d5de05ee1fc0c2150b67692c1bc3bdb6d11f0dd0d3e6a815cf1",
+          "installed_sha256": "c1cbde4c5bc05d5de05ee1fc0c2150b67692c1bc3bdb6d11f0dd0d3e6a815cf1",
+          "mode": "0664"
+        },
+        "examples/zran.h": {
+          "source": "examples/zran.h",
+          "upstream_sha256": "913158e13f6177224074cfa9b497438545054ac0d54ab13a6ad4182df8d2ee99",
+          "installed_sha256": "913158e13f6177224074cfa9b497438545054ac0d54ab13a6ad4182df8d2ee99",
+          "mode": "0664"
+        },
+        "gzclose.c": {
+          "source": "gzclose.c",
+          "upstream_sha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40",
+          "installed_sha256": "35ea6e991a63095f797d8c4cc25817fac7a7155c2ba7dcdbbf648f7871c7ea40",
+          "mode": "0664"
+        },
+        "gzguts.h": {
+          "source": "gzguts.h",
+          "upstream_sha256": "c91befb36345470349d9e9c8069511933168711cb08260d2bedce4ab09d38bca",
+          "installed_sha256": "c91befb36345470349d9e9c8069511933168711cb08260d2bedce4ab09d38bca",
+          "mode": "0664"
+        },
+        "gzlib.c": {
+          "source": "gzlib.c",
+          "upstream_sha256": "2ae5517e0c0fb1fd79094b4e57cef332a56ea68a2b93b5ab4c74430e46417472",
+          "installed_sha256": "2ae5517e0c0fb1fd79094b4e57cef332a56ea68a2b93b5ab4c74430e46417472",
+          "mode": "0664"
+        },
+        "gzread.c": {
+          "source": "gzread.c",
+          "upstream_sha256": "72e481aca07b0b85a9783237b85dc67ff3a4c1d19878d0cec69f58d38634867b",
+          "installed_sha256": "72e481aca07b0b85a9783237b85dc67ff3a4c1d19878d0cec69f58d38634867b",
+          "mode": "0664"
+        },
+        "gzwrite.c": {
+          "source": "gzwrite.c",
+          "upstream_sha256": "469b1e58932ea11bdda2a153f6655f7b3c13254240fae157181b49ed1bc93b47",
+          "installed_sha256": "469b1e58932ea11bdda2a153f6655f7b3c13254240fae157181b49ed1bc93b47",
+          "mode": "0664"
+        },
+        "infback.c": {
+          "source": "infback.c",
+          "upstream_sha256": "62df9a6dd3eef126f1d81d0ad7a534504610dec44482b0a472b61c93cbab6554",
+          "installed_sha256": "62df9a6dd3eef126f1d81d0ad7a534504610dec44482b0a472b61c93cbab6554",
+          "mode": "0664"
+        },
+        "inffast.c": {
+          "source": "inffast.c",
+          "upstream_sha256": "e6ef64ce5dc0a4cd5c7ad08ceeb2b2a698b8447f6bd156057caeb2edab68c0cb",
+          "installed_sha256": "e6ef64ce5dc0a4cd5c7ad08ceeb2b2a698b8447f6bd156057caeb2edab68c0cb",
+          "mode": "0664"
+        },
+        "inffast.h": {
+          "source": "inffast.h",
+          "upstream_sha256": "05cc5dc9ff1da7b8b52a4bd8bda0d8a5c236a2f39efe84b941516ea13857e6c5",
+          "installed_sha256": "05cc5dc9ff1da7b8b52a4bd8bda0d8a5c236a2f39efe84b941516ea13857e6c5",
+          "mode": "0664"
+        },
+        "inffixed.h": {
+          "source": "inffixed.h",
+          "upstream_sha256": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0",
+          "installed_sha256": "237ba710f090e432b62ebf963bee8b302867e9691406b2d3f8ee89ee7bfef9b0",
+          "mode": "0664"
+        },
+        "inflate.c": {
+          "source": "inflate.c",
+          "upstream_sha256": "3752b0215abc56fbb7630a9dfc63b801ac41e49b3e97acbf94ef9bec33534b2d",
+          "installed_sha256": "3752b0215abc56fbb7630a9dfc63b801ac41e49b3e97acbf94ef9bec33534b2d",
+          "mode": "0664"
+        },
+        "inflate.h": {
+          "source": "inflate.h",
+          "upstream_sha256": "e8d4a51b07694bf48cb91979c19974cf6a5ab0b8a09d26ec0d14df349230673e",
+          "installed_sha256": "e8d4a51b07694bf48cb91979c19974cf6a5ab0b8a09d26ec0d14df349230673e",
+          "mode": "0664"
+        },
+        "inftrees.c": {
+          "source": "inftrees.c",
+          "upstream_sha256": "df572ab56df7f51952b76fc1f5d7d4c3ced275f01572c5ff7c6da178ab32c716",
+          "installed_sha256": "df572ab56df7f51952b76fc1f5d7d4c3ced275f01572c5ff7c6da178ab32c716",
+          "mode": "0664"
+        },
+        "inftrees.h": {
+          "source": "inftrees.h",
+          "upstream_sha256": "7df147fabc58ad91d13233985bc3b7528d893c0a5b1a04eff0eef87420aba281",
+          "installed_sha256": "7df147fabc58ad91d13233985bc3b7528d893c0a5b1a04eff0eef87420aba281",
+          "mode": "0664"
+        },
+        "make_vms.com": {
+          "source": "make_vms.com",
+          "upstream_sha256": "14ed54bdd391c1648cedfb69d8a73a26dcc7f1187d59b0f18d944b7665cec85b",
+          "installed_sha256": "14ed54bdd391c1648cedfb69d8a73a26dcc7f1187d59b0f18d944b7665cec85b",
+          "mode": "0664"
+        },
+        "msdos/Makefile.bor": {
+          "source": "msdos/Makefile.bor",
+          "upstream_sha256": "292ab363f7ffbc4ae84d37cd9bdffd2dac1003bee52d223a8489844870f20702",
+          "installed_sha256": "292ab363f7ffbc4ae84d37cd9bdffd2dac1003bee52d223a8489844870f20702",
+          "mode": "0664"
+        },
+        "msdos/Makefile.dj2": {
+          "source": "msdos/Makefile.dj2",
+          "upstream_sha256": "9208450c2ae6dcbfcc25560b5b9ca763f461e7246e37b0552474edf8fa898906",
+          "installed_sha256": "9208450c2ae6dcbfcc25560b5b9ca763f461e7246e37b0552474edf8fa898906",
+          "mode": "0664"
+        },
+        "msdos/Makefile.emx": {
+          "source": "msdos/Makefile.emx",
+          "upstream_sha256": "c749d6ec7f88e8e639d4f03bdbdcbbe9d1c304210be4c4be621ceb22961d3d64",
+          "installed_sha256": "c749d6ec7f88e8e639d4f03bdbdcbbe9d1c304210be4c4be621ceb22961d3d64",
+          "mode": "0664"
+        },
+        "msdos/Makefile.msc": {
+          "source": "msdos/Makefile.msc",
+          "upstream_sha256": "0e021a6f42212415b060e4ad468eb415d0a8c1f343137fb9dff2cb8f9ead3027",
+          "installed_sha256": "0e021a6f42212415b060e4ad468eb415d0a8c1f343137fb9dff2cb8f9ead3027",
+          "mode": "0664"
+        },
+        "msdos/Makefile.tc": {
+          "source": "msdos/Makefile.tc",
+          "upstream_sha256": "2ae12ee2a3e62f7c5a0520d0fbe4adee772bc07fe816002b07ccb43db3daa76a",
+          "installed_sha256": "2ae12ee2a3e62f7c5a0520d0fbe4adee772bc07fe816002b07ccb43db3daa76a",
+          "mode": "0664"
+        },
+        "nintendods/Makefile": {
+          "source": "nintendods/Makefile",
+          "upstream_sha256": "ea5823efe6830132294eddf2f56dbd7db8712244c210bb4968c431b1a91bd066",
+          "installed_sha256": "ea5823efe6830132294eddf2f56dbd7db8712244c210bb4968c431b1a91bd066",
+          "mode": "0664"
+        },
+        "nintendods/README": {
+          "source": "nintendods/README",
+          "upstream_sha256": "e362426c47b39ff6a7d6c75c6660b20abf076cdfa5e1e421716dc629a71aef95",
+          "installed_sha256": "e362426c47b39ff6a7d6c75c6660b20abf076cdfa5e1e421716dc629a71aef95",
+          "mode": "0664"
+        },
+        "old/Makefile.emx": {
+          "source": "old/Makefile.emx",
+          "upstream_sha256": "d811f032272aae50123a889297af3a02fbd60d1e42bbef11466462f627ff7b5b",
+          "installed_sha256": "d811f032272aae50123a889297af3a02fbd60d1e42bbef11466462f627ff7b5b",
+          "mode": "0664"
+        },
+        "old/Makefile.riscos": {
+          "source": "old/Makefile.riscos",
+          "upstream_sha256": "d1a488b160fbfd53272b68a913283a4be08ba9d490796b196dddb2ba535b41e0",
+          "installed_sha256": "d1a488b160fbfd53272b68a913283a4be08ba9d490796b196dddb2ba535b41e0",
+          "mode": "0664"
+        },
+        "old/README": {
+          "source": "old/README",
+          "upstream_sha256": "551a0f4d91fe0f827a31cbdfbb4a71d1f3dc4d06564d80a3f526b749dd104d11",
+          "installed_sha256": "551a0f4d91fe0f827a31cbdfbb4a71d1f3dc4d06564d80a3f526b749dd104d11",
+          "mode": "0664"
+        },
+        "old/descrip.mms": {
+          "source": "old/descrip.mms",
+          "upstream_sha256": "8ff08c35c056df9c986f23c09cf8936db63ccf12c3c42f7d18a48b36f060cff7",
+          "installed_sha256": "8ff08c35c056df9c986f23c09cf8936db63ccf12c3c42f7d18a48b36f060cff7",
+          "mode": "0664"
+        },
+        "old/os2/Makefile.os2": {
+          "source": "old/os2/Makefile.os2",
+          "upstream_sha256": "6ad247c00f00ff42fd2d62555e86251cef06e4079378241b5f320c227507d51d",
+          "installed_sha256": "6ad247c00f00ff42fd2d62555e86251cef06e4079378241b5f320c227507d51d",
+          "mode": "0664"
+        },
+        "old/os2/zlib.def": {
+          "source": "old/os2/zlib.def",
+          "upstream_sha256": "ea9c61876d2e20b67ef2d9495991a32798eb40d13ede95859a2f4f03b65b9b61",
+          "installed_sha256": "ea9c61876d2e20b67ef2d9495991a32798eb40d13ede95859a2f4f03b65b9b61",
+          "mode": "0664"
+        },
+        "old/visual-basic.txt": {
+          "source": "old/visual-basic.txt",
+          "upstream_sha256": "1727650acbde9a9e6aec9438896377e46a12699cca5d46c5399cef524dedc614",
+          "installed_sha256": "1727650acbde9a9e6aec9438896377e46a12699cca5d46c5399cef524dedc614",
+          "mode": "0664"
+        },
+        "os400/README400": {
+          "source": "os400/README400",
+          "upstream_sha256": "0b4d209975e490dc5a9064cb0c02a5bdd3ffc653d4fb90690bf9581c13e26678",
+          "installed_sha256": "0b4d209975e490dc5a9064cb0c02a5bdd3ffc653d4fb90690bf9581c13e26678",
+          "mode": "0664"
+        },
+        "os400/bndsrc": {
+          "source": "os400/bndsrc",
+          "upstream_sha256": "3c36a17975eed5a8d33bc5443b39fead1e68c01393496be9c1f4a61444bcb0f6",
+          "installed_sha256": "3c36a17975eed5a8d33bc5443b39fead1e68c01393496be9c1f4a61444bcb0f6",
+          "mode": "0664"
+        },
+        "os400/make.sh": {
+          "source": "os400/make.sh",
+          "upstream_sha256": "143394d1e3876c61c29078c0e47310e726e1f5bd42739fe92df9ece65711655f",
+          "installed_sha256": "143394d1e3876c61c29078c0e47310e726e1f5bd42739fe92df9ece65711655f",
+          "mode": "0664"
+        },
+        "os400/zlib.inc": {
+          "source": "os400/zlib.inc",
+          "upstream_sha256": "20dd44fc71b5f78195e74286491be9ef3465d5b417c0d7f2c17c27573c6373f0",
+          "installed_sha256": "20dd44fc71b5f78195e74286491be9ef3465d5b417c0d7f2c17c27573c6373f0",
+          "mode": "0664"
+        },
+        "qnx/package.qpg": {
+          "source": "qnx/package.qpg",
+          "upstream_sha256": "106bd869b64d333d7eeedd116ea1b4d92349fae923c458247d7821aaace4763d",
+          "installed_sha256": "106bd869b64d333d7eeedd116ea1b4d92349fae923c458247d7821aaace4763d",
+          "mode": "0664"
+        },
+        "test/example.c": {
+          "source": "test/example.c",
+          "upstream_sha256": "c0ef1028fc892d575b22e7957fa4efd165d20a64bbea2817cb8024be8bd96ef6",
+          "installed_sha256": "c0ef1028fc892d575b22e7957fa4efd165d20a64bbea2817cb8024be8bd96ef6",
+          "mode": "0664"
+        },
+        "test/infcover.c": {
+          "source": "test/infcover.c",
+          "upstream_sha256": "13a0d18d8bca440c4617d88c2236913f53eedebc50e469be472edd4280c697e5",
+          "installed_sha256": "13a0d18d8bca440c4617d88c2236913f53eedebc50e469be472edd4280c697e5",
+          "mode": "0664"
+        },
+        "test/minigzip.c": {
+          "source": "test/minigzip.c",
+          "upstream_sha256": "47b685743cf873f46505e4fb4cb95411d04653e496097976859849e60068a054",
+          "installed_sha256": "47b685743cf873f46505e4fb4cb95411d04653e496097976859849e60068a054",
+          "mode": "0664"
+        },
+        "treebuild.xml": {
+          "source": "treebuild.xml",
+          "upstream_sha256": "7d29a07952c0dda3bb665b5a8cbc8398a414a68010afeeff19c312358e895a6f",
+          "installed_sha256": "7d29a07952c0dda3bb665b5a8cbc8398a414a68010afeeff19c312358e895a6f",
+          "mode": "0664"
+        },
+        "trees.c": {
+          "source": "trees.c",
+          "upstream_sha256": "27f69f26e124549b3c0bd6d56d86614cac71113a79c3c06716390e12d235ad96",
+          "installed_sha256": "27f69f26e124549b3c0bd6d56d86614cac71113a79c3c06716390e12d235ad96",
+          "mode": "0664"
+        },
+        "trees.h": {
+          "source": "trees.h",
+          "upstream_sha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+          "installed_sha256": "bb0a9d3ca88ee00c81adb7c636e73b97085f6ef1b52d6d58edbe2b6dc3adeb4d",
+          "mode": "0664"
+        },
+        "uncompr.c": {
+          "source": "uncompr.c",
+          "upstream_sha256": "04dca5e31b3b8a17d1806426f66f0c539f4184d657e149d40be07070c6227b52",
+          "installed_sha256": "04dca5e31b3b8a17d1806426f66f0c539f4184d657e149d40be07070c6227b52",
+          "mode": "0664"
+        },
+        "watcom/watcom_f.mak": {
+          "source": "watcom/watcom_f.mak",
+          "upstream_sha256": "7e039b912f9cffaa40835281430bb284fa9042b0a0d12f6b34700a06bca6576e",
+          "installed_sha256": "7e039b912f9cffaa40835281430bb284fa9042b0a0d12f6b34700a06bca6576e",
+          "mode": "0664"
+        },
+        "watcom/watcom_l.mak": {
+          "source": "watcom/watcom_l.mak",
+          "upstream_sha256": "d11b4064604a034725860e63e3f6d347056372e4b1675b183e20a93533b20cc9",
+          "installed_sha256": "d11b4064604a034725860e63e3f6d347056372e4b1675b183e20a93533b20cc9",
+          "mode": "0664"
+        },
+        "win32/DLL_FAQ.txt": {
+          "source": "win32/DLL_FAQ.txt",
+          "upstream_sha256": "9e00778319381e6275691dd3a89410c99065b8c0c5db96473abe8c859cbdefd8",
+          "installed_sha256": "9e00778319381e6275691dd3a89410c99065b8c0c5db96473abe8c859cbdefd8",
+          "mode": "0664"
+        },
+        "win32/Makefile.bor": {
+          "source": "win32/Makefile.bor",
+          "upstream_sha256": "7d73a0d2c3e38b7c610bbc9c22f683a4fe1ab9b8b65649a3a8ac4ff7fcc14ba6",
+          "installed_sha256": "7d73a0d2c3e38b7c610bbc9c22f683a4fe1ab9b8b65649a3a8ac4ff7fcc14ba6",
+          "mode": "0664"
+        },
+        "win32/Makefile.gcc": {
+          "source": "win32/Makefile.gcc",
+          "upstream_sha256": "97140c30506a8f6b2edb6b3d8a1b6b539d7929d4b957deba9950301090f579bf",
+          "installed_sha256": "97140c30506a8f6b2edb6b3d8a1b6b539d7929d4b957deba9950301090f579bf",
+          "mode": "0664"
+        },
+        "win32/Makefile.msc": {
+          "source": "win32/Makefile.msc",
+          "upstream_sha256": "235529bd529d4690d5d4b7871fdd0a1f118f2fe18862cbdec5f5ac674c55a60d",
+          "installed_sha256": "235529bd529d4690d5d4b7871fdd0a1f118f2fe18862cbdec5f5ac674c55a60d",
+          "mode": "0664"
+        },
+        "win32/README-WIN32.txt": {
+          "source": "win32/README-WIN32.txt",
+          "upstream_sha256": "7e343c73483b79f977a611b1b1ae36a48868852fa954462826cf132430a5cbfe",
+          "installed_sha256": "7e343c73483b79f977a611b1b1ae36a48868852fa954462826cf132430a5cbfe",
+          "mode": "0664"
+        },
+        "win32/VisualC.txt": {
+          "source": "win32/VisualC.txt",
+          "upstream_sha256": "9ec0babd46eaa012371dee2d3a8a55d9c7130f7895512c3371c737e4a7f6a997",
+          "installed_sha256": "9ec0babd46eaa012371dee2d3a8a55d9c7130f7895512c3371c737e4a7f6a997",
+          "mode": "0664"
+        },
+        "win32/zlib.def": {
+          "source": "win32/zlib.def",
+          "upstream_sha256": "c00693a5c825f8bfbdb68124fd03cb2fa5269338071147bdaa14434aaf3962b9",
+          "installed_sha256": "c00693a5c825f8bfbdb68124fd03cb2fa5269338071147bdaa14434aaf3962b9",
+          "mode": "0664"
+        },
+        "win32/zlib1.rc": {
+          "source": "win32/zlib1.rc",
+          "upstream_sha256": "54e161029b59e99a4f9cb2281b956f00ecfb1814318ddef9c741ff4f832c5c1d",
+          "installed_sha256": "54e161029b59e99a4f9cb2281b956f00ecfb1814318ddef9c741ff4f832c5c1d",
+          "mode": "0664"
+        },
+        "zconf.h": {
+          "source": "zconf.h",
+          "upstream_sha256": "8f1ea03be4e70354187aafec635ad7c72af33fe8be44f6a82c0c8dfa3aac9108",
+          "installed_sha256": "8f1ea03be4e70354187aafec635ad7c72af33fe8be44f6a82c0c8dfa3aac9108",
+          "mode": "0664"
+        },
+        "zconf.h.cmakein": {
+          "source": "zconf.h.cmakein",
+          "upstream_sha256": "d7d32b179e89a73a23be20605dffd8d7a216d1aba5f224f0fe178939b58aeb98",
+          "installed_sha256": "d7d32b179e89a73a23be20605dffd8d7a216d1aba5f224f0fe178939b58aeb98",
+          "mode": "0664"
+        },
+        "zconf.h.in": {
+          "source": "zconf.h.in",
+          "upstream_sha256": "8f1ea03be4e70354187aafec635ad7c72af33fe8be44f6a82c0c8dfa3aac9108",
+          "installed_sha256": "8f1ea03be4e70354187aafec635ad7c72af33fe8be44f6a82c0c8dfa3aac9108",
+          "mode": "0664"
+        },
+        "zlib.3": {
+          "source": "zlib.3",
+          "upstream_sha256": "e86c7a1b1ffc566c537f382940b5f66dfd6dd94dcd307988e6294a943a3c64af",
+          "installed_sha256": "e86c7a1b1ffc566c537f382940b5f66dfd6dd94dcd307988e6294a943a3c64af",
+          "mode": "0664"
+        },
+        "zlib.3.pdf": {
+          "source": "zlib.3.pdf",
+          "upstream_sha256": "8c52e9c071425af09d4b586feb64d72d531d777577dc10e920f95fdc6c06794d",
+          "installed_sha256": "8c52e9c071425af09d4b586feb64d72d531d777577dc10e920f95fdc6c06794d",
+          "mode": "0664"
+        },
+        "zlib.h": {
+          "source": "zlib.h",
+          "upstream_sha256": "6f1c7ebe0ac0f0794852b770c20efae041a451f833c91f60f837b599ea81679e",
+          "installed_sha256": "6f1c7ebe0ac0f0794852b770c20efae041a451f833c91f60f837b599ea81679e",
+          "mode": "0664"
+        },
+        "zlib.map": {
+          "source": "zlib.map",
+          "upstream_sha256": "33e2a7c4defd6222945bb0f7191b6380afb4f518e804af86a44aad4a9090bf9e",
+          "installed_sha256": "33e2a7c4defd6222945bb0f7191b6380afb4f518e804af86a44aad4a9090bf9e",
+          "mode": "0664"
+        },
+        "zlib.pc.cmakein": {
+          "source": "zlib.pc.cmakein",
+          "upstream_sha256": "2f1d0b18ce37c2af415a469857f02aee2c41a58877aff21d29e9c6db32b55cb7",
+          "installed_sha256": "2f1d0b18ce37c2af415a469857f02aee2c41a58877aff21d29e9c6db32b55cb7",
+          "mode": "0664"
+        },
+        "zlib.pc.in": {
+          "source": "zlib.pc.in",
+          "upstream_sha256": "04c01cc2e1a0ed123518b5855f585c93a24526dd88982c414111ea1fc9f07997",
+          "installed_sha256": "04c01cc2e1a0ed123518b5855f585c93a24526dd88982c414111ea1fc9f07997",
+          "mode": "0664"
+        },
+        "zutil.c": {
+          "source": "zutil.c",
+          "upstream_sha256": "8ced40d8c88588811edd2bdb35b7439983d5e1f8e9e32b8a3b244731f3c317b7",
+          "installed_sha256": "8ced40d8c88588811edd2bdb35b7439983d5e1f8e9e32b8a3b244731f3c317b7",
+          "mode": "0664"
+        },
+        "zutil.h": {
+          "source": "zutil.h",
+          "upstream_sha256": "4944ba7e9a7387ca28092a17afcc5ed9921e253bbd4d898a3f2bc9792e453a61",
+          "installed_sha256": "4944ba7e9a7387ca28092a17afcc5ed9921e253bbd4d898a3f2bc9792e453a61",
+          "mode": "0664"
+        }
+      },
+      "metadata": {
+        "LICENSE": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243"
+      },
+      "destination": "zlib"
+    }
+  ]
+}

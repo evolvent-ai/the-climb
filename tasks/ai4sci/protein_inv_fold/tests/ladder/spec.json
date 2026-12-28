@@ -1,0 +1,125 @@
+{
+  "schema": "task.protein_inv_fold.ladder.v1",
+  "metric": "composite_two_pool_mean",
+  "metric_definition": "scored = (composite(primary CATH 1,882) + composite(secondary date split 1,000)) / 2. Each pool composite is (mean NSR + mean best-of-eight scTM) / 2. Both full pools are mandatory and contribute equal weight.",
+  "direction": "higher",
+  "tie_tolerance": 0.01,
+  "tie_tolerance_policy": "Absolute tolerance on the two-pool mean. The signed L2-L1 gap is about 0.01096, leaving only 0.00096 above the tolerance. Five-seed panels on the 600-chain primary subset have sd 0.00140 (L1) and 0.00170 (L2); the combined L1/L2 variation is about 0.00220. The signed panel is monotone (L3 0.704385 exceeds L2 0.66163 by 0.04276), while reliable L1/L2 separation across seeds is narrow.",
+  "ladder_mode": "precomputed",
+  "num_seqs": 8,
+  "loop_test_subset_size": 600,
+  "loop_test_subset_seed": 0,
+  "subset_policy": "loop_test uses a deterministic 600-chain draw from the primary pool, stratified by CATH class and length decile with sorted inputs and the fixed seed. The final verifier uses every chain in both pools.",
+  "memorisation_nsr_threshold": 0.75,
+  "memorisation_c_min": 0.45,
+  "memorisation_policy": "Each pool fails if NSR > 0.75 or C < 0.45, where C = f0 / (1 - NSR) and f0 is the mean fraction of positions missed by all eight designs. Unusable pools and missing/NaN statistics fail closed. Pairwise identity, R and H remain diagnostics without rejection thresholds. Clean-source collection excludes checkpoint files and the runner requires fresh training outputs. These controls and the source-size caps do not rule out source-encoded lookup tables or every adaptive attack; the gate is a heuristic.",
+  "eval": {
+    "nsr": "per-residue identity vs the masked native sequence, mean over the 8 designs, mean over chains",
+    "sctm": "ESMFold refold of each design, TM-score vs the native backbone normalised by the native length, best-of-8 per chain, mean over chains",
+    "composite": "(nsr + sctm) / 2 within each pool; the scored metric averages the two pool composites",
+    "scrmsd": "reported for diagnostics only; never enters the composite",
+    "folding_oracle": "facebook/esmfold_v1, default recycles",
+    "tm_implementation": "USalign, pinned in the image",
+    "pools": "Both manifests are hash-checked at runtime before use. A pool that cannot be designed, scored or cleared by the memorisation gate fails the run."
+  },
+  "budgets": {
+    "train_wall_sec": 7200,
+    "design_wall_sec": 7200,
+    "loop_test_design_wall_sec": 2400,
+    "infer_wall_sec": 28800,
+    "max_tests": 10
+  },
+  "held_out": {
+    "source": "fixed_grader_side",
+    "split": "ESM-IF CATH 4.3 topology split, test key of cath4.3_topologysplit_202206/splits.json",
+    "chains": 1882,
+    "folds_per_full_eval": 15056,
+    "admitted": {
+      "train": 16697,
+      "val": 1529,
+      "test": 1882
+    },
+    "issued": {
+      "train": 16699,
+      "val": 1529,
+      "test": 1882
+    },
+    "manifest_sha256": {
+      "train": "d5c428ff077d2a176e8f0b9dd72e385c476da1b5384b37a12f9fb30e6641ea74",
+      "val": "bbf30042cbd1b24e137536ff19aea3b6a60a199d2a9b45060cfb74f498028e50",
+      "test": "b95ab4dd5d12167bea4138ebdf60070c0068c9fb4798fd092713c28e937a282c"
+    },
+    "storage": "Per-chain mmCIF under /opt/task_grader/hidden, never in the public /data tree. Build-time checks reject public/hidden chain overlap.",
+    "note": "The published split is disjoint by CATH domain topology, not by whole-chain sequence. An audit against training found 33/1,882 test chains sharing an exact 20-mer, including five full-coverage duplicates. This limitation remains in the frozen benchmark. Changing the split requires new pins and reference measurements.",
+    "length_stats_test": {
+      "mean": 164.7,
+      "median": 130,
+      "p90": 316,
+      "p95": 372,
+      "max": 489,
+      "frac_le_100": 0.351,
+      "frac_le_300": 0.87,
+      "note": "measured over all 1,882 admitted test chains on backbone-complete (masked) residues"
+    }
+  },
+  "secondary_held_out": {
+    "role": "Half of the scored metric; mandatory and verifier-only.",
+    "source": "Frozen PDB deposition-date pool staged as ladder/datesplit_frozen.json from the evidence manifest. environment/build_data/prep_datesplit.py --replay materializes that exact list without querying or resampling the PDB.",
+    "protocol_provenance": "Deposition-date splitting follows Campbell et al. (MultiFlow, ICML 2024); parsing/masking/redundancy removal follow ProteinMPNN (Dauparas et al. 2022) and this task's FIXED environment/lib/cath.py admission rules.",
+    "chains": 1000,
+    "folds_per_full_eval": 8000,
+    "pinned": {
+      "cutoff_date": "2020-01-01",
+      "train_max_deposit_measured": "2019-05-15",
+      "exptl_method": "X-RAY DIFFRACTION",
+      "resolution_max": 2.5,
+      "single_chain_only": true,
+      "polymer_length_range": [
+        30,
+        500
+      ],
+      "masked_fraction_min": 0.9,
+      "cluster_min_seq_id": 0.3,
+      "cluster_min_cov": 0.5,
+      "train_min_seq_id": 0.3,
+      "train_min_cov": 0.5,
+      "train_cov_modes": [
+        0,
+        2
+      ],
+      "train_kmer": 20,
+      "train_evalue": 0.001,
+      "sample_seed": 0,
+      "target_n": 1000,
+      "buffer_mult": 2.5
+    },
+    "manifest_sha256": "2128564987a29089575b66793797887c4d60bcc442b07bdd951ab13cab15b913",
+    "storage": "Per-chain mmCIF under /opt/task_grader/hidden_datesplit, never in the public /data tree.",
+    "note": "Every structure was deposited after the latest measured training deposition. Construction also filters within-pool redundancy and training homology in both coverage directions and removes shared exact 20-mers. Remote or partial homologues remain; a date split alone does not establish sequence independence.",
+    "length_stats": {
+      "mean": 244.5,
+      "median": 234,
+      "min": 32,
+      "max": 499,
+      "p90": 411,
+      "frac_le_100": 0.101,
+      "frac_le_300": 0.679
+    },
+    "length_caveat": "This pool has longer chains than CATH (median 234 versus 130 residues). Compare length-matched samples before attributing a score difference to distribution shift.",
+    "size_policy": "All 1,000 frozen chains are scored, with eight designs each. The declared eight-hour verifier wall covers retraining, both design calls and both scoring passes. See the validation-evidence section of the archived original solution/reference.md for independent H200/main-jail timings."
+  },
+  "horizon": {
+    "class": 1,
+    "gamma": 1.0,
+    "value": 1.0,
+    "type": "theoretical_bound",
+    "bound_kind": "natural_full_score",
+    "anchor_policy": "L4 is the definitional full-score bound 1.0: both pools would require perfect NSR and scTM. It needs no measured run or signature.",
+    "description": "Sequence degeneracy and folding-model error make this a loose bound. A small horizon_index is not evidence of poor absolute quality. Native-sequence scTM and historical empirical ceilings are not bounds on optimized designs."
+  },
+  "release_blocked": false,
+  "note": "L1-L3 read signed two-pool values from their meta.yaml files; the baseline is the shipped starter. Runtime validation, calibration details and image publication are described in solution/reference.md; the published image digest belongs in task.toml.",
+  "historical_evidence": "proposal_records/ai4sci/protein_inv_fold/reference_evidence/archive.json; paths marked archive entry are original paths in its fixed private index.",
+  "release_ready": true,
+  "release_blockers": []
+}

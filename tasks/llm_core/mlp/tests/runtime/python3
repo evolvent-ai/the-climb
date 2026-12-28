@@ -1,0 +1,3 @@
+#!/bin/sh
+# Root control helpers use the pinned interpreter without candidate startup paths.
+exec /opt/mlp-venv/bin/python -I "$@"

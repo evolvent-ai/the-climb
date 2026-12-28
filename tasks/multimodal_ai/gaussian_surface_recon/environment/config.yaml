@@ -1,0 +1,85 @@
+# EDITABLE submission config for gaussian-surface-recon. The fixed interface.py passes this file's
+# path into your editable method/ code and the grader re-runs your method WITH this file, so put
+# your tunable knobs here rather than hard-coding them. One section per profile ("object" |
+# "unbounded"); the group names mirror the upstream 3DGS param groups (see method/config.py --
+# missing keys fall back to the upstream defaults there, unknown keys are carried through for
+# your own code to read). Starter values = official 3DGS defaults + the DTU / MipNeRF-360
+# conventions of the 2DGS evaluation lineage.
+
+seed: 0                          # torch/numpy/random seed, set at fit() start
+
+object:                          # bounded, masked, object-scale scenes (graded on surface CD)
+  model:
+    images: images               # image dir name under scene_dir
+    resolution: 2                # train at half res (2DGS DTU convention, -r 2)
+    white_background: false
+    sh_degree: 3
+    data_device: cuda
+  opt:                           # official 3DGS 30k recipe (upstream defaults)
+    iterations: 30000            # the HARD limit is the per-scene wall-clock cap, not this
+    position_lr_init: 0.00016
+    position_lr_final: 0.0000016
+    position_lr_delay_mult: 0.01
+    position_lr_max_steps: 30000
+    feature_lr: 0.0025
+    opacity_lr: 0.025
+    scaling_lr: 0.005
+    rotation_lr: 0.001
+    percent_dense: 0.01
+    lambda_dssim: 0.2
+    densification_interval: 100
+    opacity_reset_interval: 3000
+    densify_from_iter: 500
+    densify_until_iter: 15000
+    densify_grad_threshold: 0.0002
+    random_background: false
+    optimizer_type: default      # "sparse_adam" needs the accelerated rasterizer (not baked)
+  pipe:
+    convert_SHs_python: false
+    compute_cov3D_python: false
+    antialiasing: false
+    debug: false
+  extraction:                    # baseline depth-render + TSDF fusion (2DGS DTU convention)
+    voxel_size: 0.004
+    sdf_trunc: 0.016
+    depth_trunc: 3.0
+    num_cluster: 1               # keep the largest connected component
+    mask_background: true        # blank depth where scene_dir/mask/ says background (<0.5)
+
+unbounded:                       # large indoor/outdoor scenes (graded on held-out-view PSNR/SSIM/LPIPS)
+  model:
+    images: images               # graded scenes are pre-downsampled, so train at full res
+    resolution: 1
+    white_background: false
+    sh_degree: 3
+    data_device: cuda
+  opt:
+    iterations: 30000
+    position_lr_init: 0.00016
+    position_lr_final: 0.0000016
+    position_lr_delay_mult: 0.01
+    position_lr_max_steps: 30000
+    feature_lr: 0.0025
+    opacity_lr: 0.025
+    scaling_lr: 0.005
+    rotation_lr: 0.001
+    percent_dense: 0.01
+    lambda_dssim: 0.2
+    densification_interval: 100
+    opacity_reset_interval: 3000
+    densify_from_iter: 500
+    densify_until_iter: 15000
+    densify_grad_threshold: 0.0002
+    random_background: false
+    optimizer_type: default
+  pipe:
+    convert_SHs_python: false
+    compute_cov3D_python: false
+    antialiasing: false
+    debug: false
+  extraction:                    # not graded for this profile; negatives = auto rules
+    voxel_size: -1.0
+    sdf_trunc: -1.0
+    depth_trunc: -1.0
+    num_cluster: 1
+    mask_background: false

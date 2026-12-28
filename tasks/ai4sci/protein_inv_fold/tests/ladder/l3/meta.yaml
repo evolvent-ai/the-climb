@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "masked_non_ar_spatial_transformer_ensemble",
+    "description": "Eight-member heterogeneous masked non-autoregressive spatial-graph + global-Transformer inverse folding ensemble with invariant backbone geometry features, training-time sidechain auxiliary heads, and 28-step Gumbel iterative unmasking.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "composite_two_pool_mean",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "SHA256 of model.py, train.py, sample.py, dataset.py, geometry.py and config.yaml raw bytes concatenated in that order, without separators."
+  },
+  "score": {
+    "value": 0.704385,
+    "source_sha256": "a38e91c4c9e78e4bd832711b1fb3d60ac9a55c1bf9d3a5abdd1a0ffed87f1cd6",
+    "signature_sha256": "49560dd99ecb74493058519e0058e7a6692b747fcfdb707d3228e107ef27ce30",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f41405ce4b16bcbe70708fe658ad1d8f2ed91739c3cc7fdc143e45eccb74a17b",
+    "signature_definition": "SHA256 of the two-pool scoring artifact bytes.",
+    "records": [
+      "sha256:49560dd99ecb74493058519e0058e7a6692b747fcfdb707d3228e107ef27ce30"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete dual-pool evaluation"
+    }
+  },
+  "attributes": {}
+}

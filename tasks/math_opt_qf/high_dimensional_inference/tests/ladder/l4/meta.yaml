@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tier": "theoretical_upper_bound",
+  "method": {
+    "name": "simulator-informed exact-coefficient intervals",
+    "description": "simulator-informed exact-coefficient intervals",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "coverage_gated_simultaneous_interval_utility",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ff7679972aa62672b3a4b61bf9912d53e62187b9633502e3d0cec7a176327e89",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5f396c12ecc92298a586909330866636ed06c5ccfc8e95cbc517d3168b4eaca1",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8882c94ac61b3cc26096f8cef586a6c7b72c8f31cfbe7040a25a4c8a6d8af801",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/62e4616a9f8c3453ab0e3d76aa8e48890459f1f8ad970f4205653b0593d9f7e6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a9239ff7690a2bab85e647bf700b02d777f0c4d5508b08f40a11740344da0ae4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/57ddc05794e556a3a2bb64a912e580031c87386e86372baa398d1b573ff72687",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/382cd80a8ef2d7ccaa163ad3482a871ad9c7ddc1205867b7b865c00c0391e680",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ccfe82213f4c012fe86d006b8dd0079b69111f9db912119aba62ccd966b2ffcf",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b4e832266dbfe5c488f006510a36bdc54316c8d2ec7eede947f2101b9907c97c"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "type": "theoretical_bound",
+    "class": 5,
+    "gamma": 1.0
+  }
+}

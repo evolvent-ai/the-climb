@@ -1,0 +1,7 @@
+# Ephemeral co-resident build staging (patched harbor assembles _task/ = infra/coresident/
+# + ../tests/ just before the image build; never committed).
+_task/
+# Agent-writable experiment venv (the fixed stack lives at /opt/crystalgen-sun-venv).
+.venv/
+# /app/data/mp20 is a symlink to the baked, read-only /data/mp20 registry.
+data/visible

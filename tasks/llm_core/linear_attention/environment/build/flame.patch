@@ -1,0 +1,232 @@
+--- a/flame/train.py
++++ b/flame/train.py
+@@ -4,63 +4,74 @@
+ # This source code is licensed under the BSD-style license found in the
+ # LICENSE file in the root directory of this source tree.
+ 
+-import json
+-import os
++from __future__ import annotations
++
++from contextlib import nullcontext
++from datetime import timedelta
+ import time
+-from datetime import timedelta
+-
+-import fla  # noqa
++
+ import torch
+-from fla.modules.fused_linear_cross_entropy import FusedLinearCrossEntropyLoss
+-from fla.ops.utils import prepare_position_ids
+ from torch.distributed.elastic.multiprocessing.errors import record
+-from torchtitan.components.checkpoint import CheckpointManager
+-from torchtitan.components.ft import FTParallelDims, init_ft_manager
+-from torchtitan.components.loss import build_cross_entropy_loss
+-from torchtitan.components.lr_scheduler import build_lr_schedulers
+-from torchtitan.components.metrics import build_device_memory_monitor, build_metrics_processor, ensure_pp_loss_visible
+-from torchtitan.components.optimizer import build_optimizers
+-from torchtitan.distributed import ParallelDims
+ from torchtitan.distributed import utils as dist_utils
+-from torchtitan.protocols.model_converter import build_model_converters
+-from torchtitan.protocols.train_spec import TrainSpec, get_train_spec, register_train_spec
+-from torchtitan.tools import utils
+-from torchtitan.tools.logging import init_logger, logger
++from torchtitan.tools.logging import logger
+ from torchtitan.tools.profiling import maybe_enable_memory_snapshot, maybe_enable_profiling
+-from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+-
+-import custom_models
+-from flame.components.checkpoint import TrainState
+-from flame.config_manager import JobConfig
+-from flame.data import build_dataloader, build_dataset
+-from flame.models.parallelize_fla import parallelize_fla
+-from flame.models.pipeline_fla import pipeline_fla
+-from flame.tools.utils import get_nparams_and_flops
+-
+-
+-def build_tokenizer(job_config: JobConfig) -> AutoTokenizer:
++
++
++def build_tokenizer(job_config):
++    from transformers import AutoTokenizer
+     return AutoTokenizer.from_pretrained(job_config.model.tokenizer_path)
+ 
+ 
+-register_train_spec(
+-    TrainSpec(
+-        name="fla",
+-        cls=AutoModelForCausalLM,
+-        config=AutoConfig,
+-        parallelize_fn=parallelize_fla,
+-        pipelining_fn=pipeline_fla,
+-        build_optimizers_fn=build_optimizers,
+-        build_lr_schedulers_fn=build_lr_schedulers,
+-        build_dataloader_fn=build_dataloader,
+-        build_tokenizer_fn=build_tokenizer,
+-        build_loss_fn=build_cross_entropy_loss,
+-    )
+-)
+-
+-
+-# Enable debug tracing on failure: https://pytorch.org/docs/stable/elastic/errors.html
+ @record
+-def main(job_config: JobConfig):
++def main(job_config):
++    import json
++    import os
++    import time
++    from datetime import timedelta
++
++    import fla  # noqa
++    import torch
++    from fla.modules.fused_linear_cross_entropy import FusedLinearCrossEntropyLoss
++    from fla.ops.utils import prepare_position_ids
++    from torch.distributed.elastic.multiprocessing.errors import record
++    from torchtitan.components.checkpoint import CheckpointManager
++    from torchtitan.components.ft import FTParallelDims, init_ft_manager
++    from torchtitan.components.loss import build_cross_entropy_loss
++    from torchtitan.components.lr_scheduler import build_lr_schedulers
++    from torchtitan.components.metrics import build_device_memory_monitor, build_metrics_processor, ensure_pp_loss_visible
++    from torchtitan.components.optimizer import build_optimizers
++    from torchtitan.distributed import ParallelDims
++    from torchtitan.distributed import utils as dist_utils
++    from torchtitan.protocols.model_converter import build_model_converters
++    from torchtitan.protocols.train_spec import TrainSpec, get_train_spec, register_train_spec
++    from torchtitan.tools import utils
++    from torchtitan.tools.logging import init_logger, logger
++    from torchtitan.tools.profiling import maybe_enable_memory_snapshot, maybe_enable_profiling
++    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
++
++    import custom_models
++    from flame.components.checkpoint import TrainState
++    from flame.config_manager import JobConfig
++    from flame.data import build_dataloader, build_dataset
++    from flame.models.parallelize_fla import parallelize_fla
++    from flame.models.pipeline_fla import pipeline_fla
++    from flame.tools.utils import get_nparams_and_flops
++
++    register_train_spec(
++        TrainSpec(
++            name="fla",
++            cls=AutoModelForCausalLM,
++            config=AutoConfig,
++            parallelize_fn=parallelize_fla,
++            pipelining_fn=pipeline_fla,
++            build_optimizers_fn=build_optimizers,
++            build_lr_schedulers_fn=build_lr_schedulers,
++            build_dataloader_fn=build_dataloader,
++            build_tokenizer_fn=build_tokenizer,
++            build_loss_fn=build_cross_entropy_loss,
++        )
++    )
++
+     logger.info(f"Starting job: {job_config.job.description}")
+ 
+     if job_config.experimental.custom_model_path:
+@@ -359,6 +370,36 @@
+     # variables used to keep info for metrics logging
+     device_memory_monitor.reset_peak_stats()
+ 
++
++    return run_training(
++        job_config, train_state=train_state, model=model, model_parts=model_parts,
++        optimizers=optimizers, lr_schedulers=lr_schedulers, checkpoint=checkpoint,
++        metric_logger=metric_logger, parallel_dims=parallel_dims,
++        world_mesh=world_mesh, device=device, device_type=device_type,
++        train_context=train_context, maybe_enable_amp=maybe_enable_amp,
++        gc_handler=gc_handler, dp_degree=dp_degree, color=color,
++        model_param_count=model_param_count, data_iterator=data_iterator,
++    )
++
++
++def run_training(
++    job_config, *, train_state, model, model_parts, optimizers, lr_schedulers,
++    checkpoint, metric_logger, parallel_dims, world_mesh, device, device_type,
++    train_context, maybe_enable_amp, gc_handler, dp_degree, color,
++    model_param_count, data_iterator, accumulation_context=None,
++    clip_grad_norm=None, on_step_end=None, pp_mesh=None, pp_schedule=None,
++    has_last_stage=False,
++):
++    """FLAME's upstream loop with explicit construction and observation hooks.
++
++    Model/data/optimizer construction belongs to the caller. The default CLI
++    and an embedded task use the same forward/backward/update loop below.
++    See PATCHES.md for the exact upstream diff and numerical parity checks.
++    """
++    if accumulation_context is None:
++        accumulation_context = lambda model, micro_step: nullcontext()
++    if clip_grad_norm is None:
++        clip_grad_norm = dist_utils.clip_grad_norm_
+     global_batch_size = (
+         job_config.training.batch_size
+         * dp_degree
+@@ -409,7 +450,7 @@
+ 
+             losses = []
+             # do gradient accumulation if enabled
+-            for _ in range(job_config.training.gradient_accumulation_steps):
++            for micro_step in range(job_config.training.gradient_accumulation_steps):
+                 # get batch
+                 data_load_start = time.perf_counter()
+                 batch = next(data_iterator)
+@@ -442,6 +483,7 @@
+                     else None
+                 )
+                 if cu_seqlens is not None:
++                    from fla.ops.utils import prepare_position_ids
+                     position_ids = prepare_position_ids(cu_seqlens).to(torch.int32)
+                 else:
+                     position_ids = (
+@@ -488,7 +530,7 @@
+                     )
+                 else:
+                     # Non-PP forward / backward
+-                    with train_context(optional_context_parallel_ctx):
++                    with accumulation_context(model, micro_step), train_context(optional_context_parallel_ctx):
+                         with maybe_enable_amp:
+                             output = model(
+                                 input_ids=input_ids,
+@@ -506,7 +548,7 @@
+             loss = sum(losses)
+ 
+             # clip gradients
+-            grad_norm = dist_utils.clip_grad_norm_(
++            grad_norm = clip_grad_norm(
+                 [p for m in model_parts for p in m.parameters()],
+                 job_config.training.max_norm,
+                 foreach=True,
+@@ -526,6 +568,9 @@
+             else:
+                 optimizers.step()
+             lr_schedulers.step()
++
++            if on_step_end is not None:
++                on_step_end(train_state.step, loss, grad_norm)
+ 
+             # log metrics - Use MetricsProcessor
+             if metric_logger.should_log(train_state.step):
+@@ -600,13 +645,13 @@
+ 
+             # reduce timeout after first train step for faster signal
+             # (assuming lazy init and compilation are finished)
+-            if train_state.step == 1:
++            if train_state.step == 1 and torch.distributed.is_initialized():
+                 dist_utils.set_pg_timeouts(
+                     timeout=timedelta(seconds=job_config.comm.train_timeout_seconds),
+                     world_mesh=world_mesh,
+                 )
+ 
+-    if torch.distributed.get_rank() == 0:
++    if not torch.distributed.is_initialized() or torch.distributed.get_rank() == 0:
+         logger.info("Sleeping 2 seconds for other ranks to complete")
+         time.sleep(2)
+ 
+@@ -615,6 +660,8 @@
+ 
+ 
+ if __name__ == "__main__":
++    from flame.config_manager import JobConfig
++    from torchtitan.tools.logging import init_logger
+     init_logger()
+     config = JobConfig()
+     config.parse_args()

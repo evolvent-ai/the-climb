@@ -1,0 +1,4 @@
+{
+ "step_ms": 473,
+ "note": "v3 135M: baseline mb64/ga1 compile-full, mean warm step over the full v3_base_s1 8B run on 8xH200 (n=376 log records, range 465-520)"
+}

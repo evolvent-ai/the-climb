@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "panel_version": "frontierstats-p7-conditional-localization-v5",
+  "status": "fixed",
+  "source": "fixed_nominal_contract",
+  "nominal_error": 0.1,
+  "primary_null_strata": [
+    "expected_degree_null",
+    "dcbm_null",
+    "essc_er_null"
+  ],
+  "screen_confidence_error": 0.01,
+  "final_confidence_error": 0.04,
+  "adequacy_test": "hoeffding_dominated_binomial_upper_tail",
+  "crossing_guard": "events - 1 >= count * nominal_error",
+  "intervals": "two_sided_KL_joint_primary_and_diagnostic_rows",
+  "reference_relative_allowance": false,
+  "calibration": "conditional_dyad_label_randomization",
+  "private_background_replicates": 8,
+  "resampling_draws": 999,
+  "maximum_frozen_batch_size": 4,
+  "positive_output_requires_rejection": true,
+  "quality": "macro_balanced_mean_jaccard",
+  "independence_scope": "procedure_fixed_independently_of_evaluated_panel"
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tier": "L3",
+  "method": {
+    "name": "Synthesized SM100 Blackwell dual-engine FWHT combining reversed-factorization ldmatrix/stmatrix coalesced-512B STG.128, 2-MMA H_32, baked pow2 scaling, and latency-hiding SWAR H_28 multi-plane decode.",
+    "description": "Original synthesized SM100 Blackwell CUDA kernel: (1) reversed-factorization [MA, P, 256] bulk engine using column-chunked cp.async.cg.L2::256B into zero-padding 8-way XOR-swizzled SMEM, Phase-A ldmatrix.x4.trans + 2-MMA H_32/H_16/H_28 + stmatrix.x4 in overflow-safe BF16, and Phase-B transform256 + H_P butterfly with 100%-coalesced 512-byte STG.128 stores and exact power-of-2 scale baking; (2) selective zero-pre-sync 2-group per-warp pipelined forward engine; and (3) latency-hiding decode engines featuring division-free SWAR circulant H_28 hidden behind cold HBM loads, folded 1-MMA K=32 decode, PWarps=2 cooperative 32-warp reduction, and 16-warp ParallelM Phase-2; destination-passing style.",
+    "provenance": {
+      "date": "2026-12-07",
+      "agent": "Antigravity",
+      "artifact_sha256": "45769169d23317d2a81345537401b80289c73ccff0a49aca56255de837be03b9"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_dao_l1_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L3/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 3.403801,
+    "source_sha256": "45769169d23317d2a81345537401b80289c73ccff0a49aca56255de837be03b9",
+    "signature_sha256": "0917631f780be67cec38877ec2e9d3926a5788b76378f18610fa7d119e9d8d7b",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8f7051d21bfd9010a14c5c95a657824288e66eb277314bc34d59411c54e59af0",
+    "signature_definition": "SHA256 of the 2026-12-07 B200 CUPTI recalibration receipt bytes.",
+    "records": [],
+    "runs": {
+      "count": 1,
+      "unit": "complete 88-workload B200 CUPTI recalibration evaluation"
+    }
+  },
+  "attributes": {}
+}

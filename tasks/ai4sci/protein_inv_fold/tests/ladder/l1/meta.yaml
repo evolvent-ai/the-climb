@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "proteinmpnn",
+    "description": "Message-passing encoder-decoder over a k-NN backbone graph with random-order autoregressive decoding; retrained from scratch on the CATH 4.3 topology split under the task's 2h/2xH200 wall.\n",
+    "provenance": {
+      "authors": "Dauparas, Anishchenko, Bennett, Bai, Ragotte, Milles, Wicky, Courbet, de Haas, Bethel, Leung, Huddy, Pellock, Tischer, Chan, Koepnick, Nguyen, Kang, Sankaran, Bera, King, Baker",
+      "code_commit": "8907e6671bfbfc92303b5f79c4b5e6ce47cdef57",
+      "code_url": "https://github.com/dauparas/ProteinMPNN",
+      "doi": "10.1126/science.add2187",
+      "paper_title": "Robust deep learning-based protein sequence design using ProteinMPNN",
+      "venue": "Science 378:49-56",
+      "year": 2022
+    }
+  },
+  "metric": {
+    "name": "composite_two_pool_mean",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "SHA256 of the original model.py, train.py, sample.py and config.yaml raw bytes concatenated in that order, without separators."
+  },
+  "score": {
+    "value": 0.65066,
+    "source_sha256": "73be0f8009de4b5e797451155400115c4f97f7f2e9244dfbe07cef816c4bc443",
+    "signature_sha256": "c3bcf50ed4f0588a1f8ea1f45a96148b6bb2d929581f64c23f9497c09d55d2be",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/33a5faba23fa9024f1e2f3ed270d2f7e1f9536915d25f99d4be1d5173314af2c",
+    "signature_definition": "SHA256 of the original scoring artifact bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c3bcf50ed4f0588a1f8ea1f45a96148b6bb2d929581f64c23f9497c09d55d2be"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete dual-pool evaluation"
+    }
+  },
+  "attributes": {
+    "signature_file": "tests/ladder/artifacts/l1_L1B_two_pool.json",
+    "baseline_score": 0.59137
+  }
+}

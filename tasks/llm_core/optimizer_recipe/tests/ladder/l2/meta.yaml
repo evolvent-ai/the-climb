@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "Muon (Moonlight variant)",
+    "description": "Nesterov matrix momentum (0.95) with five Newton-Schulz orthogonalization steps and update-RMS scaling; fused Q/K/V row blocks are treated separately. The tied embedding and 1D groups use auxiliary AdamW. Uses the shared sqrt-WSD schedule (LR 0.007, weight decay 0.2, aux LR 0.009, final 60% cooldown, 500-step warmup) without custom decoupled weight-decay clocks or per-layer/auxiliary cooldown windows.",
+    "provenance": {
+      "arxiv_id": "2502.16982 + 2405.18392",
+      "authors": "Liu et al. (Moonshot AI & UCLA); optimizer due to Jordan et al. 2024; Haegele et al.",
+      "code_commit": "c2ad5b20",
+      "code_url": "https://github.com/MoonshotAI/Moonlight",
+      "paper_title": "Muon is Scalable for LLM Training; Scaling Laws and Compute-Optimal Training Beyond Fixed Training Durations (1 - sqrt cooldown)",
+      "venue": "preprint 2025-02; NeurIPS 2024",
+      "date": "2026-12-06"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L2/optimizer.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/98c82782271dc7305866535dc85739e4a54407e4c56caa3547bf6c8651b0acf7"
+  },
+  "score": {
+    "value": 0.88751,
+    "source_sha256": "ef9038bd8e07226e95d7b71721583caba3dbbcf55767b9d1dec4fb9d7af21630",
+    "signature_sha256": "459171482127ad45fc4cca692049c56eb4a20190d16ac5ddad7fff47aca43cb1",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/98c82782271dc7305866535dc85739e4a54407e4c56caa3547bf6c8651b0acf7",
+    "signature_definition": "SHA256 of the single-seed (seed=1) clean hidden-test evaluation receipt (test_bpb_clean.json) for clean Moonlight Muon + shared sqrt-WSD on the content-isolated test slice (0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d).",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/98c82782271dc7305866535dc85739e4a54407e4c56caa3547bf6c8651b0acf7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5853b3d54f123bd826d63c5e14a8a174fcda01574b4e1cc6b81ce5b17fa5df66",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/0a4049fa0dcb4e3ab0f6d71a8933ea0aaed46db5cb7a54e59692e8928dbabcb8"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-seed (seed=1) 8B-token recalibration run on clean hidden test slice"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5853b3d54f123bd826d63c5e14a8a174fcda01574b4e1cc6b81ce5b17fa5df66",
+      "kind": "clean_l2_single_seed_recalibration_20261206"
+    },
+    "qualification": {
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/0a4049fa0dcb4e3ab0f6d71a8933ea0aaed46db5cb7a54e59692e8928dbabcb8",
+      "kind": "clean_l2_recalibration_20261206",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/98c82782271dc7305866535dc85739e4a54407e4c56caa3547bf6c8651b0acf7"
+    }
+  }
+}

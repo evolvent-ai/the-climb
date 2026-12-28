@@ -1,0 +1,66 @@
+{
+    "metric": "fid_6nfe",
+    "direction": "lower",
+    "tie_tolerance": 0.1,
+    "ladder_mode": "precomputed",
+    "l3_pending": false,
+    "hidden_source": {
+        "type": "tests_benchmarks",
+        "description": "Official ImageNet-256 FID reference (mu (2048,), sigma (2048,2048); official inception-2015-12-05 detector) plus a teacher high-NFE memorization bank. Grader-only material fetched at docker build from the private revision-pinned evaluation dataset described by environment/hf-data.json into /opt/task_grader/assets/hidden (== ORIG_DIR, root:root 0700; it does NOT ride the tests/ tree) and read DIRECTLY by the trusted parent (tests/pipeline/step_3_scorer.py's Scorer; fixed pool, no staging step). The agent never sees it (the jail tmpfs-masks the grader dir). Per-trial inputs are a fixed-seed standard-normal latent + ImageNet class-label draw (fixed_test_seed), so the agent and every offline-measured reference rung are scored on identical inputs against the identical hidden reference."
+    },
+    "horizon": {
+        "tier": "L4",
+        "value": 5.6804,
+        "gamma": 1.0,
+        "rationale": "Teacher many-step quality floor: the de-biased FID_infinity of the FROZEN SiT-XL/2 teacher's own GUIDED sampling at high NFE, measured under this exact detector + hidden-reference pipeline at the baked CFG scale. It is the best FID attainable by integrating THIS teacher's velocity field (a sampler cannot produce a better distribution than the teacher it integrates); within the 6-NFE budget it is structurally unreachable, since a few-step solver cannot reproduce the converged many-step trajectory. Treated as a simulator/ground-truth-style bound (the high-NFE teacher is the trusted reference the few-step sampler approximates but cannot reach in-budget). The horizon index is linear in the existing log-FID coordinate (gamma = 1). Re-anchor if the teacher checkpoint or the NFE budget changes."
+    },
+    "fixed_test_seed": 12345,
+    "n_samples_fid": 10000,
+    "nfe_primary": 6,
+    "nfe_report": [
+        4,
+        6,
+        8
+    ],
+    "gen_batch_size": 250,
+    "infer_wall_sec": 2400,
+    "scoring_wall_sec": 6300,
+    "wall_budget_note": "The TWO enforced wall-clock budgets of the scoring path, in seconds. (1) infer_wall_sec = HARD per-artifact generation cap, enforced by tests/pipeline/step_2_runner.py::run_artifact -- both by the between-message deadline check and by a kill-timer backstop, so a worker that goes SILENT (a sampler that deadlocks or spins without calling net_fn) is killed too; mirrored by task.toml [budgets].infer_wall_sec, two records of one number. (2) scoring_wall_sec = deadline on the WHOLE measurement: tests/verify.py::measure clamps every generation to min(infer_wall_sec, scoring_wall_sec - elapsed), floor 60 s, so no COMBINATION of slow or wedged runs can outlive the verifier. ARITHMETIC against task.toml [verifier].timeout_sec = 7200 s (1x H100, n_samples_fid = 10000): the path runs up to THREE generations (primary NFE=6 plus the reported NFE={4,8} secondaries, which are diagnostics only and are skipped once the primary fails), each followed by VAE-decode -> detector -> FID_infinity, then the memorization guard. All generation is fenced inside scoring_wall_sec = 6300 s; the remaining 900 s covers the final decode+FID+memguard (~350 s measured-scale) plus ladder/IO and harbor overhead -> 6300 + 900 = 7200 s with the trailing scoring itself carrying ~550 s of slack. The per-artifact 2400 s is deliberately GENEROUS (a wedge is caught in ~40 min, leaving over an hour to still write reward.json) rather than tuned to the honest per-generation cost, because that cost is near-CONSTANT across submissions: the expensive part (the frozen teacher's guided forwards) runs in the TRUSTED PARENT capped at nfe calls per batch for everyone alike, so only the agent's own weightless Python between calls varies, and an honest-but-slow submission must never be killed. The total fence, not the per-artifact cap, is what guarantees the fit. Re-derive both whenever n_samples_fid, nfe_report, the GPU class, or [verifier].timeout_sec change; a timing oracle run should confirm the 900 s trailing reserve. (These replace the former per_image_budget_sec=0.4, whose derived cap 8*0.4*n+600 = 32600 s was ~4.5x the verifier timeout -- and which could not fire at all on a silent worker -- so harbor killed the trial before the task's own backstop and test.sh's fail-closed reward writer never ran.)",
+    "artifact_max_mb": 16.0,
+    "teacher_floor_fid": {
+        "sit_xl2_imagenet256": 5.6804
+    },
+    "fid_infinity": {
+        "enabled": true,
+        "reps": 16,
+        "subsample_seed": 999,
+        "grid_fracs": [
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+        ],
+        "note": "Gen-side FID_infinity (Chong & Forsyth 2020): the scored FID is the N->inf intercept of FID(1/n), fit over n = grid_fracs * n_samples_fid (>= 0.4 so every fit point sits well above the 2048-d feature dim, out of the high-curvature regime), reps stratified-by-class subsets per size, OLS on per-size means. Removes the severe small-sample covariance bias (plain FID@10k reads ~10 pts high) so floor/baseline/rungs/agent are all comparable. Deterministic (fixed seed) => an identical re-run reproduces the score. Set enabled=false to fall back to plain FID."
+    },
+    "memguard": {
+        "sample_n": 5000,
+        "cosine_threshold": 0.92,
+        "max_dup_fraction": 0.3
+    },
+    "test_oracle": {
+        "n_samples_fid": 10000,
+        "fid_infinity_reps": 16,
+        "rung_anchors": {
+            "note": "The measured STARTER anchor (the shipped flow-Euler environment/generator.py, measured offline at the full verifier N on the identical hidden reference). This is the ONE reference constant that lives here: the L1/L2/L3 rungs are read from their SIGNED tests/ladder/l*/meta.yaml score blocks and the L4 floor from horizon.value / teacher_floor_fid -- nothing mirrors them here (the former l1/l2/l3/floor mirror keys were removed 2026-07-28: no code read them and they imposed a two-copy sync discipline). loop-test (tests/loop_test_cli.py) reads no anchors at all: it returns the agent's measured FID@6 + valid/nfe_ok/memorization_ok, with no benchmark-layer keys (agent-visible-surface rule). Re-measure this baseline if the hidden reference, N/reps, or the starter generator ever change.",
+            "baseline": 23.0913
+        },
+        "note": "TEST (feedback) profile: per `loop-test submit` the co-resident daemon runs tests/loop_test_cli.py, which calls the SAME tests/verify.py::measure() the verifier calls, at the FULL n_samples_fid / fid_infinity_reps above (== the verifier) -- re-running the agent's CURRENT generator.py over the parent-counted teacher, giving the agent's EXACT FID. Returns {fid (two decimals; 999.0 when invalid), valid, nfe_ok, memorization_ok} -- no benchmark-layer keys (no ladder/horizon; agent-visible-surface rule 2026-07-10), never the hidden reference or any sample. The NFE budget and the memorization guard are MEASURED on the re-run, not trusted. Counted against [budgets].max_tests by the co-resident daemon (each call is a full-N re-run, ~30-45 min, so keep the budget deliberate)."
+    },
+    "ladder_mode_justification": "precomputed (project default since 2026-07-09): the VERIFIER re-runs ONLY the agent (verify.py::measure, driving step_1 -> step_2 -> step_3 in one process) and reads the reference ladder from the SIGNED tests/ladder/l*/meta.yaml score blocks (baseline from test_oracle.rung_anchors, floor from horizon.value). Justified here because every rung is a DETERMINISTIC fixed-seed sampler measured offline at the full verifier N on the identical hidden reference -- a signed constant equals a live re-run, and skipping the baseline+L1+L2+L3 co-run cuts ~2/3 of verify wall-clock. The AGENT is always re-run live (FID/NFE/memorization are measured, never trusted); loop-test reads no anchors (agent-visible-surface rule, 2026-07-11). measure() has no co-run branch; offline anchor re-measurement runs outside the image via scripts/multimodal_ai/diffusion_fast_sampling/ladder_src/measure/measure.py, which reads solution/L{1,2,3} + the environment/ starter directly. Re-measure + re-sign the meta.yaml constants (and the baseline anchor) if the teacher, detector, hidden ref, N, or CFG scale ever changes.",
+    "release_ready": true,
+    "release_blocked": false,
+    "release_note": "Use the signed deterministic sampler references. L3 was evaluated on the complete fixed-seed panel. The task owner waived the five-seed ordering check on 2026-07-30. The archived 75-minute smoke trajectory is excluded from full-budget calibration. The two 12-hour trajectories are retained."
+}

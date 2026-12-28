@@ -1,0 +1,6 @@
+{
+  "seed": 1,
+  "micro_batch": 32,
+  "grad_accum": 2,
+  "fla_tilelang": "0"
+}

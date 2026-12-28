@@ -1,0 +1,8 @@
+tests/private/release_panel_*.json
+tests/private/hidden_generator_v2.py
+tests/private/hidden_generator_v2.sha256
+tests/private/hidden_generator_v3.py
+tests/private/hidden_generator_v3.sha256
+tests/private/evaluation_audit.json
+tests/private/*
+!tests/private/README.md

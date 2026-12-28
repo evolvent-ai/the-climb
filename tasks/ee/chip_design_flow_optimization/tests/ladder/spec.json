@@ -1,0 +1,75 @@
+{
+  "baseline": {
+    "value": 125000.0,
+    "source_sha256": "61123ca43e15dbc035ac68c544a2f803f08eb10ed52fa64f714fffddcc48cc54",
+    "signature_sha256": "635a23c3e21c040cbd3bf0edad729c4ba3f6d5ab1bbf557903746d1bf6716325",
+    "method": "default_point",
+    "receipt": "baseline_measurement.json",
+    "receipt_sha256": "aebc8176a226418a6af599438d8685f289122362f5ad9465baf557710e341dc3",
+    "source": "solution/default_point/source",
+    "selection": "First original formal seed-0 measurement of all task defaults in one fresh post_route job.",
+    "method_freeze": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/caf554d92c5193cf59f9cfd26cf3abccfe88e0b25b0bfa0c8fe4def2e7631a87",
+    "measurement": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/aebc8176a226418a6af599438d8685f289122362f5ad9465baf557710e341dc3"
+  },
+  "direction": "higher",
+  "held_out": {
+    "note": "Development and loop-test run the public feedback profile (ibex_core, SKY130HD, 15.0 ns SDC). Final verify.py runs a distinct grader-only final ibex_core RTL/timing profile (16.0 ns SDC) normalized against its own measured default.",
+    "source": "grader_only_final_profile"
+  },
+  "horizon": {
+    "bound_kind": "baseline_to_l3_gain_v1",
+    "class": 6,
+    "gamma": 1.0,
+    "proof": "l4/PROOF.md",
+    "rationale": "Repeat the measured gain from the untuned default to L3 once above L3. Use linear interpolation up to the endpoint.",
+    "source": "none",
+    "strength": "Class-6 proxy capped by the 150 cubed analytic ceiling. A future search may exceed the proxy.",
+    "type": "proxy",
+    "value": 344744.8676107604
+  },
+  "identity_rebinding": {
+    "current_evaluation_sha256": "f96e5f62e8a051cec16fa505fa8ed474786721a3336cc80ce2d60ae4dd085767",
+    "reference_evaluation_sha256": "d819b1848cba90f4e263e6ec5869cc322391eab90ffdf25174e365e4b26b35d6",
+    "record": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371",
+    "collection": {
+      "new_measurements": [
+        "baseline"
+      ],
+      "retained_original_first_measurements": [
+        "l1",
+        "l2",
+        "l3"
+      ]
+    }
+  },
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "Human and agent-reference scores require full expensive online physical-flow searches. Their exact source, environment, budget and repeated-run receipts must be bound before signing. The submitted candidate always runs live through the identical loop-test/final pipeline.",
+  "metric": "hypervolume",
+  "ordering_policy": {
+    "rule": "Reference anchors must be finite and adjacent levels must be separated by strictly more than tie_tolerance (2000 HV).",
+    "selection": "Use each fixed method's first original formal seed-0 result under the same physical evaluator, resources and budget.",
+    "variation": "Retain independent repeats, other seeds and failed outcomes as diagnostic evidence; their maxima or averages do not replace the selected scalar. The task-local ordering does not establish field-wide superiority or statistical significance.",
+    "baseline_rule": "The zero method stops after its sole paid post-route job. Rejection, failure or a different default point blocks this calibration. Every method has the same budget ceiling. No alternate trial may replace a first measurement."
+  },
+  "reference_point": [
+    150.0,
+    150.0,
+    150.0
+  ],
+  "release_blocked": false,
+  "release_ready": true,
+  "release_scope": "The new default point and the original L1, L2 and L3 are bound to one final profile. Release requires reviewed originals, resource equivalence, immutable evidence, installed-image readback and operator approval.",
+  "tie_tolerance": 2000.0,
+  "tie_tolerance_mode": "absolute",
+  "tie_tolerance_status": "Strict-clear threshold (metric > target + tie_tolerance) for discrete l*_clear flags and minimum adjacent anchor gap; continuous reward uses exact reference anchor positions.",
+  "reference_protocol": "flow-default-point-v2",
+  "history": {
+    "previous_spec": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/ladder/spec.json",
+    "first_round": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/88401eb889b48b64b04c65b74c67155e5b6dbdacfb9e38cc1f9070a4351ad4e1",
+    "previous_method": "orfs_autotuner_nsga2_adapter",
+    "previous_installer": "starter",
+    "previous_value": 221012.62499190908,
+    "previous_measurement": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/7cde92cfb4f5745cfcd22c72b464e5072677e9d4a96884c35e68129756268eac",
+    "reason": "The original NSGA-II score exceeded L1 and L2. The revised protocol was chosen after that observation. The first run remains historical."
+  }
+}

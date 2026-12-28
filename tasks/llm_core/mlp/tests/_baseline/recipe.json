@@ -1,0 +1,17 @@
+{
+ "lr": 0.007,
+ "schedule": "wsd",
+ "decay_frac": 0.6,
+ "warmup_steps": 500,
+ "weight_decay": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "eps": 1e-08,
+ "grad_clip": 1.0,
+ "global_batch_tokens": 1048576,
+ "provisional": false,
+ "rule": "SmolLM2-135M AdamW with the horizon-dependent knobs re-tuned for the 8B-token budget on this frame: the optimizer_recipe task's L1 calibration (full-scale coordinate descent over lr / wd / warmup / decay fraction, seeds 1+2) — peak lr 7e-3, wd 0.1, WSD linear decay over the final 60% of steps, warmup 500 (published 2T-horizon values lr 3e-3 / wd 0.01 / decay 20% sit ~0.01 BPB above this optimum at 8B; schedule alone is -0.007).",
+ "note": "FROZEN for every arm of this task: the recipe lives in climb/optimizer.py, which is part of the hash-checked surface ([files].fixed) - a submission cannot declare recipe changes. Signing runs on the maintainer fleet executed these exact values through the trainer's --opt-json override of the same AdamWBundle (recorded per run in meta.json config.opt_hparams); the shipped defaults bake the identical values. Re-signed 2026-09-19 (previously the published SmolLM2 recipe, shared with the sibling tasks)."
+}

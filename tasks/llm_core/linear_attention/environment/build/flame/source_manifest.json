@@ -1,0 +1,79 @@
+{
+  "repository": "https://github.com/fla-org/flame",
+  "commit": "24dea9133e2166da89a563afbdcefb7c55615646",
+  "files": {
+    "LICENSE": {
+      "upstream_sha256": "5460751695e4edd39d460a00ee2391389e928a7aad1538c3604257dae0ae2277",
+      "vendored_sha256": "5460751695e4edd39d460a00ee2391389e928a7aad1538c3604257dae0ae2277"
+    },
+    "flame/__init__.py": {
+      "upstream_sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+      "vendored_sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+    },
+    "flame/components/__init__.py": {
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "flame/components/checkpoint.py": {
+      "upstream_sha256": "67a45bfd88d3a6ec2ee78ae6af2af1c5ee192c268a77516b42603de2ec926900",
+      "vendored_sha256": "67a45bfd88d3a6ec2ee78ae6af2af1c5ee192c268a77516b42603de2ec926900"
+    },
+    "flame/config_manager.py": {
+      "upstream_sha256": "aed18c66bb0012e34ca62d8819df496cef233b0f356647b2f7443b8fe4943d95",
+      "vendored_sha256": "aed18c66bb0012e34ca62d8819df496cef233b0f356647b2f7443b8fe4943d95"
+    },
+    "flame/data.py": {
+      "upstream_sha256": "76342d572c9553bf56b8056182d53cb5028958bb7fba97d1fa264e1894f08654",
+      "vendored_sha256": "76342d572c9553bf56b8056182d53cb5028958bb7fba97d1fa264e1894f08654"
+    },
+    "flame/models/__init__.py": {
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "flame/models/activation_offloading.py": {
+      "upstream_sha256": "d7799b8d5bceea01170b6ab7caf43b5fb521d2db64e136c5d5219774743cdfea",
+      "vendored_sha256": "d7799b8d5bceea01170b6ab7caf43b5fb521d2db64e136c5d5219774743cdfea"
+    },
+    "flame/models/fla.toml": {
+      "upstream_sha256": "55e6fdf9b83d9ce190fa6730677b3167359e2214e5e0b162eff14940bd496eef",
+      "vendored_sha256": "55e6fdf9b83d9ce190fa6730677b3167359e2214e5e0b162eff14940bd496eef"
+    },
+    "flame/models/parallelize_fla.py": {
+      "upstream_sha256": "dd1501ba88f48dc77ddc726bc4701c5076bb82e4856135f940d8f0b9d4722afd",
+      "vendored_sha256": "dd1501ba88f48dc77ddc726bc4701c5076bb82e4856135f940d8f0b9d4722afd"
+    },
+    "flame/models/pipeline_fla.py": {
+      "upstream_sha256": "6e34e3d8552ad0271def0d7d53ae349f4c46c8f57fe4a81bb870e9230da835ab",
+      "vendored_sha256": "6e34e3d8552ad0271def0d7d53ae349f4c46c8f57fe4a81bb870e9230da835ab"
+    },
+    "flame/tools/__init__.py": {
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "flame/tools/utils.py": {
+      "upstream_sha256": "12a412cfe7b8885124fbe45fb6ac388641e40392b479b45dc6505f7580ca166c",
+      "vendored_sha256": "12a412cfe7b8885124fbe45fb6ac388641e40392b479b45dc6505f7580ca166c"
+    },
+    "flame/train.py": {
+      "upstream_sha256": "fef23501c2554ddbb6dc92c514a891341eb83f60b1d022fcfe4b92731825f947",
+      "vendored_sha256": "cfec0bcf50cfd7863af02532f9d9178ecdd5490aa4deecaf0a41f48014ec3b19"
+    },
+    "flame/utils/__init__.py": {
+      "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "vendored_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "flame/utils/convert_dcp_to_hf.py": {
+      "upstream_sha256": "b2938624c6535e3e5e62e01b5473ea777dd431e56cf789fc5f50a45e7a7d4f5a",
+      "vendored_sha256": "b2938624c6535e3e5e62e01b5473ea777dd431e56cf789fc5f50a45e7a7d4f5a"
+    },
+    "flame/utils/convert_hf_to_dcp.py": {
+      "upstream_sha256": "5ed61d072b91f9c82c7d1b9c01fcae7a8ee2c5104cafd7cd4a9621aa410ed27d",
+      "vendored_sha256": "5ed61d072b91f9c82c7d1b9c01fcae7a8ee2c5104cafd7cd4a9621aa410ed27d"
+    },
+    "flame/utils/preprocess.py": {
+      "upstream_sha256": "2f722c30ccd8315fea7184c23e34e5008aee364d5fe328411201b950774f2a9a",
+      "vendored_sha256": "2f722c30ccd8315fea7184c23e34e5008aee364d5fe328411201b950774f2a9a"
+    }
+  },
+  "patch_sha256": "6e823fa58ab9728468f9244b1f97acb806b2e7d38bdf9a66a822d7c5746392f8"
+}

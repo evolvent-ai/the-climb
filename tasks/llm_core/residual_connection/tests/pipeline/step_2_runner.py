@@ -1,0 +1,278 @@
+"""Frozen training invocation through interface.py and the shared candidate executor.
+Shared by loop-test and final verification.
+"""
+from __future__ import annotations
+
+import errno
+import hashlib
+import importlib.util
+import json
+import os
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+from . import step_3_scorer as scorer
+
+
+_CANDIDATE_EXEC = os.path.join(
+    os.environ.get("TASK_INFRA_DIR", "/opt/task_infra"), "candidate_exec.py")
+_VENV_DIR = os.environ.get("TASK_PREBUILT_VENV", "/opt/resconn-venv")
+_TRAIN_DATA_DIR = "/data"
+#: Bounded stderr kept from a failed rebuild (bytes). Sized for torchrun's
+#: whole multi-rank traceback block, matching dfa_optimization's verify.py.
+_STDERR_TAIL_BYTES = 16000
+
+
+_DIAGNOSTIC_FILE_BYTES = 1 << 20
+_DIAGNOSTIC_TOTAL_BYTES = 4 << 20
+_DIAGNOSTIC_FREE_BYTES = 16 << 20  # Reserve space for ordinary verifier results.
+
+
+def _retain_training_diagnostics(log_dir: str, src_dir: str, out_dir: str,
+                                 cmd: list[str] | None, result: dict, *, outcome: str,
+                                 timeout: float, proc=None, error=None) -> None:
+    """Best-effort final evidence, after timing; never a scoring input.
+
+    These limits cover the durable copy, not the executor's earlier staging I/O.
+    """
+    directory = None
+    record = {
+        "schema_version": 1, "complete": False, "attempt": None,
+        "source": {"src_dir": src_dir, "out_dir": out_dir,
+                   "runner": os.path.abspath(__file__), "candidate_executor": _CANDIDATE_EXEC},
+        "requested_command": cmd, "requested_timeout_sec": timeout,
+        "outcome": outcome, "result": dict(result),
+        "returncode": proc.returncode if proc is not None else None,
+        "exception_type": type(error).__name__ if error is not None else None,
+        "per_object_bytes": _DIAGNOSTIC_FILE_BYTES, "total_bytes": _DIAGNOSTIC_TOTAL_BYTES,
+        "files": {},
+    }
+    try:
+        os.makedirs(log_dir, mode=0o700, exist_ok=True)
+        directory = tempfile.mkdtemp(prefix="training_diagnostics_", dir=log_dir)
+        os.chmod(directory, 0o700)
+        record["attempt"] = os.path.basename(directory)
+
+        def write(name: str, data: bytes) -> None:
+            space = os.statvfs(log_dir)
+            if space.f_bavail * space.f_frsize < len(data) + _DIAGNOSTIC_FREE_BYTES:
+                raise OSError(errno.ENOSPC, "insufficient diagnostic space")
+            path = os.path.join(directory, name)
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+            try:
+                with os.fdopen(fd, "wb", buffering=0) as stream:
+                    os.fchmod(stream.fileno(), 0o600)
+                    if stream.write(data) != len(data):
+                        raise OSError(errno.EIO, "short diagnostic write")
+            except Exception:
+                os.unlink(path)
+                raise
+
+        # An interruption during collection leaves an explicitly incomplete receipt.
+        write("receipt.json", json.dumps(record, separators=(",", ":")).encode("utf-8"))
+        remaining = _DIAGNOSTIC_TOTAL_BYTES
+        pipes = {"stdout.bin": getattr(proc, "stdout", getattr(error, "output", None)),
+                 "stderr.bin": getattr(proc, "stderr", getattr(error, "stderr", None))}
+        for name in ("meta.json", "log.jsonl", "stdout.bin", "stderr.bin"):
+            entry = {"status": "missing", "source_bytes": None, "retained_bytes": 0,
+                     "truncated": False, "offset": None, "region": None, "sha256": None}
+            record["files"][name] = entry
+            try:
+                allowance = min(_DIAGNOSTIC_FILE_BYTES, remaining)
+                if name in pipes:
+                    data = pipes[name]
+                    if data is None:
+                        continue
+                    if isinstance(data, str):
+                        data = data.encode("utf-8", "replace")
+                    size = len(data)
+                    offset = max(0, size - allowance)
+                    data = data[offset:offset + allowance]
+                    entry["source_bytes"] = size
+                else:
+                    path = os.path.join(out_dir, name)
+                    if not stat.S_ISREG(os.lstat(path).st_mode):
+                        entry["status"] = "not_regular"
+                        continue
+                    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+                    with os.fdopen(fd, "rb", buffering=0) as stream:
+                        info = os.fstat(stream.fileno())
+                        if not stat.S_ISREG(info.st_mode):
+                            entry["status"] = "not_regular"
+                            continue
+                        size = info.st_size  # Observed size; hashes cover only retained bytes.
+                        entry["source_bytes"] = size
+                        if name == "meta.json" and size > allowance:
+                            entry["status"] = "oversized"
+                            continue
+                        offset = max(0, size - allowance)
+                        stream.seek(offset)
+                        data = stream.read(min(size, allowance))
+                remaining -= min(size, allowance)
+                write(name, data)
+                truncated = offset > 0 or len(data) < size
+                entry.update(status="truncated" if truncated else "saved",
+                             retained_bytes=len(data), truncated=truncated, offset=offset,
+                             region="tail" if offset else ("prefix" if truncated else "full"),
+                             sha256=hashlib.sha256(data).hexdigest())
+            except FileNotFoundError:
+                entry["status"] = "missing"
+            except Exception as exc:
+                entry.update(status="error", error=type(exc).__name__)
+        record["complete"] = True
+        write("receipt.json.tmp", json.dumps(record, separators=(",", ":")).encode("utf-8"))
+        os.replace(os.path.join(directory, "receipt.json.tmp"), os.path.join(directory, "receipt.json"))
+    except Exception as exc:  # Diagnostics must never replace the scientific verdict.
+        if directory is not None:
+            shutil.rmtree(directory, ignore_errors=True)
+        # Roll back data if its receipt cannot be committed; try a small private fallback.
+        record.update(complete=False, collection_error=type(exc).__name__)
+        for entry in record["files"].values():
+            if entry["status"] in ("saved", "truncated"):
+                entry.update(status="discarded", retained_bytes=0, sha256=None)
+        fallback = None
+        try:
+            data = json.dumps(record, separators=(",", ":")).encode("utf-8")
+            space = os.statvfs(log_dir)
+            if space.f_bavail * space.f_frsize < len(data) + _DIAGNOSTIC_FREE_BYTES:
+                return
+            fd, fallback = tempfile.mkstemp(prefix="training_diagnostics_error_", suffix=".json", dir=log_dir)
+            with os.fdopen(fd, "wb", buffering=0) as stream:
+                os.fchmod(stream.fileno(), 0o600)
+                if stream.write(data) != len(data):
+                    raise OSError(errno.EIO, "short diagnostic receipt write")
+        except Exception:
+            if fallback is not None:
+                try:
+                    os.unlink(fallback)
+                except OSError:
+                    pass
+
+
+def _load_candidate_exec():
+    """Shared executor (house pattern): netns shim + privilege-dropped sandbox."""
+    spec = importlib.util.spec_from_file_location("task_candidate_exec", _CANDIDATE_EXEC)
+    if spec is None or spec.loader is None:
+        raise OSError(f"candidate executor unavailable at {_CANDIDATE_EXEC}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def gpu_count() -> int:
+    try:
+        import torch
+        n = int(torch.cuda.device_count())
+        if n > 0:
+            return n
+    except Exception:  # noqa: BLE001 — fall through to nvidia-smi
+        pass
+    try:
+        proc = subprocess.run(["nvidia-smi", "-L"], stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, timeout=30)
+        if proc.returncode == 0:
+            return len([l for l in proc.stdout.decode().splitlines() if l.strip()])
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+    return 0
+
+
+def resolve_batch(meta_cfg: dict, world: int, seq_len: int = 2048) -> tuple[int, int]:
+    """(micro_batch, grad_accum) preserving the frozen global batch
+    (GLOBAL_BATCH_TOKENS = 512 seqs x 2048). Honours the submitted split when
+    it exactly fits this world size; else derives one; raises when the frozen
+    batch cannot be split across `world` ranks."""
+    per_step_seqs = scorer.GLOBAL_BATCH_TOKENS // seq_len  # 512
+    try:
+        mb = int(meta_cfg.get("micro_batch"))
+        ga = int(meta_cfg.get("grad_accum"))
+        if mb > 0 and ga > 0 and mb * ga * world == per_step_seqs:
+            return mb, ga
+    except (TypeError, ValueError):
+        pass
+    mb = 16
+    if per_step_seqs % (mb * world) == 0:
+        return mb, per_step_seqs // (mb * world)
+    if per_step_seqs % world == 0:
+        return per_step_seqs // world, 1
+    raise RuntimeError(f"cannot split frozen global batch across {world} ranks")
+
+
+def run_training(src_dir: str, out_dir: str, *, topology: str, seed: int,
+                 lr: float, total_tokens: int, wall_sec: float,
+                 micro_batch: int, grad_accum: int, nproc: int,
+                 diagnostic_log_dir: str | None = None) -> dict:
+    """Returns {ok, reason, train_s}. reason is the fail-closed code:
+    train_wall (hard wall exceeded, subprocess timeout) | train_failed."""
+    out = {"ok": False, "reason": "", "train_s": 0.0}
+    py = os.path.join(_VENV_DIR, "bin", "python")
+    cmd = [py, os.path.join(src_dir, "interface.py"), "--nproc", str(nproc),
+           "--topology", topology, "--compile-full",
+           "--seed", str(int(seed)),
+           "--lr", f"{float(lr):.10g}",
+           "--total-tokens", str(int(total_tokens)),
+           "--data-dir", "/data/fwedu_train",
+           "--dev-bin", "/data/eval_fwedu/dev.bin",
+           "--dev-meta", "/data/eval_fwedu/dev_meta.json",
+           "--out-dir", out_dir,
+           "--micro-batch", str(int(micro_batch)),
+           "--grad-accum", str(int(grad_accum))]
+    env = {
+        "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/tmp",
+        "PYTHONPATH": src_dir, "OMP_NUM_THREADS": "4",
+        "HF_HUB_OFFLINE": "1", "HF_DATASETS_OFFLINE": "1",
+        "TRANSFORMERS_OFFLINE": "1", "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTORCH_ALLOC_CONF": "expandable_segments:True",
+    }
+    os.makedirs(out_dir, exist_ok=True)
+
+    proc = error = None
+    outcome = "spawn_error"
+    diagnostic_kwargs = ({"keep_output_names": ("meta.json", "log.jsonl")}
+                         if diagnostic_log_dir is not None else {})
+    t0 = time.time()
+    try:
+        try:
+            proc = _load_candidate_exec().run(
+                cmd, artifact_dir=src_dir, output_dir=out_dir, venv_dir=_VENV_DIR,
+                env=env, timeout=wall_sec, ro_binds=["/data"], private_shm=True,
+                **diagnostic_kwargs)
+        except subprocess.TimeoutExpired as exc:
+            error = exc
+            outcome = "timeout"
+            out["reason"] = "train_wall"
+            out["train_s"] = time.time() - t0
+            return out
+        except (OSError, ValueError, PermissionError) as exc:
+            error = exc
+            print(f"[rebuild] spawn failed: {exc!r}", file=sys.stderr)
+            out["reason"] = "train_failed"
+            return out
+        out["train_s"] = time.time() - t0
+        if proc.returncode != 0:
+            outcome = "nonzero_exit"
+            # torchrun appends its summary after the actual rank tracebacks.
+            # Bound the raw bytes before decoding so long failures stay bounded.
+            tail = (proc.stderr or b"")[-_STDERR_TAIL_BYTES:]
+            sys.stderr.write(tail.decode("utf-8", "replace"))
+            sys.stderr.write(f"\n[rebuild] train failed: exit {proc.returncode}\n")
+            sys.stderr.flush()
+            out["reason"] = "train_failed"
+            return out
+        if not os.path.isfile(os.path.join(out_dir, "ckpt.pt")):
+            outcome = "missing_checkpoint"
+            out["reason"] = "train_failed"
+            return out
+        outcome = "success"
+        out["ok"] = True
+        return out
+    finally:
+        if diagnostic_log_dir is not None:
+            _retain_training_diagnostics(
+                diagnostic_log_dir, src_dir, out_dir, cmd, out, outcome=outcome,
+                timeout=wall_sec, proc=proc, error=error)

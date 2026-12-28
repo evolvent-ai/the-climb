@@ -1,0 +1,51 @@
+{
+  "attributes": {
+    "runnable_source_sha256": "c5aac230de823087dade0ce827fee0d791b66a487f6929743a9a1532046b6af4",
+    "signature_file": "ladder/artifacts/l2_release_v1.json"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/02a58f64587be5ba3982251330869e94d7f5a3e815f0af96d1f8dc90c9f9d43d",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/4d0f0ee28e991fe6c679f0fafe1b9edd4d6a0840c73843d594502659fd4872f4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/8bc48720c086803aae201bdc28e31a5d5ba5811ce709d9834c93244d3e50e8ee",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/ad47be8c5eaf5d4d43cd5585cf91be318c16be2610b2affc131167e4a8b5af76",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/eb1e2b555c06b9ee01713db5f0fc48318d8b476824d4e30325c1b8b610eb2a75",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/057260854ee0b19b8eb5c5dc68640813bd6ad3919f34871b602a942d4ea941c4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/49ff8f28490fd64efbcfde21683a235a87cf92610c6b0cda5c2517d11a32a48f"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent full generated audit roots"
+    },
+    "signature_definition": "SHA256 of the original release receipt bytes at hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/4d0f0ee28e991fe6c679f0fafe1b9edd4d6a0840c73843d594502659fd4872f4"
+  },
+  "method": {
+    "description": "omnibus model-X CRT with fixed source weighting",
+    "name": "omnibus model-X CRT with fixed source weighting",
+    "provenance": {
+      "artifact_sha256": "c5aac230de823087dade0ce827fee0d791b66a487f6929743a9a1532046b6af4",
+      "arxiv_id": "2211.14698",
+      "authors": "Ziang Niu, Abhinav Chakraborty, Oliver Dukes, and Eugene Katsevich",
+      "code_url": "https://cran.r-project.org/package=GeneralisedCovarianceMeasure",
+      "doi": "10.1214/24-AOS2372",
+      "paper_title": "Reconciling Model-X and Doubly Robust Approaches to Conditional Independence Testing",
+      "type": "human_reference"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "route_validity_gated_cit_utility"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "SHA256 of the installed reference candidate.py bytes."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "4d0f0ee28e991fe6c679f0fafe1b9edd4d6a0840c73843d594502659fd4872f4",
+    "source_sha256": "c5aac230de823087dade0ce827fee0d791b66a487f6929743a9a1532046b6af4",
+    "value": 0.6614136392649058
+  },
+  "tier": "human_sota"
+}

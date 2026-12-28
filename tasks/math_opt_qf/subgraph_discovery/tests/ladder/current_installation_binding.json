@@ -1,0 +1,270 @@
+{
+  "current_protocol": {
+    "contract": {
+      "direction": "higher",
+      "frontierstats_problem": 7,
+      "held_out": {
+        "cases": 3963,
+        "count_contract_revision": "half-core-paper-er480-v1",
+        "evaluation_lineage": "same-root reevaluation after a runtime-driven design amendment",
+        "hidden_families": 17,
+        "macro_strata": 7,
+        "panel_version": "frontierstats-p7-conditional-localization-v5",
+        "paper_cases": {
+          "essc_er_null": 480,
+          "essc_single_community": 180
+        },
+        "reps_per_stratum": 648,
+        "scales": 3,
+        "screen_reps_per_stratum": 108,
+        "search_budgets": [
+          4
+        ],
+        "stability_cases": 63,
+        "type": "fixed_versioned_private_generator_panel"
+      },
+      "horizon": {
+        "class": 5,
+        "gamma": 1.0,
+        "type": "theoretical_bound",
+        "value": 1.0
+      },
+      "ladder_mode": "rerun",
+      "metric": "nominal_adequacy_gated_macro_jaccard",
+      "rerun": {
+        "baseline_mode": "fixed_signed_release",
+        "cpus_per_arm": 4,
+        "reference_python": "/opt/frontierstats-venv/bin/python",
+        "score_authority": "fixed_baseline_live_reference_reruns"
+      },
+      "scientific_level": 3,
+      "scientific_scope": "expected_degree_dcbm_plus_one_shifted_block_geometry_and_one_scalar_attribute",
+      "tie_tolerance": 0.005,
+      "time_limit_sec": 5100
+    },
+    "files": {
+      "_handout/candidate.py": "47aa152720033a4fb87bebae9b31cb4407ee0ec2ef13c09d728ffb44555528ad",
+      "_handout/config.yaml": "bcb4829433596b97e14ad4c0b394866edb10003e73396acaeb87260e8269289c",
+      "_handout/contract.py": "e60c7bcf19d6feb402b7c427716e1e55edc1affb1d1bfc4801662eedda6e9e10",
+      "_handout/evaluate.py": "63e4a414794c4686050894a722eeb9d08a0e3d8041061f14be84341fca3b193d",
+      "_handout/instance_schema.json": "3c00ce4879e4a12880b9213fd43e35f37df66145361fd2779661c2118f8a46fc",
+      "_handout/interface.py": "2f0c4c1239109a3729dc6527f513ecff6d81de3e889a80cdb6576f32e4493496",
+      "_handout/metrics.py": "e6f9730df3cd3303059824032e275560e2830d530713fb30fc279bd2c20e093e",
+      "_handout/protocol.py": "00b7b2ce5479ee5cf30b88e25f2ab32d6c74dfc63b196d9e91af16573abcc883",
+      "_handout/search_api.py": "1738768ebafeac24b21f9321a55859a4e55a69404edfae86fec8be1d7b1f89d7",
+      "_handout/simulator.py": "0d141ddd9e21465e27345cde7d84a37616abcbb326d0e4145ee1bbbdb87113ce",
+      "_handout/solution_schema.json": "23175b159549a22294c0bfbfd00e4820291b92d2abdae35f916737cad392b0c2",
+      "_solution/reference_bundle.py": "eff61ba0f02ecd5ab8b46685c6b5a353f4ff54228476a251fa667bd309e067d3",
+      "calibrate_ladder.py": "60f3baa8298046a4f4e8562d2f6439d180e3964246aee09a1d4550dd4573c12b",
+      "calibration/reference_bounds.json": "80597a9da133a8efcd93c673a4cfb103507c266c2a3b8235315d2b337d293a38",
+      "contract.py": "e60c7bcf19d6feb402b7c427716e1e55edc1affb1d1bfc4801662eedda6e9e10",
+      "evaluation_budget.py": "28fe87ed6ea7e43567c2cf330864fbc501f58f4127f1b2edfb1dff0f5fe17f95",
+      "final_panel.py": "60d5566789006559b953ca8aedebce97b3140472f79003041b57cd23f3f3c97e",
+      "hidden_generator.py": "4ddf5f84a24750d33edd21478ef5a82f3fe04eb4ac1b42973c1a47b57bf3f342",
+      "hidden_generator_fixture.py": "b50806d99407c574000094bcecba3fac8238440d8491a1c110dc6d30c1b51ff0",
+      "infra/candidate_exec.py": "a215522fda61ba2bc2e2693e116508bad296568f02643adfca96c5b315c69802",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "infra/rerun_ladder.py": "2341dcccaf4bfcbf7d5ee8745c41018e63a45ba2a442758c2dcc72b427c8fae3",
+      "infra/snapshot_restore.py": "f9e654f47ed1ad5ab5a4f41f6d65ed342ae321706b79e87384c4b4879d6c2a05",
+      "loop_test_cli.py": "25882259de419c35fff4dec8be88f95a48cc69c8f1ea7ea7c74ad4fe913f0671",
+      "metrics.py": "e6f9730df3cd3303059824032e275560e2830d530713fb30fc279bd2c20e093e",
+      "pipeline/__init__.py": "70949ad7388b7eaf5f0c0e00cf7001d1afa96524dc29db6a37366e41652c5dbf",
+      "pipeline/step_1_submission.py": "555b3cdec2570b57edcea78e9417123de10f18215a658d919bdb28589b2d4f6a",
+      "pipeline/step_2_runner.py": "46920dca48c16982358028044a2935d9c82b10fd2a95182381641f3fdb367a32",
+      "pipeline/step_3_scorer.py": "ca5eb3e56afc9664035ad9c70cc78f90a9aade01542b481e3f4dd7088a726e17",
+      "private/hidden_generator_v5.py": "5680abfc7490df2fa8222fc29e3d8c1b7c49d1f1a6efd1d5bc73dfae51c4198b",
+      "private/release_panel_private_v5.json": "e1e66f9142256ba448b682a6956222486869738da432ef81064e0a0ab57b302f",
+      "production_generator.py": "5680abfc7490df2fa8222fc29e3d8c1b7c49d1f1a6efd1d5bc73dfae51c4198b",
+      "protocol.py": "3c6774b3b0a9c4a870b84e4cd26aba09082b9113d4237370009e8ddad77c29bb",
+      "release.py": "0e9f6f83cc08ea500f546034ea7d67bf46e1c0a5cf33d447f7af74ef66ae5c1b",
+      "search_api.py": "1738768ebafeac24b21f9321a55859a4e55a69404edfae86fec8be1d7b1f89d7",
+      "simulator.py": "0d141ddd9e21465e27345cde7d84a37616abcbb326d0e4145ee1bbbdb87113ce",
+      "test.sh": "5325e0cd42c46adf25d1d2b12bf7f3c80c7eee106a2ae33ea3f34a1062d23e8e",
+      "verify.py": "5cb601b3ee47c4a982c6f2ec90276e3632829cea66870b628be36e4af1e3afa1"
+    }
+  },
+  "current_spec": {
+    "baseline": {
+      "authority": "signed_release",
+      "measurement_sha256": "93d3d450fd4a23f0850999f68a4a8873e93c926a62b472f24289a7d8ecf71fa9",
+      "signature_file": "ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json",
+      "signature_sha256": "59d87062d7bb0da135250b52a40521d63ae13252557d4b02a848f802f332d372",
+      "source": "release_calibration",
+      "source_sha256": "47aa152720033a4fb87bebae9b31cb4407ee0ec2ef13c09d728ffb44555528ad",
+      "value": 0.0
+    },
+    "direction": "higher",
+    "frontierstats_problem": 7,
+    "held_out": {
+      "cases": 3963,
+      "count_contract_revision": "half-core-paper-er480-v1",
+      "evaluation_lineage": "same-root reevaluation after a runtime-driven design amendment",
+      "hidden_families": 17,
+      "macro_strata": 7,
+      "panel_version": "frontierstats-p7-conditional-localization-v5",
+      "paper_cases": {
+        "essc_er_null": 480,
+        "essc_single_community": 180
+      },
+      "reps_per_stratum": 648,
+      "scales": 3,
+      "screen_reps_per_stratum": 108,
+      "search_budgets": [
+        4
+      ],
+      "stability_cases": 63,
+      "type": "fixed_versioned_private_generator_panel"
+    },
+    "held_out_confidentiality": "fixed_versioned_private_roots_and_grader_only_truth",
+    "horizon": {
+      "class": 5,
+      "gamma": 1.0,
+      "type": "theoretical_bound",
+      "value": 1.0
+    },
+    "ladder_mode": "rerun",
+    "ladder_mode_justification": "The candidate and L1/L2/L3 execute the identical complete evaluation in parallel with four CPUs per arm in a 16-CPU sandbox. Final ranking uses the signed baseline measured once during release calibration and live L1/L2/L3 measurements.",
+    "metric": "nominal_adequacy_gated_macro_jaccard",
+    "release_blocked": false,
+    "release_blocker": "",
+    "release_evidence": {
+      "audit_1": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_1-v1.json",
+        "sha256": "e06ab23a7924ef4d73f2c06a8452cc6e1be4a01e1ff42e06465108895cd13917"
+      },
+      "audit_2": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_2-v1.json",
+        "sha256": "a545e84df8ac34ac07c91cc14b7433be783c4d35fc825038c97f2a35285c005b"
+      },
+      "audit_3": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_3-v1.json",
+        "sha256": "73140e5ecea9ead2a7d5562d1c7cde08d23227b481018e036c35fd34791f06cf"
+      },
+      "audit_4": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_4-v1.json",
+        "sha256": "35314d0f34d201153f5f926301af26ae94554202a05787bba3aa04d30e0808e5"
+      },
+      "audit_5": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_5-v1.json",
+        "sha256": "48552322400b8a54d847a4f340fe6f7684b14cb571431fcfd23b036293527a08"
+      },
+      "baseline": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-baseline-v1.json",
+        "sha256": "93d3d450fd4a23f0850999f68a4a8873e93c926a62b472f24289a7d8ecf71fa9"
+      },
+      "formal": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-formal-v1.json",
+        "sha256": "b64feb2d828172697965ffc3c03366361cd8ace5f49da1fd21cb4f4429fcf214"
+      },
+      "plan": {
+        "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-plan-v1.json",
+        "sha256": "afa47453c7cddf9bdbe7d09ee0a1e5ae2e34c8b37c03690add8325ee426d1767"
+      }
+    },
+    "release_note": "Signed source/protocol provenance passed a complete final panel and five independent full audits; final scores use the measured fixed baseline and live L1/L2/L3.",
+    "release_ready": true,
+    "rerun": {
+      "baseline_mode": "fixed_signed_release",
+      "cpus_per_arm": 4,
+      "reference_python": "/opt/frontierstats-venv/bin/python",
+      "score_authority": "fixed_baseline_live_reference_reruns",
+      "signature_file": "ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json",
+      "signature_sha256": "59d87062d7bb0da135250b52a40521d63ae13252557d4b02a848f802f332d372"
+    },
+    "retired_release_evidence": {
+      "file": "ladder/artifacts/retired-v3-evidence.json",
+      "sha256": "36b2d7bba4d763b34a48c15001fb6ce24394dcc863ae2c808c386b104ae103a2"
+    },
+    "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+    "schema_version": 2,
+    "scientific_level": 3,
+    "scientific_scope": "expected_degree_dcbm_plus_one_shifted_block_geometry_and_one_scalar_attribute",
+    "tie_tolerance": 0.005,
+    "time_limit_sec": 5100
+  },
+  "historical_protocol": {
+    "contract": {
+      "direction": "higher",
+      "frontierstats_problem": 7,
+      "held_out": {
+        "cases": 3963,
+        "count_contract_revision": "half-core-paper-er480-v1",
+        "evaluation_lineage": "same-root reevaluation after a runtime-driven design amendment",
+        "hidden_families": 17,
+        "macro_strata": 7,
+        "panel_version": "frontierstats-p7-conditional-localization-v5",
+        "paper_cases": {
+          "essc_er_null": 480,
+          "essc_single_community": 180
+        },
+        "reps_per_stratum": 648,
+        "scales": 3,
+        "screen_reps_per_stratum": 108,
+        "search_budgets": [
+          4
+        ],
+        "stability_cases": 63,
+        "type": "fixed_versioned_private_generator_panel"
+      },
+      "horizon": {
+        "class": 5,
+        "gamma": 1.0,
+        "type": "theoretical_bound",
+        "value": 1.0
+      },
+      "ladder_mode": "rerun",
+      "metric": "nominal_adequacy_gated_macro_jaccard",
+      "rerun": {
+        "baseline_mode": "fixed_signed_release",
+        "cpus_per_arm": 4,
+        "reference_python": "/opt/frontierstats-venv/bin/python",
+        "score_authority": "fixed_baseline_live_reference_reruns"
+      },
+      "scientific_level": 3,
+      "scientific_scope": "expected_degree_dcbm_plus_one_shifted_block_geometry_and_one_scalar_attribute",
+      "tie_tolerance": 0.005,
+      "time_limit_sec": 5100
+    },
+    "files": {
+      "_handout/candidate.py": "47aa152720033a4fb87bebae9b31cb4407ee0ec2ef13c09d728ffb44555528ad",
+      "_handout/config.yaml": "bcb4829433596b97e14ad4c0b394866edb10003e73396acaeb87260e8269289c",
+      "_handout/contract.py": "e60c7bcf19d6feb402b7c427716e1e55edc1affb1d1bfc4801662eedda6e9e10",
+      "_handout/evaluate.py": "63e4a414794c4686050894a722eeb9d08a0e3d8041061f14be84341fca3b193d",
+      "_handout/instance_schema.json": "3c00ce4879e4a12880b9213fd43e35f37df66145361fd2779661c2118f8a46fc",
+      "_handout/interface.py": "2f0c4c1239109a3729dc6527f513ecff6d81de3e889a80cdb6576f32e4493496",
+      "_handout/metrics.py": "e6f9730df3cd3303059824032e275560e2830d530713fb30fc279bd2c20e093e",
+      "_handout/protocol.py": "00b7b2ce5479ee5cf30b88e25f2ab32d6c74dfc63b196d9e91af16573abcc883",
+      "_handout/search_api.py": "1738768ebafeac24b21f9321a55859a4e55a69404edfae86fec8be1d7b1f89d7",
+      "_handout/simulator.py": "0d141ddd9e21465e27345cde7d84a37616abcbb326d0e4145ee1bbbdb87113ce",
+      "_handout/solution_schema.json": "23175b159549a22294c0bfbfd00e4820291b92d2abdae35f916737cad392b0c2",
+      "_solution/reference_bundle.py": "eff61ba0f02ecd5ab8b46685c6b5a353f4ff54228476a251fa667bd309e067d3",
+      "calibrate_ladder.py": "60f3baa8298046a4f4e8562d2f6439d180e3964246aee09a1d4550dd4573c12b",
+      "calibration/reference_bounds.json": "80597a9da133a8efcd93c673a4cfb103507c266c2a3b8235315d2b337d293a38",
+      "contract.py": "e60c7bcf19d6feb402b7c427716e1e55edc1affb1d1bfc4801662eedda6e9e10",
+      "evaluation_budget.py": "28fe87ed6ea7e43567c2cf330864fbc501f58f4127f1b2edfb1dff0f5fe17f95",
+      "final_panel.py": "60d5566789006559b953ca8aedebce97b3140472f79003041b57cd23f3f3c97e",
+      "hidden_generator.py": "4ddf5f84a24750d33edd21478ef5a82f3fe04eb4ac1b42973c1a47b57bf3f342",
+      "hidden_generator_fixture.py": "b50806d99407c574000094bcecba3fac8238440d8491a1c110dc6d30c1b51ff0",
+      "infra/candidate_exec.py": "a215522fda61ba2bc2e2693e116508bad296568f02643adfca96c5b315c69802",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "infra/rerun_ladder.py": "c46a4e24c396bc1afe94e8d896757e7079f800d5e002d2bae907b9909d9f7e3f",
+      "infra/snapshot_restore.py": "f9e654f47ed1ad5ab5a4f41f6d65ed342ae321706b79e87384c4b4879d6c2a05",
+      "loop_test_cli.py": "25882259de419c35fff4dec8be88f95a48cc69c8f1ea7ea7c74ad4fe913f0671",
+      "metrics.py": "e6f9730df3cd3303059824032e275560e2830d530713fb30fc279bd2c20e093e",
+      "pipeline/__init__.py": "70949ad7388b7eaf5f0c0e00cf7001d1afa96524dc29db6a37366e41652c5dbf",
+      "pipeline/step_1_submission.py": "555b3cdec2570b57edcea78e9417123de10f18215a658d919bdb28589b2d4f6a",
+      "pipeline/step_2_runner.py": "46920dca48c16982358028044a2935d9c82b10fd2a95182381641f3fdb367a32",
+      "pipeline/step_3_scorer.py": "ca5eb3e56afc9664035ad9c70cc78f90a9aade01542b481e3f4dd7088a726e17",
+      "private/hidden_generator_v5.py": "5680abfc7490df2fa8222fc29e3d8c1b7c49d1f1a6efd1d5bc73dfae51c4198b",
+      "private/release_panel_private_v5.json": "e1e66f9142256ba448b682a6956222486869738da432ef81064e0a0ab57b302f",
+      "production_generator.py": "5680abfc7490df2fa8222fc29e3d8c1b7c49d1f1a6efd1d5bc73dfae51c4198b",
+      "protocol.py": "3c6774b3b0a9c4a870b84e4cd26aba09082b9113d4237370009e8ddad77c29bb",
+      "release.py": "0e9f6f83cc08ea500f546034ea7d67bf46e1c0a5cf33d447f7af74ef66ae5c1b",
+      "search_api.py": "1738768ebafeac24b21f9321a55859a4e55a69404edfae86fec8be1d7b1f89d7",
+      "simulator.py": "0d141ddd9e21465e27345cde7d84a37616abcbb326d0e4145ee1bbbdb87113ce",
+      "test.sh": "5325e0cd42c46adf25d1d2b12bf7f3c80c7eee106a2ae33ea3f34a1062d23e8e",
+      "verify.py": "5cb601b3ee47c4a982c6f2ec90276e3632829cea66870b628be36e4af1e3afa1"
+    }
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,4 @@
+# Repository-wide build/ rules must not hide these source-controlled utilities.
+!environment/build/
+!environment/build/**
+environment/build/__pycache__/

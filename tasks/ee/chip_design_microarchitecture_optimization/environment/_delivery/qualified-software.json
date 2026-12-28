@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "bytes": 415720,
+      "install_path": "qualified-software.tar.gz",
+      "path": "archives/objects/62f802da89ad29827ddc083e4d77f5eca5dd8798edd371f0c269f7f6c3259396",
+      "sha256": "62f802da89ad29827ddc083e4d77f5eca5dd8798edd371f0c269f7f6c3259396"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "da490726dc343a455f798332ba7f187cb452a1d0",
+  "schema_version": 2
+}

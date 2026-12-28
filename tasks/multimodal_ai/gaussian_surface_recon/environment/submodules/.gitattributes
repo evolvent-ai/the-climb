@@ -1,0 +1,7 @@
+# Pristine third-party sources, vendored unmodified (simple-knn, fused-ssim).
+# Their upstream files carry trailing whitespace, and LICENSE.md uses Markdown's
+# two-trailing-space line breaks, which are SEMANTIC -- stripping them would alter
+# the licence text as rendered. Exempt this subtree from git's whitespace checks
+# rather than diverge from upstream. Scoped to this directory on purpose: every
+# tree we actually adapt is still checked.
+* -whitespace

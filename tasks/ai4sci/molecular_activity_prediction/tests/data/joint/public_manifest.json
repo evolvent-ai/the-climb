@@ -1,0 +1,59 @@
+{
+  "columns": [
+    "lipid_id",
+    "source_id",
+    "smiles",
+    "transfection_efficiency"
+  ],
+  "default_prediction_source": "agile",
+  "evaluation_policy": "Same checkpoint for every source; each source has weight 1/7 in mean R2; no pooled cross-source R2",
+  "files": {
+    "dev.csv": "b3c145579b70a46cd1bedae3a37c367708128aca99e306243a3f61b7ce0ae6f0",
+    "train.csv": "97f60012d36dc694269d0c7bf96e0593e8034f93ef15fed5703b7e967db85d37"
+  },
+  "identifier_policy": "source_id + ':' + unchanged source CSV lipid_id",
+  "primary_metric": "Arithmetic mean of seven source-native R2 values",
+  "schema_version": 1,
+  "score_aggregation": "equal_source_mean",
+  "scoring_version": "joint_macro_r2_v1",
+  "sources": [
+    "agile",
+    "bl_2024",
+    "jc_2023",
+    "lm_2019",
+    "lumi_2026",
+    "lx_2024",
+    "lx_2024_2"
+  ],
+  "split_policy": "Unchanged v5 memberships; globally disjoint molecular connectivity",
+  "splits": {
+    "dev": {
+      "count": 669,
+      "sources": {
+        "agile": 115,
+        "bl_2024": 20,
+        "jc_2023": 36,
+        "lm_2019": 144,
+        "lumi_2026": 288,
+        "lx_2024": 25,
+        "lx_2024_2": 41
+      },
+      "unique_molecules": 669
+    },
+    "train": {
+      "count": 3512,
+      "sources": {
+        "agile": 902,
+        "bl_2024": 92,
+        "jc_2023": 198,
+        "lm_2019": 672,
+        "lumi_2026": 1344,
+        "lx_2024": 115,
+        "lx_2024_2": 189
+      },
+      "unique_molecules": 3481
+    }
+  },
+  "target_policy": "Preserve each source's native numeric strings; no cross-source conversion",
+  "training_policy": "All train sources jointly; dev is selection-only"
+}

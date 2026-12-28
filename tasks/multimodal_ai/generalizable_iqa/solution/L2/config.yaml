@@ -1,0 +1,4 @@
+seed: 20200626
+members:
+  - backbone: ViT-B/32
+    augmentation: false

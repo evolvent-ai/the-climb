@@ -1,0 +1,10 @@
+# A unified diff encodes a blank context line as a single space, so stripping
+# that "trailing whitespace" would corrupt the patch.
+*.patch -whitespace
+
+# Preserve exact recorded bytes in these accepted source/provenance snapshots.
+tasks/ee/chip_design_flow_optimization/solution/human/kranktuner/kranktuner/__init__.py whitespace=-blank-at-eof
+
+# Preserve hash-bound NoC source and recorded tool-output bytes.
+tasks/ee/chip_design_microarchitecture_optimization/tests/pipeline/simulation_execution.py whitespace=-blank-at-eof
+tasks/ee/chip_design_microarchitecture_optimization/environment/physical/route_geometry.py whitespace=-blank-at-eof

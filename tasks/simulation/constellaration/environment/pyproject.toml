@@ -1,0 +1,21 @@
+#
+# Agent dependency manifest, managed by uv. This file (and uv.lock) is EDITABLE
+# (NOT in task.toml [files].fixed). Public internet is available, so the agent
+# may use `uv add` or download other tools during the solve; the frozen defaults
+# below keep the shipped scientific stack reproducible.
+#
+# constellaration is the task's forward model + scoring library, pinned to the
+# exact upstream commit the read-only grader venv (/opt/constellaration-venv)
+# installs, so what you evaluate locally is what the grader scores (VMEC++
+# 0.5.4 wheel comes with it). The same pinned checkout is browsable at
+# /opt/constellaration-src.
+[project]
+name = "constellaration-workspace"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "constellaration @ git+https://github.com/proximafusion/constellaration@112b20ae07193910d467d26033fe51022e641b9f",
+]
+
+[tool.uv]
+package = false

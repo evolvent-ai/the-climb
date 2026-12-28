@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "tier": "simulator_oracle_upper_bound",
+  "method": {
+    "name": "Perfect-information recall upper bound",
+    "description": "Perfect-information recall upper bound",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "nominal_fdr_gated_macro_and_worst_recall",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8e9ce8bc5d99af82e6eabc90f8fc0c3a1f511bc57acdec0f9b73c43d4c74890f",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/522944769a322755f405f809ac6735a74534adb5cfd616316acbd3b0d0872340",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/87b37c2441ce21b7751ed4ebac91e40703f125331ec41c8d60d9163b0e1bcb92",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5f20462c4622b26b69b85b94115f502ea8ee9554dddc6fbcbfd4e1b669457f3a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e9aeac8e885675293af1d777b0c5aabb5369774284bf70c548d592b860af3bc0",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/49239cdca6107f66b25c36ee93887e8fddacb6f27b7e143dbdd42f4c4fb32177",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3a348d97959e318a072666848f955c8269bd864034b01d199ef7183daccecf05",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f8e6e5940f2b124a150c9c51115635c73cb8ad2dd358d058804eba6dbffac718"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    }
+  },
+  "attributes": {
+    "type": "theoretical_bound",
+    "class": 3,
+    "gamma": 1.0
+  }
+}

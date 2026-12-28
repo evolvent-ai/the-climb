@@ -1,0 +1,80 @@
+{
+  "aggregation": {
+    "mean_weight": 0.8,
+    "worst_profile_weight": 0.2
+  },
+  "direction": "higher",
+  "held_out": {
+    "loop_test_count": 32,
+    "loop_test_panel_policy": "distinct_fixed_phase_panel",
+    "profiles": [
+      "J-A",
+      "J-B",
+      "J-C",
+      "J-D",
+      "J-E",
+      "J-F",
+      "RAPDB-DENSE-INTERIOR",
+      "RAPDB-DENSE-BOUND"
+    ],
+    "release_count": 32,
+    "release_panel_fingerprint_sha256": "56582766a00fe5408f19d110556f57f71586ea1fad37a0f1acabc9a7e3f14b0e",
+    "release_panel_policy": "fixed_private_versioned",
+    "release_panel_version": "structured-qcqp-v7-final-v1",
+    "repetitions_per_profile": 4,
+    "suite_version": "structured-qcqp-v7"
+  },
+  "horizon": {
+    "gamma": 1.0,
+    "type": "oracle",
+    "value": 1.0
+  },
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "One H100 evaluates the candidate's full panel. Reference anchors are precomputed from the identical evaluator, cases, certificates, sources and hardware budget.",
+  "metric": "robust_class_balanced_wall_clock_target_auc",
+  "numpy_policy": {
+    "cpu_baseline": [
+      "SSE",
+      "SSE2",
+      "SSE3"
+    ],
+    "disable_cpu_features": "AVX,AVX2,AVX512CD,AVX512F,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_KNL,AVX512_KNM,AVX512_SKX,AVX512_SPR,F16C,FMA3,POPCNT,SSE41,SSE42,SSSE3",
+    "numpy_version": "2.2.6",
+    "policy_id": "qcqp-numpy-baseline-v1",
+    "source_sha256": "a54bab617e4a64c917243f995d288da21969f4f80e5f8fcde3e7496386b24fee"
+  },
+  "release_blocked": false,
+  "release_blocker": "",
+  "release_evidence": {
+    "L1": {
+      "file": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-l1-v2.json",
+      "sha256": "09be41bb77864e545587961e62165a8bef03a394723c6b9067e79d15310e08e5"
+    },
+    "L2": {
+      "file": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-l2-v2.json",
+      "sha256": "2b806c0d0cdb5c6302519b7e7d26780acd6be2ef78a99ec809768fc221b3557e"
+    },
+    "L3": {
+      "file": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-l3-v2.json",
+      "sha256": "5026ccfca2b64a21ea716bdb6e3ce9c3cd6d4d13e06d62b346e7bac6a755cc22"
+    },
+    "baseline": {
+      "file": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-baseline-v2.json",
+      "sha256": "a80e4664c8ec7191c1968c00859247a8da5d5f645bc7e5cd0eb4064541b0f5c7"
+    }
+  },
+  "release_ready": true,
+  "schema_version": 3,
+  "test_oracle": {
+    "note": "Measured on the same complete 32-case H100 evaluator; loop-test evaluates the candidate only.",
+    "rung_anchors": {
+      "baseline": 0.05001868748360418,
+      "l1": 0.45758769182470815,
+      "l2": 0.88025087177825,
+      "l3": 0.9702319665808959
+    }
+  },
+  "tie_tolerance": 0.01,
+  "time_limit_sec": 5100,
+  "time_limit_sec_per_instance": 120
+}

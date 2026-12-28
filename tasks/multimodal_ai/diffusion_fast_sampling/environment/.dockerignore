@@ -1,0 +1,22 @@
+# Build context = environment/ (the AGENT image). Keep it tight (the whole context uploads on build).
+#
+# The heavy public artifacts (SiT ckpt, SD-VAE snapshot, FID detector) and the generated calib
+# proxy stats (fid/calib) are NOT shipped in the context: the Dockerfile FETCHES them at build
+# (curl + huggingface_hub snapshot_download, sha256/revision-pinned vs task.toml [[inputs]]). So
+# even if a maintainer has them locally under teacher/ + fid/, exclude them here.
+#
+# What DOES travel: the vendored model CODE (teacher/{sit,vae}.py + _sit_lib + manifest.json;
+# fid/fid_inception.py + _lib) and the harbor-assembled _task/ grader layer. The hidden FID
+# reference never rides this context -- the build fetches it straight into /opt/task_grader.
+teacher/*.pt
+teacher/*.safetensors
+teacher/hf_home/
+fid/inception.pkl
+
+# scratch + bytecode
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+*.log
+fid/calib/

@@ -1,0 +1,48 @@
+{
+  "attributes": {
+    "authority": "precomputed",
+    "image_digest": "ghcr.io/evolvent-ai/task-nonconvex-optimization@sha256:14075a7dc04fd0a4d51e8d0c1ba7c98afbebf953c24bb5ace98e63fd414edf46",
+    "signature_file": "ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json",
+    "status": "released"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ec0c23f418d16d00134c462d86b93f1317eeb35b25a84fff407482b71af53b6c",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/815d301e6c34f6ecdc01f71bc6ab29b122153c8f634a2b5f5dfbefae17e862e5",
+      "sha256:fc5324628f704e32d6737dad52ab415f2fe0cc1cef44ba21ac4b197260a8d9d8:tests/ladder/artifacts/climb-20261023-noncv-current-release-v1.json",
+      "sha256:a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab:tests/ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete fixed-panel verifier measurement"
+    },
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json receipt bytes."
+  },
+  "method": {
+    "description": "Single-start SciPy 1.16.2 L-BFGS-B with 50 curvature pairs, exact gradients, box bounds, external query accounting, and a 94% public-cap wall stop.",
+    "name": "bounded_limited_memory_quasi_newton",
+    "provenance": {
+      "artifact_sha256": "3473d54465be407211e28eee3d65da79a2e33b3312f5e6c043fd3ee021a60c3c",
+      "authors": "R. H. Byrd, P. Lu, J. Nocedal, and C. Zhu",
+      "code_url": "https://github.com/scipy/scipy/tree/v1.16.2/scipy/optimize",
+      "doi": "10.1137/0916069",
+      "paper_title": "A Limited Memory Algorithm for Bound Constrained Optimization"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "class_balanced_normalized_regret_target_hitting_auc"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "Measured bundle in ladder/artifacts/release-opt-nonconvex-20261218-781b746a9339.json sources.L1."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "a69466987c8a0bb75065b42a7e92f5cf5b172ebfa3823d793efedef30398eaab",
+    "source_sha256": "3473d54465be407211e28eee3d65da79a2e33b3312f5e6c043fd3ee021a60c3c",
+    "value": 0.20050879629629628
+  },
+  "tier": "human_method_reference"
+}

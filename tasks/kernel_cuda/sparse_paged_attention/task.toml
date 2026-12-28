@@ -1,0 +1,78 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache"] }]
+
+[task]
+name = "tasks/sparse_paged_attention"
+description = "Optimize the DeepSeek-V3.2 sparse paged-attention kernel on NVIDIA B200 across trace-derived decode and small-prefill workloads."
+keywords = ["cuda", "gpu_kernel", "flashinfer", "deepseek", "sparse_attention", "blackwell"]
+
+[metadata]
+author = "The Climb"
+release_blocked = false
+primary_subset = "kernel_cuda"
+difficulty = "expert"
+tags = ["dsa", "sparse_attention", "paged_kv", "b200", "sm100", "hardware_sensitive", "long_running"]
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-sparse-paged-attention@sha256:e7fd99f47135cc5d1e8254e3dfda638b0223445ea3c8d4e8c16c6e1b92b9210d"
+gpus = 1
+gpu_types = ["B200"]
+cpus = 16
+memory_mb = 65536
+storage_mb = 32768
+build_timeout_sec = 7200
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 180
+start_period_sec = 10
+retries = 3
+
+[files]
+fixed = [
+  "definition.json",
+  "scripts/pack_solution.py",
+  "scripts/run_dev.py",
+  "scripts/profile_dev.py",
+  "baseline/solution.json",
+]
+
+[budgets]
+# Full 23-case evaluation: candidate timing (2300 s), candidate rewrite
+# checks (600 s), and reference timing (4100 s), as enforced by WALL_SEC
+# in tests/pipeline/step_2_runner.py. The inner walls total 7000 s under
+# the 7200 s verifier ceiling. Both timing legs use 10 warmups, 50 CUPTI
+# iterations and 3 trials. Full-run timings are retained in the validation
+# evidence linked from solution/reference.md.
+# A trusted numerical failure retries the whole benchmark once with a fresh
+# seed; both attempts share these wall budgets (7000 s final, 2900 s loop-test).
+infer_wall_sec = 7000
+# One test() call runs the candidate leg and the memo run (walls 2300 + 600 s)
+# on the same protocol as final scoring, so this kill sits above the inner
+# walls and the agent reads which run ran out rather than an opaque kill.
+# Keep the Dockerfile ARG equal to this 3000 s outer timeout.
+oracle_timeout_sec = 3000
+max_tests = 10
+
+[[inputs]]
+name = "mlsys26_dsa_attention_replays"
+type = "dataset"
+revision = "5e832ce88dd1013032b22a0e942979d7d2769cc3"
+phases = ["dev", "test", "verifier"]
+ported_from = "https://huggingface.co/datasets/flashinfer-ai/mlsys26-contest"
+note = "All 23 official trace replays form the fixed public benchmark. Every scored run replays the whole set and regenerates the random q/cache tensors from the run seed."
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"

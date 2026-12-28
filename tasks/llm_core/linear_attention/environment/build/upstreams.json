@@ -1,0 +1,179 @@
+{
+  "upstreams": [
+    {
+      "name": "flame",
+      "repository": "https://github.com/fla-org/flame.git",
+      "commit": "24dea9133e2166da89a563afbdcefb7c55615646",
+      "submodule": "upstream/flame",
+      "patch": "flame.patch",
+      "patch_sha256": "6e823fa58ab9728468f9244b1f97acb806b2e7d38bdf9a66a822d7c5746392f8",
+      "files": {
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "5460751695e4edd39d460a00ee2391389e928a7aad1538c3604257dae0ae2277",
+          "installed_sha256": "5460751695e4edd39d460a00ee2391389e928a7aad1538c3604257dae0ae2277"
+        },
+        "flame/__init__.py": {
+          "source": "flame/__init__.py",
+          "upstream_sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+          "installed_sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+        },
+        "flame/components/__init__.py": {
+          "source": "flame/components/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "flame/components/checkpoint.py": {
+          "source": "flame/components/checkpoint.py",
+          "upstream_sha256": "67a45bfd88d3a6ec2ee78ae6af2af1c5ee192c268a77516b42603de2ec926900",
+          "installed_sha256": "67a45bfd88d3a6ec2ee78ae6af2af1c5ee192c268a77516b42603de2ec926900"
+        },
+        "flame/config_manager.py": {
+          "source": "flame/config_manager.py",
+          "upstream_sha256": "aed18c66bb0012e34ca62d8819df496cef233b0f356647b2f7443b8fe4943d95",
+          "installed_sha256": "aed18c66bb0012e34ca62d8819df496cef233b0f356647b2f7443b8fe4943d95"
+        },
+        "flame/data.py": {
+          "source": "flame/data.py",
+          "upstream_sha256": "76342d572c9553bf56b8056182d53cb5028958bb7fba97d1fa264e1894f08654",
+          "installed_sha256": "76342d572c9553bf56b8056182d53cb5028958bb7fba97d1fa264e1894f08654"
+        },
+        "flame/models/__init__.py": {
+          "source": "flame/models/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "flame/models/activation_offloading.py": {
+          "source": "flame/models/activation_offloading.py",
+          "upstream_sha256": "d7799b8d5bceea01170b6ab7caf43b5fb521d2db64e136c5d5219774743cdfea",
+          "installed_sha256": "d7799b8d5bceea01170b6ab7caf43b5fb521d2db64e136c5d5219774743cdfea"
+        },
+        "flame/models/fla.toml": {
+          "source": "flame/models/fla.toml",
+          "upstream_sha256": "55e6fdf9b83d9ce190fa6730677b3167359e2214e5e0b162eff14940bd496eef",
+          "installed_sha256": "55e6fdf9b83d9ce190fa6730677b3167359e2214e5e0b162eff14940bd496eef"
+        },
+        "flame/models/parallelize_fla.py": {
+          "source": "flame/models/parallelize_fla.py",
+          "upstream_sha256": "dd1501ba88f48dc77ddc726bc4701c5076bb82e4856135f940d8f0b9d4722afd",
+          "installed_sha256": "dd1501ba88f48dc77ddc726bc4701c5076bb82e4856135f940d8f0b9d4722afd"
+        },
+        "flame/models/pipeline_fla.py": {
+          "source": "flame/models/pipeline_fla.py",
+          "upstream_sha256": "6e34e3d8552ad0271def0d7d53ae349f4c46c8f57fe4a81bb870e9230da835ab",
+          "installed_sha256": "6e34e3d8552ad0271def0d7d53ae349f4c46c8f57fe4a81bb870e9230da835ab"
+        },
+        "flame/tools/__init__.py": {
+          "source": "flame/tools/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "flame/tools/utils.py": {
+          "source": "flame/tools/utils.py",
+          "upstream_sha256": "12a412cfe7b8885124fbe45fb6ac388641e40392b479b45dc6505f7580ca166c",
+          "installed_sha256": "12a412cfe7b8885124fbe45fb6ac388641e40392b479b45dc6505f7580ca166c"
+        },
+        "flame/train.py": {
+          "source": "flame/train.py",
+          "upstream_sha256": "fef23501c2554ddbb6dc92c514a891341eb83f60b1d022fcfe4b92731825f947",
+          "installed_sha256": "cfec0bcf50cfd7863af02532f9d9178ecdd5490aa4deecaf0a41f48014ec3b19"
+        },
+        "flame/utils/__init__.py": {
+          "source": "flame/utils/__init__.py",
+          "upstream_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "installed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "flame/utils/convert_dcp_to_hf.py": {
+          "source": "flame/utils/convert_dcp_to_hf.py",
+          "upstream_sha256": "b2938624c6535e3e5e62e01b5473ea777dd431e56cf789fc5f50a45e7a7d4f5a",
+          "installed_sha256": "b2938624c6535e3e5e62e01b5473ea777dd431e56cf789fc5f50a45e7a7d4f5a"
+        },
+        "flame/utils/convert_hf_to_dcp.py": {
+          "source": "flame/utils/convert_hf_to_dcp.py",
+          "upstream_sha256": "5ed61d072b91f9c82c7d1b9c01fcae7a8ee2c5104cafd7cd4a9621aa410ed27d",
+          "installed_sha256": "5ed61d072b91f9c82c7d1b9c01fcae7a8ee2c5104cafd7cd4a9621aa410ed27d"
+        },
+        "flame/utils/preprocess.py": {
+          "source": "flame/utils/preprocess.py",
+          "upstream_sha256": "2f722c30ccd8315fea7184c23e34e5008aee364d5fe328411201b950774f2a9a",
+          "installed_sha256": "2f722c30ccd8315fea7184c23e34e5008aee364d5fe328411201b950774f2a9a"
+        }
+      },
+      "metadata": {
+        "PATCHES.md": "ef3a5fb3c1b59a71b20d299077282366f84ca3fb4e25e33d88e8014300c3ceb6",
+        "source_manifest.json": "f4efeee28b6eb0080e6d8bc47ab74fe4cd89439bd5854e288a6d950c40e40f35",
+        "upstream.patch": "6e823fa58ab9728468f9244b1f97acb806b2e7d38bdf9a66a822d7c5746392f8"
+      }
+    },
+    {
+      "name": "torchtitan",
+      "repository": "https://github.com/pytorch/torchtitan.git",
+      "commit": "0b44d4c437c424b6bf719661c0eb4283dc4068bc",
+      "submodule": "upstream/torchtitan",
+      "patch": "torchtitan.patch",
+      "patch_sha256": "9227446bdd7d6702eb0b7df9fccc40577c7fa1417b92460302ae4a27aaaed5a2",
+      "files": {
+        "LICENSE": {
+          "source": "LICENSE",
+          "upstream_sha256": "6eea30995941126beeb99ef775f0968ed8320beb4834ad28d6ae6704a1a92930",
+          "installed_sha256": "6eea30995941126beeb99ef775f0968ed8320beb4834ad28d6ae6704a1a92930"
+        },
+        "torchtitan/__init__.py": {
+          "source": "torchtitan/__init__.py",
+          "upstream_sha256": "0d9a5670eaee003f38841629dedb91a243043895728ccbdfc094a243e4d98e42",
+          "installed_sha256": "6f14a574c6fcfa1ff39d1d30840f250c6ea222660f581de245051009ee64a4ec"
+        },
+        "torchtitan/config_manager.py": {
+          "source": "torchtitan/config_manager.py",
+          "upstream_sha256": "5de5470fd6051f3188f37bd4f54660728a93599655446a9e06cc2cf832bc238e",
+          "installed_sha256": "5de5470fd6051f3188f37bd4f54660728a93599655446a9e06cc2cf832bc238e"
+        },
+        "torchtitan/distributed/__init__.py": {
+          "source": "torchtitan/distributed/__init__.py",
+          "upstream_sha256": "6f513c2abda546592d480bc459a21bb67f9720df8c0ba9406743b2bf4c142f84",
+          "installed_sha256": "6f513c2abda546592d480bc459a21bb67f9720df8c0ba9406743b2bf4c142f84"
+        },
+        "torchtitan/distributed/parallel_dims.py": {
+          "source": "torchtitan/distributed/parallel_dims.py",
+          "upstream_sha256": "60fa95991bf7c97204be61f8ec7021699391f853d3da841b34ac6949b33bc7d6",
+          "installed_sha256": "60fa95991bf7c97204be61f8ec7021699391f853d3da841b34ac6949b33bc7d6"
+        },
+        "torchtitan/distributed/utils.py": {
+          "source": "torchtitan/distributed/utils.py",
+          "upstream_sha256": "d33cb77d35b53381abb927a92383d9a1739ecd9a81d9be23c1476a5a15a19a66",
+          "installed_sha256": "1218d2fe2e01a0ae482c728b2f74cf66b1cbf2ff35b1e2aedf0f1e65bb8ff0fa"
+        },
+        "torchtitan/models/__init__.py": {
+          "source": "torchtitan/models/__init__.py",
+          "upstream_sha256": "70574659f3a65b91ffa875ea530a065bdbe5ece62a0a35ad666ca9f4fc428024",
+          "installed_sha256": "fed125cefeea469aaf3fa9fc0b6bea5934dc12469dd6224a224a05a7dfd833bc"
+        },
+        "torchtitan/models/attention.py": {
+          "source": "torchtitan/models/attention.py",
+          "upstream_sha256": "598fd552318b1c088351322a1033a0e66f67d68501d50b1b3e37187240752114",
+          "installed_sha256": "598fd552318b1c088351322a1033a0e66f67d68501d50b1b3e37187240752114"
+        },
+        "torchtitan/tools/logging.py": {
+          "source": "torchtitan/tools/logging.py",
+          "upstream_sha256": "8399af964350a517f6c0c0656677832897520c2d2d9c62496722e2132b01bdd5",
+          "installed_sha256": "8399af964350a517f6c0c0656677832897520c2d2d9c62496722e2132b01bdd5"
+        },
+        "torchtitan/tools/profiling.py": {
+          "source": "torchtitan/tools/profiling.py",
+          "upstream_sha256": "e1556679fb5dac80d04729ffe0b5947929f2a5a4f6628d6b061647d42d0b42fd",
+          "installed_sha256": "a47b50008e2bea8c50b3e8319f28eb04ab07e7385222f798c613cc31eac8a3c4"
+        },
+        "torchtitan/tools/utils.py": {
+          "source": "torchtitan/tools/utils.py",
+          "upstream_sha256": "138d54f8eab22745a9ece7fc1bc7972d3e032a4dc3797a0eef9d771808b7627d",
+          "installed_sha256": "138d54f8eab22745a9ece7fc1bc7972d3e032a4dc3797a0eef9d771808b7627d"
+        }
+      },
+      "metadata": {
+        "PATCHES.md": "c89680c60ebc5fc76dd7165d274d80e7b72fd4a259e296aff2b09c848eda90ea",
+        "source_manifest.json": "5a4dc5b9b9d445760b2bea76cc39a9c495c86f95b206eb36773edf2071b20b74",
+        "upstream.patch": "9227446bdd7d6702eb0b7df9fccc40577c7fa1417b92460302ae4a27aaaed5a2"
+      }
+    }
+  ]
+}

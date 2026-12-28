@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "ACC5FL",
+    "description": "Five learned depth-moment accumulators with token-dependent sigmoid read gates. Same frozen AdamW learning rate and schedule as L1/L2.",
+    "provenance": {
+      "authors": "QC calibration agent (Claude Code)"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3/topology.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8e6e15a5897494f36c9f63e15bff13c168d0bf1348985bc04a674f24c631da2d"
+  },
+  "score": {
+    "value": 0.89242,
+    "source_sha256": "affaf1a3334e3f5c884c1756fddb4abf7314a44d3abd178e85bf24684924b548",
+    "signature_sha256": "e024f1cf39955e2e548341267a933be1a33b3269398cd7cbe5f45ee9270c6f1b",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8e6e15a5897494f36c9f63e15bff13c168d0bf1348985bc04a674f24c631da2d",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/e024f1cf39955e2e548341267a933be1a33b3269398cd7cbe5f45ee9270c6f1b",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8e6e15a5897494f36c9f63e15bff13c168d0bf1348985bc04a674f24c631da2d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a467058da7a1483f3582298030b0b05fd2b3a086f4b9e3edc743db2380d0f88a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/e024f1cf39955e2e548341267a933be1a33b3269398cd7cbe5f45ee9270c6f1b"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a467058da7a1483f3582298030b0b05fd2b3a086f4b9e3edc743db2380d0f88a",
+      "kind": "current_clean_checkpoint_replay"
+    },
+    "qualification": {
+      "kind": "current_reference_applicability_certificate_v1",
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/e024f1cf39955e2e548341267a933be1a33b3269398cd7cbe5f45ee9270c6f1b",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8e6e15a5897494f36c9f63e15bff13c168d0bf1348985bc04a674f24c631da2d",
+      "review_sha256": "cb448ca7ea2cd78308cf40b8a938807e02f68beea9fb76796f37d73c522a9649"
+    }
+  }
+}

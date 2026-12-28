@@ -1,0 +1,372 @@
+name: Publish task image
+
+# Maintainer-only, manual trigger: builds one task's prebuilt image with
+# `climb build-image --push`, pushes it to GHCR, then opens a PR
+# whose only change is the digest pinned into the task's task.toml
+# [environment].docker_image. Requires the repo/org setting "Allow GitHub
+# Actions to create and approve pull requests" plus read/write
+# workflow permissions. Configure the task-image-build environment, the
+# required task inputs and GHCR package access before dispatching this job.
+
+on:
+  workflow_dispatch:
+    inputs:
+      task_dir:
+        description: "Task directory (e.g. tasks/simulation/constellaration)"
+        required: true
+        type: string
+      build_only:
+        description: "Publish a preview image without calibration or a digest-pin PR"
+        required: false
+        type: boolean
+        default: false
+      build_target:
+        description: "Optional runtime target for a Flow or sparse LP build-only preview"
+        required: false
+        type: string
+        default: ""
+      task_runtime_image:
+        description: "Published immutable neutral runtime image for the sparse LP task layer"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write        # push the pin/<task> branch
+  packages: write        # push the image to ghcr.io
+  pull-requests: write   # open the digest-pin PR
+
+concurrency:
+  group: publish-task-image-${{ inputs.task_dir }}
+  cancel-in-progress: false
+
+jobs:
+  build-push-pin:
+    if: ${{ github.ref == 'refs/heads/main' && github.ref_name == github.event.repository.default_branch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: task-image-build
+    env:
+      TASK_DIR: ${{ inputs.task_dir }}
+      TASK_BUILD_ONLY: ${{ inputs.build_only }}
+      TASK_BUILD_TARGET: ${{ inputs.build_target }}
+      TASK_RUNTIME_IMAGE: ${{ inputs.task_runtime_image }}
+    steps:
+      - name: Validate task directory
+        run: |
+          case "$TASK_DIR" in
+            tasks/simulation/constellaration) ;;
+            tasks/math_opt_qf/model_x_conditional_randomization_test|tasks/math_opt_qf/covariate_shift_conditional_independence_testing|tasks/math_opt_qf/conditional_independence_testing) ;;
+            tasks/ai4sci/unconditional_crystal_generation) ;;
+            tasks/kernel_cuda/sparse_paged_attention) ;;
+            tasks/kernel_cuda/fp8_moe) ;;
+            tasks/kernel_cuda/fast_hadamard_transform) ;;
+            tasks/kernel_cuda/muon_orthogonalization) ;;
+            tasks/multimodal_ai/diffusion_fast_sampling|tasks/multimodal_ai/generalizable_iqa) ;;
+            tasks/multimodal_ai/gaussian_surface_recon) ;;
+            tasks/natural_science/dfa_optimization) ;;
+            tasks/llm_core/linear_attention|tasks/llm_core/mlp|tasks/llm_core/optimizer_recipe|tasks/llm_core/residual_connection|tasks/llm_core/speculative_decoding) ;;
+            tasks/math_opt_qf/sparse_linear_programming) ;;
+            tasks/ee/chip_design_flow_optimization) ;;
+            tasks/ee/chip_design_microarchitecture_optimization) ;;
+            tasks/ai4sci/protein_inv_fold) ;;
+            tasks/ai4sci/phase_space_sampling) ;;
+            tasks/ai4sci/molecular_activity_prediction) ;;
+            tasks/simulation/lindblad_trajectory_mps) ;;
+            tasks/ai4sci/compact_protein_monomer_distogram) ;;
+            tasks/general_cs/convex_quadratic_optimization|tasks/math_opt_qf/nonconvex_optimization|tasks/math_opt_qf/conformal_selection) ;;
+            *) echo "::error::Unsupported task_dir: $TASK_DIR"; exit 1 ;;
+          esac
+          if [ -n "$TASK_BUILD_TARGET" ]; then
+            if [ "$TASK_BUILD_TARGET" != runtime ] || \
+               [ "$TASK_BUILD_ONLY" != true ]; then
+              echo "::error::build_target=runtime requires a build-only preview"
+              exit 1
+            fi
+            case "$TASK_DIR" in
+              tasks/ee/chip_design_flow_optimization|tasks/math_opt_qf/sparse_linear_programming) ;;
+              *) echo "::error::runtime target is supported only for Flow and sparse LP"; exit 1 ;;
+            esac
+          fi
+          if [ "$TASK_DIR" = tasks/math_opt_qf/sparse_linear_programming ]; then
+            if [ "$TASK_BUILD_ONLY" != true ]; then
+              echo "::error::sparse LP requires build_only=true and separate scientific qualification"
+              exit 1
+            fi
+            if [ -z "$TASK_BUILD_TARGET" ]; then
+              if ! [[ "$TASK_RUNTIME_IMAGE" =~ ^ghcr\.io/evolvent-ai/task-sparse-linear-programming-runtime@sha256:[0-9a-f]{64}$ ]]; then
+                echo "::error::sparse LP task layer requires an immutable neutral task_runtime_image"
+                exit 1
+              fi
+            elif [ -n "$TASK_RUNTIME_IMAGE" ]; then
+              echo "::error::sparse LP runtime build cannot consume task_runtime_image"
+              exit 1
+            fi
+          elif [ -n "$TASK_RUNTIME_IMAGE" ]; then
+            echo "::error::task_runtime_image is supported only for the sparse LP task layer"
+            exit 1
+          fi
+          if [ "$TASK_DIR" = tasks/ee/chip_design_microarchitecture_optimization ] && [ "$TASK_BUILD_ONLY" != true ]; then
+            echo "::error::Micro requires build_only=true and qualification of the published digest"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive  # vendored task assets (e.g. constellaration) are submodules
+
+      - name: Free up runner disk (GPU base images are large)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Restore FrontierStats covariate-shift CIT L2 private final panel
+        if: inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing'
+        env:
+          TASK_PRIVATE_PANEL: ${{ secrets.TASK_FRONTIERSTATS_COVARIATE_SHIFT_CIT_L2_FINAL_PANEL_V1 }}
+        run: |
+          test -n "$TASK_PRIVATE_PANEL" || { echo "::error::Missing TASK_FRONTIERSTATS_COVARIATE_SHIFT_CIT_L2_FINAL_PANEL_V1 slot (currently final-v4)"; exit 1; }
+          install -d -m 700 "$TASK_DIR/tests/private"
+          printf '%s\n' "$TASK_PRIVATE_PANEL" > "$TASK_DIR/tests/private/release_panel_v4.json"
+          chmod 600 "$TASK_DIR/tests/private/release_panel_v4.json"
+          python "$TASK_DIR/tests/final_panel.py"
+
+      - name: Restore FrontierStats model-X CIT L1 audit roots
+        if: inputs.task_dir == 'tasks/math_opt_qf/model_x_conditional_randomization_test'
+        env:
+          TASK_PRIVATE_AUDIT_ROOTS: ${{ secrets.TASK_FRONTIERSTATS_MODEL_X_CIT_L1_AUDIT_ROOTS_V1 }}
+        run: |
+          test -n "$TASK_PRIVATE_AUDIT_ROOTS" || { echo "::error::Missing TASK_FRONTIERSTATS_MODEL_X_CIT_L1_AUDIT_ROOTS_V1 slot (currently audit-v2)"; exit 1; }
+          umask 077
+          printf '%s\n' "$TASK_PRIVATE_AUDIT_ROOTS" > "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
+          chmod 600 "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
+
+      - name: Restore FrontierStats covariate-shift CIT L2 audit roots
+        if: inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing'
+        env:
+          TASK_PRIVATE_AUDIT_ROOTS: ${{ secrets.TASK_FRONTIERSTATS_COVARIATE_SHIFT_CIT_L2_AUDIT_ROOTS_V1 }}
+        run: |
+          test -n "$TASK_PRIVATE_AUDIT_ROOTS" || { echo "::error::Missing TASK_FRONTIERSTATS_COVARIATE_SHIFT_CIT_L2_AUDIT_ROOTS_V1 slot (currently audit-v2)"; exit 1; }
+          umask 077
+          printf '%s\n' "$TASK_PRIVATE_AUDIT_ROOTS" > "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
+          chmod 600 "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
+
+      - name: Restore conditional-independence testing audit roots
+        if: inputs.task_dir == 'tasks/math_opt_qf/conditional_independence_testing'
+        env:
+          TASK_PRIVATE_AUDIT_ROOTS: ${{ secrets.TASK_FRONTIERSTATS_CIT_AUDIT_ROOTS_V11 }}
+        run: |
+          test -n "$TASK_PRIVATE_AUDIT_ROOTS" || { echo "::error::Missing TASK_FRONTIERSTATS_CIT_AUDIT_ROOTS_V11 slot (suite v5, audit-v2)"; exit 1; }
+          umask 077
+          printf '%s\n' "$TASK_PRIVATE_AUDIT_ROOTS" > "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
+          chmod 600 "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build, push, pin digest
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          uv sync
+          build_secrets=()
+          build_args=()
+          build_target_args=()
+          needs_private_data=false
+          case "$TASK_DIR" in
+            tasks/llm_core/linear_attention|tasks/llm_core/mlp|tasks/llm_core/optimizer_recipe|tasks/llm_core/residual_connection)
+              needs_private_data=true
+              ;;
+            tasks/ai4sci/compact_protein_monomer_distogram|tasks/ai4sci/molecular_activity_prediction|tasks/llm_core/speculative_decoding|tasks/math_opt_qf/sparse_linear_programming)
+              needs_private_data=true
+              ;;
+          esac
+          if [ -f "$TASK_DIR/environment/hf-data.json" ] || \
+             [ -f "$TASK_DIR/tests/ladder/evidence_manifest.json" ]; then
+            needs_private_data=true
+          fi
+          if [ "$needs_private_data" = true ]; then
+            test -n "$HF_TOKEN" || { echo "::error::Missing private dataset read token HF_TOKEN"; exit 1; }
+            build_secrets+=(--secret id=hf_token,env=HF_TOKEN)
+          fi
+          if [ -n "$TASK_BUILD_TARGET" ]; then
+            build_target_args+=(--target "$TASK_BUILD_TARGET")
+          fi
+          task_name=$(basename "$TASK_DIR")
+          # Share the CLI's canonical repository name for new task images.
+          image_name=$(uv run python -c \
+            'import sys; from climb_bench.image_names import image_name; print(image_name(sys.argv[1]))' \
+            "$task_name")
+          tag="ghcr.io/evolvent-ai/task-${image_name}:${GITHUB_SHA}"
+          if [ "$TASK_DIR" = tasks/math_opt_qf/sparse_linear_programming ]; then
+            umask 077
+            token_file="$RUNNER_TEMP/sparse_hf_token"
+            trap 'rm -f "$token_file"' EXIT
+            printf '%s' "$HF_TOKEN" > "$token_file"
+            unset HF_TOKEN
+            sparse_stage=task
+            sparse_runtime_args=()
+            if [ "$TASK_BUILD_TARGET" = runtime ]; then
+              sparse_stage=runtime
+              tag="ghcr.io/evolvent-ai/task-${image_name}-runtime:${GITHUB_SHA}"
+            else
+              sparse_runtime_args+=(--runtime-image "$TASK_RUNTIME_IMAGE")
+            fi
+            uv run --with huggingface_hub==0.36.0 python infra/publish_sparse_image.py \
+              --stage "$sparse_stage" "${sparse_runtime_args[@]}" \
+              --token-file "$token_file" --tag "$tag" \
+              --receipt "$RUNNER_TEMP/sparse-build-receipt.json"
+            exit 0
+          fi
+          if [ "$TASK_DIR" = tasks/ee/chip_design_microarchitecture_optimization ]; then
+            test -n "$HF_TOKEN" || { echo "::error::Missing private dataset read token HF_TOKEN"; exit 1; }
+            umask 077
+            software="$RUNNER_TEMP/micro-qualified-software"
+            uv run climb stage-evidence "$TASK_DIR" "$software" \
+              --manifest "$TASK_DIR/environment/_delivery/qualified-software.json" \
+              --secret id=hf_token,env=HF_TOKEN
+            build_secrets+=(--secret "id=micro_qualified_software,src=$software/qualified-software.tar.gz")
+            build_args+=(--build-arg MICRO_SOFTWARE_MODE=qualified)
+          fi
+          uv run climb build-image "$TASK_DIR" --tag "$tag" --push \
+            "${build_secrets[@]}" "${build_args[@]}" "${build_target_args[@]}"
+
+      - name: Upload sparse LP build metadata
+        if: ${{ always() && inputs.task_dir == 'tasks/math_opt_qf/sparse_linear_programming' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: sparse-lp-build-metadata
+          path: ${{ runner.temp }}/sparse-build-receipt.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Calibrate FrontierStats CIT on immutable image
+        if: ${{ !inputs.build_only && (inputs.task_dir == 'tasks/math_opt_qf/model_x_conditional_randomization_test' || inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing' || inputs.task_dir == 'tasks/math_opt_qf/conditional_independence_testing') }}
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.TASK_MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.TASK_MODAL_TOKEN_SECRET }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          image=$(grep -E '^[[:space:]]*docker_image[[:space:]]*=' "$TASK_DIR/task.toml" | head -n1 | cut -d'"' -f2)
+          if ! printf '%s\n' "$image" | grep -Eq '^ghcr\.io/[^@]+@sha256:[0-9a-f]{64}$'; then
+            echo "::error::build-image did not pin an immutable GHCR digest"
+            exit 1
+          fi
+          fixed=/tmp/frontierstats_cit_fixed_calibration.json
+          audit=/tmp/frontierstats_cit_audit_calibration.json
+          case "$TASK_DIR" in
+            tasks/math_opt_qf/model_x_conditional_randomization_test) panel_filename=release_panel_v6.json ;;
+            tasks/math_opt_qf/covariate_shift_conditional_independence_testing) panel_filename=release_panel_v4.json ;;
+            tasks/math_opt_qf/conditional_independence_testing) panel_filename=release_panel_v10.json ;;
+            *) echo "::error::Unsupported CIT task: $TASK_DIR"; exit 1 ;;
+          esac
+          # Keep original archive inputs outside the checkout. Image preparation
+          # already stages them; the host validators need the same exact bytes.
+          umask 077
+          calibration_task=$(mktemp -d "$RUNNER_TEMP/cit-calibration.XXXXXX")
+          cp -a "$TASK_DIR/." "$calibration_task/"
+          uv run climb stage-evidence "$TASK_DIR" "$calibration_task/tests" \
+            --secret id=hf_token,env=HF_TOKEN
+          TASK_CALIBRATION_IMAGE="$image" \
+          TASK_CALIBRATION_PRIVATE_PANEL_REMOTE="/opt/task_grader/private/$panel_filename" \
+          uv run --with modal==1.4.3 modal run \
+            infra/modal_frontierstats_cit_calibration.py \
+            --task-dir "$calibration_task" \
+            --private-panel-file "$calibration_task/tests/private/$panel_filename" \
+            --private-audit-roots-file "$RUNNER_TEMP/frontierstats_cit_audit_roots.json" \
+            --fixed-output "$fixed" \
+            --audit-output "$audit"
+          test -s "$fixed"
+          test -s "$audit"
+          uv run python - "$calibration_task" "$fixed" "$audit" "$image" "$RUNNER_TEMP/frontierstats_cit_audit_roots.json" <<'PY'
+          import importlib.util
+          import json
+          import pathlib
+          import sys
+
+          task = pathlib.Path(sys.argv[1]).resolve()
+          fixed_path = pathlib.Path(sys.argv[2])
+          audit_path = pathlib.Path(sys.argv[3])
+          image = sys.argv[4]
+          digest = image.rsplit("@sha256:", 1)[1]
+          source = task / "solution/sign_release.py"
+          spec = importlib.util.spec_from_file_location("cit_publish_signer", source)
+          module = importlib.util.module_from_spec(spec)
+          sys.modules[spec.name] = module
+          spec.loader.exec_module(module)
+          fixed = json.loads(fixed_path.read_text())
+          audit = json.loads(audit_path.read_text())
+          fixed_rows = module._validate_report(fixed, 1, digest)
+          audit_rows = module._validate_report(audit, 5, digest)
+          module._validate_audit_identity(audit, audit_rows)
+          row = fixed_rows[0]
+          if row.get("panel_version") != module.final_panel.PANEL_VERSION:
+              raise SystemExit("fixed calibration used the wrong panel version")
+          if row.get("panel_fingerprint_sha256") != module.final_panel.EXPECTED_PANEL_FINGERPRINT_SHA256:
+              raise SystemExit("fixed calibration used the wrong panel fingerprint")
+          rendered = fixed_path.read_text() + audit_path.read_text()
+          private = json.loads(pathlib.Path(sys.argv[5]).read_text())
+          if any(root in rendered or str(int(root, 16)) in rendered for root in private["roots"]):
+              raise SystemExit("redacted calibration leaked a private audit root")
+          PY
+
+      - name: Upload redacted FrontierStats CIT calibration
+        if: ${{ !inputs.build_only && (inputs.task_dir == 'tasks/math_opt_qf/model_x_conditional_randomization_test' || inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing' || inputs.task_dir == 'tasks/math_opt_qf/conditional_independence_testing') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontierstats-cit-formal-calibration
+          path: |
+            /tmp/frontierstats_cit_fixed_calibration.json
+            /tmp/frontierstats_cit_audit_calibration.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Open or update digest-pin PR
+        if: ${{ !inputs.build_only }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          task_name=$(basename "$TASK_DIR")
+          branch="pin/${task_name}/${GITHUB_SHA}"
+          digest=$(grep -E '^[[:space:]]*docker_image[[:space:]]*=' "$TASK_DIR/task.toml" | head -n1 | cut -d'"' -f2)
+          test -n "$digest"
+          body=$(printf '%s\n\nSource SHA: `%s`\nImage digest: `%s`\nPinned in: `%s/task.toml`' \
+            "Automated by the publish-task-image workflow." "$GITHUB_SHA" "$digest" "$TASK_DIR")
+          git config user.name "task-ci"
+          git config user.email "task-ci@users.noreply.github.com"
+          pinned_task=$(mktemp)
+          cp "$TASK_DIR/task.toml" "$pinned_task"
+          for attempt in 1 2 3; do
+            if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+              git fetch origin "refs/heads/$branch"
+              git checkout -B "$branch" FETCH_HEAD
+            else
+              git checkout -B "$branch" "$GITHUB_SHA"
+            fi
+            cp "$pinned_task" "$TASK_DIR/task.toml"
+            git add "$TASK_DIR/task.toml"
+            if git diff --cached --quiet; then
+              break
+            fi
+            git commit -m "chore(${task_name}): pin prebuilt image digest"
+            if git push origin "HEAD:refs/heads/$branch"; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Pin branch changed concurrently; retry the workflow"
+              exit 1
+            fi
+          done
+          if gh pr view "$branch" --json number >/dev/null 2>&1; then
+            gh pr edit "$branch" --body "$body"
+          else
+            gh pr create --base main --head "$branch" \
+              --title "chore(${task_name}): pin prebuilt image digest" \
+              --body "$body"
+          fi

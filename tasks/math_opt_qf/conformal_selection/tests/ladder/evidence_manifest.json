@@ -1,0 +1,67 @@
+{
+  "files": [
+    {
+      "bytes": 12368,
+      "install_path": "ladder/artifacts/audit-1-quality-v2.json",
+      "path": "archives/objects/3c732bf8f1ee913a70d2bf74a9028a7dd1a48079344718cb2767a2f0b9aec876",
+      "sha256": "3c732bf8f1ee913a70d2bf74a9028a7dd1a48079344718cb2767a2f0b9aec876"
+    },
+    {
+      "bytes": 12355,
+      "install_path": "ladder/artifacts/audit-2-quality-v2.json",
+      "path": "archives/objects/7ce6a2bc4a138804f217c249758b9961b278ce1fe44cd920d0afded0c8993fe4",
+      "sha256": "7ce6a2bc4a138804f217c249758b9961b278ce1fe44cd920d0afded0c8993fe4"
+    },
+    {
+      "bytes": 12355,
+      "install_path": "ladder/artifacts/audit-3-quality-v2.json",
+      "path": "archives/objects/ea7d96363234ca0404ee64a89c350fa48fe2c2cb0d4119f3942f2b0490eaa85a",
+      "sha256": "ea7d96363234ca0404ee64a89c350fa48fe2c2cb0d4119f3942f2b0490eaa85a"
+    },
+    {
+      "bytes": 12380,
+      "install_path": "ladder/artifacts/audit-4-quality-v2.json",
+      "path": "archives/objects/481eaedf7f8ed7eafd71cf2a7a3bc2155dcb127601b5da2e31a5247f64751494",
+      "sha256": "481eaedf7f8ed7eafd71cf2a7a3bc2155dcb127601b5da2e31a5247f64751494"
+    },
+    {
+      "bytes": 12354,
+      "install_path": "ladder/artifacts/audit-5-quality-v2.json",
+      "path": "archives/objects/0fcc183181902d2857d7357862acf44c3405dbe14b3f644b91cdd7b620983b01",
+      "sha256": "0fcc183181902d2857d7357862acf44c3405dbe14b3f644b91cdd7b620983b01"
+    },
+    {
+      "bytes": 16204,
+      "install_path": "ladder/artifacts/formal-quality-v2.json",
+      "path": "archives/objects/db3095b07d23d4e8ab9ece861c955e2e37364f145fd63ceb58b15b398289d7ee",
+      "sha256": "db3095b07d23d4e8ab9ece861c955e2e37364f145fd63ceb58b15b398289d7ee"
+    },
+    {
+      "bytes": 7717,
+      "install_path": "ladder/artifacts/preregistration-quality-v2.json",
+      "path": "archives/objects/b2e47439363ba3b633f736eba4d29ec0dd89114709da7088ed92852e080139af",
+      "sha256": "b2e47439363ba3b633f736eba4d29ec0dd89114709da7088ed92852e080139af"
+    },
+    {
+      "bytes": 14788,
+      "install_path": "ladder/artifacts/qualification-quality-v2.json",
+      "path": "archives/objects/dec38432a5cc926cfc76f321b2f537c5ab832acce723dd8d8bdb37401d3ad60a",
+      "sha256": "dec38432a5cc926cfc76f321b2f537c5ab832acce723dd8d8bdb37401d3ad60a"
+    },
+    {
+      "bytes": 2308,
+      "install_path": "ladder/artifacts/release-quality-v2.json",
+      "path": "archives/objects/52653e36bda71b722a049b130e016dd5040dd593fbdab756248225d81512ffe6",
+      "sha256": "52653e36bda71b722a049b130e016dd5040dd593fbdab756248225d81512ffe6"
+    },
+    {
+      "bytes": 335,
+      "install_path": "private/release_panel_quality_v2.json",
+      "path": "archives/objects/8034d83681dcc5a2e07da35b14283b1abd2367dd94960b5fce87b0971fd997bc",
+      "sha256": "8034d83681dcc5a2e07da35b14283b1abd2367dd94960b5fce87b0971fd997bc"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "cc17bda5d44371022475faffc1395cc58c1b759c",
+  "schema_version": 2
+}

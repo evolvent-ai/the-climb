@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "L1",
+  "method": {
+    "name": "Dao-AILab CUDA FWHT, including its normalized 28N transform.",
+    "description": "Dao-AILab CUDA FWHT, including its normalized 28N transform.",
+    "provenance": {
+      "artifact_sha256": "4a6d76500f12d26eaf16ea360588079efe5ca65d58b30df5b880f089602b2c5c",
+      "code_commit": "e7706faf8d1c3b9f241e36860640ad1dac644ede",
+      "code_url": "https://github.com/Dao-AILab/fast-hadamard-transform"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_dao_l1_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L1/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 1.0,
+    "source_sha256": "4a6d76500f12d26eaf16ea360588079efe5ca65d58b30df5b880f089602b2c5c",
+    "signature_sha256": "d679b0fe12f04079b8129566c8a79d55eae45fa85c6c4923d549e93fb4b405ce",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/771f58dc94fa0f34693af779fe4091175fc5136aec8f093ef62f83764a540840",
+    "signature_definition": "SHA256 of the original calibration receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/d679b0fe12f04079b8129566c8a79d55eae45fa85c6c4923d549e93fb4b405ce"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete B200 calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

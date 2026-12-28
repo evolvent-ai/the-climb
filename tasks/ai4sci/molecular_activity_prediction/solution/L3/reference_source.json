@@ -1,0 +1,19 @@
+{
+  "files": {
+    "assets.json": "5ac9b6e199eec84b85fe630eb9be16d5473f7cf84e4e8f4a8f36254fbf91ec28",
+    "base_features.py": "358f124d7b5ec54e8a19f85513171c358b1899dbf72db0598ac93053efe15692",
+    "config.yaml": "b237a8c83728da76bd1a01a80b2aab4688a546dc64e21a7eb389e163f4fc2ef6",
+    "descriptor_names.json": "08e93b4b36cdbec64f9dda534da86cf207cbf9088b569e5e45bd4eff3edbddd5",
+    "features.py": "9c11b8d4d2913d03e7f6a5a08771226322446bd4e43a06dad88042a5e266abe4",
+    "interface.py": "f548b076d2de9c971970930586bba443c07aeae2589b6cb6aeac871939d097f1",
+    "models.py": "d3de1908469900e5915560357661b627de29fcba2e01f0a8b679c62b1c5b7566",
+    "netlsd_features.py": "a0c9b5be5502d325eb35c30996b2146d5d23e73ae8f403ac1d646047e899ea75",
+    "pyproject.toml": "25727e8d8828cad5dfb351c0802d26c96f461c5cc64f33be7730ba783fb50bd1",
+    "solution.py": "3faa6d9a4cfdd82f1c024e014d539801116171f1b21bef41daee9a91e4b927ce",
+    "uv.lock": "454115d19bf664261363e457185c512043a956c95cfdcc218f98bb5f5722f8ef"
+  },
+  "protocol": "blind_train_final_v1",
+  "reference": "l3",
+  "schema_version": 2,
+  "source_sha256": "4a1e84102c8776fb2eaf705fb56e7ce26f9b27be9096ac41cc34f6ad075b12d1"
+}

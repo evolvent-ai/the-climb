@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "fixed_restart_nonmonotone_apdb_yx",
+    "description": "Dual-first APDB-yx with exact nonlinear backtracking, Euclidean box/nonnegative-dual projections, public row normalization, KKT incumbent selection, a float64 public diagonal-Lagrangian gap stopping check, and last-iterate restart every 400 accepted steps.",
+    "provenance": {
+      "artifact_sha256": "61735df6fe1e46d3d72218cc6ef6dc0b6a5da94c5ba4d6800d2bc5e80bddc2d1",
+      "arxiv_id": "2605.29291v1",
+      "authors": "Necdet Serhat Aybat and Jinxin Wang",
+      "paper_title": "Restarted Accelerated Primal-Dual Algorithms with Adaptive Stepsizes for Nonlinear Conic Constrained Convex Optimization",
+      "type": "independent_implementation_of_published_method"
+    }
+  },
+  "metric": {
+    "name": "robust_class_balanced_wall_clock_target_auc",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "Source binding from source_hashes() in infra/sign_qcqp_ladder.py, recorded in ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json sources.L1."
+  },
+  "score": {
+    "value": 0.45758769182470815,
+    "source_sha256": "61735df6fe1e46d3d72218cc6ef6dc0b6a5da94c5ba4d6800d2bc5e80bddc2d1",
+    "signature_sha256": "ba8135472fedb4d94e3c8d085b5f421f6a65d2f08d45c127b9832332700adbe5",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/36f5a812dc175cfe13634d7ebf1e1009ce649b87d558a8da89f83d4925a9b12b",
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/bcee38a6b785f7692fe93c548ef2a249c1786100741c0d9e87138651d636665d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a242e18d2c771bbb8a2b53a3a451f9c08a415537b0b7c11d83111ed9a21c8815",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@d3afca232e2982e0bcd509e4f4ca0c66e257e342/archives/objects/3f00754c2cf2d930cc1cc48d0135368002d9f4d16e9ecb19cd8d725961e5b6c3",
+      "sha256:ba8135472fedb4d94e3c8d085b5f421f6a65d2f08d45c127b9832332700adbe5:tests/ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete immutable-image official-panel reference measurement"
+    }
+  },
+  "attributes": {
+    "signature_file": "ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json",
+    "authority": "precomputed",
+    "status": "released",
+    "image_digest": "ghcr.io/evolvent-ai/task-convex-quadratic-optimization@sha256:b2e9115b4ab24777d7110db11008a70ebaeb2a83b4028168a2815b059d9fffd2"
+  }
+}

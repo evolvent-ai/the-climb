@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "DeltaNet with value residual",
+    "description": "Published ungated delta rule, 9 heads x64, N_LAYER=27, plus published cross-layer value residual with a rank-8 gate. Value residual is shared reference engineering and earns no L3 credit.",
+    "provenance": {
+      "arxiv_id": "2406.06484",
+      "authors": "Songlin Yang, Bailin Wang, Yu Zhang, Yikang Shen, Yoon Kim",
+      "code_commit": "v0.5.2",
+      "code_url": "https://github.com/fla-org/flash-linear-attention",
+      "paper_title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+      "venue": "NeurIPS 2024"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1/mixer.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f12ab41db85553e1faf61ac1b3a82b1b600c41dfc0c8d72cf699d955f212ee99"
+  },
+  "score": {
+    "value": 0.90501,
+    "source_sha256": "36ebb104a6a1fe94007f39af3beae44190255a780daae3c1888e214d983ed762",
+    "signature_sha256": "ed29dda35ab1b345fabfd1b15401fbced92c6c6a293a99ce34ba941e62fa050d",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f12ab41db85553e1faf61ac1b3a82b1b600c41dfc0c8d72cf699d955f212ee99",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/ed29dda35ab1b345fabfd1b15401fbced92c6c6a293a99ce34ba941e62fa050d",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f12ab41db85553e1faf61ac1b3a82b1b600c41dfc0c8d72cf699d955f212ee99",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7ec02cf2a1717e5d1794655a7b0766021cec0691a7fd466470b171847969664e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/ed29dda35ab1b345fabfd1b15401fbced92c6c6a293a99ce34ba941e62fa050d"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7ec02cf2a1717e5d1794655a7b0766021cec0691a7fd466470b171847969664e",
+      "kind": "current_clean_checkpoint_replay"
+    },
+    "qualification": {
+      "kind": "current_reference_applicability_certificate_v1",
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@4a972f1f79ae15c7142becddb5ef08d179ac33d2/archives/objects/ed29dda35ab1b345fabfd1b15401fbced92c6c6a293a99ce34ba941e62fa050d",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f12ab41db85553e1faf61ac1b3a82b1b600c41dfc0c8d72cf699d955f212ee99",
+      "review_sha256": "cb448ca7ea2cd78308cf40b8a938807e02f68beea9fb76796f37d73c522a9649"
+    }
+  }
+}

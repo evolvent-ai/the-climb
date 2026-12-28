@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "tier": "L3",
+  "method": {
+    "name": "three-block semilocal meta-GGA mixture with valence iso-orbital gating, spin correction, and D4 dispersion",
+    "description": "Convex three-block semilocal meta-GGA mixture (0.20 B97M semilocal, 0.60 averaged MN15-L/M11-L X/C, 0.20 revM06-L X/C) with differentiable valence iso-orbital gating, a 10-term spin-polarized iso-orbital correction, and D4 dispersion.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "subset_weighted_energy_accuracy",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "scripts/natural_science/dfa_optimization/rung_hash.py#source_sha256"
+  },
+  "score": {
+    "value": 0.740213,
+    "source_sha256": "1eb6e7028d6bf407cf4fe0e7cb9e0dd0f967eb863108fccef02ae387a56f2c28",
+    "signature_sha256": "eee1341565f7588dd14a01b58fc59438f66a948a488823a855f43c2d22283484",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6730e5b7f161acb3ebc107c1ab5dbc5e089a6dfb03cb91d68eba735ea3f3e1f5",
+    "signature_definition": "scripts/natural_science/dfa_optimization/rung_hash.py#signature_sha256 (evidence.records lists the scoring artifact SHA-256)",
+    "records": [
+      "sha256:79a814922030ea0a39c6e74f897ca6040828ee1251555b2ed6a701e52dfae548"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete deterministic chemical single-point sweep"
+    }
+  },
+  "attributes": {}
+}

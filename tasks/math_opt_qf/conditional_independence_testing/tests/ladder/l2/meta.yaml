@@ -1,0 +1,54 @@
+{
+  "attributes": {
+    "runnable_source_sha256": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+    "signature_file": "ladder/artifacts/l2_release_v1.json",
+    "source_bundle_sha256": "46d2435eb34aa262044262eb9991c25790da71f7ffabb06eb674cd7d269a007f"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6d44943f41e5d03dd93a59c8d8a3f0e716255ba99f6e2e59e019ee0a51d6d396",
+    "records": [
+      "sha256:53dac1ec3e1411c3f32e1fa273836401b1238da17d109e0330ed380cb60ca20e:tests/ladder/artifacts/l2_release_v1.json",
+      "sha256:512108e60792d0b03051ca4c6992e19b77c7f22ec46eed2876d1af6761bb3f3d:tests/ladder/artifacts/release_fixed_v1.json",
+      "sha256:290df8ed930f556db64bbb55a4ee7c5d58b673d3279753f7d28a7aa4e982c6c3:tests/ladder/artifacts/release_audit_v1.json",
+      "sha256:26d5f35440dd164c7b53711964f5e25133f2589c66684c67c8eceed3da680377:tests/ladder/artifacts/oracle_e2e_v1.json",
+      "sha256:4286b88284794211cc4011c07bf4ae8e21d94744ae44228aa29e58d6ac011a90:tests/ladder/artifacts/nop_e2e_v1.json",
+      "sha256:2913a6a3d3abc858abf057486128c04fcf2c6608ca77ae4617a770c7c0737fd5:tests/ladder/artifacts/agent_calibration_v1.json",
+      "sha256:a137c59cfbd2b7552dd55a07d5d1b518414d0411cff6b4d5bc7c328ea0bf14e5:tests/ladder/artifacts/l3_independent_review.json"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent full generated audit roots"
+    },
+    "signature_definition": "SHA256 of the exact installed rung receipt bytes."
+  },
+  "method": {
+    "description": "dCRT omnibus residual-channel maximum with 999 conditional draws",
+    "name": "dCRT omnibus residual-channel maximum with 999 conditional draws",
+    "provenance": {
+      "artifact_sha256": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+      "arxiv_id": "2006.03980",
+      "authors": "Molei Liu, Eugene Katsevich, Lucas Janson, and Aaditya Ramdas",
+      "code_commit": "dddc8cc4027c236233cb9f0afb65290fb622be15",
+      "code_url": "https://github.com/moleibobliu/Distillation-CRT",
+      "doi": "10.1093/biomet/asab039",
+      "paper_title": "Fast and Powerful Conditional Randomization Testing via Distillation",
+      "type": "human_reference"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "null_screen_gated_family_power"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "SHA256 of the installed reference candidate.py bytes."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "53dac1ec3e1411c3f32e1fa273836401b1238da17d109e0330ed380cb60ca20e",
+    "source_sha256": "48f3c1402a5f91e75e35a4ac35d9fa4b7e7582f668eaec783fc8e251b26d3698",
+    "value": 0.723857421875
+  },
+  "tier": "human_sota"
+}

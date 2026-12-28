@@ -1,0 +1,44 @@
+{
+  "attributes": {},
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/3dcde7a8e9598b7f6c07785f2be0f42ec71ac305979eb790cd216b610d881a7f",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/92bdc89a8e5872ffac013fad549a3bc33133c7919754b29c39fe1d3ba01ecdd5",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/9fec4d79c4e30b4fcb23d827e580df48fb993c5595e8cbacf66d1ac859e4401b",
+      "sha256:24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07:tests/ladder/opt-lp-20261218-b4ce3845b563/calibration.json"
+    ],
+    "runs": {
+      "count": 7,
+      "unit": "three official workers and four independent audits"
+    },
+    "signature_definition": "SHA256 of the exact opt-lp-20261218-b4ce3845b563/calibration.json calibration bytes."
+  },
+  "method": {
+    "description": "Combine GPU primal-dual hybrid gradients and interior-point solves with Newton or active-set refinement and verification in the original coordinates.",
+    "name": "primal_dual_gpu_and_interior_point_refinement",
+    "provenance": {
+      "artifact_sha256": "2adc5835abb13e8bd23e89bafed148319a8550cce869e191da09fee4471ae5a4",
+      "date": "2026-12-17",
+      "date_scope": "independent source verification",
+      "model": "GPT-6 Astra",
+      "model_scope": "reviewed source attribution without provider evidence",
+      "type": "agent_reference_maintainer_reviewed_integration"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "certified_shifted_log_time_to_accuracy"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "Tree digest recorded in opt-lp-20261218-b4ce3845b563/calibration.json reference_sources.L3."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07",
+    "source_sha256": "2adc5835abb13e8bd23e89bafed148319a8550cce869e191da09fee4471ae5a4",
+    "value": null
+  },
+  "tier": "agent_sota"
+}

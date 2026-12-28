@@ -1,0 +1,14 @@
+{
+  "optimizer": "adamw",
+  "lr": 0.003,
+  "betas": [0.9, 0.95],
+  "eps": 1e-08,
+  "weight_decay": 0.01,
+  "grad_clip": 1.0,
+  "schedule": "wsd",
+  "warmup_steps": 500,
+  "decay_frac": 0.2,
+  "global_batch_tokens": 1048576,
+  "seq_len": 2048,
+  "note": "SmolLM2-135M published recipe; enforced inside the frozen climb/optimizer.py + climb/train.py, recorded here for provenance only"
+}

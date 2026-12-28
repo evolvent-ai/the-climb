@@ -1,0 +1,49 @@
+name: Feature request
+description: Suggest an improvement to The Climb
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem or limitation are you trying to address?
+      placeholder: Describe the problem and who it affects.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-behavior
+    attributes:
+      label: Proposed behavior
+      description: What would you like The Climb to do?
+      placeholder: Describe the expected behavior or outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives-context
+    attributes:
+      label: Alternatives and context
+      description: What alternatives have you considered, and what additional context would help?
+      placeholder: Include workarounds, examples, constraints, or related links.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: affected-area
+    attributes:
+      label: Affected area
+      description: Which area is most affected by this request?
+      options:
+        - Infrastructure
+        - Task
+        - Evaluation
+        - Documentation
+        - Provider compatibility
+    validations:
+      required: true

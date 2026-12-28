@@ -1,0 +1,70 @@
+--- a/torchtitan/__init__.py
++++ b/torchtitan/__init__.py
+@@ -4,10 +4,4 @@
+ # This source code is licensed under the BSD-style license found in the
+ # LICENSE file in the root directory of this source tree.
+ 
+-# Import to register quantization modules.
+-import torchtitan.components.quantization  # noqa: F401
+-
+-# Import the built-in models here so that the corresponding register_model_spec()
+-# will be called.
+-import torchtitan.experiments  # noqa: F401
+-import torchtitan.models  # noqa: F401
++# Task runtime subset: native model/quantization auto-registration is not used.
+--- a/torchtitan/distributed/utils.py
++++ b/torchtitan/distributed/utils.py
+@@ -18,9 +18,7 @@
+ from torch.distributed.tensor import DTensor
+ from torch.nn.attention import SDPBackend
+ 
+-from torchtitan.config_manager import TORCH_DTYPE_MAP
+ from torchtitan.distributed.parallel_dims import ParallelDims
+-from torchtitan.models.attention import ScaledDotProductAttention
+ from torchtitan.tools.logging import logger
+ from torchtitan.tools.utils import device_module, device_type
+ 
+@@ -192,6 +190,7 @@
+                 )
+ 
+             if cp_context is not None:
++                from torchtitan.models.attention import ScaledDotProductAttention
+                 if SDPBackend.MATH in ScaledDotProductAttention.backends:
+                     ScaledDotProductAttention.backends.remove(SDPBackend.MATH)
+                 assert (
+@@ -207,6 +206,7 @@
+ def maybe_enable_amp(
+     parallel_dims: ParallelDims, mixed_precision_param: str, device_type: torch.device
+ ) -> Generator[None, None, None]:
++    from torchtitan.config_manager import TORCH_DTYPE_MAP
+     if parallel_dims.fsdp_enabled:
+         # FSDP handles mixed precision internally
+         logger.info("Mixed precision training is handled by fully_shard")
+--- a/torchtitan/models/__init__.py
++++ b/torchtitan/models/__init__.py
+@@ -5,6 +5,3 @@
+ # LICENSE file in the root directory of this source tree.
+ 
+ 
+-# Import the built-in models here so that the corresponding register_model_spec()
+-# will be called.
+-import torchtitan.models.llama3  # noqa: F401
+--- a/torchtitan/tools/profiling.py
++++ b/torchtitan/tools/profiling.py
+@@ -3,6 +3,8 @@
+ #
+ # This source code is licensed under the BSD-style license found in the
+ # LICENSE file in the root directory of this source tree.
++
++from __future__ import annotations
+ 
+ import contextlib
+ import os
+@@ -11,7 +13,6 @@
+ 
+ import torch
+ 
+-from torchtitan.config_manager import JobConfig
+ from torchtitan.tools.logging import logger
+ 
+ # the number of warmup steps before the active step in each profiling cycle

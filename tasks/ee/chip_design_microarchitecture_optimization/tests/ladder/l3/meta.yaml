@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "ordered_multicast_dual_slot_router",
+    "description": "Acquires multicast outputs in a fixed order and grants reductions through the end of the packet. Uses dual-slot buffers and a shared wide link.",
+    "provenance": {
+      "models": [
+        "Opus 5.5",
+        "GPT-6.2 Astra"
+      ],
+      "source_trials": [
+        "QVg39Cm",
+        "JEMWdKd"
+      ],
+      "trial": "JSoJUoz",
+      "reviewed_source_sha256": "ad2c2ac59b89e0053cf729a8f94e7adf0a0f017937557ac606fa5a3f2d15001f"
+    }
+  },
+  "metric": {
+    "name": "score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/reference",
+    "source_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_microarchitecture_optimization/environment/build/rtl_snapshot.py#snapshot"
+  },
+  "score": {
+    "value": 6.22620922134779,
+    "source_sha256": "6891676e7480686af544815808485b133fd36b05f35b139a08de7126c0b96fba",
+    "signature_sha256": "d3e50ffd977e744f80714d0b042ccd657ec7acffaba07a08d6f08724dfd36c76",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/d3e50ffd977e744f80714d0b042ccd657ec7acffaba07a08d6f08724dfd36c76",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/04b4653b43a47adb46fa2fb753620c112c323ef251c3cf48337ad01977edeee2#verification",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/78e251ea3a705d4871b49656367fd2c47ec4fbd4a3b710ab58a5aa8d1c3dd963",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/c45d00558e1cedf50c5422edc97e70f297d306db67c5aee1e1015bfe7d1e1ec8",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/1188fd0c898fd28f78d4702a85b0974f2cdefdcec1926231f821496122b58d29",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/8e86e1337bd79f1681ede86369e9ebaa5170d63b6afb9f38287108dd4091f179",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/fb16505a37adf8d163db12e7b201abd541691273c608f99bfb3b389382e0c0ad",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/6508d37cd6852622e67b65cbd419e89b3a897ee8ea6d60178c8bf10a376efb23",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/9a0a8a01e7bf07ac64940118b4cafa60980b9f7fc2ededc17d449fd72f82b128",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/6add5e368779658de0f032a7fdd47a27cf6c4b5e6fcb92f14727f74f065b0a50",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/a00bd9e950fabb68a2c5ddb5b97109921b6963facfb6f5e91e420a7f42495412",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/d57ea18baf2628fab126e03967f1b453e02a4e10413a06a856a428a61d9beb94",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/0b33c0b8c4d34094e3cd62c86eeaaa11c9519e483eb9715bd9fdf84779238345",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/5d21a00ba7ec81bed325a763307110a448294d78997ff0dce80aeeb1c347a092",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@21eaac76b3f456a4ae01599d88c537bfeb29db2e/archives/objects/36e6deb6fc627a16ba31c3ce7f278618221c5e3e4db6740a5d7edce762eceb8e"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete default five-clock evaluation with six system workloads"
+    }
+  },
+  "attributes": {
+    "calibration_sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0",
+    "evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f"
+  }
+}

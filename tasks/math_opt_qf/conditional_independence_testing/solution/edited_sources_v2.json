@@ -1,0 +1,43 @@
+{
+  "changes": [
+    {
+      "diff_sha256": "ec75b5d3602ed0f3be4de12509296be12b67db4febd744d6c961725276e236cd",
+      "from": "archived_review",
+      "summary": "Replace the specialised conditional randomisation model and fixed cut with symmetric covariate screening, pooled nuisance regressions, leverage adjustment and a joint wild bootstrap over four residual channels.",
+      "to": "public_v1"
+    },
+    {
+      "diff_sha256": "6e95368762b8a185968e246e68d38123033c496b58af978cf4879f5d15104335",
+      "from": "public_v1",
+      "summary": "Shrink screened effects, fit the residual scale, and combine three contrasts using conditional sign variance and a nonlocal prior. Keep seeded sign draws.",
+      "to": "public_v2"
+    }
+  ],
+  "config_sha256": "9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd",
+  "execution_protocol": "qualified_edited_sources_v2",
+  "lineage_sha256": "a716560488b3691809419a2cdb0b5688ac5d183f5202ad3a409ece1f826b8df6",
+  "origin_checks_sha256": "88ebd3482e0773ea1791fee225e4a167e021fca085f35625e591ce5a1a74286a",
+  "pending_metadata_sha256": "b8871b47a646a3473645870232c85e11aaa392ecc3f5b40f940e9cc9a0333e8a",
+  "roles": {
+    "archived_review": "superseded specialised method",
+    "excluded_history": "Seventh method excluded by user instruction before selection. Historical comparison only.",
+    "origin_count": 6,
+    "origin_scope": "source evidence only",
+    "previous_l3": "configuration donor and historical comparison",
+    "qualified_edits": [
+      "public_v1",
+      "public_v2"
+    ],
+    "selected": "public_v2"
+  },
+  "schema_version": 1,
+  "source_kind": "human_edited_reference",
+  "source_review_sha256": "bdcb0e547d2ea7840fadab1965df2d00cd06fd29b25c78d536f52acfb2fccd0c",
+  "sources": {
+    "archived_review": "7d1644f6a2173861ca0f99f7fb6da7bd696e9fa318c9a4ac33766f4239a29a31",
+    "previous_l3": "b76fa92593535fa885ac4098a7c2d6755050205a6c6ac1edc9684146347f3dbc",
+    "public_v1": "957509e615354e0f3b72a6f3694d430bcdb4670e915fecd59187a64adede35c8",
+    "public_v2": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1"
+  },
+  "task": "frontierstats-shift-robust-cit"
+}

@@ -1,0 +1,77 @@
+{
+  "metric": "total_time_ratio_quintic5_over_candidate",
+  "direction": "higher",
+  "ladder_mode": "rerun",
+  "tie_tolerance": 0.02,
+  "tie_tolerance_mode": "relative_to_anchor",
+  "tie_tolerance_note": "Two percent of each co-measured reference. Labels follow provenance; same-run order anomalies are warnings.",
+  "denominator": {
+    "name": "muon_quintic5_baseline",
+    "description": "Jordan's production BF16 five-step quintic with Frobenius normalization and torch.compile(dynamic=True)."
+  },
+  "correctness": {
+    "orthogonality_spectral_error_max": 0.58,
+    "polar_relative_frobenius_max": 0.32,
+    "all_workloads_required": true,
+    "output_dtype": "bfloat16",
+    "target": "FP32 U @ V.T before BF16 input rounding; U and V are independent sign-corrected Gaussian QR factors (spectra 0, 1) or randomized Walsh-Hadamard equal-row-norm orthogonal factors (spectrum 2).",
+    "memo": "After the first quality check and ten warm calls, rewrite the same operand tensor with a fresh sibling and require both quality gates again. Polar error above 0.75 is also labeled stale."
+  },
+  "protocol": {
+    "hardware": "NVIDIA B200 SM100",
+    "warmup_runs": 10,
+    "iterations": 50,
+    "num_trials": 3,
+    "workloads": 189,
+    "workload_structure": "9 shapes x 3 non-trivial conditioning families (Haar log floor=0.10, Haar log floor=0.06, structured non-Haar Walsh-Hadamard Zipf / capped-Zipf / rank-5 spiked) x 7 independent replicates; the full benchmark is public.",
+    "groups": [
+      "square",
+      "tall",
+      "wide"
+    ],
+    "case_synthesis": "BF16(scale * U diag(s) V.T), FP32 pre-rounding polar target, scale uniform in [0.25,4); spectrum 0/1 use Haar QR factors with log-spaced floors 0.10/0.06; spectrum 2 uses structured Walsh-Hadamard equal-row-norm factors with deterministic case_seed % 3 coverage of Zipf (i+1)^(-0.5), capped Zipf max((i+1)^(-0.7), 0.05), and rank-5 spiked [1.0]*5 + [0.05]*(k-5); each scored run reseeds every case.",
+    "timing": "flashinfer-bench CUPTI kernel time, L2 flush before each timed call, mean of the three trial medians; quality and timing regenerate the same seeded operand bytes.",
+    "numeric_check": {
+      "atol": 4.0,
+      "rtol": 0.01
+    },
+    "input_revision_manifest": "tests/inputs_manifest.json"
+  },
+  "horizon": {
+    "type": "roofline",
+    "source": "none",
+    "value": 20.36702,
+    "measured_live": false,
+    "class": 1,
+    "gamma": 1.0,
+    "formula": "sum_i(quintic5_latency_ms_i) / sum_i(max(4*m_i*n_i / sustained_hbm_bytes_per_ms, (3*min(m_i,n_i)^2*max(m_i,n_i) + 6*min(m_i,n_i)^3) / sustained_nvfp4_flops_per_ms, pinned_launch_floor_ms))",
+    "sustained_hbm_bytes_per_second": 6500000000000,
+    "sustained_nvfp4_flops_per_second": 6000000000000000,
+    "pinned_launch_floor_ms": 0.001785,
+    "description": "Sustained NVIDIA B200 NVFP4 roofline under total-time ratio (consistent with L3's NVFP4 SM100 Tensor Core execution and unified with the FHT/MoE/DSA sustained hardware convention): charges the minimum initial symmetric Gram (k^2*L FLOPs), two symmetric k x k inverse-sqrt GEMMs (6*k^3 FLOPs), and final dense polar projection (2*k^2*L FLOPs) at sustained B200 NVFP4 throughput (6.0 PFLOPS), bounded below by one BF16 input read + output write at sustained HBM3e bandwidth (6.5 TB/s) and the pinned 1.785 us launch floor. Evaluated on the 2026-12-20 3-seed B200 baseline mean (596.103 ms / 29.2681 ms = 20.367020).",
+    "assumptions": "A general-purpose dense polar-factor kernel permitted to use SM100 NVFP4 Tensor Cores under the cold-cache CUPTI protocol. Engineering roofline calibrated across 3 live B200 seeds (2026-12-20); no machine properties are remeasured by the verifier.",
+    "signature_sha256": "1ebeeb4613eb7275d485d074f74e10eb088f2f798c692d95b0b6458a75e74730"
+  },
+  "anchors": {
+    "baseline": 1.0,
+    "l1": 1.320654,
+    "l2": 1.670753,
+    "l3": 4.67136
+  },
+  "release_gates": {
+    "quality_thresholds_calibrated": true,
+    "l1_l2_l3_b200_calibrated": true,
+    "human_anchors_signed": true,
+    "live_b200_calibration_verified": true,
+    "l4_fixed_finite_signed": true
+  },
+  "release_blocked": false,
+  "release_ready": true,
+  "integrity": {
+    "quality_check": "The fixed public muon_quality.py is mirrored in the grader handout. Every candidate and reference must pass every original and rewritten operand.",
+    "benchmark": "Candidates execute through the shared candidate_exec jail on staged operands; loop-test and final share the same runner.",
+    "memo_limit": "Finite repeated-call checks cannot prove the absence of every state-dependent program; the submission contract still forbids caching input-derived values across calls."
+  },
+  "reference_selfcheck": "refs_monotonic and horizon_above_l3 are recorded warnings; candidate correctness failures and incomplete release evidence still fail closed.",
+  "ladder_mode_justification": "Every final verification reruns the submitted implementation and all selected references on the same public workload and current GPU allocation. Recorded metadata scores describe historical calibration and do not set the live reward anchors."
+}

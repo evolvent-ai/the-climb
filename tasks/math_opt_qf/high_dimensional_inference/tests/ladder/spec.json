@@ -1,0 +1,115 @@
+{
+  "baseline": {
+    "authority": "signed_release",
+    "measurement_sha256": "6e34d39922830ed9f708c91f93ccda4b6e51317d68aa63234209830cfefbf70f",
+    "signature_file": "ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json",
+    "signature_sha256": "3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249",
+    "source": "release_calibration",
+    "source_sha256": "d9355eb59ffbc3a728eb34c00b86249020317859f62b890cfb94d64effe9b5fb",
+    "value": 0.0
+  },
+  "direction": "higher",
+  "error_contract": {
+    "coordinate_checks": "diagnostic_only",
+    "diagnostic_interval_confidence": 0.96,
+    "diagnostic_interval_joint_two_look_confidence": 0.95,
+    "diagnostic_interval_screen_confidence": 0.99,
+    "final_false_rejection_budget": 0.04,
+    "guarantee_scope": "group-average independent heterogeneous Bernoulli risks for a procedure fixed independently of the panel",
+    "interpretation": "non-rejection is not a 95 percent coverage certificate",
+    "name": "independent_bernoulli_hoeffding_binomial_nominal_adequacy_v2",
+    "nominal_familywise_error": 0.05,
+    "primary_checks": 57,
+    "reference_relative_limits": false,
+    "screen_false_rejection_budget": 0.01
+  },
+  "frontierstats_problem": 5,
+  "held_out": {
+    "cases": 9312,
+    "hidden_families": 32,
+    "panel_version": "frontierstats-hdci-research-heavy-mar-v4",
+    "primary_error_checks": 57,
+    "release_panel_version": "frontierstats-hdci-research-heavy-mar-v4-nominal-v5",
+    "reps_per_stratum": 1152,
+    "scales_per_stratum": 3,
+    "screen_reps_per_stratum": 288,
+    "stability_cases": 96,
+    "strata": 8,
+    "type": "fixed_versioned_private_generator_panel"
+  },
+  "held_out_confidentiality": "fixed_versioned_private_roots_and_grader_only_truth",
+  "historical_installation_binding": {
+    "file": "ladder/current_installation_binding.json",
+    "sha256": "ea8fc0f2894e78a2c7d15236f683afa85bc962ed0af34a6031b0fe72f6f5fcfd"
+  },
+  "horizon": {
+    "class": 5,
+    "gamma": 1.0,
+    "type": "theoretical_bound",
+    "value": 1.0
+  },
+  "information_guard": {
+    "events_per_independent_dataset": 1,
+    "false_pass_budget": 0.001,
+    "look": "full_only",
+    "name": "preregistered_local_effect_sign_above_chance",
+    "null_success_probability": 0.5,
+    "scope": "pooled directional information under the sign-independent null; separate from coverage false-rejection guarantee",
+    "stability_cases_excluded": true
+  },
+  "ladder_mode": "rerun",
+  "ladder_mode_justification": "The candidate and L1/L2/L3 execute the identical complete evaluation concurrently in a 16-CPU, 65536-MB sandbox, with four disjoint CPU allocations. The baseline is calibrated during release and reused from its source-bound signed measurement; L1/L2/L3 use live reference measurements.",
+  "metric": "coverage_gated_simultaneous_interval_utility",
+  "release_blocked": false,
+  "release_blocker": "",
+  "release_evidence": {
+    "audit_1": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_1-v1.json",
+      "sha256": "872e584f67574ce95ffd46d3733162f310f883874391273cc1e4f224f4c6b8da"
+    },
+    "audit_2": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_2-v1.json",
+      "sha256": "2387fe686f629eb93f914f66e8bcbb6dd7e82b9ed512142ba50be79e99ddd9d2"
+    },
+    "audit_3": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_3-v1.json",
+      "sha256": "3ddd7d5c97ea4d61959524ce4cba380b0ccc8e1295086f5aef02bbc43a243e7d"
+    },
+    "audit_4": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_4-v1.json",
+      "sha256": "b759cc4bba4e2e4ba7e6704ffcf185ab1ae6ab3fa8ac090ee259fff55b896a69"
+    },
+    "audit_5": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_5-v1.json",
+      "sha256": "8cf318aed2d2e6b22f9bd310daaa6a54c77312df553922de16d42e20f9d591cf"
+    },
+    "baseline": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-baseline-v1.json",
+      "sha256": "6e34d39922830ed9f708c91f93ccda4b6e51317d68aa63234209830cfefbf70f"
+    },
+    "formal": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-formal-v1.json",
+      "sha256": "34017cc618163bf8b0185a39411dd1d516520b4bbe05485becd3cb86e51365ca"
+    },
+    "plan": {
+      "file": "ladder/artifacts/hd-timing-20261101-sol-v2-plan-v1.json",
+      "sha256": "3ae112ff8dc6bbe6c3ea8b247c6b1aded0fba93e426c2c86fdfef5fe408c3b06"
+    }
+  },
+  "release_note": "Signed source/protocol provenance passed a complete final panel and five independent full audits; final scores use the measured fixed baseline and live L1/L2/L3.",
+  "release_ready": true,
+  "rerun": {
+    "baseline_mode": "fixed_signed_release",
+    "cpus_per_arm": 4,
+    "reference_python": "/opt/frontierstats-venv/bin/python",
+    "score_authority": "fixed_baseline_live_reference_reruns",
+    "signature_file": "ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json",
+    "signature_sha256": "3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249"
+  },
+  "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+  "schema_version": 2,
+  "scientific_level": 3,
+  "scientific_scope": "strict_sparse_linear_iid_finite_4plus_moment_entrywise_mar",
+  "tie_tolerance": 0.005,
+  "time_limit_sec": 5100
+}

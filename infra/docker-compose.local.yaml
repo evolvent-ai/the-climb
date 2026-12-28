@@ -1,0 +1,14 @@
+# Local-Docker-only overlay for jailed runs: docker's default seccomp/apparmor
+# profiles block unprivileged user-namespace creation, and its masked /proc
+# paths break mounting a fresh procfs under --unshare-pid — both needed by
+# bwrap_launch.sh to start the co-resident jail. Pass it explicitly:
+#   harbor run ... --env docker --extra-docker-compose infra/docker-compose.local.yaml
+# NEVER pass it to `--env modal`: any compose overlay flips Harbor's modal
+# backend to DinD, which silently drops GPU passthrough (Modal's runtime
+# allows the jail as-is, no overlay needed).
+services:
+  main:
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+      - systempaths=unconfined

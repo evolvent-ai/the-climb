@@ -1,0 +1,6 @@
+{
+  "size_penalty": 0.8,
+  "withholding_folds": 20,
+  "fold_workers": 4,
+  "parallel_min_vertices": 451
+}

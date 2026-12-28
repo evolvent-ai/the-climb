@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "a8541927a6f7301c3923e77e0caef3a975f0f428",
+  "files": [
+    {
+      "path": "archives/objects/a92d89e54810ad0af6d39eae538eada4f2e8672e5d639f29cf11270c06e1cb6a",
+      "bytes": 193,
+      "sha256": "a92d89e54810ad0af6d39eae538eada4f2e8672e5d639f29cf11270c06e1cb6a",
+      "install_path": "contracts/compact_protein.json"
+    }
+  ]
+}

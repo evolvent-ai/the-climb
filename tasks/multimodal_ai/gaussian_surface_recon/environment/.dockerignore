@@ -1,0 +1,13 @@
+# Keep the build context lean: only source + manifests travel; heavy data is FETCHED at build
+# (HF snapshot_download) and never sits in the repo.
+__pycache__/
+*.pyc
+.venv/
+data/
+output/
+*.ply
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy

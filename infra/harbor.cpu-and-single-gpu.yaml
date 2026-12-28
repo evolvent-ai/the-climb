@@ -1,0 +1,37 @@
+# Run from the release root produced by `climb export-task tasks OUTPUT
+# --clear-version strict-clear-v1`.
+n_concurrent_trials: 22
+n_attempts: 1
+retry:
+  max_retries: 0
+environment:
+  type: modal
+  import_path: climb_bench.modal_environment:ClimbModalEnvironment
+  kwargs:
+    registry_secret: task-ghcr
+    sandbox_timeout_secs: 86400
+agents:
+  - import_path: climb_bench.harness:JailedTerminus2
+tasks:
+  - path: tasks/ai4sci/compact_protein_monomer_distogram
+  - path: tasks/ai4sci/molecular_activity_prediction
+  - path: tasks/ee/chip_design_flow_optimization
+  - path: tasks/ee/chip_design_microarchitecture_optimization
+  - path: tasks/general_cs/convex_quadratic_optimization
+  - path: tasks/kernel_cuda/fast_hadamard_transform
+  - path: tasks/kernel_cuda/fp8_moe
+  - path: tasks/kernel_cuda/muon_orthogonalization
+  - path: tasks/kernel_cuda/sparse_paged_attention
+  - path: tasks/math_opt_qf/conditional_independence_testing
+  - path: tasks/math_opt_qf/conformal_selection
+  - path: tasks/math_opt_qf/covariate_shift_conditional_independence_testing
+  - path: tasks/math_opt_qf/high_dimensional_inference
+  - path: tasks/math_opt_qf/model_x_conditional_randomization_test
+  - path: tasks/math_opt_qf/nonconvex_optimization
+  - path: tasks/math_opt_qf/sparse_linear_programming
+  - path: tasks/math_opt_qf/subgraph_discovery
+  - path: tasks/multimodal_ai/diffusion_fast_sampling
+  - path: tasks/multimodal_ai/generalizable_iqa
+  - path: tasks/natural_science/dfa_optimization
+  - path: tasks/simulation/constellaration
+  - path: tasks/simulation/lindblad_trajectory_mps

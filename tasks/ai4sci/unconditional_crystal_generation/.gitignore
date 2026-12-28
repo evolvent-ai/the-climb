@@ -1,0 +1,14 @@
+# Local experiments and build scratch; preserved separately from the release.
+/scratch/
+/_scratch*/
+/solution/_train_repro/
+/solution/_ladder3/
+/solution/_taskbuild/
+/solution/_l3build/
+
+# Local maintenance instructions, handoffs, and session archives.
+# Keep the working copies and mounted backups; do not distribute them in Git.
+/AGENTS.md
+/HANDOFF.md
+/handoff_*
+/session_records/

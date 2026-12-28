@@ -1,0 +1,52 @@
+[project]
+name = "climb-bench"
+version = "0.1.0"
+description = "The Climb auto-research benchmark: task validation and LADDER aggregation tooling."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+    { name = "The Climb Contributors" },
+]
+keywords = [
+    "benchmark",
+    "agent",
+    "auto-research",
+    "evaluation",
+    "ladder",
+    "harbor",
+    "terminal-bench",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+# The CLI can validate and export tasks without the Modal SDK.
+[project.optional-dependencies]
+modal = ["modal>=1.4.3,<2"]
+
+[project.urls]
+Homepage = "https://the-climb-c78.pages.dev/"
+Repository = "https://github.com/evolvent-ai/the-climb"
+Issues = "https://github.com/evolvent-ai/the-climb/issues"
+
+[project.scripts]
+climb = "climb_bench.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pyyaml", "numpy", "scipy"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/climb_bench"]

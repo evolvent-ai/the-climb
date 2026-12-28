@@ -1,0 +1,11 @@
+{
+  "audit_version": "frontierstats-model-x-cit-l1-audit-v6",
+  "root_fingerprints_sha256": [
+    "aabcb3aa228262ce75585168c5ecaba69e239e53b3360225f796fb96dba4c9ce",
+    "c72930ac99b8d0c9f9a667c4b633a9d4722870adb827f2837f721e691722159f",
+    "a489eab218e01025be1e60f7c0e4f48fd11eb747fd71caf09036d53766b5a4d7",
+    "7f066060638c83c147b84c1dada492f756b2f1287e87e55fa544ae7646841244",
+    "3bc3733409b0e4fe400b7530eac75b25987b645485b09d9c318c4609f7f05690"
+  ],
+  "schema_version": 1
+}

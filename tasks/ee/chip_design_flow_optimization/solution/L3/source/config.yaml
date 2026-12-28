@@ -1,0 +1,4 @@
+# Independent Latin hypercube rows per acquisition step.
+candidate_pool: 512
+# Target share of estimated worker time for screening early in the search.
+scout_fraction: 0.5

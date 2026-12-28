@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "tier": "empirical_upper_proxy",
+  "method": {
+    "name": "L4",
+    "description": "Class-6 empirical proxy (linear gamma=1.0 stretch endpoint at 12.0), not a proven upper bound. Only the raw 3D hypervolume sanity ceiling 27.0 (1.5^3 / 0.125 for nonnegative normalized costs and valid third-clock anchor at (1,1,1)) has a mathematical derivation.\n",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 12.0,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/656131578333dd392bb19d4cb1284744cf0258f8d3d5dd49e3fdb8da6931acdc",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0117a80b626a27c5ec4178989089bcd0e53a320dc492ba8c3db13a54d317be34"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "empirical proxy"
+    }
+  },
+  "attributes": {
+    "horizon_type": "proxy",
+    "horizon_class": 6,
+    "gamma": 1.0,
+    "raw_sanity_upper_bound": 27.0,
+    "strength": "weak",
+    "raw_sanity_upper_bound_conditions": [
+      "The normalization costs A0, D0 and R0 are positive.",
+      "The normalization anchor is valid and included in the baseline point set.",
+      "All methods use the same reference, normalization and cycle-weighted cost definitions.",
+      "Normalized costs are finite and nonnegative."
+    ],
+    "raw_sanity_upper_bound_validation": {
+      "mathematical_derivation_complete": true,
+      "evaluator_calibration_conditions_verified": true
+    },
+    "type": "proxy",
+    "class": 6
+  }
+}

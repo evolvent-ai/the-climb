@@ -1,0 +1,7 @@
+{
+  "audit_version": "frontierstats-subgraph-full-audit-v3",
+  "commitment_sha256": "26dd1d161a08257cfebccff9981669b62918a5016926f3766639054fc0ab9341",
+  "fingerprint_domain": "frontierstats-subgraph-full-root-v3",
+  "root_count": 5,
+  "schema_version": 1
+}

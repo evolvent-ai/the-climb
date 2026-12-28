@@ -1,0 +1,5 @@
+max_iterations: 1000000000
+primal_step: 0.10
+dual_step: 0.05
+momentum: 0.0
+time_margin_sec: 8.0

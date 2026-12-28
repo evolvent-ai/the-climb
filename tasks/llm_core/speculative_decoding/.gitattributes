@@ -1,0 +1,7 @@
+# Generated unified diffs preserve upstream whitespace and blank context lines.
+environment/refs_open/vendor_diffs/*.patch -whitespace
+
+# Raw historical receipts retain their exact hashed bytes.
+tests/ladder/artifacts/** -whitespace
+# Preserve the pinned public module bytes used by historical checkpoints.
+**/dflash2.py whitespace=-blank-at-eof

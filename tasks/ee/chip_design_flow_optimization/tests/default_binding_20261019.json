@@ -1,0 +1,133 @@
+{
+  "canonical_config": {
+    "ABC_AREA": false,
+    "CELL_PAD_IN_SITES_DETAIL_PLACEMENT": 0,
+    "CELL_PAD_IN_SITES_GLOBAL_PLACEMENT": 0,
+    "CORE_ASPECT_RATIO": 1.0,
+    "CORE_UTILIZATION": 45,
+    "CTS_CLUSTER_DIAMETER": 50,
+    "CTS_CLUSTER_SIZE": 20,
+    "FR_LAYER_ADJUST": 0.35,
+    "PLACE_DENSITY_LB_ADDON": 0.2,
+    "REMOVE_ABC_BUFFERS": true
+  },
+  "created_at": "2026-09-10T16:08:02.922769+00:00",
+  "identity_rebinding": {
+    "base_commit": "af2f41d27af92921bd56b310e911fb5d887d7f4d",
+    "date": "2026-10-20",
+    "equivalence_proof": "proposals/ee/rtl_flow_tuning/pilot/environment_path_rebinding_20261020.json",
+    "kind": "qualified_environment_path_rebinding",
+    "new_configuration_sha256": "4ab4eca4ae859a98f4db11b2b5d50dcae417ad9f2e0acb97e7418653fd2f73d0",
+    "new_physical_evaluator_sha256": "9d133a9214047dbbdc28cda93a8a56ab5ecf185741325a2db951222acc9c7c5a",
+    "no_new_runtime": false,
+    "old_configuration_sha256": "1beac46a0853a010e9b9879a132ca8bd78a44f152d29b143789688c83640da85",
+    "old_physical_evaluator_sha256": "844a5677451b61f4579c6a4bc9ccb0766c573474897bb201661858ca09702794",
+    "original_path": "tasks/ee/chip_design_flow_optimization/tests/default_measurement.json",
+    "original_sha256": "b7b464999e1dc29e94298d5e10fa1374ccf0fe3fe29fb47285fb9ff477f459f1",
+    "previous_configuration_sha256": "fb3e601531032b83bb8eede4fe1027beb3cd51aa6f18a8b717e2fb857b4dfd8b",
+    "previous_physical_evaluator_sha256": "ce00aa5695b7d91aae2155417b905cad8744bd56b4e88893b24e789ddff61ff4",
+    "scientific_measurements_rerun": false,
+    "scope": "Parameter values, quantization, physical checks, tools/libraries, RTL, clock, budgets and reference algorithms are preserved. Installation paths, labels, temporary names and reporting keys are renamed mechanically. Full-domain configuration keys change with the adapter label; their numeric configurations and deduplication relation are preserved. Original measured values and source/environment identities remain historical observations, not new measurements of this installation."
+  },
+  "kind": "physical_default_measurement",
+  "metrics": {
+    "area_um2": 178301.0,
+    "delay_ns": 15.0263451,
+    "power_mw": 55.253
+  },
+  "physical_evaluator_sha256": "9d133a9214047dbbdc28cda93a8a56ab5ecf185741325a2db951222acc9c7c5a",
+  "qualification_errors": [],
+  "qualified": true,
+  "record": {
+    "checks": {
+      "antenna_clean": true,
+      "extracted_parasitics": true,
+      "fixed_clock": true,
+      "full_flow_completed": true,
+      "hold_clean": true,
+      "klayout_drc_clean": true,
+      "router_drc_clean": true,
+      "signal_wires_present": true
+    },
+    "config_hash": "4ab4eca4ae859a98f4db11b2b5d50dcae417ad9f2e0acb97e7418653fd2f73d0",
+    "diagnostics": {
+      "antenna_violations": 0,
+      "clock_period_native_s": 1.4999999464748726e-08,
+      "clock_period_ns": 15.0,
+      "clock_period_observed_ns": 14.999999888977694,
+      "disconnected_signal_nets": 0,
+      "hold_violation_count": 0,
+      "hold_worst_slack_ns": 0.223765,
+      "klayout_drc_count": 0,
+      "klayout_drc_scope": "pinned SKY130HD BEOL and off-grid deck; FEOL disabled",
+      "max_cap": 3,
+      "max_fanout": 0,
+      "max_slew": 15,
+      "missing_signal_wires": 0,
+      "router_drc_count": 0,
+      "routing_passes": [
+        {
+          "drc_errors": 0,
+          "iterations": 11,
+          "vias": 137399,
+          "vias__multicut": 0,
+          "vias__singlecut": 137399,
+          "wirelength": 675189
+        },
+        {
+          "drc_errors": 0,
+          "iterations": 5,
+          "vias": 137690,
+          "vias__multicut": 0,
+          "vias__singlecut": 137690,
+          "wirelength": 674723
+        }
+      ],
+      "setup_violation_count": 1,
+      "spef_sha256": "ef5c8dc7e7b62929bbabd7e22f662f602211dc398fd0f266b034105834271058"
+    },
+    "fidelity": "post_route",
+    "metrics": {
+      "area_um2": 178301.0,
+      "delay_ns": 15.0263451,
+      "power_mw": 55.253
+    },
+    "status": "ok",
+    "wall_sec": 861.1941171340001
+  },
+  "runtime_identity": {
+    "after": {
+      "dependency_records": 161,
+      "linked_dependencies_sha256": "4d0b262606d52cdf9547e5b892e5cca4f062b323c1472ae6ee64a2e6f7786b66",
+      "schema_version": 1,
+      "status": "verified",
+      "toolchain_manifest_sha256": "805e0597766612e56992c0e83166229aa965948d7f307dccfca9479f3e82f8d6",
+      "tools_sha256": {
+        "klayout": "cd6c03a03c5deac97302fb9f2d0be4c9dbc0a3eb03502930fe8e4bd1e16ae344",
+        "openroad": "458b1e00880d9e13fb85c91e3ea94fafc770cda8ec1b28a8e91a79df2d2307dd",
+        "yosys": "310ef6d1cfe457e11103bd992a6581257b73b0c82c4f0d5eba182c2ce6f31132"
+      }
+    },
+    "before": {
+      "dependency_records": 161,
+      "linked_dependencies_sha256": "4d0b262606d52cdf9547e5b892e5cca4f062b323c1472ae6ee64a2e6f7786b66",
+      "schema_version": 1,
+      "status": "verified",
+      "toolchain_manifest_sha256": "805e0597766612e56992c0e83166229aa965948d7f307dccfca9479f3e82f8d6",
+      "tools_sha256": {
+        "klayout": "cd6c03a03c5deac97302fb9f2d0be4c9dbc0a3eb03502930fe8e4bd1e16ae344",
+        "openroad": "458b1e00880d9e13fb85c91e3ea94fafc770cda8ec1b28a8e91a79df2d2307dd",
+        "yosys": "310ef6d1cfe457e11103bd992a6581257b73b0c82c4f0d5eba182c2ce6f31132"
+      }
+    }
+  },
+  "runtime_identity_scope": "Current installation qualification only; the physical measurement and its original runtime attestation remain in default_measurement.json.",
+  "runtime_rebinding": {
+    "evidence_path": "proposals/ee/rtl_flow_tuning/pilot/environment_path_rebinding_20261020.json",
+    "evidence_sha256": "f4c5c85442b68c577360fb5e3754b0bc1529572d0512bbe756447de2f9188aa7",
+    "kind": "verified_path_relocation"
+  },
+  "schema_version": 1,
+  "toolchain_manifest_sha256": "805e0597766612e56992c0e83166229aa965948d7f307dccfca9479f3e82f8d6",
+  "upload_manifest_sha256": "38291f752e0a906d550b372be754b5c4115dbbe5ee9b904b14691315ad4c2041"
+}

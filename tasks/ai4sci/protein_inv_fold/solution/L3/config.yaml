@@ -1,0 +1,238 @@
+geometry:
+  peptide_link_max: 2.1
+  torsion_harmonics: [1, 2, 3]
+  atom_offsets: [-2, -1, 0, 1, 2]
+  torsion_offsets: [-2, -1, 1, 2]
+  ca_offsets: [-4, -3, 3, 4]
+  density_radii: [4.0, 6.0, 8.0, 10.0, 12.0, 16.0, 20.0]
+  directional_radii: [6.0, 10.0, 14.0]
+  min_tertiary_separation: 3
+  packing_radii: [3.0, 5.0, 8.0]
+  packing_probe_lengths: [1.52, 3.35]
+  packing_distance_unit: 4.0
+  packing_distance_limit: 12.0
+  bond_length_centers: [1.46, 1.523, 1.232, 1.329]
+  bond_length_scales: [50.0, 50.0, 55.0, 50.0]
+  bond_angle_centers_deg: [111.2, 120.8, 116.2, 123.0, 121.7]
+  bond_angle_scales: [14.0, 24.0, 20.0, 23.0, 16.0]
+  carbonyl_torsion_scale: 12.0
+  bond_feature_limit: 8.0
+  variance_floor: 0.01
+  atom_position_unit: 4.0
+  ca_position_unit: 6.0
+  density_log_center: 2.0
+  terminus_span: 20
+  terminus_log_scale: 3.0
+  pair_distance_limit: 64.0
+  separation_log_scale: 4.0
+  hbond_distance_floor: 1.6
+  hbond_energy_limit: 6.0
+  sidechain_contact_start: 2.0
+  sidechain_contact_bin_width: 1.5
+model:
+  decoder_layers: 3
+  dense_bins: 12
+  dense_channels: 32
+  dropout: 0.16
+  edge_width: 96
+  encoder_layers: 6
+  environment: true
+  expansion: 4
+  heads: 8
+  neighbors: 40
+  radial_bins: 12
+  radial_max: 20.0
+  radial_min: 1.0
+  radial_width: 1.7
+  spatial_layers: 5
+  triangle_channels: 24
+  width: 320
+  packing: true
+  scale_attention_bias: true
+  point_channels: 0
+  point_radius: 7.0
+  pair_attention: true
+  spatial_expansion: 3
+  edge_expansion: 2
+  dense_distance_max: 32.0
+  sequence_window: 32
+  scale_bias_min: 0.05
+  scale_bias_max: 5.0
+  rotary_base: 0.0
+  gated_ffn: false
+train:
+  all_mask_prob: 0.18
+  atom_noise: [0.001, 0.018]
+  augment_probability: 0.54
+  batch_tokens: 4096
+  betas: [0.9, 0.99]
+  contact_weight: 0.12
+  corrupt_prob: 0.04
+  deduplicate: true
+  ema_decay: 0.996
+  ema_warmup: 9.0
+  feature_noise: 0.05
+  finish_margin_sec: 30
+  geometry_batch: 32
+  geometry_weight: 0.7
+  grad_clip: 1.0
+  hold_fraction: 0.2
+  keep_clean_nodes: 0.55
+  length_multiple: 16
+  log_seconds: 60
+  lr: 0.00043
+  lr_floor: 0.07
+  max_epochs: 24
+  min_mask: 0.1
+  parse_workers: 20
+  residue_noise: [0.004, 0.06]
+  rotamer_weight: 0.1
+  selection_recovery_weight: 1.5
+  threads_per_member: 2
+  train_limit: 0
+  val_limit: 448
+  val_temperatures: [0.95, 1.0, 1.1, 1.2, 1.35, 1.5]
+  warmup_steps: 400
+  weight_decay: 0.02
+  schedule_epochs: 45
+  eval_epochs: 2
+  subset_seed_offset: 451
+  member_seed_stride: 919
+  batch_seed_offset: 123
+  context_noise: 0.0
+  context_temperature: 1.0
+sample:
+  batch_tokens: 8192
+  geometry_mix: 0.25
+  marginal_anchor: 4
+  marginal_mask: 0.52
+  marginal_rounds: 5
+  marginal_temperature: 1.15
+  marginal_weight: [0.85, 0.85, 0.8, 0.7, 0.6, 0.45, 0.3, 0.18]
+  order_noise: 0.28
+  steps: 28
+  temperatures: [0.04, 0.05, 0.07, 0.1, 0.15, 0.23, 0.36, 0.53]
+  length_multiple: 8
+  worker_seed_stride: 1009
+  composition_probe_temperature: 0.39
+  composition_iterations: 8
+  composition_clip: 1.6
+  composition_strength: [0.0, 0.0, 0.0, 0.0, 0.45, 0.58, 0.78, 0.95]
+ensemble:
+- train:
+    keep_clean_nodes: 0.64
+    augment_probability: 0.6
+    atom_noise: [0.0005, 0.019]
+  runtime_weight: 1.9
+- model:
+    neighbors: 48
+    triangle_channels: 16
+    pair_attention: false
+    packing: false
+  train:
+    augment_probability: 0.52
+    keep_clean_nodes: 0.58
+    lr: 0.00046
+    atom_noise: [0.001, 0.021]
+  runtime_weight: 1.78
+- model:
+    dropout: 0.12
+    encoder_layers: 5
+    spatial_layers: 4
+    triangle_channels: 16
+    width: 256
+    packing: false
+    pair_attention: false
+    scale_attention_bias: false
+  train:
+    max_epochs: 22
+    lr: 0.00055
+    schedule_epochs: 62
+    hold_fraction: 0.1
+    feature_noise: 0.03
+    keep_clean_nodes: 0.45
+  runtime_weight: 1.18
+- model:
+    dropout: 0.14
+    neighbors: 36
+    triangle_channels: 0
+    width: 288
+  train:
+    max_epochs: 22
+    lr: 0.0005
+    schedule_epochs: 42
+    augment_probability: 0.62
+    keep_clean_nodes: 0.57
+  runtime_weight: 1.32
+- model:
+    dropout: 0.14
+    encoder_layers: 5
+    neighbors: 44
+    spatial_layers: 4
+    triangle_channels: 16
+    width: 288
+    pair_attention: false
+  train:
+    max_epochs: 22
+    lr: 0.00052
+    schedule_epochs: 42
+    keep_clean_nodes: 0.54
+  runtime_weight: 1.4
+- model:
+    dropout: 0.12
+    encoder_layers: 5
+    neighbors: 36
+    spatial_layers: 4
+    triangle_channels: 16
+    width: 256
+    point_channels: 2
+  train:
+    max_epochs: 21
+    lr: 0.00047
+    keep_clean_nodes: 0.45
+  runtime_weight: 1.36
+- runtime_weight: 2.64
+  model:
+    width: 352
+    heads: 11
+    edge_width: 128
+    spatial_layers: 5
+    neighbors: 44
+    triangle_channels: 24
+    gated_ffn: true
+    rotary_base: 10000.0
+    dropout: 0.16
+    encoder_layers: 6
+    decoder_layers: 4
+  train:
+    lr: 0.00041
+    schedule_epochs: 45
+    max_epochs: 24
+    keep_clean_nodes: 0.68
+    context_noise: 0.2
+    context_temperature: 0.85
+    augment_probability: 0.6
+    atom_noise: [0.0005, 0.018]
+- runtime_weight: 2.72
+  model:
+    width: 384
+    heads: 12
+    edge_width: 112
+    spatial_layers: 5
+    neighbors: 48
+    triangle_channels: 24
+    pair_attention: false
+    packing: false
+    rotary_base: 5000.0
+    dropout: 0.17
+    encoder_layers: 7
+    decoder_layers: 4
+  train:
+    lr: 0.00038
+    schedule_epochs: 49
+    max_epochs: 25
+    keep_clean_nodes: 0.62
+    augment_probability: 0.52
+    atom_noise: [0.0005, 0.02]
+run:
+  backbones: runs/backbones.json

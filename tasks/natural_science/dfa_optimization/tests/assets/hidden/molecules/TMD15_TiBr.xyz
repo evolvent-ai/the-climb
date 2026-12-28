@@ -1,0 +1,4 @@
+2
+charge=0 multiplicity=4 basis=def2-QZVPP pyscf_spin_2S=3
+Ti  0.0000000000  0.0000000000  -1.4859650000
+Br  0.0000000000  0.0000000000  0.9340350000

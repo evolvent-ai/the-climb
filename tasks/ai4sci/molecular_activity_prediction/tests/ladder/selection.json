@@ -1,0 +1,384 @@
+{
+  "date": "2026-10-10",
+  "development_observations": 0,
+  "kind": "historical_test_based_method_selection",
+  "protocol": "blind_train_final_v1",
+  "qualified_candidates": [
+    "m04_et_dual",
+    "m08_et_paths",
+    "m09_xgb_paths",
+    "m10_et_weighted"
+  ],
+  "release_eligible": false,
+  "schema_version": 1,
+  "screened_seed0_methods": 25,
+  "screening_selection_uses_test": true,
+  "selected_l2": "xgb",
+  "selected_l3": "m09_xgb_paths",
+  "source_result_sha256": "413f4be920a1fb8cd3ee745a7f8ba362fee676db05d68d561c365aff09b4bf8b",
+  "target_r2": 0.45,
+  "target_statistic": "five-seed mean of equal-seven-source native R2",
+  "test_observations": 667,
+  "test_results_observed_before_promotion": true,
+  "training_observations": 4181,
+  "untouched_confirmation": false,
+  "variants": {
+    "m01_xgb_compact": {
+      "label": "ECFP4 + four descriptors + L3 cosine signature",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.36262513808328567
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.36262513808328567,
+      "seeds": [
+        0
+      ]
+    },
+    "m02_et_compact": {
+      "label": "ExtraTrees on compact local/spectral fusion",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.26469903907878706
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.26469903907878706,
+      "seeds": [
+        0
+      ]
+    },
+    "m03_xgb_l3": {
+      "label": "Gradient boosting on the exact L3 feature blocks",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.39195811149789056
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.39195811149789056,
+      "seeds": [
+        0
+      ]
+    },
+    "m04_et_dual": {
+      "label": "Local binary + global count fingerprints + Expert + cosine",
+      "mean_r2": 0.4205831683132614,
+      "per_seed_r2": [
+        0.41704567435436307,
+        0.41752055079388983,
+        0.4220163846534176,
+        0.4228143929702815,
+        0.4235188387943552
+      ],
+      "qualified": true,
+      "sample_std_r2": 0.0030636629751228596,
+      "screen_seed0_r2": 0.41704567435436307,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "m05_xgb_dual": {
+      "label": "Gradient boosting on local/global union",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.3850231898068931
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.3850231898068931,
+      "seeds": [
+        0
+      ]
+    },
+    "m06_et_multiradius": {
+      "label": "Three count-fingerprint radii + Expert + cosine",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.2953896380475592
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.2953896380475592,
+      "seeds": [
+        0
+      ]
+    },
+    "m07_xgb_multiradius": {
+      "label": "Gradient boosting on the multiradius representation",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.38336167337649407
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.38336167337649407,
+      "seeds": [
+        0
+      ]
+    },
+    "m08_et_paths": {
+      "label": "ECFP4 + atom pairs + topological torsions + Expert + cosine",
+      "mean_r2": 0.45598470522968165,
+      "per_seed_r2": [
+        0.4587764209431225,
+        0.4525204565831315,
+        0.44555303385005346,
+        0.4645133383008981,
+        0.4585602764712028
+      ],
+      "qualified": true,
+      "sample_std_r2": 0.007210853145882745,
+      "screen_seed0_r2": 0.4587764209431225,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "m09_xgb_paths": {
+      "label": "Gradient boosting on local/path representation",
+      "mean_r2": 0.4900010870687288,
+      "per_seed_r2": [
+        0.4926644371168504,
+        0.4968012238600267,
+        0.47164935128814267,
+        0.4896185260761465,
+        0.49927189700247776
+      ],
+      "qualified": true,
+      "sample_std_r2": 0.010911184282198488,
+      "screen_seed0_r2": 0.4926644371168504,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "m10_et_weighted": {
+      "label": "Local/global union plus bond-order weighted heat/cosine traces",
+      "mean_r2": 0.4114786022022908,
+      "per_seed_r2": [
+        0.416398823330352,
+        0.41257932712145673,
+        0.4023566161191435,
+        0.4159468784946059,
+        0.4101113659458959
+      ],
+      "qualified": true,
+      "sample_std_r2": 0.0057110775997856085,
+      "screen_seed0_r2": 0.416398823330352,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "m11_xgb_weighted": {
+      "label": "Gradient boosting with chemically weighted spectrum",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.38427854209430284
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.38427854209430284,
+      "seeds": [
+        0
+      ]
+    },
+    "m12_xgb_typed": {
+      "label": "ECFP4 + Expert + cosine + atom-type diagonal diffusion",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.4037326161498069
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.4037326161498069,
+      "seeds": [
+        0
+      ]
+    },
+    "m13_extra_boost": {
+      "label": "Stagewise residual boosting with ExtraTree random-threshold weak learners",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.38038689916554624
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.38038689916554624,
+      "seeds": [
+        0
+      ]
+    },
+    "m14_cross": {
+      "label": "Joint low-rank feature crosses and deep regression",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.38489775179826463
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.38489775179826463,
+      "seeds": [
+        0
+      ]
+    },
+    "m15_film": {
+      "label": "Descriptor/spectrum-conditioned modulation of fingerprint embeddings",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.33676706656664956
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.33676706656664956,
+      "seeds": [
+        0
+      ]
+    },
+    "m16_softtree": {
+      "label": "Joint differentiable oblivious-tree routing over fused embeddings",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.15915497314595298
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.15915497314595298,
+      "seeds": [
+        0
+      ]
+    },
+    "m17_transformer": {
+      "label": "Feature-block patch Transformer over local/global/spectral views",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.14927166022378627
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.14927166022378627,
+      "seeds": [
+        0
+      ]
+    },
+    "m18_cross_compact": {
+      "label": "Wider regularized Cross on compact local/spectral features",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.3530078382524398
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.3530078382524398,
+      "seeds": [
+        0
+      ]
+    },
+    "m19_cross_multiradius": {
+      "label": "Wider regularized Cross on multiradius counts and spectra",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.21633451954122165
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.21633451954122165,
+      "seeds": [
+        0
+      ]
+    },
+    "m20_film_weighted": {
+      "label": "FiLM conditioned on bond-weighted molecular spectra",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.2766779937807082
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.2766779937807082,
+      "seeds": [
+        0
+      ]
+    },
+    "m21_film_typed": {
+      "label": "FiLM conditioned on atom-type diffusion features",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.18662498732778515
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.18662498732778515,
+      "seeds": [
+        0
+      ]
+    },
+    "m22_softtree_compact": {
+      "label": "128 joint soft trees over compact local/spectral features",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.21543189651650202
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.21543189651650202,
+      "seeds": [
+        0
+      ]
+    },
+    "m23_softtree_dual": {
+      "label": "Deeper joint soft trees over local/global features",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.18100621259178032
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.18100621259178032,
+      "seeds": [
+        0
+      ]
+    },
+    "m24_transformer_compact": {
+      "label": "Wider four-layer Transformer on compact local/spectral tokens",
+      "mean_r2": null,
+      "per_seed_r2": [
+        0.07361429963600925
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": 0.07361429963600925,
+      "seeds": [
+        0
+      ]
+    },
+    "m25_transformer_dual": {
+      "label": "Wider four-layer Transformer on local/global and typed spectral tokens",
+      "mean_r2": null,
+      "per_seed_r2": [
+        -0.03364417676347843
+      ],
+      "qualified": false,
+      "sample_std_r2": null,
+      "screen_seed0_r2": -0.03364417676347843,
+      "seeds": [
+        0
+      ]
+    }
+  }
+}

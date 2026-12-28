@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "SIND (KonIQ-only scene-invariant distribution)",
+    "description": "SIND (KonIQ-only scene-invariant distribution)",
+    "provenance": {
+      "authors": "Yipo Huang, Zhichao Duan, Pengfei Chen, Li Cai, Leida Li, Weisi Lin",
+      "code_url": "https://github.com/ZachL1/SIND/tree/712d0e9f8be615cf15936ff2a5f63691dec19b13",
+      "doi": "10.1109/TCSVT.2025.3595208",
+      "paper_title": "Learning Scene-invariant Distribution for Generalizable Blind Image Quality Assessment"
+    }
+  },
+  "metric": {
+    "name": "mean_srocc_7datasets",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0d7ba160038cd1f42ba0076836b110ad1c7af00c8efe9caff0556892920c3f6c#source_sha256"
+  },
+  "score": {
+    "value": 0.740625,
+    "source_sha256": "60f8cf4565fe12ef9cea43eb250f141a5eeaaf526f6a77a13ad6deabbd92a2a2",
+    "signature_sha256": "fa360a4c3e1012f6e8ceb3b40f5f03522b6226075a21f1dc37522a9d62f9b9ec",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/bc6819204a90a0fa87e0a1e113bba140a50a85cfc083bd5a6ba0f602653774e8",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0d7ba160038cd1f42ba0076836b110ad1c7af00c8efe9caff0556892920c3f6c#signature_sha256",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0e0106937298ecb3a0c1b1bfc8a04a0e4ac688c9e1ef236d6a2edf29a1879a53"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete training and scoring seeds on one fixed test population"
+    }
+  },
+  "attributes": {
+    "evaluation_sha256": "45398e1e24d9b1d60ae1a3c9ef9b06bd893459ccacad554ad58dfc17952e6186",
+    "default_seed": 20200626,
+    "calibration_receipt": "solution/repro/receipts/calibration.json",
+    "calibration_receipt_sha256": "0e0106937298ecb3a0c1b1bfc8a04a0e4ac688c9e1ef236d6a2edf29a1879a53",
+    "measurement_evaluation_sha256": "572c629d3aacacccdb86728c91e9698e6783ac367b7b311d4c4d669468280570",
+    "evaluation_binding": "solution/repro/evaluation_binding.json",
+    "evaluation_binding_sha256": "5a8ad57c001bd4a4f7c20ff635a6757f016fde56cf04ee136aaf3a46c37e7105"
+  }
+}

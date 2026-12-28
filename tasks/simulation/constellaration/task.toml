@@ -1,0 +1,90 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/constellaration"
+description = "Design feasible, high-scoring stellarator plasma boundaries for the ConStellaration P2 (simple-to-build QI) and P3 (MHD-stable QI multi-objective) benchmarks under a fixed CPU budget."
+keywords = ["stellarator", "plasma_boundary", "vmec", "qi", "multi_objective_optimization", "constellaration", "fusion", "hypervolume"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "simulation"
+difficulty = "expert"
+tags = ["constellaration", "optimization", "stellarator", "plasma_physics", "simulation"]
+
+# The fixed interface.py executes the editable /app/solve.py per
+# /app/config.yaml to assemble the boundary JSON; the grader recomputes all
+# constraints and objectives on the pinned read-only venv and ignores
+# candidate-reported metrics. Harbor preserves this nested metadata but does
+# not dispatch on it — the task's fixed loader/loop-test/verifier implement the
+# declared path.
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200              # 12 h
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200               # 2 h
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-constellaration@sha256:6ded9f36e55e2779c7eb797123b7e6d49e51ad8adc27df898a439b2d9adb0375"
+gpus = 0
+gpu_types = []
+cpus = 48
+memory_mb = 196608
+storage_mb = 65536
+build_timeout_sec = 7200
+network_mode = "public"
+# Prebuilt image from the publish-task-image workflow (source commit 154ad646,
+# scoring core consolidated in step_3_scorer.py; scientific stack and jailed
+# solve/capture boundary preserved). Any environment/ or tests/ change requires
+# re-publishing and updating this digest pin; reportable Local and Modal runs
+# pull the same artifact.
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+# Network is declared solely by the three network_mode = "public" keys above
+# (the per-phase [internet] table is retired 2026-07-30; the validator rejects
+# it). The scored re-run is offline by MECHANISM, not declaration: loop-test and
+# the final verifier route `interface.py --run` through
+# /opt/task_infra/candidate_exec.py (tests/pipeline/step_2_solver.py) — an
+# unprivileged user+net namespace with no route out (shim-created; gVisor
+# rejects netlink loopback setup, issue #68), /app mounted read-only, the
+# artifact staged via /output and root-installed back to /app/submission.json.
+# Solve-time the sandbox sees only /app + the pinned grader venv: no /data,
+# no /opt/constellaration-src. See infra/coresident/README.md.
+
+[files]
+fixed = [
+  "interface.py",
+]
+
+[budgets]
+oracle_timeout_sec = 3600        # 1 h per loop-test submission
+max_tests = 10
+
+[[inputs]]
+name = "constellaration"
+type = "source_repo"
+revision = "112b20ae07193910d467d26033fe51022e641b9f"
+ported_from = "https://github.com/proximafusion/constellaration @ 112b20ae07193910d467d26033fe51022e641b9f"
+phases = ["agent", "test", "verifier"]
+note = "Pinned source is installed in /app/.venv and /opt/constellaration-venv, with a readable checkout at /opt/constellaration-src."
+
+[[inputs]]
+name = "constellaration_dataset"
+type = "hf_dataset"
+revision = "8da71572eb63ce93e77ce89bec0d7c30b7eba89e"
+ported_from = "https://huggingface.co/datasets/proxima-fusion/constellaration"
+phases = ["agent"]
+note = "Pinned read-only parquet snapshot at /data/constellaration for local warm starts, surrogate training, and analysis."

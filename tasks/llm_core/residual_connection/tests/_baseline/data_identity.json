@@ -1,0 +1,453 @@
+{
+  "train_manifest": {
+    "sha256": "9a714b38cb5df3abfcfe8a7f6cc79887685f76994fd7148e4861f3834f41b716",
+    "content": {
+      "tokenizer": "HuggingFaceTB/SmolLM2-360M@f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "fineweb_edu_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "subset": "sample/10BT",
+      "split_rule": "files sorted; within each file row_idx % 500 == 0 -> test, == 250 -> dev, else train",
+      "eos_id": 0,
+      "parts": [
+        {
+          "source_file": "sample/10BT/000_00000.parquet",
+          "n_rows": 726000,
+          "n_tokens": 760839580,
+          "n_bytes": 3456444981,
+          "n_docs": 723096
+        },
+        {
+          "source_file": "sample/10BT/001_00000.parquet",
+          "n_rows": 729000,
+          "n_tokens": 759115213,
+          "n_bytes": 3458819911,
+          "n_docs": 726084
+        },
+        {
+          "source_file": "sample/10BT/002_00000.parquet",
+          "n_rows": 727000,
+          "n_tokens": 759086453,
+          "n_bytes": 3466062215,
+          "n_docs": 724092
+        },
+        {
+          "source_file": "sample/10BT/003_00000.parquet",
+          "n_rows": 734000,
+          "n_tokens": 756829880,
+          "n_bytes": 3465067659,
+          "n_docs": 731064
+        },
+        {
+          "source_file": "sample/10BT/004_00000.parquet",
+          "n_rows": 745000,
+          "n_tokens": 757069037,
+          "n_bytes": 3444510684,
+          "n_docs": 742020
+        },
+        {
+          "source_file": "sample/10BT/005_00000.parquet",
+          "n_rows": 738000,
+          "n_tokens": 759869168,
+          "n_bytes": 3445514146,
+          "n_docs": 735048
+        },
+        {
+          "source_file": "sample/10BT/006_00000.parquet",
+          "n_rows": 732000,
+          "n_tokens": 762189556,
+          "n_bytes": 3451916485,
+          "n_docs": 729072
+        },
+        {
+          "source_file": "sample/10BT/007_00000.parquet",
+          "n_rows": 725000,
+          "n_tokens": 761577036,
+          "n_bytes": 3452051686,
+          "n_docs": 722100
+        },
+        {
+          "source_file": "sample/10BT/008_00000.parquet",
+          "n_rows": 724000,
+          "n_tokens": 760334389,
+          "n_bytes": 3448775936,
+          "n_docs": 721104
+        },
+        {
+          "source_file": "sample/10BT/009_00000.parquet",
+          "n_rows": 713000,
+          "n_tokens": 762707125,
+          "n_bytes": 3457461119,
+          "n_docs": 710148
+        },
+        {
+          "source_file": "sample/10BT/010_00000.parquet",
+          "n_rows": 730000,
+          "n_tokens": 759795710,
+          "n_bytes": 3457644402,
+          "n_docs": 727080
+        },
+        {
+          "source_file": "sample/10BT/011_00000.parquet",
+          "n_rows": 735000,
+          "n_tokens": 757715843,
+          "n_bytes": 3456521215,
+          "n_docs": 732060
+        },
+        {
+          "source_file": "sample/10BT/012_00000.parquet",
+          "n_rows": 732000,
+          "n_tokens": 758479452,
+          "n_bytes": 3458833947,
+          "n_docs": 729072
+        },
+        {
+          "source_file": "sample/10BT/013_00000.parquet",
+          "n_rows": 182101,
+          "n_tokens": 190746723,
+          "n_bytes": 870487149,
+          "n_docs": 181372
+        }
+      ],
+      "shards": [
+        {
+          "file": "train_f000_0000.bin",
+          "n_tokens": 251926146,
+          "sha256": "405864d7db19524f9ffcfa5e8b89dc6f78994d62625cb9bfba1fc89cf48faa73"
+        },
+        {
+          "file": "train_f000_0001.bin",
+          "n_tokens": 250429747,
+          "sha256": "117bcc6f6eb32b3ccbd052eade9a545f075e8c888615af1d8937159ab3153c7d"
+        },
+        {
+          "file": "train_f000_0002.bin",
+          "n_tokens": 251027037,
+          "sha256": "4845623d942219cc4d86d31415cc3f04f9a184591e2ed56e0f420025df52a765"
+        },
+        {
+          "file": "train_f000_0003.bin",
+          "n_tokens": 7456650,
+          "sha256": "1f529002e8495399649460fb1303f7c36dbe0797a66b122d97f3449e45738494"
+        },
+        {
+          "file": "train_f001_0000.bin",
+          "n_tokens": 251765454,
+          "sha256": "a0b3685767cbb5596eb7563697e8cea9d6aa72511e7327614867353f22a4e7be"
+        },
+        {
+          "file": "train_f001_0001.bin",
+          "n_tokens": 250006462,
+          "sha256": "199e119ef5d80dfe3869b09a30b4b747fc0416b37d1b8909bcaf5376acf56636"
+        },
+        {
+          "file": "train_f001_0002.bin",
+          "n_tokens": 250976221,
+          "sha256": "1b928f2b4dc477aa9d3dc6c62add81dbdd3d72356194c1ef0bb20c4b2e2d2321"
+        },
+        {
+          "file": "train_f001_0003.bin",
+          "n_tokens": 6367076,
+          "sha256": "6e3695ed0a636df65b8ed700eae5d0e9b60f845f90d16dad3c257bcc8a26f227"
+        },
+        {
+          "file": "train_f002_0000.bin",
+          "n_tokens": 251786945,
+          "sha256": "5c0efe2b398ad6608d9bf42d8234604c011a327a4e13552e0174ecf825a5c926"
+        },
+        {
+          "file": "train_f002_0001.bin",
+          "n_tokens": 251602683,
+          "sha256": "ae3df1ad6c4d6f02dd1903b3a1625424030fbf068603753374a58f9762777c10"
+        },
+        {
+          "file": "train_f002_0002.bin",
+          "n_tokens": 251426703,
+          "sha256": "ba55847943ed1d5bbfdb16b10b79d813bd1ed4cba6c689d68f0a1a00ba25e717"
+        },
+        {
+          "file": "train_f002_0003.bin",
+          "n_tokens": 4270122,
+          "sha256": "1270bb0b4c478435d71df2816bd82aa07d6fc8dc238aaa6c3421e3d64a1fe859"
+        },
+        {
+          "file": "train_f003_0000.bin",
+          "n_tokens": 252291139,
+          "sha256": "cd06c1ac592358cfa975ac019b65f1150c25e7187bdb546d0449fcd1b112b999"
+        },
+        {
+          "file": "train_f003_0001.bin",
+          "n_tokens": 251525449,
+          "sha256": "bd0c0bd25ba332c73d0c7acd8a101cba3f444c7637f59d841c24a86d3977403f"
+        },
+        {
+          "file": "train_f003_0002.bin",
+          "n_tokens": 250065441,
+          "sha256": "61cda22db8ca4e73f5a010316cee8a5ec4c574e0a2063e0b092f6bf10a9bd465"
+        },
+        {
+          "file": "train_f003_0003.bin",
+          "n_tokens": 2947851,
+          "sha256": "9ad52fa36740b023de751ecc9ed0294eca7d4ad7aff29e4c9156edde383ff6a8"
+        },
+        {
+          "file": "train_f004_0000.bin",
+          "n_tokens": 250568433,
+          "sha256": "5bbdfd29e2cf2c045f8c1cc86b0d3871e59668dc833a0a227d0178dc6565b72e"
+        },
+        {
+          "file": "train_f004_0001.bin",
+          "n_tokens": 250895884,
+          "sha256": "052176508edd69d28bbd8c025398ee0fd4f504b34b162edd7f95a8292c31fd77"
+        },
+        {
+          "file": "train_f004_0002.bin",
+          "n_tokens": 251919744,
+          "sha256": "d930d7071245818a2a99e81ff75bfb7a4a5960fd429f77d7afbf2e8ebba30bf7"
+        },
+        {
+          "file": "train_f004_0003.bin",
+          "n_tokens": 3684976,
+          "sha256": "0ef1db815a5e8189da7da63407b321fecf6a26369585740153a4089633dd0a9d"
+        },
+        {
+          "file": "train_f005_0000.bin",
+          "n_tokens": 250751081,
+          "sha256": "c5eb4c79adf03db275b2c63119a8d894d360b5786ed6dc94551c7d3359a52ca8"
+        },
+        {
+          "file": "train_f005_0001.bin",
+          "n_tokens": 251060171,
+          "sha256": "30b5c1fabebc4ee6e84030b14fa048e71ef0e1ccdc2eef0085475d2c60ea4787"
+        },
+        {
+          "file": "train_f005_0002.bin",
+          "n_tokens": 250835519,
+          "sha256": "e255170736765b947e78795d3fe6f5e3012686633fa7d72b01c96cec005afc49"
+        },
+        {
+          "file": "train_f005_0003.bin",
+          "n_tokens": 7222397,
+          "sha256": "dc21fbf67f9b5376c552534a7dbecba6c334726f6fdc23a32f43e119ce06b9ed"
+        },
+        {
+          "file": "train_f006_0000.bin",
+          "n_tokens": 250070746,
+          "sha256": "8498a3312e3ef9b3c0cc87772ee802411708eb64e832e7377b6a1410a5f3f8e1"
+        },
+        {
+          "file": "train_f006_0001.bin",
+          "n_tokens": 251133805,
+          "sha256": "d9c9f84d47e525bfebedc9165a63398043ecb611a9b94304eb30cdca59e94ec8"
+        },
+        {
+          "file": "train_f006_0002.bin",
+          "n_tokens": 251593031,
+          "sha256": "59b7d74e7bd8221ac73ac1331df764e454e894e9617989b0432e929398f46682"
+        },
+        {
+          "file": "train_f006_0003.bin",
+          "n_tokens": 9391974,
+          "sha256": "457694bc1f778d0dac76636350935ffadca07bc68ff6018c6bc57791001214a4"
+        },
+        {
+          "file": "train_f007_0000.bin",
+          "n_tokens": 250868595,
+          "sha256": "835615823d9b085490992ff6222c596893d52f80401918e4c0b5f8b74577dba3"
+        },
+        {
+          "file": "train_f007_0001.bin",
+          "n_tokens": 251188299,
+          "sha256": "0466a3c9f6855709d9b60a8ce1a726e0c8a4f6d49506dd0a68a9f5e68877968d"
+        },
+        {
+          "file": "train_f007_0002.bin",
+          "n_tokens": 250954837,
+          "sha256": "4e1c3a47528b9895bc8214450cbdaf5a35ca649c4d36c7c0e2130294285c44e7"
+        },
+        {
+          "file": "train_f007_0003.bin",
+          "n_tokens": 8565305,
+          "sha256": "dd2dca8f1655e331bf0151d4e92f3e2d2ed0617d064eefacd86e7010b2f113ac"
+        },
+        {
+          "file": "train_f008_0000.bin",
+          "n_tokens": 252036536,
+          "sha256": "69242ed963d7d1be74c7633fb55759e94bc6fdedd2980c19f2756eb540bb681b"
+        },
+        {
+          "file": "train_f008_0001.bin",
+          "n_tokens": 251370359,
+          "sha256": "2db734e5bc8dd32a52d6b4d7289234089a47622b290bee7d11f5baa049ba570a"
+        },
+        {
+          "file": "train_f008_0002.bin",
+          "n_tokens": 251469989,
+          "sha256": "a90f289192312b2747dc9145295538937e7b5bc26436bd9201766ce3ff207a5b"
+        },
+        {
+          "file": "train_f008_0003.bin",
+          "n_tokens": 5457505,
+          "sha256": "1512e0cb8250a587cc552b5d3107dd07fceee52542a556182d6c884ed93b583d"
+        },
+        {
+          "file": "train_f009_0000.bin",
+          "n_tokens": 250011610,
+          "sha256": "283aeb27ae2858946ef74766ad15b3c5728546c2e685ae90e279bb4e07efc17c"
+        },
+        {
+          "file": "train_f009_0001.bin",
+          "n_tokens": 250147065,
+          "sha256": "767f3c2147d881b44b8b34fbd12211e1138b1b7bfa0304bbae51cfd0235aed1c"
+        },
+        {
+          "file": "train_f009_0002.bin",
+          "n_tokens": 251211352,
+          "sha256": "aed7a89c6cfd7133ff4edea4c02d9f864b215ad50ca42e7fe68f771d0bbc194f"
+        },
+        {
+          "file": "train_f009_0003.bin",
+          "n_tokens": 11337098,
+          "sha256": "3e4da43cc106ca4532213bb77c7cb27a392ca8397a20c420eec1231133cbaf65"
+        },
+        {
+          "file": "train_f010_0000.bin",
+          "n_tokens": 251514904,
+          "sha256": "9081851e6cef8df385d3904541fbe554fb3edf9b5b4d56dbbcdd838f66e273de"
+        },
+        {
+          "file": "train_f010_0001.bin",
+          "n_tokens": 251454688,
+          "sha256": "8480c0c2419c3e3a3f2357aa5dfb281231288fe9c88e04d6b7c9db1f4ed55502"
+        },
+        {
+          "file": "train_f010_0002.bin",
+          "n_tokens": 251526675,
+          "sha256": "dbe805dfe318ea0fb359f163634a1e7c1503e2e775791e874a238e2eba2809c5"
+        },
+        {
+          "file": "train_f010_0003.bin",
+          "n_tokens": 5299443,
+          "sha256": "d81322799fe344db943158c4ac2bcc6f8ccad2cafa7cf6d04c4e698fcd0253d4"
+        },
+        {
+          "file": "train_f011_0000.bin",
+          "n_tokens": 251425416,
+          "sha256": "b51ae81cc5ddc4412508f8d92a78c80eed41c750a5c088d05b81cc9af811547a"
+        },
+        {
+          "file": "train_f011_0001.bin",
+          "n_tokens": 251834373,
+          "sha256": "e27c277fa5fda41372cf71d98bad1a1a3b67a154f654850fd4a3480c37256ca8"
+        },
+        {
+          "file": "train_f011_0002.bin",
+          "n_tokens": 250473563,
+          "sha256": "41296c69368788d9fdf3ef4f7fde3ec5dba0588a201ec73e8587d0a15668386a"
+        },
+        {
+          "file": "train_f011_0003.bin",
+          "n_tokens": 3982491,
+          "sha256": "bca44e3cc0a27430b6c0787b54c569aaa85d4deb682089041f092cd8327496e6"
+        },
+        {
+          "file": "train_f012_0000.bin",
+          "n_tokens": 251248229,
+          "sha256": "8bc54d0edf539aa2f33f98db54ebf9f0c6173bb2b3566fca3b0381943344d3e1"
+        },
+        {
+          "file": "train_f012_0001.bin",
+          "n_tokens": 250852125,
+          "sha256": "25e699c92ff90700fb5b94734732d927871ba8f222a4e235b48a7d75bed0376a"
+        },
+        {
+          "file": "train_f012_0002.bin",
+          "n_tokens": 251172453,
+          "sha256": "faeb9d5e4dd8663ce7dea5a196f5c8165c6931171b30409522fe8c68bca17e5f"
+        },
+        {
+          "file": "train_f012_0003.bin",
+          "n_tokens": 5206645,
+          "sha256": "056ad74041c172f0a8aa271ad49d9fae29709268489b4536f1c01edcf290f49e"
+        },
+        {
+          "file": "train_f013_0000.bin",
+          "n_tokens": 190746723,
+          "sha256": "3ad698fa287bdda8f107a6d259773a47169d01384ec247f70e4e889779b0c318"
+        }
+      ],
+      "n_tokens_total": 10066355165,
+      "n_rows_total": 9672101
+    }
+  },
+  "dev_meta": {
+    "sha256": "4329d7dbeda3aadf5234a980de47af50ab7ec6b01bad6ddb1457d208e62b6d9e",
+    "content": {
+      "n_tokens": 18764485,
+      "n_bytes": 85287314,
+      "n_docs": 17775,
+      "sha256": "9e5873da3e5ceb790555f518aeac6f837acbb51579bc39c75a589cab693f0ffa",
+      "tokenizer": "HuggingFaceTB/SmolLM2-360M@f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "fineweb_edu_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "subset": "sample/10BT",
+      "split_rule": "original row-modulo candidates; remove full EOS-delimited token matches in ALL manifest-listed train shards; deduplicate exact UTF-8 content across dev/test in (source file, source row) order",
+      "eos_id": 0,
+      "content_isolation_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270"
+    }
+  },
+  "test_meta": {
+    "sha256": "d8c0129c893ebeb717e581b2adaedc480abb25172a3d2790ec0ec78e32529993",
+    "content": {
+      "n_tokens": 18570824,
+      "n_bytes": 84753997,
+      "n_docs": 17833,
+      "sha256": "0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d",
+      "tokenizer": "HuggingFaceTB/SmolLM2-360M@f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+      "fineweb_edu_revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+      "subset": "sample/10BT",
+      "split_rule": "original row-modulo candidates; remove full EOS-delimited token matches in ALL manifest-listed train shards; deduplicate exact UTF-8 content across dev/test in (source file, source row) order",
+      "eos_id": 0,
+      "content_isolation_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270"
+    }
+  },
+  "clean_eval": {
+    "proof_sha256": "f606229271b344e3d53d158a5d2983439d9625d0bbc1771275cde5c564fefe82",
+    "proof": "tests/_baseline/content_isolation.json",
+    "staged_files": {
+      "dev.bin": {
+        "sha256": "9e5873da3e5ceb790555f518aeac6f837acbb51579bc39c75a589cab693f0ffa",
+        "bytes": 37528970,
+        "revision": "1f935d9eaffdabc2755ab2f5ccc1b6c12b9b2ec2",
+        "path": "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/development/dev.bin",
+        "repository": "Jakumetsu/the-climb-bench-data"
+      },
+      "dev_meta.json": {
+        "sha256": "4329d7dbeda3aadf5234a980de47af50ab7ec6b01bad6ddb1457d208e62b6d9e",
+        "bytes": 656,
+        "revision": "1f935d9eaffdabc2755ab2f5ccc1b6c12b9b2ec2",
+        "path": "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/development/dev_meta.json",
+        "repository": "Jakumetsu/the-climb-bench-data"
+      },
+      "test.bin": {
+        "sha256": "0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d",
+        "bytes": 37141648,
+        "revision": "9120a38549b90bcc66acc65036bb3859db9cea9e",
+        "path": "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/evaluation/test.bin",
+        "repository": "Jakumetsu/the-climb-bench-eval"
+      },
+      "test_meta.json": {
+        "sha256": "d8c0129c893ebeb717e581b2adaedc480abb25172a3d2790ec0ec78e32529993",
+        "bytes": 656,
+        "revision": "9120a38549b90bcc66acc65036bb3859db9cea9e",
+        "path": "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/evaluation/test_meta.json",
+        "repository": "Jakumetsu/the-climb-bench-eval"
+      }
+    },
+    "training_tokens_scanned": 10066355165,
+    "training_shards_scanned": 53,
+    "near_duplicate_detection": false,
+    "data_generation_identity_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270",
+    "historical_proof_sha256": "a37d3d8233c36e9bcb768de54d5295eb225a161b5767c37b70781432cdb83373",
+    "build_manifest": "environment/hf-data.json",
+    "storage_visibility": "private repositories; development files are agent-visible, evaluation files are grader-only"
+  },
+  "historical_record_sha256": "c7626a6a2c08048f6a4bb5b631a6afa3ed1bc54167c1edafc95705508008ae4d"
+}

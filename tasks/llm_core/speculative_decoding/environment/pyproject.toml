@@ -1,0 +1,28 @@
+[project]
+name = "speculative-decoding-task"
+version = "0.1.0"
+description = "The Climb speculative_decoding — frozen DeepSpec-derived harness + editable draft_algo package"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "torch==2.9.1",
+  "transformers==5.10.2",
+  "safetensors==0.7.0",
+  "numpy==2.4.4",
+  "PyYAML==6.0.3",
+  "tqdm==4.67.3",
+  "prettytable==3.17.0",
+  "typing_extensions==4.15.0",
+  "sentencepiece==0.2.1",
+  "tensorboard==2.20.0",
+]
+
+[tool.uv]
+package = false
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }

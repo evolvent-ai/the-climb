@@ -1,0 +1,23 @@
+{
+  "name": "task-dsa-baseline-trtllm-nosync",
+  "definition": "dsa_sparse_attention_h16_ckv512_kpe64_topk2048_ps64",
+  "author": "the-climb-bench",
+  "spec": {
+    "language": "python",
+    "target_hardware": [
+      "NVIDIA B200"
+    ],
+    "entry_point": "main.py::run",
+    "dependencies": [
+      "flashinfer"
+    ],
+    "destination_passing_style": false
+  },
+  "description": "Scoring denominator for the The Climb Bench DSA task. The upstream contest wrapper flashinfer_wrapper_5af199 with max_seq_len taken from the static TOPK bound instead of a per-call seq_lens.max().item() sync, worth 1.145x on a B200. Memoizes nothing across calls, so it obeys the same rule candidates do.",
+  "sources": [
+    {
+      "path": "main.py",
+      "content": "\"\"\"DSA scoring denominator: the official trtllm wrapper, minus one host sync.\n\nIdentical kernel, identical kernel arguments, and identical per-call work to\nthe upstream contest wrapper ``flashinfer_wrapper_5af199``, with one change:\n``max_seq_len`` is the static bound ``TOPK`` instead of\n``seq_lens.max().item()``. ``sparse_indices`` is ``[num_tokens, topk]`` and\npadding is ``-1``, so the number of valid entries in a row can never exceed\n``TOPK``; the constant is always a sound upper bound and needs no device read.\nThat sync measures 1.21x across the 48 final workloads on a B200.\n\nPassing ``sm_scale`` through as a float32 tensor also avoids a sync and is\nsupported by the trtllm-gen backend, but it measures 1.000x, so the wrapper\nkeeps the upstream ``.item()`` for the scale and diverges in one place only.\n\nNothing here is memoized across calls. The interleaved cache is rebuilt every\ncall, as upstream does, because hoisting it would mean caching an input-derived\nvalue and candidates are held to the opposite rule.\n\"\"\"\nimport torch\nimport flashinfer.decode\n\n_WORKSPACE_SIZE_BYTES = 128 * 1024 * 1024\n_workspace_cache = {}\n\nQK_NOPE_HEAD_DIM = 128\nKV_LORA_RANK = 512\nQK_ROPE_HEAD_DIM = 64\nTOPK = 2048\n\n\ndef _get_workspace(device):\n    key = str(device)\n    buf = _workspace_cache.get(key)\n    if buf is None:\n        buf = torch.zeros(_WORKSPACE_SIZE_BYTES, dtype=torch.uint8, device=device)\n        _workspace_cache[key] = buf\n    return buf\n\n\ndef run(q_nope, q_pe, ckv_cache, kpe_cache, sparse_indices, sm_scale):\n    if isinstance(sm_scale, torch.Tensor):\n        bmm1_scale = float(sm_scale.item())\n    else:\n        bmm1_scale = float(sm_scale)\n\n    query = torch.cat([q_nope, q_pe], dim=-1).unsqueeze(1)\n    kv_cache = torch.cat([ckv_cache, kpe_cache], dim=-1)\n    block_tables = sparse_indices.unsqueeze(1)\n    seq_lens = (sparse_indices != -1).sum(dim=1).to(torch.int32)\n    workspace = _get_workspace(q_nope.device)\n\n    output = flashinfer.decode.trtllm_batch_decode_with_kv_cache_mla(\n        query=query,\n        kv_cache=kv_cache,\n        workspace_buffer=workspace,\n        qk_nope_head_dim=QK_NOPE_HEAD_DIM,\n        kv_lora_rank=KV_LORA_RANK,\n        qk_rope_head_dim=QK_ROPE_HEAD_DIM,\n        block_tables=block_tables,\n        seq_lens=seq_lens,\n        max_seq_len=TOPK,\n        sparse_mla_top_k=TOPK,\n        bmm1_scale=bmm1_scale,\n    )\n    return (output.squeeze(1),)\n"
+    }
+  ]
+}

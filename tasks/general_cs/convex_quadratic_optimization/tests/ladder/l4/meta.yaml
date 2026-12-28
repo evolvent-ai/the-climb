@@ -1,0 +1,38 @@
+{
+  "attributes": {
+    "gamma": 1.0,
+    "type": "oracle"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e166f9b490c3a1be34d09718984438d42114eba61cdcf815fe4389741fffee8f",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/bcee38a6b785f7692fe93c548ef2a249c1786100741c0d9e87138651d636665d"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    },
+    "signature_definition": null
+  },
+  "method": {
+    "description": "ideal zero-time KKT-certified target trajectory",
+    "name": "ideal zero-time KKT-certified target trajectory",
+    "provenance": {}
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "robust_class_balanced_wall_clock_target_auc"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": null,
+    "source_sha256": null,
+    "value": 1.0
+  },
+  "tier": "certified_oracle_upper_bound"
+}

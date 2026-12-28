@@ -1,0 +1,193 @@
+{
+  "files": [
+    {
+      "bytes": 20366,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-audit_1-v1.json",
+      "path": "archives/objects/8882c94ac61b3cc26096f8cef586a6c7b72c8f31cfbe7040a25a4c8a6d8af801",
+      "sha256": "8882c94ac61b3cc26096f8cef586a6c7b72c8f31cfbe7040a25a4c8a6d8af801"
+    },
+    {
+      "bytes": 20389,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-audit_2-v1.json",
+      "path": "archives/objects/62e4616a9f8c3453ab0e3d76aa8e48890459f1f8ad970f4205653b0593d9f7e6",
+      "sha256": "62e4616a9f8c3453ab0e3d76aa8e48890459f1f8ad970f4205653b0593d9f7e6"
+    },
+    {
+      "bytes": 20304,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-audit_3-v1.json",
+      "path": "archives/objects/a9239ff7690a2bab85e647bf700b02d777f0c4d5508b08f40a11740344da0ae4",
+      "sha256": "a9239ff7690a2bab85e647bf700b02d777f0c4d5508b08f40a11740344da0ae4"
+    },
+    {
+      "bytes": 20350,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-audit_4-v1.json",
+      "path": "archives/objects/57ddc05794e556a3a2bb64a912e580031c87386e86372baa398d1b573ff72687",
+      "sha256": "57ddc05794e556a3a2bb64a912e580031c87386e86372baa398d1b573ff72687"
+    },
+    {
+      "bytes": 20350,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-audit_5-v1.json",
+      "path": "archives/objects/382cd80a8ef2d7ccaa163ad3482a871ad9c7ddc1205867b7b865c00c0391e680",
+      "sha256": "382cd80a8ef2d7ccaa163ad3482a871ad9c7ddc1205867b7b865c00c0391e680"
+    },
+    {
+      "bytes": 12725,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-baseline-v1.json",
+      "path": "archives/objects/436b598342e18790bb3700ad1e1c002d558e7f4eadca5a4d98e96e5d1578d368",
+      "sha256": "436b598342e18790bb3700ad1e1c002d558e7f4eadca5a4d98e96e5d1578d368"
+    },
+    {
+      "bytes": 20187,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-formal-v1.json",
+      "path": "archives/objects/ccfe82213f4c012fe86d006b8dd0079b69111f9db912119aba62ccd966b2ffcf",
+      "sha256": "ccfe82213f4c012fe86d006b8dd0079b69111f9db912119aba62ccd966b2ffcf"
+    },
+    {
+      "bytes": 1422,
+      "install_path": "ladder/artifacts/quality-v2-hd-cpu16-repaired-nodewise-catoni-v1-plan-v1.json",
+      "path": "archives/objects/b4e832266dbfe5c488f006510a36bdc54316c8d2ec7eede947f2101b9907c97c",
+      "sha256": "b4e832266dbfe5c488f006510a36bdc54316c8d2ec7eede947f2101b9907c97c"
+    },
+    {
+      "bytes": 4076,
+      "install_path": "ladder/artifacts/release-quality-v2-hd-cpu16-repaired-nodewise-catoni-v1.json",
+      "path": "archives/objects/5f396c12ecc92298a586909330866636ed06c5ccfc8e95cbc517d3168b4eaca1",
+      "sha256": "5f396c12ecc92298a586909330866636ed06c5ccfc8e95cbc517d3168b4eaca1"
+    },
+    {
+      "bytes": 34213,
+      "install_path": "calibration/reference_bounds.json",
+      "path": "archives/objects/9419a3a0325653e6567411249ec9bc749c5a0dd0d491f18cc4f0362a81da0d8f",
+      "sha256": "9419a3a0325653e6567411249ec9bc749c5a0dd0d491f18cc4f0362a81da0d8f"
+    },
+    {
+      "bytes": 342,
+      "install_path": "private/release_panel_private_v5.json",
+      "path": "archives/objects/af256b570723788f835576a60f538f9ee25b0099c4a34d4284864c96aed1240f",
+      "sha256": "af256b570723788f835576a60f538f9ee25b0099c4a34d4284864c96aed1240f"
+    },
+    {
+      "bytes": 64283,
+      "install_path": "private/reference_widths_v4.json",
+      "path": "archives/objects/29f600da98f4d70b9cb4a72736eb8c34e1c3515e825bf8116420568116c13bda",
+      "sha256": "29f600da98f4d70b9cb4a72736eb8c34e1c3515e825bf8116420568116c13bda"
+    },
+    {
+      "bytes": 65,
+      "install_path": "private/reference_widths_v4.json.sha256",
+      "path": "archives/objects/b6c63d2e4da823a6065b161ed18365b91127e5321d665149b62ac7e168c19023",
+      "sha256": "b6c63d2e4da823a6065b161ed18365b91127e5321d665149b62ac7e168c19023"
+    },
+    {
+      "bytes": 14941,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-audit_1-v1.json",
+      "path": "archives/objects/db864b7e5c5199e2776eb340c92daa2bb985ec9ce72c0387875e743a8459cf5c",
+      "sha256": "db864b7e5c5199e2776eb340c92daa2bb985ec9ce72c0387875e743a8459cf5c"
+    },
+    {
+      "bytes": 14961,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-audit_2-v1.json",
+      "path": "archives/objects/576cd752521c08f4826a141fe2cfcedeac1b3198489e5cc06f9cd3d78fac653a",
+      "sha256": "576cd752521c08f4826a141fe2cfcedeac1b3198489e5cc06f9cd3d78fac653a"
+    },
+    {
+      "bytes": 15011,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-audit_3-v1.json",
+      "path": "archives/objects/fdf0b5048ee49afa5ca71c28f94c382498b0aa2d7ab256b76bd897bbd32a5f65",
+      "sha256": "fdf0b5048ee49afa5ca71c28f94c382498b0aa2d7ab256b76bd897bbd32a5f65"
+    },
+    {
+      "bytes": 14947,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-audit_4-v1.json",
+      "path": "archives/objects/c16b0db913003436d30eb36554baae0e526d775d052e6da8b9583c69aae0d6a4",
+      "sha256": "c16b0db913003436d30eb36554baae0e526d775d052e6da8b9583c69aae0d6a4"
+    },
+    {
+      "bytes": 14926,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-audit_5-v1.json",
+      "path": "archives/objects/4c80d58d9b2e7307811dc2deb3b1cb13ebc48820b923248b3847248ce61bebe0",
+      "sha256": "4c80d58d9b2e7307811dc2deb3b1cb13ebc48820b923248b3847248ce61bebe0"
+    },
+    {
+      "bytes": 8899,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-baseline-v1.json",
+      "path": "archives/objects/415bb4f38f67f7f67f5635769db4458119c40b21ddb8367e87362d2f5c58002d",
+      "sha256": "415bb4f38f67f7f67f5635769db4458119c40b21ddb8367e87362d2f5c58002d"
+    },
+    {
+      "bytes": 14738,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-formal-v1.json",
+      "path": "archives/objects/273b223ffd41af2d8b9dbb506fb3e12ce9661915b988033b21180a7eeb3a771d",
+      "sha256": "273b223ffd41af2d8b9dbb506fb3e12ce9661915b988033b21180a7eeb3a771d"
+    },
+    {
+      "bytes": 8144,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-plan-v1.json",
+      "path": "archives/objects/ae15605200b76145451f010464c03ca69d7f18de670c48db054538c3350c97b3",
+      "sha256": "ae15605200b76145451f010464c03ca69d7f18de670c48db054538c3350c97b3"
+    },
+    {
+      "bytes": 3786,
+      "install_path": "ladder/artifacts/climb-20261023-hd-current-release-v1.json",
+      "path": "archives/objects/55f2aacd79741becbad26603982f2b714719ab939cce7f627b87df78d8d9f790",
+      "sha256": "55f2aacd79741becbad26603982f2b714719ab939cce7f627b87df78d8d9f790"
+    },
+    {
+      "bytes": 14983,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_1-v1.json",
+      "path": "archives/objects/872e584f67574ce95ffd46d3733162f310f883874391273cc1e4f224f4c6b8da",
+      "sha256": "872e584f67574ce95ffd46d3733162f310f883874391273cc1e4f224f4c6b8da"
+    },
+    {
+      "bytes": 15019,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_2-v1.json",
+      "path": "archives/objects/2387fe686f629eb93f914f66e8bcbb6dd7e82b9ed512142ba50be79e99ddd9d2",
+      "sha256": "2387fe686f629eb93f914f66e8bcbb6dd7e82b9ed512142ba50be79e99ddd9d2"
+    },
+    {
+      "bytes": 15032,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_3-v1.json",
+      "path": "archives/objects/3ddd7d5c97ea4d61959524ce4cba380b0ccc8e1295086f5aef02bbc43a243e7d",
+      "sha256": "3ddd7d5c97ea4d61959524ce4cba380b0ccc8e1295086f5aef02bbc43a243e7d"
+    },
+    {
+      "bytes": 14975,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_4-v1.json",
+      "path": "archives/objects/b759cc4bba4e2e4ba7e6704ffcf185ab1ae6ab3fa8ac090ee259fff55b896a69",
+      "sha256": "b759cc4bba4e2e4ba7e6704ffcf185ab1ae6ab3fa8ac090ee259fff55b896a69"
+    },
+    {
+      "bytes": 14980,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-audit_5-v1.json",
+      "path": "archives/objects/8cf318aed2d2e6b22f9bd310daaa6a54c77312df553922de16d42e20f9d591cf",
+      "sha256": "8cf318aed2d2e6b22f9bd310daaa6a54c77312df553922de16d42e20f9d591cf"
+    },
+    {
+      "bytes": 8911,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-baseline-v1.json",
+      "path": "archives/objects/6e34d39922830ed9f708c91f93ccda4b6e51317d68aa63234209830cfefbf70f",
+      "sha256": "6e34d39922830ed9f708c91f93ccda4b6e51317d68aa63234209830cfefbf70f"
+    },
+    {
+      "bytes": 14767,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-formal-v1.json",
+      "path": "archives/objects/34017cc618163bf8b0185a39411dd1d516520b4bbe05485becd3cb86e51365ca",
+      "sha256": "34017cc618163bf8b0185a39411dd1d516520b4bbe05485becd3cb86e51365ca"
+    },
+    {
+      "bytes": 8144,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-plan-v1.json",
+      "path": "archives/objects/3ae112ff8dc6bbe6c3ea8b247c6b1aded0fba93e426c2c86fdfef5fe408c3b06",
+      "sha256": "3ae112ff8dc6bbe6c3ea8b247c6b1aded0fba93e426c2c86fdfef5fe408c3b06"
+    },
+    {
+      "bytes": 3787,
+      "install_path": "ladder/artifacts/hd-timing-20261101-sol-v2-release-v1.json",
+      "path": "archives/objects/3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249",
+      "sha256": "3871c1e481bf9aaed4e55ba2c6838547a8b70f298371094a0681b57605024249"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "12602493cf4774dba73b885cc53c79b5e79f4e76",
+  "schema_version": 2
+}

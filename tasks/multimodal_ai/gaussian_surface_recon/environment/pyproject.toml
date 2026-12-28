@@ -1,0 +1,50 @@
+#
+# Dependency manifest (uv-managed). OPEN-DEP: environment/Dockerfile COPYs this + uv.lock and runs
+# `uv sync --frozen` into the agent's WRITABLE /app/.venv, so the agent OWNS the venv and may
+# `uv add` packages mid-run (solve-time internet is ON). Candidate workers execute in that venv;
+# the trusted evaluators use an independent immutable copy at /opt/task_eval_venv.
+# torch/torchvision are the CUDA-12.4 builds pinned via the explicit
+# PyTorch index below (the image base is nvidia/cuda:12.4.1-devel). uv.lock is committed and is the
+# source of truth. NOTE: the CUDA rasterizer extensions (diff-gaussian-rasterization, simple-knn) are
+# NOT declared here -- they are vendored source compiled into the venv at image build (Dockerfile),
+# because they need nvcc + this exact torch.
+[project]
+name = "gaussian-surface-recon"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # --- pinned core (torch first; CUDA-12.4 wheels pinned via the index below) ---
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "numpy==1.26.4",
+    "scipy==1.13.0",
+    "pillow==10.3.0",
+    "tqdm==4.66.4",
+    # --- 3DGS training / mesh extraction / geometry eval stack ---
+    "plyfile==1.0.3",                  # gaussian point-cloud + mesh .ply IO (3DGS lineage)
+    "opencv-python-headless==4.10.0.84",
+    "open3d==0.18.0",                  # TSDF fusion + mesh ops + the DTU-eval point sampling path
+    "trimesh==4.4.9",                  # mesh cleanup / culling helpers
+    "scikit-image==0.24.0",           # skimage.morphology (DTU mesh culling) + misc image ops
+    "scikit-learn==1.5.1",            # sklearn.neighbors KD-tree (locked + dev DTU CD evaluator)
+    "lpips==0.1.4",                    # locked LPIPS metric (net='vgg', normalize=True)
+    "imageio==2.34.2",                 # image IO used by the vendored 2DGS eval utilities
+    "pyyaml==6.0.2",                   # config.yaml plumbing (method/config.py)
+    # --- build-time data fetch (HF snapshot_download) ---
+    "huggingface_hub==0.25.2",
+]
+
+# --- torch/torchvision CUDA-12.4 wheels. The default PyPI torch is CPU/other-CUDA; pin the
+#     explicit PyTorch index so the pins resolve to the cu124 build the image's
+#     nvidia/cuda:12.4.1 runtime expects. ---
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+
+[tool.uv]
+package = false

@@ -1,0 +1,49 @@
+{
+  "attributes": {
+    "bound_kind": "baseline_to_l3_gain_v1",
+    "class": 6,
+    "evaluation_sha256": "d819b1848cba90f4e263e6ec5869cc322391eab90ffdf25174e365e4b26b35d6",
+    "gamma": 1.0,
+    "proof_sha256": "7cc6c5ec3591e59e1424b1d326a3a3e467843d773f8bbb1df82ede6537dfcf92",
+    "reference_point": [
+      150.0,
+      150.0,
+      150.0
+    ],
+    "type": "proxy"
+  },
+  "evidence": {
+    "original": "git:5830b15a33a8d5dfe072ca64256a5a41dfdf208d:tasks/ee/chip_design_flow_optimization/tests/ladder/l4/PROOF.md",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "defined linear proxy with a box-volume ceiling"
+    },
+    "signature_definition": null
+  },
+  "method": {
+    "description": "Class-6 linear proxy min(150³, L3 + (L3 − baseline)), gamma = 1.",
+    "name": "L4",
+    "provenance": {
+      "type": "proxy"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "hypervolume"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": null,
+    "source_sha256": null,
+    "value": 344744.8676107604
+  },
+  "tier": "horizon"
+}

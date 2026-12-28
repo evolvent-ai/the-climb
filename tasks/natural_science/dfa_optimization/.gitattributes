@@ -1,0 +1,3 @@
+# Preserve the curated payload bytes, including CRLF, and their SHA256 pins.
+environment/data/**       -text -whitespace
+tests/assets/hidden/**    -text -whitespace

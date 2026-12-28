@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrontierStats anomalous-subgraph solution",
+  "type": "object",
+  "required": ["selected", "confidence"],
+  "properties": {
+    "selected": {"type": "array", "items": {"type": "integer"}, "uniqueItems": true},
+    "confidence": {"type": "array", "items": {"type": "number", "minimum": 0.0, "maximum": 1.0}}
+  }
+}

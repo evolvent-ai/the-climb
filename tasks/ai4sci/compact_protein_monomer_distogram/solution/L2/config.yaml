@@ -1,0 +1,21 @@
+steps: 35500
+batch_size: 4
+learning_rate: 0.001
+seed: 0
+max_seconds: 5300
+warmup: 200
+grad_clip: 1.0
+log_every: 100
+lr_decay: cosine
+ema_decay: 0.999
+noise_t_grid: [0.8, 1.2, 1.6, 2.0]
+optimizer: adamw
+weight_decay: 0.01
+precision: bf16
+trim_padding: true
+rotation_augment: false
+model:
+  fusion: false
+  orientation: false
+  symmetric_pair: true
+  max_recycles: 1

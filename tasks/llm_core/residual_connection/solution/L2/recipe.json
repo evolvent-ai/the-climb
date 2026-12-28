@@ -1,0 +1,6 @@
+{
+  "topology": "climb.topology:AttnResTopology",
+  "seed": 1,
+  "micro_batch": 64,
+  "grad_accum": 1
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "tier": "best_human_sota",
+  "method": {
+    "name": "preemptive_vc",
+    "description": "preemptive_vc",
+    "provenance": {
+      "arxiv_id": "2607.01430",
+      "authors": "Lorenzo Leone, Luca Colagrande, Luca Benini",
+      "code_url": "https://github.com/pulp-platform/FlooNoC/tree/959fb172670a7910fcee94c2d82e460c07c0a24c",
+      "paper_title": "Physically-Aware Preemptive Virtual Channels for Deadlock-Free AXI Networks-on-Chip"
+    }
+  },
+  "metric": {
+    "name": "score",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/reference.md",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/72e70cc74de4876af0b28a49eae08765b7d7343e6bf2df1e2883908e36de174c"
+  },
+  "score": {
+    "value": 1.4543165824275246,
+    "source_sha256": "183282ae41816bbee8096407dbd09d8e3dd456d50d225f9908dfd43c9e428469",
+    "signature_sha256": "0b9877c8605b0c0f0dea9782edf289a899a0241ec4414cdcbd92bb590604a04e",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/72e70cc74de4876af0b28a49eae08765b7d7343e6bf2df1e2883908e36de174c",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/72e70cc74de4876af0b28a49eae08765b7d7343e6bf2df1e2883908e36de174c",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0117a80b626a27c5ec4178989089bcd0e53a320dc492ba8c3db13a54d317be34"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "complete five-clock evaluations"
+    }
+  },
+  "attributes": {
+    "calibration_sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0",
+    "evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f"
+  }
+}

@@ -1,0 +1,4 @@
+population_size: 4
+max_pending: null
+max_duplicate_attempts: 64
+include_default: true

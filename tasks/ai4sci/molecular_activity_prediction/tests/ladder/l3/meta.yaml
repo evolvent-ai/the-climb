@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "ECFP4 + atom-pair/torsion counts + RDKit descriptors + NetLSD cosine + XGBoost",
+    "description": "ECFP4 + atom-pair/torsion counts + RDKit descriptors + NetLSD cosine + XGBoost",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "r2",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a2e91bd7cfd19530605d100c3eaa66e02f940e3bb8c61eebed505e41899752f6#manifest_digest"
+  },
+  "score": {
+    "value": 0.4746788853836626,
+    "source_sha256": "4a1e84102c8776fb2eaf705fb56e7ce26f9b27be9096ac41cc34f6ad075b12d1",
+    "signature_sha256": "5dbd135eba1f06246185b89591ef26ad8b52f8bdbf8af2a23b632daf84b5a80a",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/94601686c3057e9c501732000837f6f256a352fdf67adc8048fd6edae40c3101",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0fc62570757be52339e93a150f0fa1435f39d7b98b9e3dd5f88807abde6eae66#_signed_score",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5dbd135eba1f06246185b89591ef26ad8b52f8bdbf8af2a23b632daf84b5a80a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@cffacb02098e4ab53e7827cdd733db64765deab3/archives/objects/520e5e8330797e7f9121a445b1a7522fe86f855737d415fb8e66cde0296c9b9b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@cffacb02098e4ab53e7827cdd733db64765deab3/archives/objects/e9c78af06f80684b07b7e1624601e342af8ce582626b89bed914a98ddeeaddcf"
+    ],
+    "runs": {
+      "count": 55,
+      "unit": "complete CPU retraining seeds"
+    }
+  },
+  "attributes": {
+    "measurement_path": "measurements/l3.json"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "attributes": {
+    "authority": "audit_only",
+    "signature_file": "ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json",
+    "status": "released",
+    "image_digest": "ghcr.io/evolvent-ai/task-subgraph-discovery@sha256:82c915b900911a49f019c0259946c77a78f8f7b1060ce9cb282f0c0c3ec27724"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/100d0d8a8cfc87e142382426362a93a73178145c7dd1b89cb816f04ad40e5b53",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8ae65b8ba297c5b3ff2d44b2c37a3dadcc347590d1e7524601489d198d763891",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c921c7d36e720a3a3cf5ac399b235cdf71bf82f7fa690373df0cf9409180490e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c07c7cb7809380d0972134539082a3c35862cfe05aef92c10d739e12b079df96",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/d3e5695315450edef0ac428f556c315dc97caae604a6dd78ae48f8435d79d479",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/aa4437e7dd670d8b952ad566c890420293479578bf12222bd657e818080216a4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/82842a80c5435683f06790f6a73303ef02605f5f91fe217254579993d6870153",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4a1992ee1847d6b4839314e31bf0c0e97775c83dd244f1c93345f570e0e58a8e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/901591e492078a6a43e10c25b10aef00201648ff5468d943344fef89f6cce0f2",
+      "sha256:59d87062d7bb0da135250b52a40521d63ae13252557d4b02a848f802f332d372:tests/ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "independent complete official-panel audit roots"
+    },
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json receipt bytes."
+  },
+  "method": {
+    "description": "Fit the background graph, estimate anomalous support by annealed sampling or mean field, then use the permitted confirmation batch on detected sets.",
+    "name": "background_fit_and_conditional_batch_localization",
+    "provenance": {
+      "artifact_sha256": "9c6766867d9e8b95535f372e0c451f1047710ee5c86200b46d3682d33e47e0f5",
+      "date": "2026-12-17",
+      "date_scope": "independent source verification",
+      "model": "Fable 5.2",
+      "model_scope": "algorithm source attribution",
+      "type": "agent_reference_maintainer_reviewed_integration"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "nominal_adequacy_gated_macro_jaccard"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "Source binding from source_hashes() in infra/sign_rerun_ladder.py, recorded in ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json sources.L3."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "59d87062d7bb0da135250b52a40521d63ae13252557d4b02a848f802f332d372",
+    "source_sha256": "9c6766867d9e8b95535f372e0c451f1047710ee5c86200b46d3682d33e47e0f5",
+    "value": 0.7699682677451369
+  },
+  "tier": "agent_sota"
+}

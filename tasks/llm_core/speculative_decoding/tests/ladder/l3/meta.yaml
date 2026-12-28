@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "causal_ar_4l_sepkv_anchor_tau",
+    "description": "4-layer causal autoregressive context-cross-attention drafter (hidden=1024, intermediate=2048, 16Q/8KV) operating directly on the frozen target's 5 hidden-state taps [1,7,13,19,26] and the causally sampled prefix [t_anchor, t_0, ..., t_{k-1}] without blind MASK slots. Uses dual early/late target-tap projections (fc_early for layers 0-1, fc_late for layers 2-3), dedicated per-layer target K/V projections (separate_target_kv), Eagle3-style slot-0 anchor context fusion (concatenating RMSNorm(E[t_anchor]) and RMSNorm(ctx_early[start-1]) once per round), learned per-slot offset embeddings, and seven jointly trained proposal log-temperatures (tcal). Trained in parallel across all 512x7 slots via causal flex_attention under the frozen recipe (5 epochs, 1,255 steps, global batch 512, AdamW lr 1.8e-3, seed 1) with an exact variance-free distillation + expected-acceptance objective: 0.10 Soft-CE(p || q) + 0.65 L1(p, q) + 0.25 DirectTauGap. 71,324,679 trainable / non-exempt checkpoint parameters (<= 170M), 373,376,455 max active reads/round (<= 380M, init_reads=0 <= 200M), and 1.187x starter median warm step time (<= 1.6x).",
+    "provenance": {
+      "agent": "Antigravity",
+      "date": "2026-12-06"
+    }
+  },
+  "metric": {
+    "name": "tau_macro",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "Canonical SHA-256 over sorted (relpath, bytes) of solution/L3/*.py (causal_ar_4l_sepkv_anchor_tau); superseded prior archive source hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ebd74bd34716f54837b781203721f3b4317727cc5c414e81ae6e67a2336496fa."
+  },
+  "score": {
+    "value": 4.022369609301355,
+    "source_sha256": "0ce32d76c14f9aeaa69fdf99e4320ef9a20ba47a69b697fac1ec9a21f78a0e3f",
+    "signature_sha256": "80b42bbd10b16951f405815c91207244ac17c6c1248aed2b1f4d6868088e0c71",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089",
+    "signature_definition": "SHA-256 of the single-seed (seed=1) full 580-prompt hidden-split evaluation receipt (tau_hidden.json, 80b42bbd10b16951f405815c91207244ac17c6c1248aed2b1f4d6868088e0c71) scored under the frozen evaluator with ActiveWeightBudgetTracker enabled (max_round_reads=373,376,455 <= 380M, max_init_reads=0 <= 200M).",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ebd74bd34716f54837b781203721f3b4317727cc5c414e81ae6e67a2336496fa",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/78bf01e92bee2d357a3fc2e89594f3104c775a1620f496b24d180c951482c3eb",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-seed (seed=1) active-read-compliant 1255-step training and full-580 hidden/dev evaluation run"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed",
+      "steps_completed": 1255,
+      "n_params_trainable": 71324679,
+      "non_exempt_ckpt_elements": 71324679,
+      "non_exempt_ckpt_bytes": 142649358,
+      "warm_step_ms": 10114.9,
+      "warm_step_ratio_vs_starter": 1.1867,
+      "train_wall_sec": 13517.4
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/78bf01e92bee2d357a3fc2e89594f3104c775a1620f496b24d180c951482c3eb",
+      "kind": "active_read_recalibration_single_seed_20261206",
+      "superseded_l3_value": 3.797219045367334,
+      "superseded_l3_seed1_value": 3.7683407949818317
+    },
+    "experiment": {
+      "required_training_seeds": [
+        1
+      ],
+      "complete_count": 1,
+      "aggregation": "single_seed"
+    },
+    "measurement": {
+      "training_seeds": [
+        1
+      ],
+      "prompt_count": 580,
+      "evaluation_sampling_seed": 980406,
+      "training_hardware": "8-GPU node",
+      "evaluation_hardware": "8-GPU node",
+      "dev_tau_macro": 4.027751834898347,
+      "dev_receipt_sha256": "0ec80ffaa209638e78ca8dd141c848e5d01925e407717ee09752634d3700e93d",
+      "hidden_eval_wall_sec": 726.5,
+      "propose_over_verify": 1.3438,
+      "max_round_reads": 373376455,
+      "max_init_reads": 0,
+      "checkpoint_sha256": "c7c8ba7c128179f5c4d3388df0cc90254691b3fc2409f038dece3ac32c435b58",
+      "numerical_scope": "Current positive ledger-q, residual-mass arithmetic, and ActiveWeightBudgetTracker (round_cap=380M, init_cap=200M)."
+    },
+    "qualification": {
+      "kind": "active_read_single_seed_recalibration_20261206",
+      "signature_definition": "SHA-256 of the exact hidden-split tau_hidden.json receipt (80b42bbd10b16951f405815c91207244ac17c6c1248aed2b1f4d6868088e0c71).",
+      "original_archive_receipt": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089"
+    }
+  }
+}

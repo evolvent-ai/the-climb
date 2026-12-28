@@ -1,0 +1,97 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", "./data/mp20", "./model", "./checkpoints", "*.pt", "*.pth", "*.ckpt", "*.safetensors", "*.bin", "*.pkl", "*.npz", "*.npy", "*.zip", "*.tar", "*.gz"] }]  # Source-only submission: final scoring re-trains from the allowlisted text source. Only top-level model/checkpoint outputs and weight/archive payloads are excluded; nested source packages named model remain reproducible. The live shared verifier additionally stages a fresh text-only source tree before executing submitted train/generate code.
+
+[task]
+name = "tasks/unconditional_crystal_generation"
+description = "Train an unconditional crystal generator from random initialization on canonical MP-20 and directly sample from the same run's terminal checkpoint. Submitted or external checkpoints, warm starts, external structure corpora, evaluator access, and post-hoc oracle selection are forbidden. Final evaluation and loop-test compute the same full-panel grader-relaxed S.U.N._MLFF fraction in [0, 1]; raw-to-relaxed RMSD is diagnostic only. No generative framework or pretrained generator is provided."
+keywords = ["generative_model", "unconditional_generation", "de_novo", "crystals", "materials", "mp20", "ai4sci"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "ai4sci"
+difficulty = "expert"
+tags = ["generative", "diffusion", "materials", "ai4sci", "hardware_sensitive"]
+
+[metadata.evaluation]
+kind = "train_eval"
+protocol = "train_reproduce"
+
+[agent]
+timeout_sec = 43200              # 12h agent session; each scored clean training run has a separate 2h wall.
+network_mode = "public"
+
+[verifier]
+# The internal 10h scientific deadline and candidate phase-budget inputs stay
+# unchanged; this tighter outer wall bounds the complete final evaluation.
+timeout_sec = 21600              # 6h shared wall for the complete final evaluation.
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-unconditional-crystal-generation@sha256:5b32c7a700f79fff825bd751e0cda8b9a430b47edd6ed73c6b9a936bd74ba72a"
+gpus = 4
+# Hopper (sm_90) with 141 GB HBM3e. The neural reference recipes are wall-calibrated,
+# so the SKU is part of the contract. L3 builds a deterministic train-only bank.
+gpu_types = ["H200"]
+# The neural reference owner runs used four DDP ranks with 16 host threads per
+# rank. Keep that CPU allowance explicit so the clean rerun does not silently
+# turn the nominal two-hour GPU budget into a CPU-starved run.
+cpus = 64
+# Measured floor: the four-rank DDP training alone peaks near 23 GB RSS
+# (owner-run and agent-trial ps evidence), and grader scoring additionally
+# holds the 845,997-entry MP2020 reference hull plus MatterSim relaxation
+# state. 32 GiB left no headroom; 64 GiB keeps the verifier phase clear of
+# host memory pressure.
+memory_mb = 65536
+storage_mb = 40960
+build_timeout_sec = 3600
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+# Relative to environment/. interface.py is the single fixed public file: the
+# grader entrypoint, the Trainer/Generator ABCs, and the raw-validity gate in
+# one module. The final verifier and loop-test restore the pristine copy (from
+# tests/_handout/) over /app before grading, so the agent cannot rewrite how
+# scoring invokes its code. All other /app files are editable; agent method
+# parameters live in config.yaml (passed on the fixed command line).
+fixed = [
+  "interface.py",
+]
+
+[budgets]
+infer_wall_sec = 36000           # Internal scientific ceiling; the final Harbor wall above is tighter.
+oracle_timeout_sec = 10800       # Full 5 x 1024 generation + scoring; no retraining, with 300s for cleanup.
+max_tests = 10
+
+# The live agent is retrained; reference rungs are precomputed from already
+# completed clean runs. The fixed reference hull is verifier-only. These
+# content-addressed input contracts are materialized from immutable upstream
+# URLs while the canonical image is built; no runtime data-pool service is
+# assumed. Fresh generation seeds prevent replay without perturbing
+# convex-hull calibration.
+[[inputs]]
+name = "mp20_train_corpus"
+type = "data_pool"
+registry = "crystalgen_sun_mp20_canonical_visible_v3"
+revision = "sha256:4356baca83b8c39d78c3940bbb4efb38f69236c2f8ae6a333dc095431403bf15"
+mount = "/data/mp20"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+note = "Canonical MP-20 official split identity: 27,136 train, 9,047 validation and 9,046 withheld test rows (45,229 total). Layout: train/structures.csv, val/structures.csv, manifest.json. Each visible CSV has exactly 11 documented columns: the eight original CDVAE MP-20 semantic fields (with MatterGen's dft_band_gap/spacegroup_number names) plus three sparse Materials Project DFT fields for bulk modulus, Poisson ratio and magnetic density. The unnamed source index and azure_bulk_modulus, azure_band_gap, larsen_score_2d and Si_100_mismatch are excluded. Empty sparse cells remain empty. Train structures and labels may be used for fitting; validation structures and labels may drive only non-gradient diagnostics, learning-rate scheduling and a preregistered stopping decision, with no gradients, parameter fitting, fitted statistics or checkpoint selection/restoration. Only the terminal checkpoint from the same random-initialized run may be generated or evaluated. Test and grader references remain hidden."
+
+[[inputs]]
+name = "reference_pool_mp2020"
+type = "data_pool"
+registry = "crystalgen_sun_reference_mp2020_v1"
+revision = "sha256:b484ebcb1f0a5885007b859783678158ff4bc263f4c43728498497e1a418c035"
+mount = "/inputs/reference_pool"
+phases = ["loop-test", "verifier"]
+read_only = true
+note = "Full public MP2020-corrected reference (845,997 ComputedStructureEntries with total energies) for the S.U.N._MLFF convex-hull and novelty oracle. FIXED, never resampled. Grader-only: read via env TASK_REFERENCE_POOL (default /inputs/reference_pool); the image build stages the exact content-revision-pinned reference_hull.gz. The public reference omits license-restricted ICSD structures, so novelty may be optimistic relative to the Nature paper."

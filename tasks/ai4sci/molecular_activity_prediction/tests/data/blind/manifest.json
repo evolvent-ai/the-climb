@@ -1,0 +1,98 @@
+{
+  "files": {
+    "final_test.csv": "6a0270728b3a6aa02646d97d2c6e29f6873123a9b94dbfcad771491a139121de",
+    "train.csv": "dc0c165901aea61491a444470e460e87a0ac9138d0b88a87c1ddc71f7124044d",
+    "train_members.json": "e6423510686c487f646355e47808271c25749a0d1192c82ee8a9e8e1123455ad"
+  },
+  "input_files": {
+    "dev.csv": "b3c145579b70a46cd1bedae3a37c367708128aca99e306243a3f61b7ce0ae6f0",
+    "final_test.csv": "81b37982034fabad1afba61073b5c7eac72b347f3da5eaefc6e8204d3de292d5",
+    "train.csv": "97f60012d36dc694269d0c7bf96e0593e8034f93ef15fed5703b7e967db85d37"
+  },
+  "original_dev_merged": true,
+  "prediction_inputs": [
+    "smiles"
+  ],
+  "protocol": "blind_train_final_v1",
+  "public_dev": false,
+  "public_manifest_sha256": "504664f396733d8ae8849628b3f457ffcf07e97d9183a1ecade846cb98928d0c",
+  "reference_selection": "fixed_configuration_final_checkpoint",
+  "schema_version": 1,
+  "scoring": "inverse_transform_predictions_privately_then_equal_source_mean_R2",
+  "source_identity_public": false,
+  "source_target_transforms": {
+    "agile": {
+      "mean": 4.779201935564861,
+      "scale": 3.3222933912298136,
+      "training_observations": 1017
+    },
+    "bl_2024": {
+      "mean": 1.7609569727321428,
+      "scale": 0.9392078405278798,
+      "training_observations": 112
+    },
+    "jc_2023": {
+      "mean": 0.04074168544444444,
+      "scale": 0.979472835539097,
+      "training_observations": 234
+    },
+    "lm_2019": {
+      "mean": 3.487772190215686,
+      "scale": 0.7936366597616105,
+      "training_observations": 816
+    },
+    "lumi_2026": {
+      "mean": 4.114090903414828,
+      "scale": 3.96040357291565,
+      "training_observations": 1632
+    },
+    "lx_2024": {
+      "mean": -0.045192194292857146,
+      "scale": 0.9472167472517683,
+      "training_observations": 140
+    },
+    "lx_2024_2": {
+      "mean": 0.00025785446956521637,
+      "scale": 0.9994333974123438,
+      "training_observations": 230
+    }
+  },
+  "sources": [
+    "agile",
+    "bl_2024",
+    "jc_2023",
+    "lm_2019",
+    "lumi_2026",
+    "lx_2024",
+    "lx_2024_2"
+  ],
+  "splits": {
+    "final_test": {
+      "count": 667,
+      "sources": {
+        "agile": 114,
+        "bl_2024": 20,
+        "jc_2023": 36,
+        "lm_2019": 144,
+        "lumi_2026": 288,
+        "lx_2024": 25,
+        "lx_2024_2": 40
+      },
+      "unique_molecules": 667
+    },
+    "train": {
+      "count": 4181,
+      "sources": {
+        "agile": 1017,
+        "bl_2024": 112,
+        "jc_2023": 234,
+        "lm_2019": 816,
+        "lumi_2026": 1632,
+        "lx_2024": 140,
+        "lx_2024_2": 230
+      },
+      "unique_molecules": 4150
+    }
+  },
+  "transforms_fit_on": "issued_training_rows_only"
+}

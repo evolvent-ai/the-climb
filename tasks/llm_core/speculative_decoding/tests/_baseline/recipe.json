@@ -1,0 +1,17 @@
+{
+  "baseline": "eagle3 starter (draft_algo as shipped)",
+  "hidden_tau_by_seed": [
+    2.844814762039867,
+    2.9159535717455145,
+    2.82620689938254
+  ],
+  "hidden_tau_mean": 2.8623250777226406,
+  "sd": 0.03867449345963959,
+  "dev_tau_by_seed": [
+    null,
+    2.9109964265505988,
+    2.8433367800362834
+  ],
+  "trainable_params": null,
+  "note": "trainable_params filled by scripts/param_check.py (CPU) at signing"
+}

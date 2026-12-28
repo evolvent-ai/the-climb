@@ -1,0 +1,114 @@
+{
+  "attributes": {
+    "clear_protocol": "fifty-panel-v2-q95-clear",
+    "clear_quantile": 0.95,
+    "clear_target": 0.010731199328911535,
+    "measured": {
+      "label_family": "FORM000..FORM399",
+      "labels_sha256": "530a60bac32f4bb6b41032412c67c94b23a64d99736e59eaa510ddbfea7afc31",
+      "n_seeds": 400,
+      "reference_sha256": "858ec9819fb43e60023b6e2d202c59fe8a9242f426be938c118146471b24e309",
+      "sd": 0.00022363583208575454,
+      "se": 1.1181791604287727e-05
+    },
+    "score_labels": 50,
+    "signature_version": 4
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/6aa0b046216fad6448cd8c8b3308af3c5ae54e04acbd95303c43e3c1ae546cac",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9612646582b8fb16adb6b0be64eb292cce4c855e98f12f3ca6bdd3bca44c883b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/3c123c76f2066ef5b24c8763288f6d2227d3da3947ffe7be30fecbfa011d95f0",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/6d01c088a63904a38fe1863088a666f033daecf32ca538e43d1d13c9487aa07f",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/bf62b3408ec3f73b602658c3a7d3ea4eaa7c52b7f81ce4e825c1a32e25d5d4c3",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/eb615532fe15826a64582155ab6e91159bf15b07ab7b25eb9c27d36c0e4d7f57",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/04748fd6f841f16df0e0dffecc7df8698b5f45c2a6b77907629967bda50ef7b2",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9f5350ffe47bc65f25f315cb8e8bf6f4adb37dfb9d0cce551e69204319d01392",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/80e9098079bf8e95533412cad7b835a5d4b297e788c10797abffbac01635e7d7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/2dca1eff2fca0f261948c290ce09e171597f7360c35a4bc1c18f1f14a0f01e30",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/bfc04461015fdead06c093acfaad7412a47a28ca7f71a4f2f6ffdf3cfe650a07",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/49bf8cb99b1944b1b31ca8ee03698eddfd3a76061072a6b8bca83704a2325172",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/bb516c89f29c09c4161feb8372217b298082380854271f554efe08bab64d7324",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/f8a780ccb73222525bbdd42cee6ff1811604fd1c3b928ef863e504b2356418ed",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/795cb55f449140c5d65ddf6d7e683c9ba1dbef26a96f34351609c69f8bd9f116",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/30443056356e445b0e7f3bd6c8b94bddcc04096cd290fe6bde1d9d418a459a7f",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/8f610b0cd5ee1bf5480f1f31f8500da83394c859cd084f02ce9c611cc6eb8aaa",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/8be830b25919e6b5d792d509325f6d999806a7564ec5fd00acd66ec5e401c135",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/b26bc7b7cb205747b868bf61e9e984f2ec3dab5011df2d4b0f85eda9ab87a9c2",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/cf3c4197f2eb3400709f2c457f5538460ca443bd98af6510153c6618571d88aa",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/e1ed607c5c69747838624d0666fa09ba09e6210d88259b231fbc3da9d16d6d48",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/0ad30c402c59e14eb0afa050dc62d20aa2c7bca18fde0b26c004629382004555",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/dc9a7600a93a417a5be754298c12d95eebcae525062f973f2aebe9dd69043ef7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/16596aa8121e7319772257dbc875527a01ec0dc2d86cfba7604f3538cf9e1235",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/566410ecd76096be4e752cc2586caf1181d1e82b21880e73abb8b81dcae6d0f3",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/6541e9d923283263ebdc770c0b0110fb02fe387360e7f198d7ee057b0ee73dd5",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/ccb3c8d76e860f5eec65e871cfe46d7bde417a11369555fe278e9fc0a682c291",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/880334749fa0e6b5878ca4273c93968d10b7ed8db54f37cda33575713fc07397",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/cc142cfd5b7deed58e94fe0e56a0d81cf855873b8f8ac01b4fd26c32d587591b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/caf406065f0b0605bf03e32159305f51236838882c1c7a12abfd518479260aa3",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9b3804866f1c1ec3dddb5568ce606320291d966efa32b688e879d780fc776bbd",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/25766fe1d89beacf6cc64007c553d8ce8f960c1005a28bbb5264aab3ba0e23be",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/010214496ba288fedcb4e6acfd994ace0bbbee59dd66998190e2c5bc0d1ad97d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/2f9d42b94afa2a1c7c9d858f3a008b22504ec32a89fb082e13d71821f0b33834",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/92bec8c5824c2aff127296bea10be23ade992ae008dd9aaf1a8c3f56919522fd",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/efd76e61be84c3fe70c71d2f33df05e0c3bf7f2db588ce09a2b29599f1bc4271",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/b7d1ea445f10fbccd6b5bdce378b455c75f5d9fcf2ad207f04982b767cec183e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/2871c83f57ac0cb415fedd7fbc9ae52dadc28f1203332d5d8ef77f60ec29bb25",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9f6706a7adc8dc5884e5db5975c13af5dfd406f564ba30bc0c4a2f66c051f43e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/6440d5ac8d338cce112cfcd7c08e7b8221026e3a2e5662d63f2097afa16df995",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/62c9ca7d752eb7611a36a25987c23d482e3216fa4456bb5a04055ae0ae678690",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/c865e39e7252dc589dbac53805a01c73776bb1b02417f8c7dd87bab219c3d008",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/17775a19fcc8bef3da9e91392981766286b9cf4fcc3b0d8c3fdf8b18cf9bc7f2",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/480844798776b89fa22d4363ee7f152952fa9ff2b8bd8a4a2ea8b09e41774395",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/771c33585970f16d1a397fc3a9b2a5c2b530b7100b53a149caa7c1bde18d1918",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/1b6b77d916c990168b424882b7c49994fb2f8363536c254977f17aeb5aa00794",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/b1b8a470fae057a1803676408e313788fd82060bcc828d7b0f7587c551975bf5",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/59acca8262c2b2ae0d50f0a73b1301e3eb2c5b907df4fd5b27fae835c9e99831",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/1c64b2b6cd9bd4884e1e2b27d638dbf050ec77d2c8c5c87e848d42287652804f",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/8cd0935dc7dd639c9e52decdbb14af31ccf78bb445cec0941650b60fe7c9202e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/0e1d1641b8385cc6ca3ae0881a7fc55b6bbee4a4836eacc17a09640f1aab229b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9b0e1ad962a135d7da2a79c99e07900edce771a69492bc80e0fcfb3303cb2b83",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/35dfd14d4069807fbc9620f58de80a8c9b5760532a8b6f9d2c7dbece81360c13",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/1201fe09ff43c53732e1150bd1e073bf3e5ffb1de96ea5b59aa8389c2ce55bf6",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/474d1f448c18f387a7f835a829ccb6fd7c0f0bd901e873f4b67c17baee774876",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/519dcb37bfa90fd243ad7c56d1b3819027c3558ca7e982f5c9f2dbf37c91655b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/3162c7e9d453181e069036b5e15b55d281446a8288c99bf84e546c5dd08c53e7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/58a21bfe700e11503ad352ebda06d5df2e1a40354ad73e1e0879d4288e9fd1ee",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/a5289869a890edc64132d1539efc766935d6c6129a80a9499c7ad8c9eb5754ec",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9bc7d904470c5abc02d2b2b9ed14de483803bbd8e872bc90e4c4b40c31884b63",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/12a386268ff9f677a0fe6ef81e8d88bbccaba4b39fed126145a2340a224a768a",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/9cc368d643331c304d359b3470fcbde21d447be2b0df2f82efef0ca143569ae4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@e85172c9f3acb0ccc62cc36a7f88b14a09158dfa/archives/objects/144cfde29fc188bdb310dda6a35a75a8382a75547ae6c8ff450dbdd5bf2bd76d"
+    ],
+    "signature_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/simulation/lindblad_trajectory_mps/tests/ladder/sign_record.py#build_record",
+    "runs": {
+      "count": 8,
+      "unit": "complete 50-label signing batches with six cases per label"
+    }
+  },
+  "method": {
+    "name": "short_time_diagnostics_tdvp",
+    "description": "Uses the early magnetization and low-variance output statistics to select a TDVP switching time and generator-preserving unravelling. Retains the sample mean.",
+    "provenance": {
+      "model": "Fable 5.2",
+      "reviewed_source_sha256": "473ffd4d5eaad4d4664a7b73b44461f0854d542152d30e47d33f24502361570c",
+      "verification_trial": "7YAEfc2"
+    }
+  },
+  "metric": {
+    "direction": "lower",
+    "name": "panel_nrmse_E"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/simulation/lindblad_trajectory_mps/tests/ladder/sign_record.py#source_sha256"
+  },
+  "schema_version": 1,
+  "score": {
+    "value": 0.01067602209748315,
+    "source_sha256": "155fc3d336c0c90c3952f7978c086aa779e367a7264661908693717856c3f573",
+    "eligible": true,
+    "signature_sha256": "5341696a09c1099353fee5bba86fd6f08cfa43d00cad242fe58899217f5d2967"
+  },
+  "tier": "agent_sota"
+}

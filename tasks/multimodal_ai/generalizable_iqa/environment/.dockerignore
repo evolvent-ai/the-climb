@@ -1,0 +1,8 @@
+# Keep the build context clean: no pool COPYs exist (the Dockerfile fetches all data
+# from pinned HF repos), so only local scratch and cruft need excluding. `_task/` must
+# NOT be listed here -- the staged build context COPYs it.
+_pool/
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/

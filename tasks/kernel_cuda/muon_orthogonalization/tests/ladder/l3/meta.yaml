@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "tier": "L3",
+  "method": {
+    "name": "Blackwell SM100 geometry-dispatched coupled FP8/FP16 [5, 5, 5] and 4-stage PSD-completed NVFP4 [5, 5, 5, 3] Polar Express with pure CUDA C++ fused kernels, custom CuTeDSL NVFP4 DiagResidual epilogue, and memo-safe CUDA Graphs.",
+    "description": "Spectrum-agnostic Blackwell SM100 Muon orthogonalization (geometry-only dispatch; zero spectrum classifiers, zero low-rank shortcuts, zero cross-call input-value caching): coupled Gram-space [5, 5, 5] Polar Express with FP32-acc Gram + cuBLAS FP16 SYRKs (k <= 1024), custom SM100 (128x128) FP16 symmetric GEMMs + fused FP8 Gram (k == 2048), and vectorized CUDA BF16->FP8 + SM100 FP8 symmetric Gram + fused-C SM100 FP16 SYRKs + exact BF16 projection (4096x14336 / 14336x4096); and 4-stage [5, 5, 5, 3] PSD-completed NVFP4 X-space Polar Express with pure SM100 CUDA C++ quant/poly/norm kernels (L2 atomicAdd diagonal, lower-triangle symmetric E-prep, zero-transpose streaming poly_quant_r) and custom CuTeDSL SM100 NVFP4 DiagResidual epilogue (4096x4096, 8192x8192).",
+    "provenance": {
+      "date": "2026-12-20",
+      "agent": "Antigravity",
+      "artifact_sha256": "b8cdec4ec61abf416e8b13507eb8fcb942771103a6b10ef44962178b22b26255",
+      "hardware": "NVIDIA B200 SM100",
+      "calibration_seeds": [
+        2026121901,
+        2026121902,
+        2026121903
+      ],
+      "per_seed_l3_speedups": [
+        4.690995,
+        4.632419,
+        4.690667
+      ],
+      "per_seed_l1_speedups": [
+        1.319787,
+        1.315612,
+        1.326564
+      ],
+      "per_seed_l2_speedups": [
+        1.674217,
+        1.668933,
+        1.669107
+      ],
+      "cold_l3_quality_seconds": 149.2,
+      "worst_orthogonality_all_seeds": 0.5267,
+      "worst_polar_relative_all_seeds": 0.2441,
+      "ood_inverted_spike_passed": true
+    }
+  },
+  "metric": {
+    "name": "total_time_ratio_quintic5_over_candidate",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L3/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 4.67136,
+    "source_sha256": "b8cdec4ec61abf416e8b13507eb8fcb942771103a6b10ef44962178b22b26255",
+    "signature_sha256": "1ebeeb4613eb7275d485d074f74e10eb088f2f798c692d95b0b6458a75e74730",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0f5d3589752aaf3bc2fb0557cc0b8ac019ce5820e432e314c26cbd522dafec44",
+    "signature_definition": "SHA256 of the 2026-12-20 3-seed B200 CUPTI calibration receipt bundle bytes (seeds 2026121901, 2026121902, 2026121903).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete 189-case B200 CUPTI recalibration evaluations (seeds 2026121901, 2026121902, 2026121903)"
+    }
+  },
+  "attributes": {}
+}

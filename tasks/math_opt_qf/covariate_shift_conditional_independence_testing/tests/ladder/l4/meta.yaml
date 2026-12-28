@@ -1,0 +1,43 @@
+{
+  "attributes": {
+    "class": 5,
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/14f1ee157a71d98946080cec8177ba1526a825f1d819676dfb20f4c69d100e69",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/8bc48720c086803aae201bdc28e31a5d5ba5811ce709d9834c93244d3e50e8ee",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/ad47be8c5eaf5d4d43cd5585cf91be318c16be2610b2affc131167e4a8b5af76",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/eb1e2b555c06b9ee01713db5f0fc48318d8b476824d4e30325c1b8b610eb2a75",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/057260854ee0b19b8eb5c5dc68640813bd6ad3919f34871b602a942d4ea941c4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@ad89ae89bf3109a4b31cf00014854d49ef7755cb/archives/objects/49ff8f28490fd64efbcfde21683a235a87cf92610c6b0cda5c2517d11a32a48f"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    },
+    "signature_definition": null
+  },
+  "method": {
+    "description": "simulator-informed perfect level-alpha test",
+    "name": "simulator-informed perfect level-alpha test",
+    "provenance": {}
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "route_validity_gated_cit_utility"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": null,
+    "source_sha256": null,
+    "value": 1.0
+  },
+  "tier": "theoretical_upper_bound"
+}

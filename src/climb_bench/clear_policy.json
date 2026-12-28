@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "version": "strict-clear-v1",
+  "source_commit": "4fd7fb61121bebbd7dfb043d95609ec3fc0a7e28",
+  "comparison": {
+    "higher": "candidate_metric > reference_metric + absolute_margin",
+    "lower": "candidate_metric < reference_metric - absolute_margin",
+    "relative_margin": "absolute_margin = margin_fraction * positive_reference_metric",
+    "equality_clears": false,
+    "compare_unrounded_values": true
+  },
+  "reference_snapshot": "Original ladder input for each eligible receiving reference, including scientific quantization; same-arena values remain dynamic.",
+  "tasks": {
+    "tasks/ai4sci/compact_protein_monomer_distogram": {
+      "metric": "distogram_ce",
+      "direction": "lower",
+      "margin": {
+        "mode": "relative_to_reference",
+        "value": 0.01
+      },
+      "units": "fraction of positive receiving reference in original metric units",
+      "original_spec": {
+        "path": "tasks/ai4sci/compact_protein_monomer_distogram/tests/ladder/spec.json",
+        "sha256": "25a48e421df60a9558f93a1f4518cda7e623c25111f8367e7bf9f9af9a2e55bb"
+      }
+    },
+    "tasks/ai4sci/molecular_activity_prediction": {
+      "metric": "r2",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.03
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/ai4sci/molecular_activity_prediction/tests/ladder/spec.json",
+        "sha256": "b29780b7ab49cf109385e07322bec63288c8680c0112215fd7f13ab41e6c8796"
+      }
+    },
+    "tasks/ai4sci/phase_space_sampling": {
+      "metric": "eps_0001",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.001
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/ai4sci/phase_space_sampling/tests/ladder/spec.json",
+        "sha256": "0062bfd2b95b377fe48c6fc1ebcc9906287eadf6a403db50976ab55f183ace5b"
+      }
+    },
+    "tasks/ai4sci/protein_inv_fold": {
+      "metric": "composite_two_pool_mean",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/ai4sci/protein_inv_fold/tests/ladder/spec.json",
+        "sha256": "ce82d6190820c73bd42aa19532aaffa04ba671efbec9bc4eba3591fb6f765c95"
+      }
+    },
+    "tasks/ai4sci/unconditional_crystal_generation": {
+      "metric": "effective_novel_prototypes",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 1.0
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/ai4sci/unconditional_crystal_generation/tests/ladder/spec.json",
+        "sha256": "801232076bb4ec24e4ade181a87a654594169d3ef1f6d4305112e04cd1d4889f"
+      }
+    },
+    "tasks/ee/chip_design_flow_optimization": {
+      "metric": "hypervolume",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 2000.0
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/ee/chip_design_flow_optimization/tests/ladder/spec.json",
+        "sha256": "3cdb350801046a3a559f0da839f969297f156a06a56663f126caf0363565b86e"
+      }
+    },
+    "tasks/ee/chip_design_microarchitecture_optimization": {
+      "metric": "score",
+      "direction": "higher",
+      "margin": {
+        "mode": "relative_to_reference",
+        "value": 0.001
+      },
+      "units": "fraction of each positive receiving hypervolume-ratio reference",
+      "original_spec": {
+        "path": "tasks/ee/chip_design_microarchitecture_optimization/tests/ladder/spec.json",
+        "sha256": "43865140d30b0a970fe9e0075daefa60f5a1710f1d9949f9e7a0f7032f77ec85"
+      }
+    },
+    "tasks/general_cs/convex_quadratic_optimization": {
+      "metric": "robust_class_balanced_wall_clock_target_auc",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/general_cs/convex_quadratic_optimization/tests/ladder/spec.json",
+        "sha256": "b1ddb23f0188301bf99684b73c97e5187f9be2287e7c632dc24e14bc1679e63e"
+      }
+    },
+    "tasks/kernel_cuda/fast_hadamard_transform": {
+      "metric": "arithmetic_mean_dao_l1_speedup",
+      "direction": "higher",
+      "margin": {
+        "mode": "relative_to_reference",
+        "value": 0.02
+      },
+      "units": "fraction of positive receiving reference in original metric units",
+      "original_spec": {
+        "path": "tasks/kernel_cuda/fast_hadamard_transform/tests/ladder/spec.json",
+        "sha256": "e53b6444a817b5da29a2d623404c0d4b25cb5df358ea1d27590dfbf813d42ab4"
+      }
+    },
+    "tasks/kernel_cuda/fp8_moe": {
+      "metric": "arithmetic_mean_flashinfer_speedup",
+      "direction": "higher",
+      "margin": {
+        "mode": "relative_to_reference",
+        "value": 0.02
+      },
+      "units": "fraction of positive receiving reference in original metric units",
+      "original_spec": {
+        "path": "tasks/kernel_cuda/fp8_moe/tests/ladder/spec.json",
+        "sha256": "8700bf7e4616f3aa7aa456ff5caf9b38c943e678a59a036a053884308affbfd2"
+      }
+    },
+    "tasks/kernel_cuda/muon_orthogonalization": {
+      "metric": "total_time_ratio_quintic5_over_candidate",
+      "direction": "higher",
+      "margin": {
+        "mode": "relative_to_reference",
+        "value": 0.02
+      },
+      "units": "fraction of positive receiving reference in original metric units",
+      "original_spec": {
+        "path": "tasks/kernel_cuda/muon_orthogonalization/tests/ladder/spec.json",
+        "sha256": "651849ee597c1a20cc89917bb5437a0232026980fc0e2deae71883d4f4ee4d89"
+      }
+    },
+    "tasks/kernel_cuda/sparse_paged_attention": {
+      "metric": "arithmetic_mean_baseline_speedup",
+      "direction": "higher",
+      "margin": {
+        "mode": "relative_to_reference",
+        "value": 0.02
+      },
+      "units": "fraction of positive receiving reference in original metric units",
+      "original_spec": {
+        "path": "tasks/kernel_cuda/sparse_paged_attention/tests/ladder/spec.json",
+        "sha256": "12c053d04e160f556c5e4bc05b95df4fbe84baa3cd5d65ec4e206d3b2cc35e3d"
+      }
+    },
+    "tasks/llm_core/linear_attention": {
+      "metric": "bpb_test",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.002
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/llm_core/linear_attention/tests/ladder/spec.json",
+        "sha256": "259116752f9ffd1d282490e612e1df063ed4478b66759d2045ab57985449c905"
+      }
+    },
+    "tasks/llm_core/mlp": {
+      "metric": "bpb_test",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.002
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/llm_core/mlp/tests/ladder/spec.json",
+        "sha256": "def8c67a3650ba47aa6666e400ce00b74e9d76f832860b796f7667f883a28799"
+      }
+    },
+    "tasks/llm_core/optimizer_recipe": {
+      "metric": "bpb_test",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.002
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/llm_core/optimizer_recipe/tests/ladder/spec.json",
+        "sha256": "90a57b74a16f1b49cc44bfb8cd8d94f8073881013263d7c8dce4eb3329b7d69f"
+      }
+    },
+    "tasks/llm_core/residual_connection": {
+      "metric": "bpb_test",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.002
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/llm_core/residual_connection/tests/ladder/spec.json",
+        "sha256": "f9ee957736e7c41df1a379bd3cc84ffabf7e022ba3a347cbd632ccb64ed84b00"
+      }
+    },
+    "tasks/llm_core/speculative_decoding": {
+      "metric": "tau_macro",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.056
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/llm_core/speculative_decoding/tests/ladder/spec.json",
+        "sha256": "98f2da1bda4aa9d1266d0dcaba575cf1e366b5c54ca83c8d6eb5d49946add656"
+      }
+    },
+    "tasks/math_opt_qf/conditional_independence_testing": {
+      "metric": "null_screen_gated_family_power",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/conditional_independence_testing/tests/ladder/spec.json",
+        "sha256": "63f8aa5c635bb72b8223774af584c2ad51360b2b58319f5584d0b6ae38610051"
+      }
+    },
+    "tasks/math_opt_qf/conformal_selection": {
+      "metric": "nominal_fdr_gated_macro_and_worst_recall",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.003
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/conformal_selection/tests/ladder/spec.json",
+        "sha256": "8c65a6cdb03e6209245f0fb16abb13d6214fe1ee3a53503b55e0b9c1c2ba2e81"
+      }
+    },
+    "tasks/math_opt_qf/covariate_shift_conditional_independence_testing": {
+      "metric": "route_validity_gated_cit_utility",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/covariate_shift_conditional_independence_testing/tests/ladder/spec.json",
+        "sha256": "7f3a1d66ff8decd7413550bd824810b0d225a5f0f34a4ac9f2e3e45f4e302c25"
+      }
+    },
+    "tasks/math_opt_qf/high_dimensional_inference": {
+      "metric": "coverage_gated_simultaneous_interval_utility",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.005
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/high_dimensional_inference/tests/ladder/spec.json",
+        "sha256": "a6101dda58823e13227f31897d3b8d77b1cadd005e719e05056f82d9cfe7c13a"
+      }
+    },
+    "tasks/math_opt_qf/model_x_conditional_randomization_test": {
+      "metric": "route_validity_gated_cit_utility",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/model_x_conditional_randomization_test/tests/ladder/spec.json",
+        "sha256": "4c559f8bdc6b23a4922150535c83e620029edede4f5ef3a02cc7b63fc68ee6bf"
+      }
+    },
+    "tasks/math_opt_qf/nonconvex_optimization": {
+      "metric": "class_balanced_normalized_regret_target_hitting_auc",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/nonconvex_optimization/tests/ladder/spec.json",
+        "sha256": "7fa4e40e05645b02f95472af0e451112e8d9529083c48faa004523665f8d23e5"
+      }
+    },
+    "tasks/math_opt_qf/sparse_linear_programming": {
+      "metric": "certified_shifted_log_time_to_accuracy",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/sparse_linear_programming/tests/ladder/spec.json",
+        "sha256": "4b36d3af9a3acc10481e1f6e071684fdc73d3a4c5d98d4b242424d7e6225f072"
+      }
+    },
+    "tasks/math_opt_qf/subgraph_discovery": {
+      "metric": "nominal_adequacy_gated_macro_jaccard",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.005
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/math_opt_qf/subgraph_discovery/tests/ladder/spec.json",
+        "sha256": "6d3c4eddc75cd202ebd508107374b96427407639c6328a4972a98adfde940474"
+      }
+    },
+    "tasks/multimodal_ai/diffusion_fast_sampling": {
+      "metric": "fid_6nfe",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.1
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/multimodal_ai/diffusion_fast_sampling/tests/ladder/spec.json",
+        "sha256": "8094ababef12857877c8e1e0c2d90322dd32bfc29cd595b2c464581e2a30467f"
+      }
+    },
+    "tasks/multimodal_ai/gaussian_surface_recon": {
+      "metric": "mean_cd",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.005
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/multimodal_ai/gaussian_surface_recon/tests/ladder/spec.json",
+        "sha256": "0093cdb0bd8c1619b6656643f11fb579f295825011246e7f6603c273704b02c5"
+      }
+    },
+    "tasks/multimodal_ai/generalizable_iqa": {
+      "metric": "mean_srocc_7datasets",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.01
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/multimodal_ai/generalizable_iqa/tests/ladder/spec.json",
+        "sha256": "072bee4ddc0d08f61a909b4ce4528e1d36516e8f17e751400c0b6cd680443872"
+      }
+    },
+    "tasks/natural_science/dfa_optimization": {
+      "metric": "subset_weighted_energy_accuracy",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.005
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/natural_science/dfa_optimization/tests/ladder/spec.json",
+        "sha256": "30f2b07ba736637d8dcb8f621108c0d500a9c5ee9f1017703bdb33f6e3fdc2ef"
+      }
+    },
+    "tasks/simulation/constellaration": {
+      "metric": "final_score",
+      "direction": "higher",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.005
+      },
+      "units": "original metric units",
+      "original_spec": {
+        "path": "tasks/simulation/constellaration/tests/ladder/spec.json",
+        "sha256": "98e364ee06f4c744e4d0e7492dc868df34c466bd2003dd89f05e6ddfc9c618fb"
+      }
+    },
+    "tasks/simulation/lindblad_trajectory_mps": {
+      "metric": "panel_nrmse_E",
+      "direction": "lower",
+      "margin": {
+        "mode": "absolute",
+        "value": 0.0001
+      },
+      "units": "panel_nrmse_E",
+      "original_spec": {
+        "path": "tasks/simulation/lindblad_trajectory_mps/tests/ladder/spec.json",
+        "sha256": "50d4f9b46db4d9cc67ea4470c16095afaaed1fd5e437665c335d8dd23a8667cc"
+      }
+    }
+  }
+}

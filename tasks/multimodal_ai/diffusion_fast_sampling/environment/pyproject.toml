@@ -1,0 +1,43 @@
+#
+# Dependency manifest (uv-managed). OPEN-DEP: environment/Dockerfile COPYs this + uv.lock and runs
+# `uv sync --frozen` into the agent's WRITABLE /app/.venv, so the agent OWNS the venv and may `uv add`
+# mid-run (solve-time internet is ON). Trusted grading uses a protected installation of this same
+# locked stack; only the candidate worker uses the writable environment. torch/torchvision are
+# the CUDA-12.4 builds, pinned via the explicit PyTorch index
+# below (the image base is nvidia/cuda:12.4.1). uv.lock is committed and is the source of truth.
+[project]
+name = "diffusion-fast-sampling"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    # --- pinned core (torch first; CUDA-12.4 wheels pinned via the index below) ---
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "numpy==1.26.4",
+    "scipy==1.13.0",
+    "pillow==10.3.0",
+    # requests is REQUIRED: unpickling the official FID detector imports the vendored
+    # dnnlib (fid/_lib), whose util.py does `import requests`.
+    "requests==2.32.3",
+    # --- frozen flow teacher + SD-VAE decoder stack (matches environment/Dockerfile) ---
+    "timm==1.0.11",            # SiT arch (_sit_lib/models.py imports timm ViT pieces)
+    "diffusers==0.31.0",       # SD-VAE decoder (vae.py: AutoencoderKL.from_pretrained)
+    "huggingface_hub==0.25.2", # from_pretrained cache resolver (used OFFLINE; see HF_* env)
+    "safetensors==0.4.5",      # sd-vae-ft-mse weights ship as .safetensors
+    "accelerate==1.0.1",       # diffusers from_pretrained default loader
+]
+
+# --- torch/torchvision CUDA-12.4 wheels. The default PyPI torch is CPU/other-CUDA; pin
+#     the explicit PyTorch index so the pins resolve to the cu124 build the image's
+#     nvidia/cuda:12.4.1 runtime expects. ---
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu124" }
+torchvision = { index = "pytorch-cu124" }
+
+[tool.uv]
+package = false

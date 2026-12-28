@@ -1,0 +1,11 @@
+# Ephemeral build context staged by `climb build-image`.
+_task/
+
+# uv-managed virtualenv (built by `uv sync` from pyproject.toml + uv.lock).
+.venv/
+
+# Python / uv caches
+__pycache__/
+*.pyc
+*.pyo
+.uv-cache/

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "L1",
+  "method": {
+    "name": "Cong CuTe DSL hybrid fused/persistent sparse attention, with scale-specialized compiled launches.",
+    "description": "Cong CuTe DSL hybrid fused/persistent sparse attention, with scale-specialized compiled launches.",
+    "provenance": {
+      "artifact_sha256": "06f6b3c78c943481196f45a0a7545ba05224d0f5fcabb0ce193f21ea5f626d18",
+      "code_commit": "5fa97b2a552877ffa54c99ec518aefcb670eb1d0",
+      "code_url": "https://github.com/luongthecong123/learn-cutedsl"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_baseline_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L1/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 18.38599,
+    "source_sha256": "06f6b3c78c943481196f45a0a7545ba05224d0f5fcabb0ce193f21ea5f626d18",
+    "signature_sha256": "52e44bb31c1af9cfb5829f9c83f8157e4fbacbbcfb68bc6ee3b39d4c8ee06646",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/178ef40cf653bc3a41a10b74e99e8c67f6d976ef69f4471af5567b3739e0f46d",
+    "signature_definition": "SHA256 of the original calibration receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/52e44bb31c1af9cfb5829f9c83f8157e4fbacbbcfb68bc6ee3b39d4c8ee06646"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete B200 calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

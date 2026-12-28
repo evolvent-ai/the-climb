@@ -1,0 +1,37 @@
+# L2 reference: the paper's recipe (arXiv:2506.18987 / PRL 137, 091902) at task scale.
+# run: is written by the grader.
+vegas:
+  n_iter: 15
+  batch_size: 131072
+
+model:
+  arch: mlp            # 4 x 512 SELU MLP on [z, Fourier(t), emb(h)]  (paper: 1.28M params; ours 1.01M)
+  width: 512
+  depth: 4
+  emb_dim: 256
+
+train:
+  n_first: 10000000    # grid-sampled events for round 1 (the paper uses a pre-trained grid for the first data set)
+  n_iter: 10000000     # events the flow generates per round (= the next round's training set)
+  epochs: 600
+  epochs_first: 600
+  batch: 524288        # 2^19, the paper's batch
+  lr: 0.001
+  wd: 0.01
+  augment: none
+  w_gamma: 0.0
+  hel_floor: 0.02
+  val_frac: 0.02
+  grad_clip: 0.0
+  compile: false
+  ode_steps: 64        # RK4 steps when the flow generates the next training set
+  ode_chunk: 65536
+  max_rounds: 20
+  first_round_est_sec: 1500
+  round_margin_sec: 120
+  log_every: 100
+
+sample:
+  ode_steps: 128       # the paper's evaluation protocol (density converged to ~1e-3 in log q)
+  check_steps: 0       # no step-size control needed at 128 steps for the MLP field
+  chunk: 65536

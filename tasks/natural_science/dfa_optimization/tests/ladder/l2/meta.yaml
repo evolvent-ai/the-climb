@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tier": "L2",
+  "method": {
+    "name": "MN15-L (published semilocal functional)",
+    "description": "MN15-L (published semilocal functional)",
+    "provenance": {
+      "authors": "Haoyu S. Yu, Xiao He, Donald G. Truhlar",
+      "code_url": "https://gitlab.com/libxc/libxc",
+      "doi": "10.1021/acs.jctc.5b01082",
+      "paper_title": "MN15-L: A New Local Exchange-Correlation Functional for Kohn-Sham Density Functional Theory with Broad Accuracy for Atoms, Molecules, and Solids"
+    }
+  },
+  "metric": {
+    "name": "subset_weighted_energy_accuracy",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/60d9ee5d972fe519e5dfca9b3ee6327b506bde6eb179a76a18c421c04bfcf236#source_sha256"
+  },
+  "score": {
+    "value": 0.708717,
+    "source_sha256": "621df2c96fee75af46a04cac4792ec9828e788669fb2a18bc794974c3888a174",
+    "signature_sha256": "2c48a9838a3797c1cb63e65ce5f28ad5dc33dfe4c5a5df520f5caf1707333aaa",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2647cba476fef91a4dacbaa5ed88ea8ddebf9a9831525a5cebf96d03e88c9ff7",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/60d9ee5d972fe519e5dfca9b3ee6327b506bde6eb179a76a18c421c04bfcf236#signature_sha256",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/22a57c5d6db4e039ac1711ded3a62dc0726a2fa05f76861a533ccf3d573cf076",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/73292e947acc2ace3ea2cc8034acc908447625d6a35973c7e9fb285c8e553a42"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete deterministic chemical single-point sweep"
+    }
+  },
+  "attributes": {}
+}

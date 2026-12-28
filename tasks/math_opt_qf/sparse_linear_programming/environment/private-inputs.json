@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-eval",
+      "revision": "b83c764167481ec44cc843b31a1d4c7482cfd3ac",
+      "files": [
+        {
+          "path": "archives/objects/f6d199c4ab6869c43b28fecd2c410ff39eb10e7def74128ab5a9c598f451ef97",
+          "bytes": 8926,
+          "sha256": "f6d199c4ab6869c43b28fecd2c410ff39eb10e7def74128ab5a9c598f451ef97",
+          "destinations": [
+            "evaluation_suite_v3.json"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pds-30.mps.gz",
+          "bytes": 2265103,
+          "sha256": "a287906f040713b64a586b31145687d3bc396738b4305f6299402b2bcc3d269b",
+          "destinations": [
+            "application_inputs/pds-30.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pds-40.mps.gz",
+          "bytes": 3106592,
+          "sha256": "321be38e380fb2001afdd45f50ebf02a6e65670b96be9623e1695a68e688f7ad",
+          "destinations": [
+            "application_inputs/pds-40.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pds-50.mps.gz",
+          "bytes": 3906435,
+          "sha256": "dea3ab01d480f8187ecaf15d15b07b8b87736d781e3b56f3f8162ec67cba3e77",
+          "destinations": [
+            "application_inputs/pds-50.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pds-60.mps.gz",
+          "bytes": 4766130,
+          "sha256": "30112ca962a467c05b234cd01f87613de238dcaaad43b24197b7786bb3342d00",
+          "destinations": [
+            "application_inputs/pds-60.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case13659_pegase.m",
+          "bytes": 7497750,
+          "sha256": "778ccf66f026798392340ce24967b7b1262ecc9d7524643edcd489dbdf573831",
+          "destinations": [
+            "application_inputs/pglib_opf_case13659_pegase.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case19402_goc.m",
+          "bytes": 6891199,
+          "sha256": "53b6ade9dc83e81abb890b526138e0066b40e33a5f8e05f6966ef05861ba9284",
+          "destinations": [
+            "application_inputs/pglib_opf_case19402_goc.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case24464_goc.m",
+          "bytes": 8303302,
+          "sha256": "a508250f87a1a3651d95046d95b48015849d3668d7cd9358a218e1ed543042d0",
+          "destinations": [
+            "application_inputs/pglib_opf_case24464_goc.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case30000_goc.m",
+          "bytes": 9558676,
+          "sha256": "30e100ad8f2d25291223d5bc130407a4b5b603dcadb60f0fa0b0a0ce795c872a",
+          "destinations": [
+            "application_inputs/pglib_opf_case30000_goc.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case6470_rte.m",
+          "bytes": 3965939,
+          "sha256": "7aa5946a62279c9c24a82d4b06002e40cf202c8a7b878f913e3a44f7445c4fff",
+          "destinations": [
+            "application_inputs/pglib_opf_case6470_rte.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case6495_rte.m",
+          "bytes": 3976815,
+          "sha256": "c24cb44481a5a2ff657ac6b040cd9b82cb7f503d980258ab27b37a98b208995e",
+          "destinations": [
+            "application_inputs/pglib_opf_case6495_rte.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case6515_rte.m",
+          "bytes": 3986797,
+          "sha256": "13719af32751f64cab5f859472271a75b820b61c0c19bf62e1bbd6473fa51685",
+          "destinations": [
+            "application_inputs/pglib_opf_case6515_rte.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/pglib_opf_case9241_pegase.m",
+          "bytes": 4984129,
+          "sha256": "d55833986cc4e3e417cad93458f39810e1ed6a54aaa2a979200b0232f271474d",
+          "destinations": [
+            "application_inputs/pglib_opf_case9241_pegase.m"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/rail2586.mps.gz",
+          "bytes": 30271325,
+          "sha256": "413cb747b213aef20e71bc0df15113cb1584105a7b72f553e62773862da0cb85",
+          "destinations": [
+            "application_inputs/rail2586.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/rail4284.mps.gz",
+          "bytes": 43405300,
+          "sha256": "ac5f636d739fa62f2a44347e494cdc2f998b1a60024b6863b454bdce47199721",
+          "destinations": [
+            "application_inputs/rail4284.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/rail516.mps.gz",
+          "bytes": 1300044,
+          "sha256": "7c8760db8f9389dfb74f37256b4d5a8ba8386d35e244131281159619d6fbb40f",
+          "destinations": [
+            "application_inputs/rail516.mps.gz"
+          ]
+        },
+        {
+          "path": "resources/math_opt_qf/sparse_linear_programming/inputs/c84ebf5be18c80401c798e869fe4cae61048699712fd4a403a407b55a5e63774/application_inputs/rail582.mps.gz",
+          "bytes": 1566159,
+          "sha256": "09df721fcffc56181a10b61560f9dbed918e9db0101f6b49878ec96aa45e5738",
+          "destinations": [
+            "application_inputs/rail582.mps.gz"
+          ]
+        }
+      ]
+    }
+  ]
+}

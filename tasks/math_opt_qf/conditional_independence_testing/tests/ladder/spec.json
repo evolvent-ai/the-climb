@@ -1,0 +1,59 @@
+{
+  "calibration_image_digest_sha256": "7c3fc26652affeb8a777e7df4675124d2f4cc8aa8855d2c2f205329e7d1b8684",
+  "direction": "higher",
+  "execution": {
+    "batch_cases": 256,
+    "cpus": 4,
+    "jail_workers": 4,
+    "memory_mb": 16384
+  },
+  "frontierstats_scope_level": 3,
+  "held_out": {
+    "alt_reps_per_formal_family": 256,
+    "alternative_channels_per_family": 4,
+    "formal_families": 20,
+    "loop_test_panel_policy": "separate_fixed_panels_same_scorer",
+    "null_reps_per_formal_family": 1000,
+    "release_audit_manifest_sha256": "6ffb353750c8bd58fbacb841dadf768339c56729c5a85bfce9e165683b09fec5",
+    "release_audit_roots": 5,
+    "release_audit_version": "frontierstats-cit-v5-audit-v2",
+    "release_panel_blocks": 5,
+    "release_panel_fingerprint_sha256": "789975d0d6a2759323888235f792b62dd1c8a026a2215010786a47b2aededce8",
+    "release_panel_policy": "fixed_private_versioned",
+    "release_panel_version": "frontierstats-cit-v5-final-v2",
+    "reps_per_stress_truth": 32,
+    "signal_signs": "independent_balanced",
+    "stress_families": 4,
+    "suite_version": "frontierstats-cit-v5",
+    "type": "independent_null_and_alternative_datasets"
+  },
+  "held_out_confidentiality": "fixed_private_versioned_panel_root_parameters_pairing_and_truth",
+  "historical_installation_binding": {
+    "file": "ladder/current_installation_binding.json",
+    "sha256": "5750a3f5c2a1c6315a94fe0b1466f664fc7dcd433a34b9452b9106b392ca8e7e"
+  },
+  "horizon": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "theoretical_bound",
+    "value": 1.0
+  },
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "Candidate source is captured once and rerun on the complete fixed panel. Baseline and L1-L3 are measured through this identical 4-CPU jailed evaluator and frozen with source, protocol, image and input/output receipts. Wall time and generator calls are diagnostic rather than score terms. Precomputation saves four repeated evaluations; fresh runtime parity checks must reproduce the signed metrics. Scientific or source changes require requalification and remeasurement.",
+  "metric": "null_screen_gated_family_power",
+  "release_blocked": false,
+  "release_blocker": "",
+  "release_ready": true,
+  "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+  "schema_version": 1,
+  "test_oracle": {
+    "rung_anchors": {
+      "L1": 0.514638671875,
+      "L2": 0.723857421875,
+      "L3": 0.8430468750000001,
+      "baseline": 0.0
+    }
+  },
+  "tie_tolerance": 0.01,
+  "time_limit_sec": 5400
+}

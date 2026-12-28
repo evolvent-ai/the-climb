@@ -1,0 +1,154 @@
+{
+  "current_protocol": {
+    "execution": {
+      "batch_cases": 256,
+      "cpus": 4,
+      "jail_workers": 4,
+      "memory_mb": 16384
+    },
+    "files": {
+      "_handout/candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+      "_handout/conditional_generator.py": "ccd8f568580474f4a0b3a4a35305c8644a4fe6b336d56caa3f7b17f4cbf5548a",
+      "_handout/config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f",
+      "_handout/contract.py": "f241379c0a7e4bca7c363cc528ae5cb3bd0d9d651723dc3bc88cfe83234df1ec",
+      "_handout/evaluate.py": "d13ec0645d163eef45914a2b26bd201fe75faba55383c2a6dfe16e480281c4d6",
+      "_handout/interface.py": "1e1c75671032ca2ddcc1c9dddcd68f24add7f2c1520063ec59ec00d980726513",
+      "_handout/metrics.py": "2fd7e92d6dc4f2b34982440a6dcc18a326f15c1579400c02a1fcad587fe99a38",
+      "_handout/problem_description.txt": "21faf73009921ea1eac9ab3d550c2bc21024218bc951fe26eb67e276b2317eb6",
+      "_handout/simulator.py": "2400d1f14254541be3d8a72fa37adca89d6c9c601717598a210bf6d2f4486b87",
+      "conditional_generator.py": "ccd8f568580474f4a0b3a4a35305c8644a4fe6b336d56caa3f7b17f4cbf5548a",
+      "contract.py": "f241379c0a7e4bca7c363cc528ae5cb3bd0d9d651723dc3bc88cfe83234df1ec",
+      "evaluation_contract.py": "15c0df0d699416ebe66dfe0d2757052501476e4d7e7e1652b30a546e0d3eedcb",
+      "evaluator.py": "cc0354eaf0c38e2546c3f30af627bdb1020351fc467f0fbf07e8478c9afbb99e",
+      "final_panel.py": "bc692ec5a0a6d342c32bb8f8f0aedf9a200e99b3c20498ef44a92842dad72f8b",
+      "hidden_generator.py": "2400d1f14254541be3d8a72fa37adca89d6c9c601717598a210bf6d2f4486b87",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "loop_test_cli.py": "a9e47ac17bcb3575a97f0e52f361107b2a0f40e1ca743506bd64734908733cb5",
+      "metrics.py": "2fd7e92d6dc4f2b34982440a6dcc18a326f15c1579400c02a1fcad587fe99a38",
+      "pipeline/__init__.py": "70949ad7388b7eaf5f0c0e00cf7001d1afa96524dc29db6a37366e41652c5dbf",
+      "pipeline/step_1_submission.py": "3078361475decb00d29a8aad3ca808bd71e7359655e5450c95dab1ca8fbb4dce",
+      "pipeline/step_2_runner.py": "911c52f516d8fd8e23c5de9c407bf5c5d86026f2cba1c8070d2307313cde5456",
+      "pipeline/step_3_scorer.py": "7b40e872da575262af429fa7039a9e739b7bbc0d4cc2bad981111448f661016c",
+      "reference_artifacts.py": "1595e98ca90b7737adea1470f1a04774a7fed5eb65a8c582d8d0f7c975e62740",
+      "test.sh": "cc296470b0c482724652c6dee3d718fa41a3174631926c7cfa1d0d009378a959",
+      "validity_reference.json": "d60b801fe4bcbd0469fee2b85c2a1d2bcb1552debfb825d32939d29ead512e52",
+      "verify.py": "0dc1df31e5d0c9271a3d267579c8918cd2743aadceba431cde4ff6f06b90acdf"
+    },
+    "metric": "null_screen_gated_family_power",
+    "numeric_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": "Haswell",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "time_limit_sec": 5400
+  },
+  "current_spec": {
+    "calibration_image_digest_sha256": "7c3fc26652affeb8a777e7df4675124d2f4cc8aa8855d2c2f205329e7d1b8684",
+    "direction": "higher",
+    "execution": {
+      "batch_cases": 256,
+      "cpus": 4,
+      "jail_workers": 4,
+      "memory_mb": 16384
+    },
+    "frontierstats_scope_level": 3,
+    "held_out": {
+      "alt_reps_per_formal_family": 256,
+      "alternative_channels_per_family": 4,
+      "formal_families": 20,
+      "loop_test_panel_policy": "separate_fixed_panels_same_scorer",
+      "null_reps_per_formal_family": 1000,
+      "release_audit_manifest_sha256": "6ffb353750c8bd58fbacb841dadf768339c56729c5a85bfce9e165683b09fec5",
+      "release_audit_roots": 5,
+      "release_audit_version": "frontierstats-cit-v5-audit-v2",
+      "release_panel_blocks": 5,
+      "release_panel_fingerprint_sha256": "789975d0d6a2759323888235f792b62dd1c8a026a2215010786a47b2aededce8",
+      "release_panel_policy": "fixed_private_versioned",
+      "release_panel_version": "frontierstats-cit-v5-final-v2",
+      "reps_per_stress_truth": 32,
+      "signal_signs": "independent_balanced",
+      "stress_families": 4,
+      "suite_version": "frontierstats-cit-v5",
+      "type": "independent_null_and_alternative_datasets"
+    },
+    "held_out_confidentiality": "fixed_private_versioned_panel_root_parameters_pairing_and_truth",
+    "horizon": {
+      "class": 1,
+      "gamma": 1.0,
+      "type": "theoretical_bound",
+      "value": 1.0
+    },
+    "ladder_mode": "precomputed",
+    "ladder_mode_justification": "Candidate source is captured once and rerun on the complete fixed panel. Baseline and L1-L3 are measured through this identical 4-CPU jailed evaluator and frozen with source, protocol, image and input/output receipts. Wall time and generator calls are diagnostic rather than score terms. Precomputation saves four repeated evaluations; fresh runtime parity checks must reproduce the signed metrics. Scientific or source changes require requalification and remeasurement.",
+    "metric": "null_screen_gated_family_power",
+    "release_blocked": false,
+    "release_blocker": "",
+    "release_ready": true,
+    "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+    "schema_version": 1,
+    "test_oracle": {
+      "rung_anchors": {
+        "L1": 0.514638671875,
+        "L2": 0.723857421875,
+        "L3": 0.8430468750000001,
+        "baseline": 0.0
+      }
+    },
+    "tie_tolerance": 0.01,
+    "time_limit_sec": 5400
+  },
+  "historical_protocol": {
+    "execution": {
+      "batch_cases": 256,
+      "cpus": 4,
+      "jail_workers": 4,
+      "memory_mb": 16384
+    },
+    "files": {
+      "_handout/candidate.py": "46d6166c2b7caf1d5de8ffd320dff49d62139cba6cfde6c8f276f6297219ba8a",
+      "_handout/conditional_generator.py": "ccd8f568580474f4a0b3a4a35305c8644a4fe6b336d56caa3f7b17f4cbf5548a",
+      "_handout/config.yaml": "d21098a28b4fbfebf6925ec37cb99406ae84443c812d33095dc8be63ff6e937f",
+      "_handout/contract.py": "f241379c0a7e4bca7c363cc528ae5cb3bd0d9d651723dc3bc88cfe83234df1ec",
+      "_handout/evaluate.py": "d13ec0645d163eef45914a2b26bd201fe75faba55383c2a6dfe16e480281c4d6",
+      "_handout/interface.py": "1e1c75671032ca2ddcc1c9dddcd68f24add7f2c1520063ec59ec00d980726513",
+      "_handout/metrics.py": "2fd7e92d6dc4f2b34982440a6dcc18a326f15c1579400c02a1fcad587fe99a38",
+      "_handout/problem_description.txt": "21faf73009921ea1eac9ab3d550c2bc21024218bc951fe26eb67e276b2317eb6",
+      "_handout/simulator.py": "2400d1f14254541be3d8a72fa37adca89d6c9c601717598a210bf6d2f4486b87",
+      "conditional_generator.py": "ccd8f568580474f4a0b3a4a35305c8644a4fe6b336d56caa3f7b17f4cbf5548a",
+      "contract.py": "f241379c0a7e4bca7c363cc528ae5cb3bd0d9d651723dc3bc88cfe83234df1ec",
+      "evaluation_contract.py": "15c0df0d699416ebe66dfe0d2757052501476e4d7e7e1652b30a546e0d3eedcb",
+      "evaluator.py": "cc0354eaf0c38e2546c3f30af627bdb1020351fc467f0fbf07e8478c9afbb99e",
+      "final_panel.py": "bc692ec5a0a6d342c32bb8f8f0aedf9a200e99b3c20498ef44a92842dad72f8b",
+      "hidden_generator.py": "2400d1f14254541be3d8a72fa37adca89d6c9c601717598a210bf6d2f4486b87",
+      "infra/metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce",
+      "loop_test_cli.py": "a9e47ac17bcb3575a97f0e52f361107b2a0f40e1ca743506bd64734908733cb5",
+      "metrics.py": "2fd7e92d6dc4f2b34982440a6dcc18a326f15c1579400c02a1fcad587fe99a38",
+      "pipeline/__init__.py": "70949ad7388b7eaf5f0c0e00cf7001d1afa96524dc29db6a37366e41652c5dbf",
+      "pipeline/step_1_submission.py": "3078361475decb00d29a8aad3ca808bd71e7359655e5450c95dab1ca8fbb4dce",
+      "pipeline/step_2_runner.py": "911c52f516d8fd8e23c5de9c407bf5c5d86026f2cba1c8070d2307313cde5456",
+      "pipeline/step_3_scorer.py": "7b40e872da575262af429fa7039a9e739b7bbc0d4cc2bad981111448f661016c",
+      "reference_artifacts.py": "1595e98ca90b7737adea1470f1a04774a7fed5eb65a8c582d8d0f7c975e62740",
+      "test.sh": "cc296470b0c482724652c6dee3d718fa41a3174631926c7cfa1d0d009378a959",
+      "validity_reference.json": "d60b801fe4bcbd0469fee2b85c2a1d2bcb1552debfb825d32939d29ead512e52",
+      "verify.py": "0dc1df31e5d0c9271a3d267579c8918cd2743aadceba431cde4ff6f06b90acdf"
+    },
+    "metric": "null_screen_gated_family_power",
+    "numeric_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NPY_DISABLE_CPU_FEATURES": "AVX512F,AVX2,FMA3",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_CORETYPE": "Haswell",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "time_limit_sec": 5400
+  },
+  "installed_files": {
+    "infra/candidate_exec.py": "774ad0f3d861d6d8ca091d9ae1033a09087a92783805102e904211f653fcb130",
+    "private/release_panel_v10.json": "2bbdfdd1ee84e66252fe2babdc3983a34ed782faf72d289dc523482a3fd795f6"
+  },
+  "schema_version": 1
+}

@@ -1,0 +1,36 @@
+{
+  "code_url": "https://github.com/Fictionarry/GeoSVR",
+  "code_commit": "44bf7e74471e4cbeb2a11a7f86870208a2861bd1",
+  "arxiv_id": "2509.18090",
+  "paper_version": "v2",
+  "vendored_changes": {
+    "cfg/mipnerf360_mesh.yaml": {
+      "upstream_sha256": "4b7753e35021c998414437b4ce7ce9f0aa953355d47c6dcb242a7ae3e6734410",
+      "adapted_sha256": "247f16e14a9827f09fd1fab67496d3e5058bda5ac1b23339f6fe825591f0417c"
+    },
+    "mesh_extract/tsdf_mesh.py": {
+      "upstream_sha256": "e4123e38e388e6bcb4499b59628006c861ffd754d66892ee93c83410e4a1386e",
+      "adapted_sha256": "908bdad9ae796077f56bb267af4fdbbbcfce114b4fcfd347bb1fd1592436e85c"
+    },
+    "render_contract.py": {
+      "upstream_sha256": null,
+      "adapted_sha256": "da59799522ca0f4ebe3469391eadab5410cc43e4b96336beee3eefdb38d04a2b"
+    },
+    "src/dataloader/reader_colmap_dataset.py": {
+      "upstream_sha256": "be5be60d196868415092d47b17a335dea4eaaf1c3851bf356c1dc5bd77d5551c",
+      "adapted_sha256": "368cd5653169560dd3d075d5f3604184bf2c0df55372985c6ab075e3464b03e0"
+    },
+    "src/utils/loss_utils.py": {
+      "upstream_sha256": "f842a893558e4545b32a611e0964d304f9fc456252b31ded74c55876f7b473c0",
+      "adapted_sha256": "2c54e9fd5b5bf4b1c26cac80e85c42fe6c233edb0e63ca2fa1bddd7263aa4001"
+    },
+    "src/utils/mono_utils.py": {
+      "upstream_sha256": "ba263d972eea27bf797406e72dcc9f78ec8811c9792a387fdcdc31119817fd6e",
+      "adapted_sha256": "9de4cf99868af4dfaf9f4e97c15a0bf3f82c29d780bfcd069f29fec3b68a07fc"
+    }
+  },
+  "adapter": "method/bridge.py implements the fixed fit/extract/render interface.",
+  "seed": "The declared config seed controls the released RNG initialization.",
+  "extraction": "Global settings selected on visible scan65; identical settings for every object.",
+  "runtime": "runtime.json pins extension sources, packages and pretrained resources."
+}

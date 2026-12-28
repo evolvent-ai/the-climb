@@ -1,0 +1,110 @@
+--- a/src/nanotron/nn/attention.py
++++ b/src/nanotron/nn/attention.py
+@@ -4,8 +4,12 @@
+ import torch
+ from packaging import version
+ 
+-from nanotron.nn.ring_attention import ring_flash_attn_varlen_func
+-from nanotron.nn.llama3_ring_attention import llama3_flash_attn_varlen_qkvpacked_func
++def ring_flash_attn_varlen_func(*args, **kwargs):
++    from nanotron.nn.ring_attention import ring_flash_attn_varlen_func as implementation
++    return implementation(*args, **kwargs)
++def llama3_flash_attn_varlen_qkvpacked_func(*args, **kwargs):
++    from nanotron.nn.llama3_ring_attention import llama3_flash_attn_varlen_qkvpacked_func as implementation
++    return implementation(*args, **kwargs)
+ 
+ # Replace direct import with a function for lazy loading
+ def get_ring_flash_attn_cuda():
+--- a/src/nanotron/nn/layer_norm.py
++++ b/src/nanotron/nn/layer_norm.py
+@@ -1,5 +1,4 @@
+ import torch
+-from flash_attn.ops.triton.layer_norm import layer_norm_fn
+ from torch import nn
+ 
+ 
+@@ -7,6 +6,8 @@
+     def forward(
+         self, input, residual=None, dropout_p=0.0, prenorm=False, residual_in_fp32=False, return_dropout_mask=False
+     ):
++
++        from flash_attn.ops.triton.layer_norm import layer_norm_fn
+ 
+         return layer_norm_fn(
+             input,
+@@ -40,6 +41,8 @@
+         self, input, residual=None, dropout_p=0.0, prenorm=False, residual_in_fp32=False, return_dropout_mask=False
+     ):
+ 
++        from flash_attn.ops.triton.layer_norm import layer_norm_fn
++
+         return layer_norm_fn(
+             input,
+             self.weight,
+--- a/src/nanotron/nn/moe.py
++++ b/src/nanotron/nn/moe.py
+@@ -15,12 +15,12 @@
+ logger = logging.get_logger(__name__)
+ 
+ 
+-try:
+-    import grouped_gemm.ops as ops
+-except ImportError:
+-    raise RuntimeError(
+-        "Grouped GEMM is not available. Please run `pip install --no-build-isolation git+https://github.com/fanshiqing/grouped_gemm@main` (takes less than 5 minutes)"
+-    )
++class _LazyGroupedGemm:
++    def __getattr__(self, name):
++        import grouped_gemm.ops
++        return getattr(grouped_gemm.ops, name)
++
++ops = _LazyGroupedGemm()
+ 
+ 
+ class Router(nn.Module):
+--- a/src/nanotron/trainer.py
++++ b/src/nanotron/trainer.py
+@@ -62,9 +62,6 @@
+ from nanotron.metrics_logging import MetricsLogger
+ from nanotron.models import NanotronModel, build_model
+ from nanotron.models.base import check_model_has_grad
+-from nanotron.models.llama import LlamaForTraining, RotaryEmbedding
+-from nanotron.models.qwen import Qwen2ForTraining
+-from nanotron.models.starcoder2 import Starcoder2ForTraining
+ from nanotron.optim.clip_grads import clip_grad_norm
+ from nanotron.parallel import ParallelContext
+ from nanotron.parallel.data_parallel.utils import sync_gradients_across_dp
+@@ -109,9 +106,9 @@
+ dist_logger.setLevel(logging.WARNING)
+ 
+ CONFIG_TO_MODEL_CLASS = {
+-    "LlamaConfig": LlamaForTraining,
+-    "Starcoder2Config": Starcoder2ForTraining,
+-    "Qwen2Config": Qwen2ForTraining,
++    "LlamaConfig": "nanotron.models.llama:LlamaForTraining",
++    "Starcoder2Config": "nanotron.models.starcoder2:Starcoder2ForTraining",
++    "Qwen2Config": "nanotron.models.qwen:Qwen2ForTraining",
+ }
+ 
+ try:
+@@ -1095,6 +1092,12 @@
+         )
+ 
+         # Build model and set pp ranks
++        # Optional native kernels are loaded only when their model is selected.
++        if isinstance(CONFIG_TO_MODEL_CLASS[model_config_cls], str):
++            import importlib
++            module, name = CONFIG_TO_MODEL_CLASS[model_config_cls].split(":")
++            CONFIG_TO_MODEL_CLASS[model_config_cls] = getattr(importlib.import_module(module), name)
++
+         model = build_model(
+             parallel_context=parallel_context,
+             dtype=config.model.dtype,
+@@ -1104,6 +1107,7 @@
+ 
+         # Initialize rotary embeddings
+         for module in model.modules():
++            from nanotron.models.llama import RotaryEmbedding
+             if not isinstance(module, RotaryEmbedding):
+                 continue
+             module.init_rotary_embeddings()

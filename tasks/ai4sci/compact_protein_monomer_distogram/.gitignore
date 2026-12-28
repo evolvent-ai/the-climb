@@ -1,0 +1,5 @@
+# Restored from immutable HF data pins by environment/download_data.py.
+/environment/data/manifest.json
+/environment/data/train.npz
+/tests/hidden/eval.npz
+/tests/hidden/registry_manifest.json

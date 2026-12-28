@@ -1,0 +1,47 @@
+{
+  "name": "fht_online_rotation_bf16",
+  "description": "Deterministic orthonormal batched Fast Hadamard Transform for 2^k and 28*2^k LLM rotation dimensions on B200.",
+  "op_type": "fht",
+  "tags": [
+    "hadamard",
+    "rotation",
+    "quantization",
+    "nvfp4",
+    "b200",
+    "sm100"
+  ],
+  "axes": {
+    "num_tokens": {
+      "type": "var"
+    },
+    "d": {
+      "type": "var",
+      "description": "One of 4096, 8192, 16384, 32768, 7168, 14336, 28672."
+    }
+  },
+  "constraints": [
+    "x.shape == [num_tokens, d]",
+    "d in {4096,8192,16384,32768,7168,14336,28672}"
+  ],
+  "inputs": {
+    "x": {
+      "shape": [
+        "num_tokens",
+        "d"
+      ],
+      "dtype": "bfloat16",
+      "description": "Activation matrix to rotate."
+    }
+  },
+  "outputs": {
+    "y": {
+      "shape": [
+        "num_tokens",
+        "d"
+      ],
+      "dtype": "bfloat16",
+      "description": "Orthonormal Hadamard-rotated activations."
+    }
+  },
+  "reference": "\"\"\"Deterministic FP32-accumulate FHT starter; agents may replace the kernel.\"\"\"\nfrom __future__ import annotations\nimport math\nimport torch\n\ndef _fwht(x: torch.Tensor) -> torch.Tensor:\n    y = x.float(); n = y.shape[-1]; step = 1\n    while step < n:\n        z = y.reshape(*y.shape[:-1], -1, 2, step)\n        a, b = z[..., 0, :].clone(), z[..., 1, :].clone()\n        z[..., 0, :] = a + b; z[..., 1, :] = a - b; step *= 2\n    return y\n\n_H28_ROWS = (\n    \"+------++----++-+--+-+--++--\",\n    \"-+-----+++-----+-+--+-+--++-\",\n    \"--+-----+++---+-+-+----+--++\",\n    \"---+-----+++---+-+-+-+--+--+\",\n    \"----+-----+++---+-+-+++--+--\",\n    \"-----+-----++++--+-+--++--+-\",\n    \"------++----++-+--+-+--++--+\",\n    \"--++++-+-------++--+++-+--+-\",\n    \"---++++-+-----+-++--+-+-+--+\",\n    \"+---+++--+----++-++--+-+-+--\",\n    \"++---++---+----++-++--+-+-+-\",\n    \"+++---+----+----++-++--+-+-+\",\n    \"++++--------+-+--++-++--+-+-\",\n    \"-++++--------+++--++--+--+-+\",\n    \"-+-++-++--++--+--------++++-\",\n    \"+-+-++--+--++--+--------++++\",\n    \"-+-+-++--+--++--+----+---+++\",\n    \"+-+-+-++--+--+---+---++---++\",\n    \"++-+-+-++--+------+--+++---+\",\n    \"-++-+-+-++--+------+-++++---\",\n    \"+-++-+---++--+------+-++++--\",\n    \"-++--++-+-++-+++----++------\",\n    \"+-++--++-+-++-+++-----+-----\",\n    \"++-++---+-+-++-+++-----+----\",\n    \"-++-++-+-+-+-+--+++-----+---\",\n    \"--++-++++-+-+----+++-----+--\",\n    \"+--++-+-++-+-+----+++-----+-\",\n    \"++--++-+-++-+-+----++------+\",\n)\n_H28_CACHE = {}\n\ndef _h28(device):\n    key = (device.type, device.index)\n    if key not in _H28_CACHE:\n        # Dao-AILab fast-hadamard-transform had_28_will, commit\n        # e7706faf8d1c3b9f241e36860640ad1dac644ede.\n        _H28_CACHE[key] = torch.tensor(\n            [[1.0 if char == \"+\" else -1.0 for char in row] for row in _H28_ROWS],\n            dtype=torch.float32,\n            device=device,\n        )\n    return _H28_CACHE[key]\n\n@torch.no_grad()\ndef run(x):\n    d = x.shape[-1]\n    assert d in (4096, 8192, 16384, 32768, 7168, 14336, 28672)\n    if d & (d - 1) == 0:\n        y = _fwht(x)\n    else:\n        n = d // 28\n        y = _fwht(x.float().reshape(*x.shape[:-1], 28, n))\n        y = torch.matmul(y.transpose(-1, -2), _h28(x.device).transpose(0, 1)).transpose(-1, -2)\n        y = y.reshape(*y.shape[:-2], d)\n    return (y / math.sqrt(float(d))).to(torch.bfloat16),\n"
+}

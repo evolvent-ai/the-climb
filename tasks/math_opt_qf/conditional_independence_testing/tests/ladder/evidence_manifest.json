@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "bytes": 300,
+      "install_path": "private/release_panel_v10.json",
+      "path": "archives/objects/2bbdfdd1ee84e66252fe2babdc3983a34ed782faf72d289dc523482a3fd795f6",
+      "sha256": "2bbdfdd1ee84e66252fe2babdc3983a34ed782faf72d289dc523482a3fd795f6"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "6a894b8e5fbd50566ff70afa6828b0c1e0e1ed97",
+  "schema_version": 2
+}

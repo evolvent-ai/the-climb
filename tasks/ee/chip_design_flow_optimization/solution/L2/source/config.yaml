@@ -1,0 +1,6 @@
+n_startup_trials: 4
+n_ei_candidates: 24
+failure_penalty: 300.0
+max_pending: 4
+max_duplicate_attempts: 64
+include_default: true

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "cnf_flow_matching_iterative",
+    "description": "Helicity-conditioned continuous normalizing flow in logit space, trained by weighted flow matching (t ~ t^{1/2}) and retrained iteratively on its own samples (round 1 on adaptive-grid samples), exact-divergence RK4 density, 4x512 SELU MLP with a 256-d helicity embedding, batch 2^19, 600 epochs per round, as many rounds as the 2 h wall allows (5 at task scale). Evaluated with 128 RK4 steps.\n",
+    "provenance": {
+      "arxiv_id": "2506.18987",
+      "authors": "Bothmann, Isaacson, Krause, ...",
+      "doi": "10.1103/PhysRevLett.137.091902",
+      "paper_title": "Continuous normalizing flows for phase-space sampling of hadron-collider processes",
+      "venue": "Phys. Rev. Lett. 137, 091902",
+      "year": 2026
+    }
+  },
+  "metric": {
+    "name": "eps_0001",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "SHA256 of the original sampler.py, cnf.py, sym.py, vegas.py and config.yaml raw bytes concatenated in that order."
+  },
+  "score": {
+    "value": 0.103718,
+    "source_sha256": "19ea32b4810d1e663ac368a216e4be766b8955cac6a9cce25f9c36d782aea651",
+    "signature_sha256": "d03a280d90da45b4f7f13a162d85df060b4e70313a1a32a7166a7d8677858077",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/923e125c9f1ff4d6767436b4c0c999bbc9a927a45711de51ee73399f756af44d",
+    "signature_definition": "SHA256 of the original scoring artifact bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/d03a280d90da45b4f7f13a162d85df060b4e70313a1a32a7166a7d8677858077"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete training and sampling seed panels"
+    }
+  },
+  "attributes": {}
+}

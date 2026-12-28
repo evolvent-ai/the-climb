@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "stretch_target",
+  "method": {
+    "name": "L4",
+    "description": "Documented linear post-L3 stretch target E = 0.004 (gamma = 1.0), anchored near the exact-state (chi = 32) 128-trajectory Monte-Carlo standard-error floor (~0.0037) so improvements past L3 receive informative linear credit. E = 0.0 remains documented as the definitional mathematical floor (exact agreement with the full-density Lindblad reference arrays converged to about 1e-13 per output point), which is unreachable inside the legal N = 128, chi = 8, dt = 0.1 trajectory-MPS family.\n",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "panel_nrmse_E",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 0.004,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4015a3f3515a653b8dc113d5562ac98acde614f93588d50bbf0960ace410dcf2",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/9cc368d643331c304d359b3470fcbde21d447be2b0df2f82efef0ca143569ae4"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "documented stretch target"
+    }
+  },
+  "attributes": {
+    "gamma": 1.0,
+    "mathematical_floor": 0.0,
+    "type": "proxy"
+  }
+}

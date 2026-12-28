@@ -1,0 +1,8 @@
+{
+  "step_ms": 7125.978636741638,
+  "measured_on": "8xH200, pinned task image",
+  "provisional": false,
+  "run": "sd_final_v2b_20261012_baseline",
+  "signature_sha256": "5f09cf370348ccf1aeef6b6e18f9a249adcc66e4195a02eff97a4bf79785fdea",
+  "source_sha256": "4f42372ca6a160aef9a13fa6f3504a63d9224e542f25a6791c08d03e6c6d8f1e"
+}

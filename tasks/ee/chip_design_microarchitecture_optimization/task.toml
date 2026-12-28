@@ -1,0 +1,86 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app/hw", exclude = [".git", "**/.git", ".venv", "**/.venv", "**/__pycache__", "dev_runs", "obj_dir"] }]
+
+[task]
+name = "tasks/chip_design_microarchitecture_optimization"
+description = "Optimize FlooNoC router RTL under a fixed ASAP7 RTL-to-GDS flow, original full-system communication tests, and a normalized area-delay-link hypervolume objective."
+keywords = ["noc", "rtl", "microarchitecture", "flow-control", "openroad", "asap7", "hypervolume"]
+
+[metadata]
+author = "The Climb Bench"
+primary_subset = "ee"
+difficulty = "expert"
+tags = ["digital-ic", "network-on-chip", "microarchitecture", "physical-design"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[metadata.runtime]
+research_budget = true
+modal_vm_runtime = true
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-chip-design-microarchitecture-optimization@sha256:cab3192bc39679e35bc032d2820162b29328754078ed415aa3615016116b0bf7"
+gpus = 0
+gpu_types = []
+# Agent work, feedback evaluation and final verification share this allocation.
+# The evaluator overlaps one 8-CPU system group and five 8-CPU physical groups.
+cpus = 48
+memory_mb = 262144
+storage_mb = 262144
+build_timeout_sec = 7200
+workdir = "/app"
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/bin/python3 /opt/task_noc/delivery/initialize.py && /usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 300
+start_period_sec = 0
+retries = 1
+
+[files]
+# The fixed executable interface is RTL: protocol declarations and connectivity.
+# The capture also restores all other non-submitted files from the immutable
+# baseline into its private source tree. Parameter/body edits use the documented
+# SystemVerilog submission boundary rather than a Python solver/config wrapper.
+fixed = ["hw/floo_pkg.sv", "hw/synth/floo_synth_nw_2tiles.sv"]
+
+[budgets]
+oracle_timeout_sec = 7200
+# Ten mid-run feedback evaluations; mandatory final is counted separately.
+max_tests = 10
+
+[[inputs]]
+name = "FlooNoC"
+type = "source_repo"
+revision = "959fb172670a7910fcee94c2d82e460c07c0a24c"
+ported_from = "https://github.com/pulp-platform/FlooNoC"
+phases = ["agent", "test", "verifier"]
+note = "Full starter repository; only the declared router implementation files, helper headers and four synthesis-package parameters enter grading. The evaluator restores the fixed source context."
+
+[[inputs]]
+name = "Gwaihir-original-system"
+type = "source_repo"
+revision = "fb9ade4e1844a883985753640ed0c00bc52702c1"
+ported_from = "https://github.com/pulp-platform/gwaihir"
+phases = ["agent", "test", "verifier"]
+note = "Fixed public original 4x4 TREE broadcast, all six transfer sizes, original result checks and ROI/cycle functions. No separate hidden workload. Dependencies retain the author Bender.lock."
+
+[[inputs]]
+name = "ORFS-ASAP7"
+type = "source_repo"
+revision = "3451ca1f56902a49baf50bb8eba345eb709cf9c8"
+ported_from = "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts"
+phases = ["agent", "test", "verifier"]
+note = "Pinned tools and ASAP7 RVT 7.5-track platform. Physical recipe, clocks, resources, timeouts and supported checks are fixed; candidates cannot select them."

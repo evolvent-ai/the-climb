@@ -1,0 +1,66 @@
+{
+  "metric": "subset_weighted_energy_accuracy",
+  "direction": "higher",
+  "tie_tolerance": 0.005,
+  "ladder_mode": "precomputed",
+  "l3_pending": false,
+  "verifier_score_timeout_sec": 6000,
+  "verifier_score_timeout_note": "The 5400 s complete-evaluation deadline includes worker startup, every point, restarts and their grace periods. Final scoring allows 6000 s; loop_test bails 60 s below its 6000 s daemon cap. These outer allowances cover loading, scoring and cleanup. The full verifier is capped at 7200 s.",
+  "held_out": {
+    "source": "fixed",
+    "pool": "tests/assets/hidden",
+    "entries": 146,
+    "single_points": 287,
+    "subsets": 9,
+    "note": "The nine energy-difference subsets of a published density-functional benchmark, committed in-tree (1.1 MB of geometries and reference energies) and baked grader-only at /opt/task_grader/assets/hidden. This is the curated release's own `test` partition; the 63 entries released to the agent in anonymised form at /app/data are its `train`+`dev` halves. No graded reaction is a visible reaction, and no graded label is a linear combination of visible ones (proved by exact rational row reduction in tests/test_dfa_optimization_ladder.py). The pools DO share 54 geometrically equivalent structures (53 with identical stored coordinates) -- a thermochemistry benchmark reuses fragments, so a reaction-level split cannot yield a structure-level one -- which means a fitted candidate has seen some graded single points as inputs, never as targets. See scripts/natural_science/dfa_optimization/DATA.md."
+  },
+  "metric_definition": {
+    "per_subset": "s_k = clip((h_k - MAE_k) / (h_k - l_k), 0, 1)",
+    "low_anchor_factor": 0.7,
+    "high_anchor_factor": 1.3,
+    "nonconvergence_factor": 4.0,
+    "aggregate": "primary = sum_k N_k s_k / sum_k N_k",
+    "anchors": "tests/assets/anchors/metric_anchors.json, measured in this image's frozen environment",
+    "note": "l_k and h_k are 0.70x and 1.30x the per-subset mean absolute errors of the named wB97M-V and r2SCAN-D4 methods, independently of their reward-ladder slots. An entry whose SCF produced no usable energy is scored at 4*h_k."
+  },
+  "horizon": {
+    "type": "proxy",
+    "gamma": 1.0,
+    "value": 0.849631,
+    "status": "measured",
+    "anchor_policy": "A measured range-separated hybrid with VV10 supplies a proxy horizon. Its MAEs define l_k; the named r2SCAN-D4 MAEs define h_k. Neither endpoint depends on the human ladder slot. Gamma=1.0 makes no unmeasured curvature claim.",
+    "description": "wB97M-V outside-class proxy; not a mathematical ceiling."
+  },
+  "test_oracle": {
+    "rung_anchors": {
+      "baseline": 0.0,
+      "l1": 0.677597,
+      "l2": 0.708717,
+      "l4": 0.849631,
+      "l3": 0.740213,
+      "note": "Complete manifested sweeps on the frozen scientific stack. Human references use the published-method comparison; the selected agent mixture clears the common 0.005 adjacent-rung tolerance."
+    },
+    "backend": "tests/loop_test_cli.py",
+    "note": "loop_test drives the same scorer over the same full pool and budgets as the verifier. It returns five scientific-type MAEs and their entry-weighted normalized accuracies, plus measured validity, derivative consistency and SCF success flags. Ladder and reference identities are not returned."
+  },
+  "reference_targets": {
+    "starter_anchor": "local spin-density approximation",
+    "L1": "B97M-D4 (meta-GGA + refitted DFT-D4 dispersion)",
+    "L2": "MN15-L (published semilocal functional)",
+    "L3": "three-block semilocal meta-GGA mixture with valence iso-orbital gating, spin correction, and D4 dispersion",
+    "L4": "wB97M-V (range-separated hybrid + VV10 nonlocal correlation)"
+  },
+  "note": "Precomputed references are measured under the shared scientific context. Every submission is re-run through the fixed SCF protocol. The complete ladder uses baseline/L1/L2/L3 and the measured L4 proxy horizon. All adjacent reference gaps must strictly exceed tie_tolerance.",
+  "release_ready": true,
+  "release_blocked": false,
+  "calibration_context": {
+    "protocol_sha256": "3df58de2b71f9054394a7a3c7f15802eccbb6aeb7703d7f59a0c87c976b0969a",
+    "interface_sha256": "f4b55a65ffbd9d0ad078e2325d2c36b699b77688f9f64a2e0b539ad0f3300672",
+    "environment_lock_sha256": "1e43b89b457dca5c468cee08e08da488c6f849f3355ce6a451c28029f6b2874c",
+    "scorer_sha256": "13aae3218dd667115b4a958ba88541636c0bdbfdd5c986084e569b458db08dab",
+    "starter_source_sha256": "934990727cd488c7d5b54c9dad08102be3b24618b5fdba056f78837115c9037d",
+    "pool_sha256": "00ed89c2491fcfd2be3416bfe6c2de2f75d6fcd6540db3dee7f3ecd0e88753b9",
+    "anchors_sha256": "288fdc26356d3260338b1059cf9b1c7ea80555d2a6c5638cf33f28e63a435229"
+  },
+  "historical_evidence": "proposal_records/natural_science/dfa_optimization/reference_evidence/archive.json; original release and source-rebinding records are preserved in reference_evidence/ac11a83a/spec.json beside that locator."
+}

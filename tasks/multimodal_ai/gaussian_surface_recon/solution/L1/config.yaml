@@ -1,0 +1,15 @@
+seed: 0
+object:
+  train_args: []
+  extract_args:
+  - --num_cluster
+  - '4'
+  - --voxel_size
+  - '0.001'
+  - --max_depth
+  - '5.0'
+  - --use_depth_filter
+unbounded:
+  train_args:
+  - --res_downscale
+  - '1'

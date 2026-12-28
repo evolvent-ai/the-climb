@@ -1,0 +1,72 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", "runs", "**/__pycache__"] }]
+
+[task]
+name = "tasks/molecular_activity_prediction"
+description = "Improve the equal-source mean R2 across seven molecular-activity test sets within a two-hour training budget. Final evaluation reproduces training from clean source."
+keywords = ["molecular_prediction", "generalization", "ionizable_lipids", "regression"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "ai4sci"
+difficulty = "expert"
+tags = ["chemistry", "gpu", "molecular_generalization"]
+
+[metadata.evaluation]
+kind = "train_eval"
+protocol = "train_reproduce"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 14400
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-molecular-activity-prediction@sha256:39c02e574ab074bbd6965eadba92f781132e889c14f674a01e90a9411f3a58a0"
+gpus = 1
+gpu_types = ["H200"]
+cpus = 32
+memory_mb = 262144
+storage_mb = 262144
+build_timeout_sec = 7200
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = ["interface.py"]
+
+[budgets]
+max_tests = 10
+infer_wall_sec = 14400
+oracle_timeout_sec = 2700
+# Phase sublimits are enforced from tests/ladder/spec.json and restated in instruction.md.
+
+[[inputs]]
+name = "issued_training_data"
+type = "data_pool"
+registry = "ionizable_tp_public_v7_blind"
+revision = "sha256:504664f396733d8ae8849628b3f457ffcf07e97d9183a1ecade846cb98928d0c"
+mount = "/data/ionizable_tp"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+note = "One combined training CSV with opaque IDs, canonical SMILES and harmonized targets; no dev or source identifiers. Image construction verifies the immutable private HF release pinned in environment/hf-data.json."
+
+[[inputs]]
+name = "fixed_evaluation_data"
+type = "data_pool"
+registry = "ionizable_tp_private_v7_blind"
+revision = "sha256:1d0dab485f229ba437d0951dacb281207c35d25c74da6f2d47149877dfef9670"
+mount = "/inputs/ionizable_tp"
+phases = ["verifier"]
+read_only = true
+note = "Pinned pool is fetched from the immutable private HF release in environment/hf-data.json and baked under the protected grader data directory; no runtime dataset acquisition."

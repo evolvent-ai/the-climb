@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "a8541927a6f7301c3923e77e0caef3a975f0f428",
+  "files": [
+    {
+      "path": "archives/objects/3103dcdd4c0ee760df7b5b5acac23421054b927e7a43dc6e26bcf5e0ce6ff89f",
+      "bytes": 73,
+      "sha256": "3103dcdd4c0ee760df7b5b5acac23421054b927e7a43dc6e26bcf5e0ce6ff89f",
+      "install_path": "contracts/inverse_folding.json"
+    },
+    {
+      "path": "archives/objects/1cdcc3c0edafa79173f8ee1547718414aaf3852ae48b38116180a6d10dc1962e",
+      "bytes": 15297,
+      "sha256": "1cdcc3c0edafa79173f8ee1547718414aaf3852ae48b38116180a6d10dc1962e",
+      "install_path": "ladder/datesplit_frozen.json"
+    }
+  ]
+}

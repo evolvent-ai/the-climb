@@ -1,0 +1,75 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache"] }]
+
+[task]
+name = "tasks/fast_hadamard_transform"
+description = "Optimize batched orthonormal Fast Hadamard rotation across LLM decode/prefill dimensions on NVIDIA B200."
+keywords = ["cuda", "gpu_kernel", "hadamard", "rotation", "nvfp4", "blackwell"]
+
+[metadata]
+author = "The Climb"
+release_blocked = false
+primary_subset = "kernel_cuda"
+difficulty = "expert"
+tags = ["fht", "hadamard", "rotation", "b200", "sm100", "hardware_sensitive", "long_running"]
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-fast-hadamard-transform@sha256:b4c6c3ceb98cf54c8970e732bb829a93de70508d1defe58ae3b362d9bd579761"
+gpus = 1
+gpu_types = ["B200"]
+cpus = 16
+memory_mb = 65536
+storage_mb = 32768
+build_timeout_sec = 7200
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 180
+start_period_sec = 10
+retries = 3
+
+[files]
+fixed = ["definition.json", "scripts/pack_solution.py", "scripts/run_dev.py", "scripts/profile_dev.py", "scripts/fht_checks.py"]
+
+[budgets]
+# The candidate timing and correctness checks share a 2300 s wall; the
+# reference timing wall is 4700 s (tests/pipeline/step_2_runner.py).
+# Their total sits 200 s below the 7200 s verifier ceiling. Full-run
+# timings are retained in the validation evidence linked from
+# solution/reference.md.
+infer_wall_sec = 7000
+# One test() call is a full candidate leg. This kill has to clear the 2300 s
+# candidate wall so the wall fires first and the agent reads a named timeout
+# rather than an opaque kill; 2400 clears it by 100 s. The Dockerfile ARG
+# TASK_ORACLE_TIMEOUT_SEC bakes this same kill into the image and must match
+# this line.
+oracle_timeout_sec = 2400
+max_tests = 10
+
+[[inputs]]
+name = "nvfp4_hadamard_rotation_replays"
+type = "synthetic_generator"
+generator = "tests/prepare_dataset.py"
+# Content pin: the workload list is a pure function of the generator - shapes
+# and identities come from its constants and tensor values are drawn fresh
+# per evaluation - so the sha256 of the generator IS the dataset revision
+# (the flashinfer_fused_add_rmsnorm pattern).
+revision = "sha256:068bca6c1b304c0058e36a5c8adbd3592dc04889b95d63a05fd67cb0c2e8e6c1"
+phases = ["dev", "test", "verifier"]
+ported_from = "QuaRot/SpinQuant/NVFP4 rotation shape schema; generated in the pinned image."
+note = "The full 88-workload benchmark covers 2^k and 28*2^k dimensions across decode, mixed, and prefill regimes; the whole set ships in /app/devset and is exactly what every scored run replays."
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"

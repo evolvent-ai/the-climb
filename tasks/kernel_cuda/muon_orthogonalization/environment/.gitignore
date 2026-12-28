@@ -1,0 +1,5 @@
+.venv/
+.cache/
+/solution.json
+__pycache__/
+*.pyc

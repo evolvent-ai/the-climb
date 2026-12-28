@@ -1,0 +1,12 @@
+# Frozen L2 reference: the method has no tunable parameters. This file exists
+# so the installed solution matches the task framework (the fixed command line
+# names config.yaml); the training wall comes from env TASK_RETRAIN_BUDGET_SEC.
+method: frozen_l2_reference
+tunable_parameters: none
+# Preserve the reference generator's four-shard sampling and seed streams.
+# This is a grader scheduling choice, not a scientific method parameter.
+generation:
+  gpus_per_seed: 4
+# The former wall_adaptive.fit_reserve_sec knob is gone. It existed to claw
+# packaging time back from a wall shared with preprocessing; preparation is now
+# a separately-timed phase, so the fit simply takes the training wall.

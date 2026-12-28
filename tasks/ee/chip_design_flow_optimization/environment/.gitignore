@@ -1,0 +1,6 @@
+# These are authored image-build inputs, not Python build output.
+!build/
+!build/**
+__pycache__/
+*.py[cod]
+.venv/

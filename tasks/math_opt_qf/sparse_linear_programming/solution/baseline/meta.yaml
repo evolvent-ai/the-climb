@@ -1,0 +1,7 @@
+tier: starter
+method:
+  name: fixed_step_ergodic_pdhg
+  doi: 10.1007/s10851-010-0251-1
+source: environment/source
+source_tree_sha256: baf878a0c2f2470135ff72b6a12cf9af771a1197f5e9bea6a024c23ac83dda98
+scope: agent_starter

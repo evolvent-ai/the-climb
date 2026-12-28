@@ -1,0 +1,27 @@
+{
+  "draft_algo": {
+    "total": 336335104,
+    "trainable": 25170176,
+    "embed_head_frozen": 311164928,
+    "n_state_dict_keys": 16
+  },
+  "L1": {
+    "total": 395064576,
+    "trainable": 83899648,
+    "embed_head_frozen": 311164928,
+    "n_state_dict_keys": 60
+  },
+  "L2": {
+    "total": 472857096,
+    "trainable": 161692168,
+    "embed_head_frozen": 311164928,
+    "n_state_dict_keys": 65
+  },
+  "L3": {
+    "total": 382489607,
+    "trainable": 71324679,
+    "embed_head_frozen": 311164928,
+    "n_state_dict_keys": 64
+  },
+  "_note": "meta-device construction with tests/_baseline/target_config.json (Qwen3-0.6B); trainable = total - frozen embed_tokens/lm_head copies (311,164,928); solution/L3 must stay <= budgets.param_trainable_cap (170,000,000)"
+}

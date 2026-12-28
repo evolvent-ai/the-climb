@@ -1,0 +1,46 @@
+{
+  "attributes": {
+    "class": 5,
+    "gamma": 1.0,
+    "type": "theoretical_bound"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/38fb8bf7d58701e0b9fe33a10feda084b5db9b4678181116af5dc52c0071039b",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8ae65b8ba297c5b3ff2d44b2c37a3dadcc347590d1e7524601489d198d763891",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c921c7d36e720a3a3cf5ac399b235cdf71bf82f7fa690373df0cf9409180490e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c07c7cb7809380d0972134539082a3c35862cfe05aef92c10d739e12b079df96",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/d3e5695315450edef0ac428f556c315dc97caae604a6dd78ae48f8435d79d479",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/aa4437e7dd670d8b952ad566c890420293479578bf12222bd657e818080216a4",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/82842a80c5435683f06790f6a73303ef02605f5f91fe217254579993d6870153",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/4a1992ee1847d6b4839314e31bf0c0e97775c83dd244f1c93345f570e0e58a8e",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/901591e492078a6a43e10c25b10aef00201648ff5468d943344fef89f6cce0f2"
+    ],
+    "runs": {
+      "count": 0,
+      "unit": "theoretical bound"
+    },
+    "signature_definition": null
+  },
+  "method": {
+    "description": "simulator support truth with zero false discoveries and zero resource cost",
+    "name": "simulator support truth with zero false discoveries and zero resource cost",
+    "provenance": {}
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "nominal_adequacy_gated_macro_jaccard"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": null,
+    "source_sha256": null,
+    "value": 1.0
+  },
+  "tier": "theoretical_upper_bound"
+}

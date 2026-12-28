@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "tier": "L2",
+  "method": {
+    "name": "Dao-AILab Gram Newton-Schulz v0.1.6 with Polar Express coefficients and the CuTeDSL symmetric-GEMM backend.",
+    "description": "Dao-AILab Gram Newton-Schulz v0.1.6 with Polar Express coefficients and the CuTeDSL symmetric-GEMM backend.",
+    "provenance": {
+      "code_commit": "e45d0aca7083cb275c9a303220c05c4abecd9187",
+      "code_url": "https://github.com/Dao-AILab/gram-newton-schulz",
+      "artifact_sha256": "0ef9997418780caa8d9c1d49ce18917f9b22fe2280dac4c53c02a2e1aa71ab15"
+    }
+  },
+  "metric": {
+    "name": "total_time_ratio_quintic5_over_candidate",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L2/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 1.670753,
+    "source_sha256": "0ef9997418780caa8d9c1d49ce18917f9b22fe2280dac4c53c02a2e1aa71ab15",
+    "signature_sha256": "1ebeeb4613eb7275d485d074f74e10eb088f2f798c692d95b0b6458a75e74730",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b6e65ca13bf7bd70900b545bea1a6fb1db946c53d6099b9b6f960ca04d5e8400",
+    "signature_definition": "SHA256 of the 2026-12-20 3-seed B200 CUPTI calibration receipt bundle bytes (seeds 2026121901, 2026121902, 2026121903).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete 189-case B200 CUPTI recalibration evaluations (seeds 2026121901, 2026121902, 2026121903)"
+    }
+  },
+  "attributes": {
+    "calibration_seeds": [
+      2026121901,
+      2026121902,
+      2026121903
+    ],
+    "per_seed_speedups": [
+      1.674217,
+      1.668933,
+      1.669107
+    ]
+  }
+}

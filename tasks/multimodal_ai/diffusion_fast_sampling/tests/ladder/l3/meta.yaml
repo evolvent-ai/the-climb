@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "Analytic midpoint start + AB2/AM2 trapezoid PEC multistep solver for SiT-XL/2 (agent SOTA)",
+    "description": "Generalized explicit linear multistep solver with an analytic midpoint start and AB2/AM2 trapezoid predictor-corrector tables over the frozen guided SiT-XL/2 velocity field.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "fid_6nfe",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "SHA-256 over sorted (relpath, file_sha256_hex) of all files under solution/L3/ excluding meta.yaml"
+  },
+  "score": {
+    "value": 6.3774,
+    "source_sha256": "d1abb535b2287dae72d0a42315b2be425092cb7137b3381fea2e630ce8b9af17",
+    "signature_sha256": "21fbf5174a7c7784a58a0afadee4cdec46e4108f357ead7a020d9bf6adda6e15",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/0f4884d358502ec6935ca96f393426097000eeede17cf3832472a9f6aae18397",
+    "signature_definition": "sha256('fid_6nfe:<value>|<source_sha256>') (evidence.records lists the scoring artifact SHA-256)",
+    "records": [
+      "sha256:52f878b8aab0555492749b2292a246ba8d699c3ca329f8bbfb8aa6ffd250d978"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete fixed-seed full-N solver evaluations"
+    }
+  },
+  "attributes": {}
+}

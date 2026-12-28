@@ -1,0 +1,17 @@
+steps: 17500
+batch_size: 4
+learning_rate: 0.001
+seed: 0
+max_seconds: 5300
+warmup: 200
+grad_clip: 1.0
+log_every: 100
+lr_decay: cosine
+noise_t_grid: [0.8, 1.2, 1.6, 2.0]
+optimizer: adam
+weight_decay: 0.0
+middle_loss_weight: 0.25
+first_loss_weight: 0.1
+checkpoint_reserve_seconds: 10.0
+single_width: 48
+pair_width: 48

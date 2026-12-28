@@ -1,0 +1,37 @@
+{
+  "files": [
+    {
+      "bytes": 2243,
+      "install_path": "ladder/baseline_measurement.json",
+      "path": "archives/objects/aebc8176a226418a6af599438d8685f289122362f5ad9465baf557710e341dc3",
+      "sha256": "aebc8176a226418a6af599438d8685f289122362f5ad9465baf557710e341dc3"
+    },
+    {
+      "bytes": 2656,
+      "install_path": "ladder/l1/measurement.json",
+      "path": "archives/objects/06657223124407d2c1d55b0d601894a6148cce8f417f39c77c42e6806530c5c6",
+      "sha256": "06657223124407d2c1d55b0d601894a6148cce8f417f39c77c42e6806530c5c6"
+    },
+    {
+      "bytes": 1935,
+      "install_path": "ladder/l2/measurement.json",
+      "path": "archives/objects/a95a201a2d17a806af25e1c86b1943fb0b1ca1f5f8d327c7e8dd162244cbdb47",
+      "sha256": "a95a201a2d17a806af25e1c86b1943fb0b1ca1f5f8d327c7e8dd162244cbdb47"
+    },
+    {
+      "bytes": 2136,
+      "install_path": "ladder/l3/measurement.json",
+      "path": "archives/objects/e85d29e97c3e970b5617808faf368fe56dc380c65a3902cc72ae02926034a4b5",
+      "sha256": "e85d29e97c3e970b5617808faf368fe56dc380c65a3902cc72ae02926034a4b5"
+    },
+    {
+      "bytes": 4096,
+      "install_path": "ladder/runtime_binding.json",
+      "path": "archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371",
+      "sha256": "a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199",
+  "schema_version": 2
+}

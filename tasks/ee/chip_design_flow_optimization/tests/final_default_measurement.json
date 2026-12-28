@@ -1,0 +1,108 @@
+{
+  "canonical_config": {
+    "ABC_AREA": false,
+    "CELL_PAD_IN_SITES_DETAIL_PLACEMENT": 0,
+    "CELL_PAD_IN_SITES_GLOBAL_PLACEMENT": 0,
+    "CORE_ASPECT_RATIO": 1.0,
+    "CORE_UTILIZATION": 45,
+    "CTS_CLUSTER_DIAMETER": 50,
+    "CTS_CLUSTER_SIZE": 20,
+    "FR_LAYER_ADJUST": 0.35,
+    "PLACE_DENSITY_LB_ADDON": 0.2
+  },
+  "created_at": "2026-12-09T15:21:21.212798+00:00",
+  "kind": "physical_default_measurement",
+  "metrics": {
+    "area_um2": 169384.0,
+    "delay_ns": 16.159371,
+    "power_mw": 53.6443
+  },
+  "physical_evaluator_sha256": "caf6bb55a8ed0a67afc9daf218d16ba198d2c6870a7d3f9eb6c3c4cdc5a0ab15",
+  "qualification_errors": [],
+  "qualified": true,
+  "record": {
+    "checks": {
+      "antenna_clean": true,
+      "extracted_parasitics": true,
+      "fixed_clock": true,
+      "full_flow_completed": true,
+      "hold_clean": true,
+      "klayout_drc_clean": true,
+      "router_drc_clean": true,
+      "signal_wires_present": true
+    },
+    "config_hash": "35716ec7317b9b8edc701e1839c334424b000d274c411614f4f84777d7ae92de",
+    "diagnostics": {
+      "antenna_violations": 0,
+      "clock_period_native_s": 1.5999999547489097e-08,
+      "clock_period_ns": 16.0,
+      "clock_period_observed_ns": 16.0,
+      "disconnected_signal_nets": 0,
+      "hold_violation_count": 0,
+      "hold_worst_slack_ns": 0.393739,
+      "klayout_drc_count": 0,
+      "klayout_drc_scope": "pinned SKY130HD BEOL and off-grid deck; FEOL disabled",
+      "max_cap": 13,
+      "max_fanout": 0,
+      "max_slew": 173,
+      "missing_signal_wires": 0,
+      "router_drc_count": 0,
+      "routing_passes": [
+        {
+          "drc_errors": 0,
+          "iterations": 21,
+          "vias": 133884,
+          "vias__multicut": 0,
+          "vias__singlecut": 133884,
+          "wirelength": 673696
+        },
+        {
+          "drc_errors": 0,
+          "iterations": 7,
+          "vias": 134116,
+          "vias__multicut": 0,
+          "vias__singlecut": 134116,
+          "wirelength": 673146
+        }
+      ],
+      "setup_violation_count": 1,
+      "spef_sha256": "d63b798fda512e67aebd4ef096e7bc6c9fc083e352f39cdd93d37c44cd76471f"
+    },
+    "fidelity": "post_route",
+    "metrics": {
+      "area_um2": 169384.0,
+      "delay_ns": 16.159371,
+      "power_mw": 53.6443
+    },
+    "status": "ok",
+    "wall_sec": 1364.837877206
+  },
+  "runtime_identity": {
+    "after": {
+      "dependency_records": 161,
+      "linked_dependencies_sha256": "8c8037b741bb2445ce68525ce87b1f1d0a90a3ef1a2d8f4caa779e60a2e61841",
+      "schema_version": 1,
+      "status": "verified",
+      "toolchain_manifest_sha256": "db4d254ec00a5a67a890cf0baa029ad1c2f672b930334660b74982a69bc9d322",
+      "tools_sha256": {
+        "klayout": "cd6c03a03c5deac97302fb9f2d0be4c9dbc0a3eb03502930fe8e4bd1e16ae344",
+        "openroad": "458b1e00880d9e13fb85c91e3ea94fafc770cda8ec1b28a8e91a79df2d2307dd",
+        "yosys": "310ef6d1cfe457e11103bd992a6581257b73b0c82c4f0d5eba182c2ce6f31132"
+      }
+    },
+    "before": {
+      "dependency_records": 161,
+      "linked_dependencies_sha256": "8c8037b741bb2445ce68525ce87b1f1d0a90a3ef1a2d8f4caa779e60a2e61841",
+      "schema_version": 1,
+      "status": "verified",
+      "toolchain_manifest_sha256": "db4d254ec00a5a67a890cf0baa029ad1c2f672b930334660b74982a69bc9d322",
+      "tools_sha256": {
+        "klayout": "cd6c03a03c5deac97302fb9f2d0be4c9dbc0a3eb03502930fe8e4bd1e16ae344",
+        "openroad": "458b1e00880d9e13fb85c91e3ea94fafc770cda8ec1b28a8e91a79df2d2307dd",
+        "yosys": "310ef6d1cfe457e11103bd992a6581257b73b0c82c4f0d5eba182c2ce6f31132"
+      }
+    }
+  },
+  "schema_version": 1,
+  "toolchain_manifest_sha256": "db4d254ec00a5a67a890cf0baa029ad1c2f672b930334660b74982a69bc9d322"
+}

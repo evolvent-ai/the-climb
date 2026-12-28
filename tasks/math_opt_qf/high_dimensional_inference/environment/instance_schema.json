@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climb-bench.dev/schemas/frontierstats-hd-inference-instance-v4.json",
+  "title": "FrontierStats simultaneous-inference instance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["x", "observed", "y", "model_family", "contrasts", "dependence", "alpha"],
+  "properties": {
+    "x": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 192,
+      "items": {
+        "type": "array",
+        "minItems": 256,
+        "maxItems": 500,
+        "items": {"type": "number"}
+      }
+    },
+    "observed": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 192,
+      "items": {
+        "type": "array",
+        "minItems": 256,
+        "maxItems": 500,
+        "items": {"type": "integer", "enum": [0, 1]}
+      }
+    },
+    "y": {
+      "type": "array",
+      "minItems": 100,
+      "maxItems": 192,
+      "items": {"type": "number"}
+    },
+    "model_family": {
+      "type": "string",
+      "enum": ["linear"]
+    },
+    "contrasts": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["indices", "weights"],
+        "properties": {
+          "indices": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "uniqueItems": true,
+            "items": {"type": "integer", "minimum": 0}
+          },
+          "weights": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {"type": "number", "minimum": -4.0, "maximum": 4.0}
+          }
+        }
+      }
+    },
+    "dependence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "groups"],
+      "properties": {
+        "kind": {"type": "string", "enum": ["iid"]},
+        "groups": {
+          "type": "array",
+          "minItems": 100,
+          "maxItems": 192,
+          "items": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "alpha": {"type": "number", "const": 0.05}
+  }
+}

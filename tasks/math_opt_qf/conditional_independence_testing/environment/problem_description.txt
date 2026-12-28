@@ -1,0 +1,68 @@
+# Conditional independence under bounded covariate shift
+
+Implement a powerful test of `X ⟂ Y | Z` in the target population. Each case supplies source and target observations with continuous or binary X and Y, and a mixture of continuous, ordinal and binary covariates Z. Return a finite p-value in `[0, 1]`.
+
+The scientific objective is high power while controlling false rejections across the disclosed simulation family. The generator in `/app/simulator.py` is public. Its structural coefficients, observations, truth labels and random seeds for official evaluation are private. You may use the disclosed family to design your method.
+
+## Input and output
+
+Implement this entrypoint in `/app/candidate.py`:
+
+```python
+def solve(instance: dict, seed: int, config: dict, generator) -> dict:
+    return {"p_value": 0.5}
+```
+
+`instance` contains `source` and `target`, each with aligned `x`, `y`, and `z` lists; `feature_types`; `alpha=0.10`; `generator_budget=16384`; `declared_generator_route="nonlinear"`; and a `shift_contract`. Each population has 180–280 observations and 4–32 covariates. `config` is read as JSON from `/app/config.yaml`. `seed` is an independent per-case random seed.
+
+Within a case, source and target have the same conditional structural equations for X and Y. Their difference is a bounded tilt of the covariate distribution. The observable target/source density ratio is between 0.45 and 1.55, with tighter bounds in milder settings. Both `P(X|Z)` and `P(Y|X,Z)` are invariant across populations, under the null and under alternatives. Null and alternative datasets are generated independently and share the same conditional marginal law `P(Y|Z)`.
+
+The source-fitted service supports:
+
+```python
+sampled_x = generator.sample_x("nonlinear", z, draws)
+```
+
+It returns an array with shape `(draws, len(z))`. Each scalar value consumes one unit from the 16,384-unit per-case budget. `generator.remaining` reports the remaining allowance. The service also supports `"linear"`; choosing a route is part of your method. These are learned approximate conditional distributions, not an oracle for the true `P(X|Z)`. Their estimation error matters for validity. You may implement your own nuisance models and samplers using the observed data. The service budget is checked by the parent process; candidate-reported counters are ignored.
+
+The graded result consists only of your p-value. Each case starts a fresh candidate process. Globals, files, shared memory and background processes cannot carry information between cases. Only the current case is available to `solve`. System V IPC and POSIX message queues are disabled in scored workers; POSIX shared memory may be used within a case.
+
+## Scientific score
+
+The complete official panel contains 25,376 cases:
+
+- 20 formal families, each with 1,000 independent null datasets and 256 independent alternative datasets;
+- four additional misspecification stress families, each with 32 null and 32 alternative datasets.
+
+The formal families cover Gaussian, heavy-tailed elliptical, dependent copula and noisy-manifold covariates; continuous, binary-X, binary-Y and mixed variables; low, medium and high dimensions; three shift strengths; and linear, quadratic, tail and threshold dependence. The exact allocation is public in `simulator.py`. Stress results are diagnostic and do not enter the scientific score; all cases must still satisfy the output and execution contract.
+
+
+Every formal family draws its dependence channel uniformly from linear, quadratic, signed-square-root and threshold signals. Signal signs are independently balanced. Geometry, dimension, shift magnitude and variable types do not reveal the channel or its sign. The 20 formal families differ in covariate geometry, variable types, dimension and shift; all contain the same four-channel mixture.
+
+For formal nulls, the evaluator checks rejection rates at p-value thresholds `0.01, 0.025, 0.05, 0.10, 0.20, 0.50` plus a one-sided continuous super-uniformity (DKW) check per group. It checks every family, each disclosed variable/geometry/dimension/shift group, and the pooled panel: 35 groups and 245 simultaneous checks at familywise level `0.01`. The critical count in a group of size `n` at threshold `q` is `BinomPPF(1 - 0.01/245, n, q)`. Any observed count above its critical count, or any group whose empirical CDF exceeds the uniform line by more than `sqrt(log(245/0.01) / (2n))`, fails the screen. This is a prespecified simultaneous screen for excessive small p-values. Passing is simulation evidence, not a distribution-free theorem, an equivalence certificate, or a guarantee at every parameter value or every threshold.
+
+For alternatives, power is the fraction with `p_value <= 0.10`. Families have equal weight. Utility is:
+
+```text
+0.65 × mean family power + 0.35 × mean power of the two weakest families
+```
+
+The official scientific score is utility if all outputs are valid, the null screen passes, and mean power is at least 0.15. Otherwise it is zero. Conservative or discrete p-values are allowed. Runtime and generator use are budget constraints and diagnostics; they do not multiply the scientific score. The final reward compares this live score against frozen, source-bound reference anchors and a unit power bound.
+
+## Development and submission
+
+You may edit `candidate.py`, `config.yaml`, and add Python helper modules at the top level of `/app`. Scoring captures these sources once per evaluation, with at most 256 files, 2 MB per file and 8 MB total. The fixed interface, simulator, generator, contract, metrics, evaluator and problem description are restored from the original handout. Dependency manifests and `/app/.venv` are editable; install needed packages during development. Evaluation uses your installed environment and performs no dependency installation.
+
+For local experiments, run:
+
+```bash
+python evaluate.py --seed 2026101101 --reps 16
+```
+
+This uses public seeds and the same scientific scoring definition. Small local experiments have lower precision and cannot establish official acceptance. Increase replication and use independent seeds when comparing methods.
+
+You have ten official `loop-test` calls. `loop-test submit` runs a complete fixed private feedback panel, through the same source capture, candidate jail, per-case isolation, budget and scorer as final evaluation. It returns only aggregate `official`, `validity`, `power`, and `execution_ok` fields. Feedback and final use disjoint phase-namespaced seed streams drawn from the same DGP distribution and case layout, so final evaluation runs on an unseen held-out panel. Private case results and seeds are never returned.
+
+The environment provides four CPUs, 16 GiB memory and no GPU. Each complete evaluation has a 5,400-second wall budget, including generation and scoring. There is no artificial minimum delay; successful full evaluations are sized for substantive work within that budget. The solve session lasts at most 12 hours. Leave the final runnable source in `/app`; a saved score, prediction table or checkpoint is not a submission.
+
+Before final evaluation the runner drains pending feedback. If the current source is unrunnable, the standard recovery mechanism may restore the most recent runnable loop-test source snapshot. Keeping a runnable final source avoids that fallback. Use the supplied seed if your method randomizes.

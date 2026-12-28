@@ -1,0 +1,8 @@
+{
+  "fixed": [
+    "interface.py",
+    "lib/cath.py",
+    "lib/manifest.py"
+  ],
+  "note": "step_1_submission restores the fixed files over /app before scoring and compares their hashes. The public score_local.py and lib/scoring.py remain editable. Trusted scoring loads the private lib/scoring.py and lib/cath.py here by absolute path, independently of the public copies."
+}

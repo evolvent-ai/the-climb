@@ -1,0 +1,28 @@
+{
+  "benchmark_split": "New deterministic task split; not a reproduction of a paper's published split",
+  "cell_type": "HeLa",
+  "cell_type_evidence": "Primary article plus paired LiON row metadata",
+  "data_license": "MIT (LiON repository)",
+  "data_path": "jswitten__LNP_ML/data/data_files_to_merge/LM_3CR/main_data.csv",
+  "data_sha256": "79946e682b5bb9015ddc5875699e913702de5c9b6776c7f790cecdb481364612",
+  "data_url": "https://raw.githubusercontent.com/jswitten/LNP_ML/d4cb3dad295bbb78e9251c1679c438b614760ea1/data/data_files_to_merge/LM_3CR/main_data.csv",
+  "evidence_level": "secondary_curated_pre_zscore; primary row-level numeric table not independently verified",
+  "limitations": [
+    "Exact original log base, control denominator, and replicate processing are not established per row.",
+    "Predict the named compiled quantity; do not interpret it as AGILE mTP.",
+    "Fit any model normalization on the issued training split only.",
+    "The primary initial screen applies a viability correction; the original formulation text also conflicts with the database annotation."
+  ],
+  "native_target_description": "LiON pre-zscore quantified_delivery, annotated as log luminescence; original numeric string retained",
+  "paper_authors": "Miao et al.",
+  "paper_doi": "10.1038/s41587-019-0247-3",
+  "paper_title": "Delivery of mRNA vaccines with heterocyclic lipids increases anti-tumor efficacy by STING-mediated immune cell activation",
+  "paper_venue": "Nature Biotechnology",
+  "paper_year": 2019,
+  "raw_smiles_column": "smiles",
+  "raw_target_column": "quantified_delivery",
+  "reporter": "Luciferase mRNA",
+  "reporter_evidence": "Primary article and LiON metadata",
+  "structure_scope": "960 HeLa full-product graphs; 120 CC7 rows with unresolved 15-versus-16-member ring annotation conflict excluded",
+  "target_transform": "identity"
+}

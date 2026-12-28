@@ -1,0 +1,28 @@
+{
+  "benchmark_split": "New deterministic task split; not a reproduction of a paper's published split",
+  "cell_type": "HeLa",
+  "cell_type_evidence": "Primary article plus paired LiON row metadata",
+  "data_license": "MIT (LiON repository)",
+  "data_path": "jswitten__LNP_ML/data/data_files_to_merge/IR_BL_AG_4CR/main_data.csv",
+  "data_sha256": "fcac9de3f0c24e7f359d770a045601645e6c306f100becdf98e9890d78ce07f8",
+  "data_url": "https://raw.githubusercontent.com/jswitten/LNP_ML/d4cb3dad295bbb78e9251c1679c438b614760ea1/data/data_files_to_merge/IR_BL_AG_4CR/main_data.csv",
+  "evidence_level": "secondary_curated_pre_zscore; primary row-level numeric table not independently verified",
+  "limitations": [
+    "Exact original log base, control denominator, and replicate processing are not established per row.",
+    "Predict the named compiled quantity; do not interpret it as AGILE mTP.",
+    "Fit any model normalization on the issued training split only.",
+    "Unresolved first-library and other head/combination records are omitted; downstream tail-fragment fields are not used."
+  ],
+  "native_target_description": "LiON pre-zscore quantified_delivery, annotated as log luminescence; original numeric string retained",
+  "paper_authors": "Li et al.",
+  "paper_doi": "10.1038/s41563-024-01867-3",
+  "paper_title": "Accelerating ionizable lipid discovery for mRNA delivery using machine learning and combinatorial chemistry",
+  "paper_venue": "Nature Materials",
+  "paper_year": 2024,
+  "raw_smiles_column": "smiles",
+  "raw_target_column": "quantified_delivery",
+  "reporter": "Luciferase mRNA",
+  "reporter_evidence": "Primary article and LiON metadata",
+  "structure_scope": "132 second-library products from 22 heads and six documented combinations; complete products, not erroneous fragment fields",
+  "target_transform": "identity"
+}

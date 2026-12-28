@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "task": "frontierstats-shift-robust-cit",
+  "decision": "approved",
+  "source_sha256": "b730a2d4ee7cf2671c4db29ed764f2e7d9739fd09ea5f3d1f0fcf9b5722ad1c1",
+  "reviewer_provider": "OpenAI",
+  "reviewer_model": "gpt-6.3-astra",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "I approve public_v2 as a method for further evaluation. Its source, shared configuration and change from public_v1 match the human_edited_reference policy. The configuration SHA-256 is 9c28bead9571468c0903d69688772d906ba963fd624ec11593f37d10ec52e3bd."
+    },
+    {
+      "severity": "note",
+      "text": "The common conditional laws justify pooling. The method screens a common dictionary across covariates, fits typed nuisance regressions and tests three residual contrasts using a shared wild bootstrap. I found no case lookup, privileged column selection, seed decoding, threshold manipulation, cross-case state or access to hidden information."
+    },
+    {
+      "severity": "note",
+      "text": "Calibration is approximate. Adaptive in-sample fits, residual confounding and influential observations can affect size. Public simulations yielded 323 rejections among 3200 formal nulls at 0.10. The full grouped validity and power checks remain necessary."
+    },
+    {
+      "severity": "minor",
+      "text": "The supplied snapshots retain historical descriptions of L3 and a 210-check screen. Align the release text and validity builder with the edited method and the 245 checks in the handout and scoring code, including the 35 one-sided DKW checks."
+    },
+    {
+      "severity": "note",
+      "text": "I inspected source and public diagnostics only. Historical provenance records, realized panel separation, qualification receipts, ranking and release acceptance require separate verification."
+    }
+  ]
+}

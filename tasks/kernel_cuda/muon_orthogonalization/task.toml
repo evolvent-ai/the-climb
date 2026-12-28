@@ -1,0 +1,82 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache"] }]
+
+[task]
+name = "tasks/muon_orthogonalization"
+description = "Optimize Muon's BF16 Newton-Schulz polar-factor step across square, tall, and wide model-weight matrices on NVIDIA B200."
+keywords = ["cuda", "gpu_kernel", "muon", "newton_schulz", "polar", "orthogonalization", "blackwell"]
+
+[metadata]
+author = "The Climb"
+release_blocked = false
+primary_subset = "kernel_cuda"
+difficulty = "expert"
+tags = ["muon", "newton_schulz", "orthogonalization", "b200", "sm100", "hardware_sensitive", "long_running"]
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-muon-orthogonalization@sha256:ddbca43252813b7dd250c1c8b86a3446d0130236c6ed56a2db95393c0dfbf6a2"
+gpus = 1
+gpu_types = ["B200"]
+cpus = 16
+memory_mb = 65536
+storage_mb = 32768
+build_timeout_sec = 7200
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 180
+start_period_sec = 10
+retries = 3
+
+[files]
+fixed = [
+  "definition.json",
+  "scripts/pack_solution.py",
+  "scripts/run_dev.py",
+  "scripts/profile_dev.py",
+  "scripts/muon_quality.py",
+]
+
+[budgets]
+# Verifier wall time. One run judges all 189 cases in four jailed runs, each
+# under its own wall (WALL_SEC in tests/pipeline/step_2_runner.py): the
+# candidate's quality check (600 s), the candidate benchmark leg (baseline,
+# candidate; 2300 s), the reference rungs' quality check (900 s) and the
+# reference benchmark leg (baseline, L1, L2, L3; 3200 s). They sum to this
+# bound, under the 7200 s kill. The five Haar calibration runs on
+# 2026-09-17 used 72.0-80.3 s for candidate quality, 256.4-272.5 s for
+# candidate timing, 325.8-366.5 s for reference quality, and 618.1-658.6 s
+# for reference timing. Operand staging used 18.5-35.8 s per run.
+infer_wall_sec = 7000
+# One test() call runs the quality check and the candidate leg (walls 600 +
+# 2300 s) on the same protocol as final scoring, so this kill sits above the
+# inner walls and the agent reads which run ran out rather than an opaque
+# kill. Keep the Dockerfile ARG equal.
+oracle_timeout_sec = 3000
+max_tests = 10
+
+[[inputs]]
+name = "muon_model_matrix_replays"
+type = "synthetic_generator"
+generator = "tests/prepare_dataset.py"
+# The revision hashes tests/inputs_manifest.json. Its entries pin the cell
+# manifest, fresh-seed mapping, and the numerical operand/target generator.
+revision = "sha256:da5b2932d581f496549f257bfdedb176a835a5ddb646064b43d89f71e62c215a"
+phases = ["dev", "test", "verifier"]
+ported_from = "Real open-model weight dimensions (1024/2048/4096/8192/11264/14336) across square, tall, and wide regimes; Haar log-spaced and structured non-Haar Walsh-Hadamard (Zipf, capped Zipf, rank-5 spiked) factors with pre-rounding FP32 polar targets."
+note = "Workloads are symbolic: each carries (m, n, spectrum, case_seed) and the grader synthesizes the BF16 momentum matrix and its pre-rounding FP32 polar target on the GPU. All 189 workloads (27 shape x spectrum cells x 7 replicates) form the fixed public benchmark; every scored run replays the whole set and re-seeds every matrix from the run seed."
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"

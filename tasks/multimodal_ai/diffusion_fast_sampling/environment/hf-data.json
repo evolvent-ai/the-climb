@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-data",
+      "revision": "8c6509703ab98b2b829f90a4fe13441213d9fc41",
+      "files": [
+        {
+          "path": "resources/multimodal_ai/diffusion_fast_sampling/participant/c2150f704678206b25d5497cfd6c269f6a6fcca9/calib/sit_xl2_imagenet256/proxy_stats.npz",
+          "bytes": 33571316,
+          "sha256": "c7a30a7686ae365dd361773c6af2a733fbffc0117a71cb978dc164e4f995fa8a",
+          "destinations": [
+            "calib/sit_xl2_imagenet256/proxy_stats.npz"
+          ]
+        }
+      ]
+    },
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-eval",
+      "revision": "604d8701c824314cd7d4c56dcbba82fd3aceb5de",
+      "files": [
+        {
+          "path": "resources/multimodal_ai/diffusion_fast_sampling/grader/4f81e85e715674a67e674cb88f5881d5bda22ade/hidden/fid_refs/sit_xl2_imagenet256.npz",
+          "bytes": 33575246,
+          "sha256": "3518caa6b93b0ad02cd8c3e38736b883feb16f0f381b66b544c05b999aab508a",
+          "destinations": [
+            "hidden/fid_refs/sit_xl2_imagenet256.npz"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/diffusion_fast_sampling/grader/4f81e85e715674a67e674cb88f5881d5bda22ade/hidden/memguard/sit_xl2_imagenet256/memguard_bank.npy",
+          "bytes": 81920128,
+          "sha256": "dcb2faec74a6c140e66ce3810db23c2bf66458791e3099663476d69aa746c167",
+          "destinations": [
+            "hidden/memguard/sit_xl2_imagenet256/memguard_bank.npy"
+          ]
+        }
+      ]
+    }
+  ]
+}

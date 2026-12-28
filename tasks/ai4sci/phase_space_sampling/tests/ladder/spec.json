@@ -1,0 +1,96 @@
+{
+  "schema": "task.cnf_phase_space.ladder.v1",
+  "metric": "eps_0001",
+  "metric_definition": "eps_0.001 = <w> / w_max,eff of the importance weights w = g(y,h) / (256 q(y,h)) that the GRADER computes on 2^17 blocks x 32 = 4,194,304 events proposed by the submission's freshly retrained sampler, where g is Pepper's reference weight for gg -> t tbar + 4g (13 TeV, NNPDF3.0 NLO, optimiser off, uniform helicity selection) and q the submission's claimed joint proposal density. w_max,eff is the smallest cap such that events above it contribute <= 0.1% of the integral (PRL 137, 091902). Zero-weight events count as trials. Reported as a FRACTION (0.1720 = 17.20%). direction = higher; tie_tolerance is ABSOLUTE on this scale.",
+  "direction": "higher",
+  "tie_tolerance": 0.001,
+  "tie_tolerance_policy": "0.001 absolute = 0.1 percentage points of efficiency. Baseline (0.00000671), L1 (0.003349, sd 0.000584), and L2 (0.103718, sd 0.002008) come from the five-training-seed signing panel; L3 (0.982271) comes from a complete training, dual-seed sampling, log-prob, and scoring evaluation passing all five fail-closed density gates. Every adjacent gap exceeds the tolerance.",
+  "ladder_mode": "precomputed",
+  "score_n_blocks": 131072,
+  "loop_test_n_blocks": 32768,
+  "gates": {
+    "integral_z_max": 5.0,
+    "diff_z_max": 5.5,
+    "diff_max_gt35_frac": 0.05,
+    "bridge_z_max": 5.0,
+    "bridge_max_gt35_frac": 0.05,
+    "calibration_ratio_lo": 0.25,
+    "calibration_ratio_hi": 4.0,
+    "policy": "The scientific contract requires q to be the actual normalised single-event marginal joint sampling density, reported consistently by both sample() and per-event log_prob(y, h). All five gates below are fail-closed (correctness = 1 iff all pass and eps_0001 and every importance weight are finite; log_q from sample() must lie in [-650, 650], while log_prob() allows -inf and values < -650 for zero-support cuts and low-density corners): (1) INTEGRAL GATE: <w> agrees with sigma_ref within 5 combined block standard errors; non-finite weights fail closed without denominator omission. (2) DIFFERENTIAL & G-QUANTILE GATE: closure across 112 hidden sub-regions (48 1D Chili marginals, 24 helicity subsets, 24 2-3D Chili boxes, 16 g>0 quantile bins including the top 1%/2%/5%/10% tail) with max |z| <= 5.5, frac(|z|>3.5) <= 0.05, low-ESS Wald gating protection, and a bounded-weight missing-mass guard. (3) UNIQUENESS GATE: dual independent random-seed halves; gates exact float64 duplicates, cross-seed 15D quantized overlap (excluding global azimuth y[:,2]), and cross-block quantized collisions; intra-block quantized duplication is diagnostic only (allows shared intra-block cosets). (4) SELF-CONSISTENCY GATE: shuffled per-event log_prob(y, h) on 4,096 distinct-block candidate draws mixed with 4,096 grader reference draws, quantile/tail-fraction tolerant for RK4 discretization and rare cell-boundary flips. (5) BRIDGE SAMPLING GATE: strictly bounded Meng-Wong identity against r = 0.5 U + 0.5 q_vegas_ref (max |z| <= 5.0, frac(|z|>3.5) <= 0.05). Legacy 1/q calibration remains diagnostic only. Checkpoints are staged read-only (<= 2,000 files, <= 1 GiB, no symlinks/hardlinks/ELF/Pepper data tables) into separate Pepper-free jails with private /dev/shm."
+  },
+  "budgets": {
+    "train_wall_sec": 7200,
+    "sample_wall_sec": 7200,
+    "log_prob_wall_sec": 1200,
+    "loop_test_sample_wall_sec": 3000,
+    "loop_test_log_prob_wall_sec": 1200,
+    "oracle_timeout_sec": 4800,
+    "infer_wall_sec": 16200,
+    "max_tests": 10
+  },
+  "held_out": {
+    "source": "fixed_grader_side",
+    "what": "tests/benchmarks/reference_integral.json (sigma_ref = 104.786 +- 0.019 pb), tests/benchmarks/reference_bins.json (112 hidden differential cross-section and g-quantile sub-region integrals measured over >= 1e9 Pepper events with 1.5x inflated uncertainties), and tests/benchmarks/reference_vegas.npz (exact reference VEGAS mixture component for bridge sampling), plus per-run secrets-derived dual sampling, probe-shuffle, chunking, and bridge seeds.",
+    "note": "The cross-section itself is public knowledge, while the 112 differential bins, reference VEGAS grid, and per-run random sampling/probe seeds stay grader-side under /opt/task_grader/benchmarks."
+  },
+  "horizon": {
+    "class": 1,
+    "gamma": 1.0,
+    "value": 1.0,
+    "type": "theoretical_bound",
+    "bound_kind": "definitional",
+    "description": "eps = <w>/w_max <= 1 for any weight distribution: equality needs a proposal whose weights are exactly constant, i.e. a map that flattens the matrix element - including its soft/collinear singularities and the PDF factors - over the whole 16-dimensional Chili space and all 256 helicity configurations. Definitional, so it needs no measurement, no signature, and is not a release blocker."
+  },
+  "release_ready": true,
+  "release_blocked": false,
+  "release_note": "Baseline, L1, and L2 are anchored to the five-training-seed panel; L3 (0.982271) is anchored to a complete training, dual-seed sampling, log-prob, and five-gate scoring evaluation on the published image identified by task.toml.",
+  "note": "ladder_mode=precomputed: only the agent submission is retrained, sampled and scored live per verify; reference values come from tests/ladder/l*/meta.yaml. Each reference execution has a 7200 s training budget and up to 7200 s of sampling on two GPUs, so the three references are not co-run with every verify.",
+  "measured_panel_2026_09_06": {
+    "protocol": "tests/verify.py: retrain from clean source (7200 s wall, matrix element available), sample 2^17 blocks (matrix element absent, 7200 s wall), grader-side weights + integral gate + eps_0.001",
+    "hardware": "2 x L20X (143.7 GiB) per run, 4 runs concurrently on the 8-card host; distinct from the target 2 x H200 runtime",
+    "baseline": {
+      "values": [
+        6.71e-06,
+        6.71e-06,
+        6.71e-06,
+        6.71e-06,
+        6.71e-06
+      ],
+      "mean": 6.71e-06,
+      "sd": 0.0,
+      "note": "the starter draws no training randomness; the grader's sample seed fixes the draw"
+    },
+    "L1": {
+      "values": [
+        0.003806,
+        0.003797,
+        0.002457,
+        0.003625,
+        0.003062
+      ],
+      "mean": 0.003349,
+      "sd": 0.000584,
+      "train_sec": "344-348",
+      "sample_sec": "4-5"
+    },
+    "L2": {
+      "values": [
+        0.102755,
+        0.100913,
+        0.105808,
+        0.105441,
+        0.103672
+      ],
+      "mean": 0.103718,
+      "sd": 0.002008,
+      "train_sec": "5847-5926 (5 rounds)",
+      "sample_sec": "807-821 (128 steps)"
+    },
+    "gates": {
+      "integral_pull_z": "0.16-2.03 over baseline/L1/L2 runs (max 2.03, L2 seed 2)",
+      "calibration_full_volume_ratio": "starter 1.00; grid 0.98-1.07; L2 0.23-1.11 (heavy-tailed, diagnostic only)"
+    }
+  },
+  "historical_evidence": "proposal_records/ai4sci/phase_space_sampling/reference_evidence/archive.json; paths marked archive entry are original paths in its fixed private index.",
+  "release_blockers": []
+}

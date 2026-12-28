@@ -1,0 +1,68 @@
+{
+  "metric": "panel_nrmse_E",
+  "direction": "lower",
+  "tie_tolerance": 4.304380572433594e-05,
+  "single_panel_sd": 0.00030436566915754276,
+  "clear_tolerance": 0.0,
+  "clear_quantile": 0.95,
+  "clear_protocol": "fifty-panel-v2-q95-clear",
+  "clear_protocol_note": "tests/ladder/contract.py#CLEAR_PROTOCOL is authoritative. This field, each rung's metadata and the protocol field inside its signature must agree; contract.validate_score rejects disagreement. The target includes uncertainty in both the scoring mean and the signed mean, as specified by clear_tolerance_note.",
+  "clear_tolerance_note": "No additive slack is applied. Each rung meta carries a separately signed q95 operational clear_target = measured value + 1.6448536269514722 * measured single-panel sd * sqrt(1/score_labels + 1/n_seeds), where n_seeds is the rung's signing label count. The scientific value remains the 400-label policy mean. The fifty-panel mean the verifier compares and the signed mean are independent samples of one policy, so the target covers the sampling error of both. Signing and scoring together clear an equivalent policy about 95% of the time, while the adjacent weaker rung's false-clear probability stays at or below 1%. tie_tolerance remains a separate floor on adjacent mean and target separation.",
+  "ladder_mode": "precomputed",
+  "panel_wall_sec": 1080,
+  "panel_workers": 6,
+  "chi_max": 8,
+  "n_identities": 128,
+  "macro_dt": 0.1,
+  "source": "fixed_holdout",
+  "held_out": {
+    "source": "fixed_holdout",
+    "definition": "tests/holdout.py",
+    "feedback_reference": "tests/data/hidden/reference.json",
+    "reference": "tests/data/hidden/final_reference.json",
+    "count": 6,
+    "note": "Two disjoint six-case hidden panels at L = 10, T = 5 with per-channel rates in [0.002, 0.007]: feedback (loop-test, tests/data/hidden/reference.json) and unseen final (verify.py, tests/data/hidden/final_reference.json). Each panel spans two Hamiltonian families (TFIM, XXX), three physical noise groups with two cases each (relaxation_dephasing, pump_loss_transport, unital_monitoring), and three initial states (all_zero, Neel, domain wall), with final TFIM transverse fields spread across [0.7, 1.4]. Reference arrays are full-density numerical Lindblad solutions from oqmd.exact converged to about 1e-13 per output point; E = 0 is the mathematical floor. Tuples, reference arrays and seed labels are grader-side only."
+  },
+  "horizon": {
+    "type": "proxy",
+    "gamma": 1.0,
+    "value": 0.004,
+    "mathematical_floor": 0.0,
+    "bound_time_sec": 0,
+    "status": "documented_stretch_target",
+    "anchor_policy": "The active post-L3 horizon endpoint is a documented linear stretch target (E = 0.004, gamma = 1.0), anchored near the exact-state (chi = 32) 128-trajectory Monte-Carlo standard-error floor (~0.0037) so improvements past L3 receive well-resolved linear credit. E = 0.0 remains documented as the definitional mathematical floor (exact agreement with the full-density numerical reference arrays, converged to about 1e-13 per output point), which is unreachable inside the legal N = 128, chi = 8, dt = 0.1 trajectory-MPS family. Ladder progress interpolates continuously on signed_means (starter -> L1 -> L2 -> L3) in the same coordinate system as strict-clear, while q95 targets remain reported as self-equivalence diagnostics.",
+    "description": "Documented linear stretch target (E = 0.004, gamma = 1.0) anchored near the N = 128 finite-sample Monte-Carlo floor, with E = 0.0 kept documented as the mathematical floor. Human-facing materialization: tests/ladder/l4/meta.yaml."
+  },
+  "reference_targets": {
+    "baseline": 0.0129159,
+    "L1": 0.012550037317586794,
+    "L2": 0.01155593941047287,
+    "L3": 0.01067602209748315
+  },
+  "clear_targets": {
+    "L1": 0.012591189490550728,
+    "L2": 0.011631034956697865,
+    "L3": 0.010731199328911535
+  },
+  "note": "Primary score is E, the group-averaged panel NRMSE at a frozen budget. LOWER is better. Invalid output (missing/misshaped, non-finite, a Pauli expectation outside [-1-1e-6, 1+1e-6], a work/method violation, timeout or OOM) scores E = 1. tie_tolerance is ABSOLUTE: E is bounded in [0,1], so a relative tolerance would be a units mismatch against the release check, which compares |L2 - L3| directly. The signed single-panel L2 sample sd is 0.00030436566915754276. The fifty-panel mean has the separation floor 0.00030436566915754276 / sqrt(50) = 4.304380572433594e-05. L1 through L3 use the ordered 400-label family FORM000 through FORM399 and the fifty-panel-v2-q95-clear contract. The protected signing_scores.json records all vectors, source and reference digests, CPU settings, image identities and historical comparisons. The signing grid uses the historical feedback reference. Scoring uses fresh final labels. reference_targets.baseline (0.0129159) anchors the starter -> L1 segment of continuous ladder_progress on signed means and must be finite and above L1. See solution/reference.md for provenance and applicability limits, and tests/ladder/calibrate.py for the committed derivation.",
+  "release_ready": true,
+  "release_blocked": false,
+  "error_bands": [
+    0.00936,
+    0.01024,
+    0.01112,
+    0.01205,
+    0.01273,
+    0.01323,
+    0.01383,
+    1.01
+  ],
+  "error_bands_note": "The edges follow one rule. g is the L2 reference target minus the L3 reference target, and s is single_panel_sd. The two lowest edges are L3 - 1.5 g and L3 - 0.5 g. The next three are the midpoints of L3 and L2, of L2 and L1, and of L1 and reference_targets.baseline (the starter). These five are rounded to the nearest 1e-5. The next two are baseline + s and baseline + 3 s, rounded up to 1e-5. The last edge is the 1.01 catch-all. With these edges L3, L2, L1 and the starter fall in bands 2, 3, 4 and 5. DEFAULT_BAND_EDGES in environment/oqmd/scoring.py, tests/_handout/oqmd/scoring.py and tests/pipeline/step_3_scorer.py equals this list (repository maintenance test tests/lindblad_trajectory_mps/test_instruction_contract.py).",
+  "tie_tolerance_kind": "absolute",
+  "release_note": "All precomputed means use fifty-panel-v2-q95-clear with K = 50. The selected L3 uses eight ordered 50-label batches. All three vectors were remeasured on the same image. The historical published image and its two-label comparisons remain in the audit history. See solution/reference.md.",
+  "score_labels": 50,
+  "max_parallel_panels": 10,
+  "score_elapsed_sec": 6600,
+  "concurrency_note": "score_labels is the statistical sample count; max_parallel_panels is an operator scheduling cap; panel_wall_sec is enforced independently on every panel; score_elapsed_sec is the end-to-end wall deadline for the whole bundle and is NOT the sum of the panel walls. A panel's CPU footprint is fixed by panel_workers, not by the container size: tests/verify.py passes it to run_panel.py, which caps at one process per hidden case, and tests/pipeline/step_2_runner.py pins OMP/OpenBLAS/MKL/NumExpr/vecLib to one thread each. Per-panel MEMORY, unlike CPU, is not fixed by process count, so [environment].memory_mb is sized as max_parallel_panels x the 16 GiB a single panel is promised. max_parallel_panels is 10 rather than 5 because the deadline must hold for the most expensive LEGAL policy and not only for the shipped rungs: at the advertised 1080 s per-panel wall, ceil(50/10) = 5 waves x 1080 = 5400 s fits score_elapsed_sec, while 5-way would need 10 waves = 10800 s and would invalidate an honest slow submission. Measured at 5-way concurrency in a 30-CPU container: 50/50 valid panels, 3782 s end to end, 376.8 s mean and 386.9 s worst per panel against the 1080 s per-panel limit, peak 35 run_panel processes = 5 x (1 parent + 6 case workers), about 24 cores busy. Sequential 8-CPU per-panel wall was 330 s and 4-way concurrency measured 329 s, so concurrency does not lengthen a panel; the step from 5-way to 10-way is the one figure here that is projected from that invariance rather than measured, and it should be confirmed by the prospective acceptance run the release block already requires.",
+  "tie_tolerance_note": "Each adjacent gap in the means and in the operational targets must exceed the L2 single-panel standard deviation divided by sqrt(50). This is one standard deviation of the fifty-panel mean. Recompute the floor if the sample size changes."
+}

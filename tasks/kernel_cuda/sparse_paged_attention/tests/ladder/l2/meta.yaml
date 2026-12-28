@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "L2",
+  "method": {
+    "name": "Dogacel fused sparse attention: split/combine with row-parallel small-token dispatch.",
+    "description": "Dogacel fused sparse attention: split/combine with row-parallel small-token dispatch.",
+    "provenance": {
+      "artifact_sha256": "834488e1739ee8f5ae6c0085e958e81b4bf180f7d7f100d2246047424da07316",
+      "code_commit": "9734cf83fe82a61466a24e0e95e7f470dff7eb47",
+      "code_url": "https://github.com/Dogacel/DeepSeek-Sparse-Attention-Kernels"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_baseline_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L2/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 26.830293,
+    "source_sha256": "834488e1739ee8f5ae6c0085e958e81b4bf180f7d7f100d2246047424da07316",
+    "signature_sha256": "56591d9f628ea448d62ce56d1f3beeaaee2b90f38c9e75d5771c0452b066852a",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ffcc74f17114facfc2deb8f5d4ae7818821a564c772c063f8f864acd6cf09b9e",
+    "signature_definition": "SHA256 of the original calibration receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/56591d9f628ea448d62ce56d1f3beeaaee2b90f38c9e75d5771c0452b066852a"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete B200 calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

@@ -1,0 +1,13 @@
+[project]
+name = "lindblad-trajectory-mps"
+version = "0.1.0"
+description = "Trajectory-MPS policy submission for open quantum many-body dynamics"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.1,<3",
+    "pyyaml==6.0.2",
+    "scipy>=1.14,<2",
+]
+
+[tool.uv]
+package = false

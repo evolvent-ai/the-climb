@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "tier": "L1",
+  "method": {
+    "name": "KernelEvolve fused routing, dispatch, CUTLASS SM100 grouped FP8 GEMMs, SwiGLU and combine.",
+    "description": "KernelEvolve fused routing, dispatch, CUTLASS SM100 grouped FP8 GEMMs, SwiGLU and combine.",
+    "provenance": {
+      "artifact_sha256": "6b79138e081022168f67e28b910bf0a370d3f2281212643ce21c410673945729",
+      "code_commit": "8bffb9712bbee97b194352330b88cd63184097f5",
+      "code_url": "https://github.com/QasimKhan5d/fused-moe"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_flashinfer_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L1/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 1.088705,
+    "source_sha256": "6b79138e081022168f67e28b910bf0a370d3f2281212643ce21c410673945729",
+    "signature_sha256": "cc28ddef7f00b469c40d053331ee3a8f2fe082466c6fb43c57355aa15fb41275",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/2a22b923519efb24a0880de21b1cc9bca5e2655ee1b420abb196f175fba0de18",
+    "signature_definition": "SHA256 of the original calibration receipt bytes; value calibrated against the CUDA-graphed FlashInfer denominator (2026-12-07 recalibration).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete B200 graphed-FlashInfer calibration evaluations"
+    }
+  },
+  "attributes": {}
+}

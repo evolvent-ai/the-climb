@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "new_scientific_measurements": false,
+  "historical_records": {
+    "protocol": {
+      "sha256": "feb9cf06fc174ba49f4772ce7bdbdc96b3d09bb52da9895ec32654884503f286",
+      "install_path": "history/ladder/protocol.json"
+    },
+    "calibration": {
+      "sha256": "5a6d0781252c0cb438bb5d04a15b75bb58849e0e6f30a82562a11d0e865d9349",
+      "install_path": "history/ladder/calibration.json"
+    },
+    "runtime_binding": {
+      "sha256": "269e126a6135324a920145ad590bd5eb85b5e84555144496d6b3ed6889ed910f",
+      "install_path": "history/ladder/runtime_binding.json"
+    }
+  },
+  "namespace_transform": {
+    "install_path": "history/namespace_transform.json",
+    "sha256": "5d857b7762e6026035759f62ec698e9c7083da1b12c1a1979f74eb50b1cf9e96"
+  },
+  "current_infra_files": {
+    "metadata.py": "9c1d49ad55db5c1423dfe9891f6b6bf445749ff3cc148cc899e1056f7f3e92ce"
+  },
+  "files": {
+    "tests/_handout/fixed_files.json": {
+      "historical_install_path": "history/source/tests/_handout/fixed_files.json",
+      "historical_sha256": "3725ef3050d3ec547180cacf144a44a8b73c8a267216760c7e30f3bb48ec7e76",
+      "current_sha256": "3725ef3050d3ec547180cacf144a44a8b73c8a267216760c7e30f3bb48ec7e76",
+      "comparison": "bytes"
+    },
+    "tests/_handout/interface.py": {
+      "historical_install_path": "history/source/tests/_handout/interface.py",
+      "historical_sha256": "8c78afda97189332fd42411d2b151ed647900a9b3a984f3b0afdfad62e7ed33b",
+      "current_sha256": "9a10bf72b263e16fed0e2c924fe54e50779f177df35c073aeacf254806a8053d",
+      "comparison": "python_namespace"
+    },
+    "tests/loop_test_cli.py": {
+      "historical_install_path": "history/source/tests/loop_test_cli.py",
+      "historical_sha256": "ef35baa47334dac1079b8b42e677a48d2aa2b0b5a619e56085e5be415700c20b",
+      "current_sha256": "f5cefb4c746e05a58e51fc3080b3f1ffb712f4bc7eb3052e9af3ab9ab2163cc8",
+      "comparison": "feedback_adapter"
+    },
+    "tests/pipeline/__init__.py": {
+      "historical_install_path": "history/source/tests/pipeline/__init__.py",
+      "historical_sha256": "87bd733fd2847cefde3b1a01a29944b09c056d03e63e18fb66a6ff57a297280c",
+      "current_sha256": "87bd733fd2847cefde3b1a01a29944b09c056d03e63e18fb66a6ff57a297280c",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/eval_geo/__init__.py": {
+      "historical_install_path": "history/source/tests/pipeline/eval_geo/__init__.py",
+      "historical_sha256": "17b550bc542b494ed44ba8e35306d7c2700c7910ae86625b6b2afc9c9cb50e50",
+      "current_sha256": "17b550bc542b494ed44ba8e35306d7c2700c7910ae86625b6b2afc9c9cb50e50",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/eval_geo/eval.py": {
+      "historical_install_path": "history/source/tests/pipeline/eval_geo/eval.py",
+      "historical_sha256": "87bef98709858c62960d5d931ab7ab58bb2bcf12f161e95c20828e5d2342787a",
+      "current_sha256": "87bef98709858c62960d5d931ab7ab58bb2bcf12f161e95c20828e5d2342787a",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/eval_geo/evaluate_single_scene.py": {
+      "historical_install_path": "history/source/tests/pipeline/eval_geo/evaluate_single_scene.py",
+      "historical_sha256": "80b36f9fbd7254edddcd2e0d8b6ca0ea77b99c19f330f6e7f6ef490eb2843a48",
+      "current_sha256": "80b36f9fbd7254edddcd2e0d8b6ca0ea77b99c19f330f6e7f6ef490eb2843a48",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/eval_geo/render_utils.py": {
+      "historical_install_path": "history/source/tests/pipeline/eval_geo/render_utils.py",
+      "historical_sha256": "782d69398f4cc8e09bed4d80c66f991bb988876d2fbfce8787d4cb84f39f880b",
+      "current_sha256": "782d69398f4cc8e09bed4d80c66f991bb988876d2fbfce8787d4cb84f39f880b",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/eval_render.py": {
+      "historical_install_path": "history/source/tests/pipeline/eval_render.py",
+      "historical_sha256": "7c4a4b46eb42e2c2cf2ab879faf58a1a94b0faad426744cbdb60af91c3e1bce5",
+      "current_sha256": "7c4a4b46eb42e2c2cf2ab879faf58a1a94b0faad426744cbdb60af91c3e1bce5",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/ladder_math.py": {
+      "historical_install_path": "history/source/tests/pipeline/ladder_math.py",
+      "historical_sha256": "bd92c621fa01d3f01b1cc7edb97786aa4b0641867616c4d1cfeb55c0cb251400",
+      "current_sha256": "bd92c621fa01d3f01b1cc7edb97786aa4b0641867616c4d1cfeb55c0cb251400",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/reference_scores.py": {
+      "historical_install_path": "history/source/tests/pipeline/reference_scores.py",
+      "historical_sha256": "3fd5d0fed3a99d381f69f2bf054bead4868d1ad11c103a8a9aa63b0028957f55",
+      "current_sha256": "678dddbe2229ab0412257097eba2d3d13836b7242f123b3b60d3dbfb3931a372",
+      "comparison": "metadata_adapter"
+    },
+    "tests/pipeline/score_driver.py": {
+      "historical_install_path": "history/source/tests/pipeline/score_driver.py",
+      "historical_sha256": "f8205307b066f1b448795f344698e660e9543fe6d28e925823523ac35b798ec7",
+      "current_sha256": "b2d8e7082d622d7683fdd154be2ed06f4052e3342aa88c53a9e39ac78d14a32f",
+      "comparison": "source_retention"
+    },
+    "tests/pipeline/step_1_submission.py": {
+      "historical_install_path": "history/source/tests/pipeline/step_1_submission.py",
+      "historical_sha256": "12c34c353d74104725e02c549a142a9c4e8382b00872ff088d6e441fd5ddaf1d",
+      "current_sha256": "101cfc40b988b5622010d8499070257e5f5e187a25c3a4a212abc3fd1320f01c",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/step_2_runner.py": {
+      "historical_install_path": "history/source/tests/pipeline/step_2_runner.py",
+      "historical_sha256": "9d19d74dde3db30a2f01668a737ac1535c6007e1bf394d7ac3e28dff0cf6060f",
+      "current_sha256": "a2c9739eddd55453995f150977d5e89260bc0ab6283ba4cfaa58ca0c568f9af1",
+      "comparison": "python_namespace"
+    },
+    "tests/pipeline/step_3_scorer.py": {
+      "historical_install_path": "history/source/tests/pipeline/step_3_scorer.py",
+      "historical_sha256": "ab1877dac5e34c7155983c2dd634a34fb35e2f33f0361aa188fcfd2af444ce2b",
+      "current_sha256": "54a065129584ca3280e075c8c86aca0ea22629847f657dca94c99f937bdf986a",
+      "comparison": "python_namespace"
+    },
+    "tests/test.sh": {
+      "historical_install_path": "history/source/tests/test.sh",
+      "historical_sha256": "6ecb2d98f9a38c5c88f1ff46beb39c5cd6a886350fecca3894ef0e45326a0218",
+      "current_sha256": "a41c8e8dd03a05ea2da6bd5903b2a6c72d4d24866e2394ede13559914c0c3720",
+      "comparison": "namespace_text"
+    },
+    "tests/verify.py": {
+      "historical_install_path": "history/source/tests/verify.py",
+      "historical_sha256": "54d416c3b569a2bde246a28071ab4ea96b211ceb760536bf08aa2048752ad84c",
+      "current_sha256": "0bb4ea0a496954bbbec2557fcee47effe7d83754e16c238c2112f3d4e8e49260",
+      "comparison": "python_namespace"
+    },
+    "infra/candidate_exec.py": {
+      "historical_install_path": "history/source/infra/candidate_exec.py",
+      "historical_sha256": "21e3343ec7b9284418cd51726280d0ff1971247f5b685045f04c0a9904544a93",
+      "current_sha256": "a215522fda61ba2bc2e2693e116508bad296568f02643adfca96c5b315c69802",
+      "comparison": "loopback_fallback"
+    }
+  }
+}

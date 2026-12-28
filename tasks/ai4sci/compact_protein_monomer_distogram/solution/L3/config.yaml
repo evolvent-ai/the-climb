@@ -1,0 +1,46 @@
+# Recipe for the compact protein distogram model; consumed by train.py::run_training.
+#
+# An ensemble of independently trained SE(3)-invariant pair-stack denoisers
+# (triangle-multiplicative blocks over noisy inter-atom distance features).
+# The members are trained one after another, each in an equal share of the
+# wall-clock budget, and their predicted bin probabilities are averaged.
+seed: 0
+time_budget_sec: 5000        # optimisation stops this many seconds after process start
+n_members: 4
+member_overrides:            # per-member deviations from the shared recipe below
+  - {}
+  - model: {smooth_scales: [1, 2, 4], orient_feats: true}
+  - seq_mask_max: 0.5
+  - model: {smooth_scales: [1, 2, 4], orient_feats: true}
+    seq_mask_max: 0.5
+ensemble_temperature: 1.0
+holdout: 0                   # train on every public chain
+pairs_per_batch: 65100       # residue pairs per step (equal-length windows, no padding)
+max_batch: 32
+bucket_width: 8
+lr: 0.001
+warmup_frac: 0.02
+final_lr_frac: 0.02
+weight_decay: 0.02
+beta2: 0.99
+grad_clip: 1.0
+ema_decay: 0.999
+noise_levels: [0.8, 1.2, 1.6, 2.0]
+aux_weight: 0.5              # fine-binned all-atom-pair distogram auxiliary loss
+seq_mask_max: 0.0
+crop_prob: 0.0
+amp: true
+log_every: 500
+model:
+  c_z: 128
+  n_blocks: 12
+  c_tri: 128
+  trans_mult: 4
+  rbf_k: 64
+  rbf_max: 32.0
+  relpos_k: 32
+  dropout: 0.2               # row/column-shared dropout on the triangle updates
+  out_gate: true
+  centroid_feats: true
+  use_seq: true
+  aux_bins: 62

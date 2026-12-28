@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "tier": "teacher_quality_floor",
+  "method": {
+    "name": "L4",
+    "description": "Teacher many-step quality floor -- the de-biased FID_infinity of the FROZEN SiT-XL/2\nteacher's OWN guided sampling at high NFE, under this exact official detector + hidden\nImageNet-256 reference pipeline at the baked CFG scale (measured 5.6804). It is the best FID\nattainable by integrating THIS teacher's velocity field: a sampler cannot produce a better\ndistribution than the teacher it integrates. Within the 6-NFE budget it is structurally\nunreachable -- a few-step solver cannot reproduce the converged many-step trajectory, so the\nbudget itself is the wall. No reference implementation reaches it; it is a bound, not a rung.\nThe high-NFE teacher acts as a trusted simulator/ground-truth the few-step sampler\napproximates but cannot reach in-budget -- class 5 in the horizon taxonomy.\nThe horizon index is linear in log-FID (gamma = 1).",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "fid_6nfe",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 5.6804,
+    "source_sha256": null,
+    "signature_sha256": null,
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8836992b3e900b8cedf7013c0ed0a5465246abb821c50ddb8b2f98b430886b19",
+    "signature_definition": null,
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/8836992b3e900b8cedf7013c0ed0a5465246abb821c50ddb8b2f98b430886b19"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "frozen teacher reference evaluations"
+    }
+  },
+  "attributes": {
+    "horizon_type": "simulator_ground_truth",
+    "horizon_class": 5,
+    "gamma": 1.0
+  }
+}

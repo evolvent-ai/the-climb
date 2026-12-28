@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "mapdiff_scaled",
+    "description": "Mask-prior guided discrete diffusion over sequences with Monte-Carlo dropout ensembling, scaled down per solution/reference.md to fit the 2h/2xH200 wall.\n",
+    "provenance": {
+      "arxiv_id": "2412.07815",
+      "authors": "Bai, Miljkovic, Sadowski, et al.",
+      "code_commit": "6c1299584b71d3c53ad42e1d591459a59f299ed3",
+      "code_url": "https://github.com/peizhenbai/MapDiff",
+      "doi": "10.1038/s42256-025-01042-6",
+      "paper_title": "Mask-prior-guided denoising diffusion improves inverse protein folding",
+      "venue": "Nature Machine Intelligence 7:876-888",
+      "year": 2025
+    }
+  },
+  "metric": {
+    "name": "composite_two_pool_mean",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "SHA256 of the original model.py, train.py, sample.py and config.yaml raw bytes concatenated in that order, without separators."
+  },
+  "score": {
+    "value": 0.66163,
+    "source_sha256": "465002942441f19df6404db298de157061fcf5c71a3a4079ce5cfc5887414681",
+    "signature_sha256": "39f2c0ce5b99bf4efe80180c7bc340b0919c47be11f51241d28cef24a25a264c",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c81004fcdcc72fd720b0e0c7ec6e2f6460d641b4963d216eddb247641f87c972",
+    "signature_definition": "SHA256 of the original scoring artifact bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/39f2c0ce5b99bf4efe80180c7bc340b0919c47be11f51241d28cef24a25a264c"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete dual-pool evaluation"
+    }
+  },
+  "attributes": {
+    "signature_file": "tests/ladder/artifacts/l2_L2B_two_pool.json"
+  }
+}

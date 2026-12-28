@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "dspark_calibrated_block7",
+    "description": "Calibrated DSpark: five draft layers, seven proposal slots, a vanilla rank-256 Markov head and a confidence head. The published objective retains 0.1 CE + 0.9 L1(draft, target) + BCE(confidence), with exp(-k/4) position decay; verification uses fixed gamma=7. Seven task-added proposal log-temperatures start at zero, train jointly, and scale conditioned logits in training and sampling. Trainable parameters: 161,692,168; total: 472,857,096. The shared training LR remains 1.8e-3.",
+    "provenance": {
+      "arxiv_id": "2607.05147",
+      "authors": "Xin Cheng et al. (Peking University and DeepSeek-AI)",
+      "code_commit": "005e03b81cec38b7da6399833d609ee89a2587f2",
+      "code_url": "https://github.com/deepseek-ai/DeepSpec",
+      "paper_title": "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation",
+      "venue": "preprint 2026-07"
+    }
+  },
+  "metric": {
+    "name": "tau_macro",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f7a71d93b6885421db9bd55ac69c3ceb46bbf4fd4701dba45d424e9b2420ff8b"
+  },
+  "score": {
+    "value": 3.5579311473189827,
+    "source_sha256": "e146e63900a1571213108f5634977e09a4cbf947b9cbaeee14e0a1f7002870ad",
+    "signature_sha256": "543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f7a71d93b6885421db9bd55ac69c3ceb46bbf4fd4701dba45d424e9b2420ff8b",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/78bf01e92bee2d357a3fc2e89594f3104c775a1620f496b24d180c951482c3eb",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/543530df55e7e177b152e8576db57b96276f8f2de4c620d9129caaa7327a1089"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-seed (seed=1) full-580 hidden evaluation under current arithmetic"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed"
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/78bf01e92bee2d357a3fc2e89594f3104c775a1620f496b24d180c951482c3eb",
+      "kind": "single_seed_current_validation",
+      "original_selected_seed1_value": 3.5579311473189827,
+      "original_selected_seed1_record": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/f7a71d93b6885421db9bd55ac69c3ceb46bbf4fd4701dba45d424e9b2420ff8b",
+      "historical_three_seed_mean": 3.5299505128916726
+    },
+    "experiment": {
+      "required_training_seeds": [
+        1
+      ],
+      "complete_count": 1,
+      "aggregation": "single_seed"
+    },
+    "measurement": {
+      "training_seeds": [
+        1
+      ],
+      "prompt_count": 580,
+      "evaluation_sampling_seed": 980406,
+      "training_hardware": "8-GPU node",
+      "evaluation_hardware": "4xH200",
+      "numerical_scope": "Current positive ledger-q and residual-mass arithmetic on the selected seed-1 checkpoint."
+    },
+    "qualification": {
+      "kind": "single_seed_current_validation",
+      "signature_definition": "SHA-256 of the exact original immutable calibration JSON bytes; current seed-1 score matches the validated 4xH200 checkpoint receipt.",
+      "source_and_recipe_bridge_review_sha256": "17221fae1e853811ab1c5c6b4ec646903691eadff82d15bbd3ea46372d54c8fd",
+      "historical_reuse_review_sha256": "625aec0206e9af82422a3fffb5398db3f33e3135f35dc7701a239bac1ff8c2d8"
+    },
+    "current_validation": {
+      "kind": "current_full580_selected_checkpoint_evaluation",
+      "training_seed": 1,
+      "value": 3.5579311473189827,
+      "checkpoint_sha256": "55f821823159f73a3f33c957e9df2e20bf53186aae19df2e2ae4d212c1c5ae10",
+      "evaluation_hardware": "4xH200",
+      "image": "ghcr.io/evolvent-ai/task-speculative-decoding@sha256:73ff3bdd0fe60e06b8ad70598493d5e03e9a2bc0c931dd719c949634b8a4bba8",
+      "numerical_scope": "Current positive ledger-q and residual-mass arithmetic.",
+      "review_sha256": "b364416388308ce96a38ac07a78ea05bf84792a935686e4992685066b2e4df5b"
+    }
+  }
+}

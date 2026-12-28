@@ -1,0 +1,469 @@
+{
+  "files": [
+    {
+      "bytes": 23775,
+      "install_path": "ladder/calibration-v1/calibration.json",
+      "path": "archives/objects/92bdc89a8e5872ffac013fad549a3bc33133c7919754b29c39fe1d3ba01ecdd5",
+      "sha256": "92bdc89a8e5872ffac013fad549a3bc33133c7919754b29c39fe1d3ba01ecdd5"
+    },
+    {
+      "bytes": 277,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-0/candidate",
+      "path": "archives/objects/af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf",
+      "sha256": "af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf"
+    },
+    {
+      "bytes": 21010,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-0/evaluation.json",
+      "path": "archives/objects/fc2e889ef108dc712eb874a70e837f82432b2d0eb7bb003feed75191fa7fba74",
+      "sha256": "fc2e889ef108dc712eb874a70e837f82432b2d0eb7bb003feed75191fa7fba74"
+    },
+    {
+      "bytes": 24560,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-0/source.tar.gz",
+      "path": "archives/objects/40c0a2ee7f32399e14bf3b1ec38beda29d9ea875f9f24723dc697f91fff8e859",
+      "sha256": "40c0a2ee7f32399e14bf3b1ec38beda29d9ea875f9f24723dc697f91fff8e859"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-0/worker.json",
+      "path": "archives/objects/713b93192f9d078e71f847ed8a37385b195138bfa5dee021e5146f255232f58a",
+      "sha256": "713b93192f9d078e71f847ed8a37385b195138bfa5dee021e5146f255232f58a"
+    },
+    {
+      "bytes": 277,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-1/candidate",
+      "path": "archives/objects/af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf",
+      "sha256": "af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf"
+    },
+    {
+      "bytes": 21008,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-1/evaluation.json",
+      "path": "archives/objects/29a6b92d6b6b59abe4d6164b987e60a49f3f9a44f0c09c64455b455c05be9337",
+      "sha256": "29a6b92d6b6b59abe4d6164b987e60a49f3f9a44f0c09c64455b455c05be9337"
+    },
+    {
+      "bytes": 24560,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-1/source.tar.gz",
+      "path": "archives/objects/e197c941beeaceb8df8fe1509a1a3adf85941f972ede72545a5721f9d02b1785",
+      "sha256": "e197c941beeaceb8df8fe1509a1a3adf85941f972ede72545a5721f9d02b1785"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-1/worker.json",
+      "path": "archives/objects/744b467060b6da64b2db054e9d1d02cd71e17bda46ee171c1314c834c8c212a2",
+      "sha256": "744b467060b6da64b2db054e9d1d02cd71e17bda46ee171c1314c834c8c212a2"
+    },
+    {
+      "bytes": 277,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-2/candidate",
+      "path": "archives/objects/af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf",
+      "sha256": "af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf"
+    },
+    {
+      "bytes": 21007,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-2/evaluation.json",
+      "path": "archives/objects/b6763a2729d7b1b73794fdadd12c443ad4d3e33cf6ba4c158f734bd40a14abec",
+      "sha256": "b6763a2729d7b1b73794fdadd12c443ad4d3e33cf6ba4c158f734bd40a14abec"
+    },
+    {
+      "bytes": 24560,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-2/source.tar.gz",
+      "path": "archives/objects/d5cf26c271d38e46075b532e24ad2a7ac86f7ca2bdb9b3bf014a78680a4c967a",
+      "sha256": "d5cf26c271d38e46075b532e24ad2a7ac86f7ca2bdb9b3bf014a78680a4c967a"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L1/worker-2/worker.json",
+      "path": "archives/objects/61cc6de034c3516e239afeec785928d10763a3b1f2ab2a9772590a71e8695c91",
+      "sha256": "61cc6de034c3516e239afeec785928d10763a3b1f2ab2a9772590a71e8695c91"
+    },
+    {
+      "bytes": 1300920,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-0/candidate",
+      "path": "archives/objects/f3bc1b3d345126fcacf380b898f61bf95c53c7df0c6a4c9f93ffee3a5b660b40",
+      "sha256": "f3bc1b3d345126fcacf380b898f61bf95c53c7df0c6a4c9f93ffee3a5b660b40"
+    },
+    {
+      "bytes": 22081,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-0/evaluation.json",
+      "path": "archives/objects/60edcad4daceb52875a94166f6472719c88f6f1895504f4c648e105d2ea978ce",
+      "sha256": "60edcad4daceb52875a94166f6472719c88f6f1895504f4c648e105d2ea978ce"
+    },
+    {
+      "bytes": 25428,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-0/source.tar.gz",
+      "path": "archives/objects/a48c63077d0e892aa326b09cca28cf362f1ae626d25863238c456a17dc679f14",
+      "sha256": "a48c63077d0e892aa326b09cca28cf362f1ae626d25863238c456a17dc679f14"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-0/worker.json",
+      "path": "archives/objects/be103d23a8c217438c49ef8296b9b20f5cee56dda2608e926a54a79ca5415661",
+      "sha256": "be103d23a8c217438c49ef8296b9b20f5cee56dda2608e926a54a79ca5415661"
+    },
+    {
+      "bytes": 1300920,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-1/candidate",
+      "path": "archives/objects/f2c9b654c014f470d29f957f0e5e1175009b934ee9c6094ed7fbd8a5b42b3d79",
+      "sha256": "f2c9b654c014f470d29f957f0e5e1175009b934ee9c6094ed7fbd8a5b42b3d79"
+    },
+    {
+      "bytes": 22074,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-1/evaluation.json",
+      "path": "archives/objects/295d5fbc78c00dc8ba5a99c6aa77a71fdd825422f038d32fa5adad9e334df329",
+      "sha256": "295d5fbc78c00dc8ba5a99c6aa77a71fdd825422f038d32fa5adad9e334df329"
+    },
+    {
+      "bytes": 25434,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-1/source.tar.gz",
+      "path": "archives/objects/69f8b4a4c1569a78a09e375dfbc7098ff03558690ef8713684de0ec1cbd2e602",
+      "sha256": "69f8b4a4c1569a78a09e375dfbc7098ff03558690ef8713684de0ec1cbd2e602"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-1/worker.json",
+      "path": "archives/objects/ae08fc1fc1cc0d394b1c6506e11c2936d9d314a809bbf2eeebdcab71f4ebfda7",
+      "sha256": "ae08fc1fc1cc0d394b1c6506e11c2936d9d314a809bbf2eeebdcab71f4ebfda7"
+    },
+    {
+      "bytes": 1300920,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-2/candidate",
+      "path": "archives/objects/e76a7b453c9d0122e421b3e6eba120cf03f32cc54c3167c65b31e786286c7bb6",
+      "sha256": "e76a7b453c9d0122e421b3e6eba120cf03f32cc54c3167c65b31e786286c7bb6"
+    },
+    {
+      "bytes": 22091,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-2/evaluation.json",
+      "path": "archives/objects/09155fbfefe830acb2b1cb4ac87f89c23cfd1e0625966fda50f7da348887ce2a",
+      "sha256": "09155fbfefe830acb2b1cb4ac87f89c23cfd1e0625966fda50f7da348887ce2a"
+    },
+    {
+      "bytes": 25441,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-2/source.tar.gz",
+      "path": "archives/objects/23a21cc3e4c4e49d3c6053f5c8ec161b44a40319bd8d42dbe9a98f97d899a7bd",
+      "sha256": "23a21cc3e4c4e49d3c6053f5c8ec161b44a40319bd8d42dbe9a98f97d899a7bd"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L2/worker-2/worker.json",
+      "path": "archives/objects/91328a548c7537094589f0cd673369ce19aee3e0d1f4494310197b1f42a76fd5",
+      "sha256": "91328a548c7537094589f0cd673369ce19aee3e0d1f4494310197b1f42a76fd5"
+    },
+    {
+      "bytes": 3335312,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-0/candidate",
+      "path": "archives/objects/5487fc4098d703e7eebeffa3dcee39b57b699caf4afd553a324fb61483dc254d",
+      "sha256": "5487fc4098d703e7eebeffa3dcee39b57b699caf4afd553a324fb61483dc254d"
+    },
+    {
+      "bytes": 23839,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-0/evaluation.json",
+      "path": "archives/objects/dfb27859f802c20600aef80e01ce511cc0ca10f959a4cf478d03fac28c49fcd2",
+      "sha256": "dfb27859f802c20600aef80e01ce511cc0ca10f959a4cf478d03fac28c49fcd2"
+    },
+    {
+      "bytes": 68856,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-0/source.tar.gz",
+      "path": "archives/objects/10a2c1f3d09a9198d0a002f99124096bc68b5b1615547dc330112cab4b267e04",
+      "sha256": "10a2c1f3d09a9198d0a002f99124096bc68b5b1615547dc330112cab4b267e04"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-0/worker.json",
+      "path": "archives/objects/4b4290a63a5469f3659066b71dcb871957c2bfc92266c9ab22deeca9c0895e00",
+      "sha256": "4b4290a63a5469f3659066b71dcb871957c2bfc92266c9ab22deeca9c0895e00"
+    },
+    {
+      "bytes": 3335312,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-1/candidate",
+      "path": "archives/objects/76f5c17fd3b2eaf7a9e3ede04b1aa31a3c69c0ec973f5757213d798b6d7c3b28",
+      "sha256": "76f5c17fd3b2eaf7a9e3ede04b1aa31a3c69c0ec973f5757213d798b6d7c3b28"
+    },
+    {
+      "bytes": 23838,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-1/evaluation.json",
+      "path": "archives/objects/65f7aeaf5a0b7b9fde034d677c7004f0f0aa535073c13ad60ea7a2fc03ae091e",
+      "sha256": "65f7aeaf5a0b7b9fde034d677c7004f0f0aa535073c13ad60ea7a2fc03ae091e"
+    },
+    {
+      "bytes": 68817,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-1/source.tar.gz",
+      "path": "archives/objects/3935c22835c4f1943976098f8abff8fe9087a6bba2796fec5398cb33dbbcc2eb",
+      "sha256": "3935c22835c4f1943976098f8abff8fe9087a6bba2796fec5398cb33dbbcc2eb"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-1/worker.json",
+      "path": "archives/objects/b8506c3aa6720a740b3a024971a5cbec4fae8bc634f7033712a5a2b47a1dc970",
+      "sha256": "b8506c3aa6720a740b3a024971a5cbec4fae8bc634f7033712a5a2b47a1dc970"
+    },
+    {
+      "bytes": 3335312,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-2/candidate",
+      "path": "archives/objects/0f97066be8e5fd2a3c53f269884a4c727c35fe3a138abc46799077b359ba4ce2",
+      "sha256": "0f97066be8e5fd2a3c53f269884a4c727c35fe3a138abc46799077b359ba4ce2"
+    },
+    {
+      "bytes": 23841,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-2/evaluation.json",
+      "path": "archives/objects/d3b1a8118369deb0414b4a810d7148bd7558f30b094e5e47456c5a77e32a5b4d",
+      "sha256": "d3b1a8118369deb0414b4a810d7148bd7558f30b094e5e47456c5a77e32a5b4d"
+    },
+    {
+      "bytes": 68865,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-2/source.tar.gz",
+      "path": "archives/objects/84a07ee38d8ee05a8a75965f16f9019122bdd3707e1a9c848ab46dae84cdbaf5",
+      "sha256": "84a07ee38d8ee05a8a75965f16f9019122bdd3707e1a9c848ab46dae84cdbaf5"
+    },
+    {
+      "bytes": 3923,
+      "install_path": "ladder/calibration-v1/measurements/L3/worker-2/worker.json",
+      "path": "archives/objects/608fa6dcb320aa30865a274c4a4bfc0afe38393ed856db5d940eb2615f2a953d",
+      "sha256": "608fa6dcb320aa30865a274c4a4bfc0afe38393ed856db5d940eb2615f2a953d"
+    },
+    {
+      "bytes": 3469103,
+      "install_path": "ladder/calibration-v1/runtime_manifest.json",
+      "path": "archives/objects/6cf8d4d02c785c4f497ae3638b4ef49d1d514dccf9ceb68388f06263ba9f7377",
+      "sha256": "6cf8d4d02c785c4f497ae3638b4ef49d1d514dccf9ceb68388f06263ba9f7377"
+    },
+    {
+      "bytes": 445,
+      "install_path": "scientific_domains.json",
+      "path": "archives/objects/0f08e6a255f1df2f2582b46c24d2f84eab50a6d3f14e8286978ff3f9c998496b",
+      "sha256": "0f08e6a255f1df2f2582b46c24d2f84eab50a6d3f14e8286978ff3f9c998496b"
+    },
+    {
+      "bytes": 15960,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/calibration.json",
+      "path": "archives/objects/24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07",
+      "sha256": "24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07"
+    },
+    {
+      "bytes": 20999,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L1.json",
+      "path": "archives/objects/a095196b120da4afbb6bfe3de94f4cb8f8b6104a4a686f98d3c4e3790b50b596",
+      "sha256": "a095196b120da4afbb6bfe3de94f4cb8f8b6104a4a686f98d3c4e3790b50b596"
+    },
+    {
+      "bytes": 277,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L1.progress.binary",
+      "path": "archives/objects/af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf",
+      "sha256": "af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf"
+    },
+    {
+      "bytes": 24560,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L1.progress.source.tar.gz",
+      "path": "archives/objects/40e6d5f89b6584af8647a6dda706a06109839b371ca2d3a907a169d41a608d00",
+      "sha256": "40e6d5f89b6584af8647a6dda706a06109839b371ca2d3a907a169d41a608d00"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L1.worker.json",
+      "path": "archives/objects/34eb8ded8bb3cfea8866e6f4fce6eb4d8db919931c3224181c3c80cc655fa79a",
+      "sha256": "34eb8ded8bb3cfea8866e6f4fce6eb4d8db919931c3224181c3c80cc655fa79a"
+    },
+    {
+      "bytes": 21790,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L2.json",
+      "path": "archives/objects/0de1b10d855d2f4872ca9c0c1749d8280fd0d2c34b6e15a63cd4cfbb257eb219",
+      "sha256": "0de1b10d855d2f4872ca9c0c1749d8280fd0d2c34b6e15a63cd4cfbb257eb219"
+    },
+    {
+      "bytes": 1300912,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L2.progress.binary",
+      "path": "archives/objects/5ad0a03a147eb981da6330ac0625fdbdc031609e4386df905fb32a59b26b4bfe",
+      "sha256": "5ad0a03a147eb981da6330ac0625fdbdc031609e4386df905fb32a59b26b4bfe"
+    },
+    {
+      "bytes": 25431,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L2.progress.source.tar.gz",
+      "path": "archives/objects/1865c3d703a8c0a3207b057f21ac7078ba9d7517f377953594916d290cfe5be3",
+      "sha256": "1865c3d703a8c0a3207b057f21ac7078ba9d7517f377953594916d290cfe5be3"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L2.worker.json",
+      "path": "archives/objects/3c9a5ae8c6277fb2a750dabb6082af99a8e6b7b9de8676d9b48db6234dcf8895",
+      "sha256": "3c9a5ae8c6277fb2a750dabb6082af99a8e6b7b9de8676d9b48db6234dcf8895"
+    },
+    {
+      "bytes": 24126,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L3.json",
+      "path": "archives/objects/3c3c67e87a0e0f7b85d94a3fb336cfb9f4067f0c9980ccb54a4664dcf3589e58",
+      "sha256": "3c3c67e87a0e0f7b85d94a3fb336cfb9f4067f0c9980ccb54a4664dcf3589e58"
+    },
+    {
+      "bytes": 5744392,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L3.progress.binary",
+      "path": "archives/objects/24d0b30ccea410501d85a0567e5a1e7824822e512e19cc32017ec13e8c800f5e",
+      "sha256": "24d0b30ccea410501d85a0567e5a1e7824822e512e19cc32017ec13e8c800f5e"
+    },
+    {
+      "bytes": 65980,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L3.progress.source.tar.gz",
+      "path": "archives/objects/fa800b6e68b006007f08053e47e5c982ae11e797de4dd52a04fdb062b9c06dbf",
+      "sha256": "fa800b6e68b006007f08053e47e5c982ae11e797de4dd52a04fdb062b9c06dbf"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-0/L3.worker.json",
+      "path": "archives/objects/aae4ca740fa3b72640fa088ebf503d43439b1e425487efe0c7f22bcb7db6729d",
+      "sha256": "aae4ca740fa3b72640fa088ebf503d43439b1e425487efe0c7f22bcb7db6729d"
+    },
+    {
+      "bytes": 20645,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L1.json",
+      "path": "archives/objects/eb71d4057fbae215f69710d94bf29565da484cf6ca3a12d66603f8bbec43f63f",
+      "sha256": "eb71d4057fbae215f69710d94bf29565da484cf6ca3a12d66603f8bbec43f63f"
+    },
+    {
+      "bytes": 277,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L1.progress.binary",
+      "path": "archives/objects/af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf",
+      "sha256": "af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf"
+    },
+    {
+      "bytes": 24560,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L1.progress.source.tar.gz",
+      "path": "archives/objects/fc8cbf5fc3640de17bbc51460970c0bbc97f3c7838a28c7f80380a4ed84e5453",
+      "sha256": "fc8cbf5fc3640de17bbc51460970c0bbc97f3c7838a28c7f80380a4ed84e5453"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L1.worker.json",
+      "path": "archives/objects/95de4226e3f70e4516dd2390be778b68a54f6055e083346d8391111f3a718d1d",
+      "sha256": "95de4226e3f70e4516dd2390be778b68a54f6055e083346d8391111f3a718d1d"
+    },
+    {
+      "bytes": 21796,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L2.json",
+      "path": "archives/objects/68b3348d1e20f84cfe17147ee882096ff4cb403188c1fe3987970bb0c74b44a3",
+      "sha256": "68b3348d1e20f84cfe17147ee882096ff4cb403188c1fe3987970bb0c74b44a3"
+    },
+    {
+      "bytes": 1300912,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L2.progress.binary",
+      "path": "archives/objects/f923c335a1ab4fadc634f21adcf8d7b745b6567b0953e3a8813aaae2db7fb0b7",
+      "sha256": "f923c335a1ab4fadc634f21adcf8d7b745b6567b0953e3a8813aaae2db7fb0b7"
+    },
+    {
+      "bytes": 25457,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L2.progress.source.tar.gz",
+      "path": "archives/objects/5166eb2a60c3ba62e047e044d1676ed37ce8e88f2d55d13280bf6e546752d5e3",
+      "sha256": "5166eb2a60c3ba62e047e044d1676ed37ce8e88f2d55d13280bf6e546752d5e3"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L2.worker.json",
+      "path": "archives/objects/e0f6a5d60621cdec15b06fa39eb053b918a4e46403ab28ae7a5d0c1ffaf41ffe",
+      "sha256": "e0f6a5d60621cdec15b06fa39eb053b918a4e46403ab28ae7a5d0c1ffaf41ffe"
+    },
+    {
+      "bytes": 24133,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L3.json",
+      "path": "archives/objects/0b100dd1a47ea14ff6f88df5c8b5d66220d8e9d4d01b98d644dc15f48d0cfb02",
+      "sha256": "0b100dd1a47ea14ff6f88df5c8b5d66220d8e9d4d01b98d644dc15f48d0cfb02"
+    },
+    {
+      "bytes": 5744392,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L3.progress.binary",
+      "path": "archives/objects/a34e32f00096dbfb2fa9b024fafaa8b818881b11a0a9cae5eff801203f1b4f7d",
+      "sha256": "a34e32f00096dbfb2fa9b024fafaa8b818881b11a0a9cae5eff801203f1b4f7d"
+    },
+    {
+      "bytes": 66007,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L3.progress.source.tar.gz",
+      "path": "archives/objects/82837f73c5e06522b079f6983b6d1568adf600f67952d91f0084602ff732a31d",
+      "sha256": "82837f73c5e06522b079f6983b6d1568adf600f67952d91f0084602ff732a31d"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-1/L3.worker.json",
+      "path": "archives/objects/60fb3c7eaf3deb020f970a9211dc2107267ecbbbd4b5a9966498c4037fc73b1c",
+      "sha256": "60fb3c7eaf3deb020f970a9211dc2107267ecbbbd4b5a9966498c4037fc73b1c"
+    },
+    {
+      "bytes": 20658,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L1.json",
+      "path": "archives/objects/9c8c11ff580bb110fde2c64e645e200d3cdfe0c133e112f2c167fe62a624f9b5",
+      "sha256": "9c8c11ff580bb110fde2c64e645e200d3cdfe0c133e112f2c167fe62a624f9b5"
+    },
+    {
+      "bytes": 277,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L1.progress.binary",
+      "path": "archives/objects/af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf",
+      "sha256": "af7bd23ff8305701ad831ff7abd07ebd0f8ee6df217239f2535e1f9e4e56cebf"
+    },
+    {
+      "bytes": 24560,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L1.progress.source.tar.gz",
+      "path": "archives/objects/03cae38f0849af5c244c2000bcc5891a7b4688ba47db3fbbab7721d55ec9a23f",
+      "sha256": "03cae38f0849af5c244c2000bcc5891a7b4688ba47db3fbbab7721d55ec9a23f"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L1.worker.json",
+      "path": "archives/objects/2439a0d7ce68ea9dd8ae8c917bdc35aa04de86ba025f170cc3dcd1ed537d67ba",
+      "sha256": "2439a0d7ce68ea9dd8ae8c917bdc35aa04de86ba025f170cc3dcd1ed537d67ba"
+    },
+    {
+      "bytes": 21791,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L2.json",
+      "path": "archives/objects/dbdd9013f08b632ae8853fb54c8a26e66a2c2fe99e26c49af0a44909b0c08d3f",
+      "sha256": "dbdd9013f08b632ae8853fb54c8a26e66a2c2fe99e26c49af0a44909b0c08d3f"
+    },
+    {
+      "bytes": 1300912,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L2.progress.binary",
+      "path": "archives/objects/626481aad61a7527a9ef438e3be929c3583de777319c5eab35d82b57a1bbb05f",
+      "sha256": "626481aad61a7527a9ef438e3be929c3583de777319c5eab35d82b57a1bbb05f"
+    },
+    {
+      "bytes": 25440,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L2.progress.source.tar.gz",
+      "path": "archives/objects/db36e9c4cb06ffd14f4bd86a96371c516f0de14350c9f5a9cca0eaa6cac36858",
+      "sha256": "db36e9c4cb06ffd14f4bd86a96371c516f0de14350c9f5a9cca0eaa6cac36858"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L2.worker.json",
+      "path": "archives/objects/765de41eb5c7b627d0277cb85dbc926847adb5cbb93cd5f2cdb3e33226adc76a",
+      "sha256": "765de41eb5c7b627d0277cb85dbc926847adb5cbb93cd5f2cdb3e33226adc76a"
+    },
+    {
+      "bytes": 24132,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L3.json",
+      "path": "archives/objects/9f7549e874aef49ef8740ffd660400a2fde31f48a7fa1cb22ffe811b6c0f89a4",
+      "sha256": "9f7549e874aef49ef8740ffd660400a2fde31f48a7fa1cb22ffe811b6c0f89a4"
+    },
+    {
+      "bytes": 5744392,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L3.progress.binary",
+      "path": "archives/objects/909717134c25457a374c5c72f783ea5d083363821c3ad2da3c67c993f06cd5ff",
+      "sha256": "909717134c25457a374c5c72f783ea5d083363821c3ad2da3c67c993f06cd5ff"
+    },
+    {
+      "bytes": 65953,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L3.progress.source.tar.gz",
+      "path": "archives/objects/276e8d17a07e0ca2c81cea23d585aad249449918688179af0c364001a03c2529",
+      "sha256": "276e8d17a07e0ca2c81cea23d585aad249449918688179af0c364001a03c2529"
+    },
+    {
+      "bytes": 4524,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/formal-2/L3.worker.json",
+      "path": "archives/objects/66ec4652d6c8b9a37d54f4ee4be13ff49640634a77e81b3056c61b9d7caa909e",
+      "sha256": "66ec4652d6c8b9a37d54f4ee4be13ff49640634a77e81b3056c61b9d7caa909e"
+    },
+    {
+      "bytes": 3469103,
+      "install_path": "ladder/opt-lp-20261218-b4ce3845b563/runtime_manifest.json",
+      "path": "archives/objects/6cf8d4d02c785c4f497ae3638b4ef49d1d514dccf9ceb68388f06263ba9f7377",
+      "sha256": "6cf8d4d02c785c4f497ae3638b4ef49d1d514dccf9ceb68388f06263ba9f7377"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "3b1608aa481afabac83f1455630ee16b6c0183c5",
+  "schema_version": 2
+}

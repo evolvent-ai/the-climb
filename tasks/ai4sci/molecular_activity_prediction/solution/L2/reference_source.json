@@ -1,0 +1,19 @@
+{
+  "files": {
+    "assets.json": "5ac9b6e199eec84b85fe630eb9be16d5473f7cf84e4e8f4a8f36254fbf91ec28",
+    "config.yaml": "fddd3d2d0f9d73710b7e7aada29c4315765a027247eb022f8ba4fe28d6a8600c",
+    "descriptor_names.json": "08e93b4b36cdbec64f9dda534da86cf207cbf9088b569e5e45bd4eff3edbddd5",
+    "features.py": "f2ceec125fb084917aaf975cd2ab2cbae51115816fd30033eecbeebecefef195",
+    "geometry.py": "5c36187cb7bc223eb0cd66ba0e443b31bb0765bb0da1882889a99a5eb2e64f39",
+    "interface.py": "f548b076d2de9c971970930586bba443c07aeae2589b6cb6aeac871939d097f1",
+    "models.py": "519acfb8d84fa4de2d5fffd7e1a90292dd3fa38ffc44f25d49ae6bc1ba640516",
+    "pyproject.toml": "25727e8d8828cad5dfb351c0802d26c96f461c5cc64f33be7730ba783fb50bd1",
+    "scan_triton.py": "9f9fe9ae0518b4788a1d447878304d0d2744e879881477cd55cc76db7dfb09bb",
+    "solution.py": "8c3f710f7decc1963b6856ac7e9591c95e09152faa946999bf855ca5ff52045e",
+    "uv.lock": "454115d19bf664261363e457185c512043a956c95cfdcc218f98bb5f5722f8ef"
+  },
+  "protocol": "blind_train_final_v1",
+  "reference": "l2",
+  "schema_version": 2,
+  "source_sha256": "08ab0301eb97795d310219a59e7445c2b0a993fa135cce0d5e470857720305f7"
+}

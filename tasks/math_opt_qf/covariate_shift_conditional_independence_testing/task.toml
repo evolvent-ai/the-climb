@@ -1,0 +1,95 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/covariate_shift_conditional_independence_testing"
+description = "Extend model-X conditional-independence testing to bounded P(Z) shift with continuous variables and one declared approximate route."
+keywords = ["statistical_simulation", "conditional_independence", "covariate_shift", "model_x", "continuous_variables"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "math_opt_qf"
+difficulty = "expert"
+tags = ["frontierstats", "statistics", "conditional_independence", "continuous_score"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[metadata.frontierstats]
+problem_number = 1
+scientific_level = 2
+scientific_scope = "bounded_pz_shift_continuous_invariant_px_given_z_declared_approximate_route"
+ladder_semantics = "algorithmic_reference_anchors"
+scientific_claim = "simulation-calibrated validity and power over the disclosed DGP family; no distribution-free finite-sample theorem"
+implemented_frontier = "matched pairs; bounded P(Z) tilt with invariant P(X|Z); continuous variables; one declared nonlinear approximate model-X route"
+held_out_semantics = "fixed_private_versioned_final_panel; fresh loop-test parameters and pairing; evaluator family source is public under The Climb honest-evaluation model"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[verifier.env]
+TESTS_DIR = "/opt/task_grader"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-covariate-shift-conditional-independence-testing@sha256:fe59b3c6db274642dd3d87c089baeb30f948e0b1a3ef64ba4013aff46b1e8314"
+gpus = 0
+gpu_types = []
+cpus = 4
+memory_mb = 16384
+storage_mb = 8192
+build_timeout_sec = 1800
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = [
+  "interface.py",
+  "conditional_generator.py",
+  "contract.py",
+  "evaluate.py",
+  "simulator.py",
+  "metrics.py",
+  "problem_description.txt",
+]
+
+[budgets]
+infer_wall_sec = 5400
+oracle_timeout_sec = 420
+max_tests = 10
+
+[[inputs]]
+name = "frontierstats_covariate_shift_cit_l2_generator"
+type = "synthetic_generator"
+generator = "tests/hidden_generator.py"
+revision = "sha256:56f0bc01293d7b476cb78e8c5493c1e926e7a0ac01822c6d0eff158b1720bd51"
+phases = ["loop-test", "verifier"]
+note = "Loop-test uses fresh grader-side pairing and parameters. Final is generated from a separate fixed private five-block root. The formal nonlinear model-X route is public; truth, roots, parameters, and candidate seeds remain grader-only."
+
+[[inputs]]
+name = "frontierstats_covariate_shift_cit_l2_final_v4"
+type = "private_fixed_panel"
+generator = "tests/final_panel.py"
+revision = "sha256:5944431c5bdde5d1cc789d7f7d0f893762a8455eeacd27f07450fcd02840986f"
+phases = ["verifier"]
+note = "Maintainer-owned post-freeze 256-bit root artifact, absent from Git and restored only into the private digest-pinned grader image. The public revision is its one-way fingerprint; every participant receives the same 11,280-case five-block final panel."
+
+[[inputs]]
+name = "frontierstats_cit_v2_validity_reference"
+type = "fixed_evaluation_contract"
+generator = "solution/build_validity_contract.py"
+revision = "sha256:84a69efb26182e92f11ea4f3c5b98832f5cc4c9c64319244752c46a9c59332e7"
+phases = ["verifier"]
+note = "Frozen 204-entry exact-uniform contract. Each group/threshold allowance is derived from its declared null sample size using a Bonferroni binomial acceptance quantile and Clopper-Pearson upper envelope; no ladder score or final-panel realization is used."

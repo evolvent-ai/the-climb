@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tier": "second_best_human_sota",
+  "method": {
+    "name": "GeoSVR with development-tuned TSDF extraction",
+    "description": "GeoSVR with development-tuned TSDF extraction",
+    "provenance": {
+      "arxiv_id": "2509.18090",
+      "authors": "Jiahe Li, Jiawei Zhang, Youmin Zhang, Xiao Bai, Jin Zheng, Xiaohan Yu, Lin Gu",
+      "code_commit": "44bf7e74471e4cbeb2a11a7f86870208a2861bd1",
+      "code_url": "https://github.com/Fictionarry/GeoSVR",
+      "paper_title": "GeoSVR: Taming Sparse Voxels for Geometrically Accurate Surface Reconstruction"
+    }
+  },
+  "metric": {
+    "name": "mean_cd",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/20b32b3a37b19de6ac4de76d8ea520146d93d5136034cdd144959ee7e06e6acb#source_sha256"
+  },
+  "score": {
+    "value": 0.481648,
+    "source_sha256": "ca446df8bb418bc0340f3eea292b5181eab5722d16dbac878c63a3115e99db92",
+    "signature_sha256": "44aeb2bf0e289c96bc761ec3145fb8eb29cf6855693da9792998d4fb409a01e6",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/dd7676442ebdfce089f666c8624ca1daff8152623aea349930fa7f489e890bef",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/536e3d3b0422f7e69be8c4b43b7691d8a7a6af2ee40affde76f8ec5b388190ec#main",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1f16ae87962020e0875db1f12d6a50c7840385805c75c67889d98bbdb42170e7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5a6d0781252c0cb438bb5d04a15b75bb58849e0e6f30a82562a11d0e865d9349"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete training and scoring seeds"
+    }
+  },
+  "attributes": {
+    "protocol_sha256": "6a65788df3f2814b91433a5c8151a4d8cb4f6e0a18db3711171a328ab455f422",
+    "measurement_sha256": "d3462b3cf3a0be6cd07fe6d0ac02731aea110a1c91bc35de66eaf6a7863d4bc6",
+    "calibration_policy_sha256": "0b162af8bd312de48633c1bbf286cd7a6625d47ca8a4456fc82aaa406cea1b84"
+  }
+}

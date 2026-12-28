@@ -1,0 +1,5 @@
+# L1 reference configuration: Pepper's own adaptive phase-space optimiser.
+# run: (paths/wall/seed) is written by the grader; nothing here reaches a scored run.
+vegas:
+  n_iter: 15            # optimisation iterations (Pepper default 10; the pilot used 15, ~12 min on one card)
+  batch_size: 131072    # events per matrix-element batch (throughput knee on H200-class cards)

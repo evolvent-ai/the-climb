@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "tier": "L1",
+  "method": {
+    "name": "Turbo-Muon AOL-preconditioned four-step Newton-Schulz with fused Triton kernels.",
+    "description": "Turbo-Muon AOL-preconditioned four-step Newton-Schulz with fused Triton kernels.",
+    "provenance": {
+      "code_commit": "86a8da0a94f8633b5a3d6dbdc7367b8822770747",
+      "code_url": "https://huggingface.co/tboissin/newton_schulz_triton",
+      "artifact_sha256": "f0bfab507892ef7168cd452fc6649c4d9d9f81a9fc7ac10fc8296783cf23081c",
+      "arxiv_id": "2512.04632",
+      "authors": "Boissin, Massena, Mamalet, Serrurier",
+      "paper_title": "Turbo-Muon: Accelerating Orthogonality-Based Optimization with Pre-Conditioning"
+    }
+  },
+  "metric": {
+    "name": "total_time_ratio_quintic5_over_candidate",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "tests/_solution/L1/solution.json",
+    "source_definition": "SHA256 of the original solution.json file bytes."
+  },
+  "score": {
+    "value": 1.320654,
+    "source_sha256": "f0bfab507892ef7168cd452fc6649c4d9d9f81a9fc7ac10fc8296783cf23081c",
+    "signature_sha256": "1ebeeb4613eb7275d485d074f74e10eb088f2f798c692d95b0b6458a75e74730",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/e32d35211200e2b70076c2746a44aebb8990e37a24f64fa23152c16933c63065",
+    "signature_definition": "SHA256 of the 2026-12-20 3-seed B200 CUPTI calibration receipt bundle bytes (seeds 2026121901, 2026121902, 2026121903).",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "complete 189-case B200 CUPTI recalibration evaluations (seeds 2026121901, 2026121902, 2026121903)"
+    }
+  },
+  "attributes": {
+    "calibration_seeds": [
+      2026121901,
+      2026121902,
+      2026121903
+    ],
+    "per_seed_speedups": [
+      1.319787,
+      1.315612,
+      1.326564
+    ]
+  }
+}

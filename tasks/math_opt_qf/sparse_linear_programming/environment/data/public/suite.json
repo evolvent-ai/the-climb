@@ -1,0 +1,153 @@
+{
+  "algorithm_seed_base": 4547115258430541915,
+  "fresh": [
+    {
+      "columns": 1200000,
+      "ordinal": 0,
+      "profile": "block_angular",
+      "rows": 800000,
+      "schema_version": 1,
+      "seed_hex": "d3185ffe8719bdbe300c1b536056307a",
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "target_nnz": 15000000,
+      "name": "fresh_block_angular"
+    },
+    {
+      "columns": 1600000,
+      "ordinal": 1,
+      "profile": "packing_covering",
+      "rows": 1000000,
+      "schema_version": 1,
+      "seed_hex": "53d8e7f364cfa9d6cac8f9dd638d9d9a",
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "target_nnz": 40000000,
+      "name": "fresh_packing_covering"
+    },
+    {
+      "columns": 220000,
+      "ordinal": 2,
+      "profile": "ill_conditioned_degenerate",
+      "rows": 160000,
+      "schema_version": 1,
+      "seed_hex": "c996936044e2502b7f3f73cabb0a82bd",
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "target_nnz": 11000000,
+      "name": "fresh_ill_conditioned_degenerate"
+    },
+    {
+      "columns": 3000000,
+      "ordinal": 3,
+      "profile": "network_transport",
+      "rows": 800000,
+      "schema_version": 1,
+      "seed_hex": "5b2a2f5128354dda140bd278ddad3a4f",
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "target_nnz": 6000000,
+      "name": "fresh_network_transport"
+    }
+  ],
+  "protocol_revision": "sparse_lp_public_v3",
+  "real": [
+    {
+      "case_path": "/app/data/public/pglib_opf_case5658_epigrids.m",
+      "case_sha256": "391206901084891e4f2c3df1ed2053154195258f9adc2475679adefb4261e97a",
+      "cost_mode": "epigraph",
+      "cost_segments": 6,
+      "default_ramp_fraction": 0.25,
+      "demand_multipliers": [
+        0.99098039
+      ],
+      "ordinal": 0,
+      "period_minutes": 60.0,
+      "periods": 1,
+      "profile": "dc_dispatch_static",
+      "schema_version": 1,
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "name": "5658_epigrids_static"
+    },
+    {
+      "case_path": "/app/data/public/pglib_opf_case5658_epigrids.m",
+      "case_sha256": "391206901084891e4f2c3df1ed2053154195258f9adc2475679adefb4261e97a",
+      "cost_mode": "epigraph",
+      "cost_segments": 6,
+      "default_ramp_fraction": 0.25,
+      "demand_multipliers": [
+        0.92938353,
+        0.95440392,
+        0.99003922,
+        0.94652235
+      ],
+      "ordinal": 1,
+      "period_minutes": 60.0,
+      "periods": 4,
+      "profile": "dc_dispatch_ramped",
+      "schema_version": 1,
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "name": "5658_epigrids_ramped"
+    },
+    {
+      "case_path": "/app/data/public/pglib_opf_case10480_goc.m",
+      "case_sha256": "03b99c3f95b56f394f442d0d6e9573ac1ac7fcae12f29e15981eeca7a6279f29",
+      "cost_mode": "epigraph",
+      "cost_segments": 6,
+      "default_ramp_fraction": 0.25,
+      "demand_multipliers": [
+        0.99592157
+      ],
+      "ordinal": 2,
+      "period_minutes": 60.0,
+      "periods": 1,
+      "profile": "dc_dispatch_static",
+      "schema_version": 1,
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "name": "10480_goc_static"
+    },
+    {
+      "case_path": "/app/data/public/pglib_opf_case10480_goc.m",
+      "case_sha256": "03b99c3f95b56f394f442d0d6e9573ac1ac7fcae12f29e15981eeca7a6279f29",
+      "cost_mode": "epigraph",
+      "cost_segments": 6,
+      "default_ramp_fraction": 0.25,
+      "demand_multipliers": [
+        0.9368298,
+        0.96262039,
+        0.99168627,
+        0.9472
+      ],
+      "ordinal": 3,
+      "period_minutes": 60.0,
+      "periods": 4,
+      "profile": "dc_dispatch_ramped",
+      "schema_version": 1,
+      "split": "public_dev",
+      "target_cap_seconds": 60,
+      "name": "10480_goc_ramped"
+    },
+    {
+      "name": "rail507",
+      "profile": "railway_covering",
+      "format": "mps",
+      "case_path": "/app/data/public/rail507.mps.gz",
+      "case_sha256": "2451fe73450071ebc2b4d196c73442eb387915e2ca9950353efcb95987f49ae5",
+      "target_cap_seconds": 60
+    },
+    {
+      "name": "pds-20",
+      "profile": "transport_flow",
+      "format": "mps",
+      "case_path": "/app/data/public/pds-20.mps.gz",
+      "case_sha256": "dfe0a62fb9460dd39a930086fa3ee1faba33fdd5d8612a54829ceaf82e858336",
+      "target_cap_seconds": 60
+    }
+  ],
+  "schema_version": 1,
+  "split": "public_dev",
+  "timing_repetitions": 1
+}

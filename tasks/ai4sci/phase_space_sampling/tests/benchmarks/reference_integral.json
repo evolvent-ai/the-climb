@@ -1,0 +1,14 @@
+{
+ "process": "g g -> t tb g g g g",
+ "collision_energy_gev": 13000,
+ "pdf": "NNPDF30_nlo_as_0118",
+ "generator": "Pepper 1.13.1 @ c81cd0c55aab016a303dffbace8daf54598079dd (gitlab.com/spice-mc/pepper), default cuts",
+ "sigma_ref": 104.786,
+ "sigma_ref_err": 0.019,
+ "sigma_ref_provenance": "Measured 2026-09-06 with Pepper 1.13.1 @c81cd0c (pilot build, same settings as the task image) in its Vegas-optimised session, two independent streams (seeds 7000/7001), 500,039,680 + 500,039,680 events: 104.7930 +- 0.0179 and 104.7786 +- 0.0180 pb; combined 104.7858 +- 0.0127 pb (quoted error inflated 1.5x). Cross-check: the pilot's flow-sampled integrals (ESS ~60%, 3.9M-1e7 events each) read 104.78-104.82.",
+ "me_seed": 20260906,
+ "train_seed": 1,
+ "sample_seed": 11,
+ "loop_test_seed": 5,
+ "calibration_seed": 8675309
+}

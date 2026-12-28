@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "Newton-LMO Muon",
+    "description": "Muon with row-normalized LMO updates for the tied embedding and input-second-moment right preconditioning for block matrices; exact hyperparameters are declared in solution/L3/recipe.json.",
+    "provenance": {
+      "agent": "Claude Code research campaign, six rounds from 2026-07-29 through 2026-09-24.",
+      "arxiv_id": "2502.07529 + 2604.01472",
+      "authors": "Pethick et al. (Scion); Du & Su (Newton-Muon)",
+      "date": "2026-09-24",
+      "paper_title": "Training Deep Learning Models with Norm-Constrained LMOs; The Newton-Muon Optimizer"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3/optimizer.py",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6001abc247ee0fc6698bbeaff48d4e3cc6f6e7d5d008a03c7cf3c6f21a6a50ea"
+  },
+  "score": {
+    "value": 0.881625,
+    "source_sha256": "4da46e238587c28e2cea6aa01f55fab1a1aae2c1b12fa3d76fd484a86dbfac24",
+    "signature_sha256": "764751adf3e61049afec69c4913ddb631ba424a30f9d335c1f54646c3f85f771",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6001abc247ee0fc6698bbeaff48d4e3cc6f6e7d5d008a03c7cf3c6f21a6a50ea",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/764751adf3e61049afec69c4913ddb631ba424a30f9d335c1f54646c3f85f771",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6001abc247ee0fc6698bbeaff48d4e3cc6f6e7d5d008a03c7cf3c6f21a6a50ea",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5853b3d54f123bd826d63c5e14a8a174fcda01574b4e1cc6b81ce5b17fa5df66",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/764751adf3e61049afec69c4913ddb631ba424a30f9d335c1f54646c3f85f771"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete two-training-seed rung experiments"
+    }
+  },
+  "attributes": {
+    "training": {
+      "seeds": [
+        1,
+        2
+      ],
+      "complete_runs_observed": 2,
+      "aggregation": "arithmetic_mean",
+      "single_seed_policy_note": "Task uses single-seed (seed=1) evaluation; this rung retains its clean-slice two-seed mean (measured sigma_seed ~0.00023-0.0004 << tie_tolerance 0.002)."
+    },
+    "selection": {
+      "calibration": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5853b3d54f123bd826d63c5e14a8a174fcda01574b4e1cc6b81ce5b17fa5df66",
+      "kind": "current_clean_checkpoint_replay"
+    },
+    "qualification": {
+      "certificate": "hf://datasets/Jakumetsu/the-climb-bench-eval@f743cafa3f20442cda1c5248cddac9923d7603da/archives/objects/764751adf3e61049afec69c4913ddb631ba424a30f9d335c1f54646c3f85f771",
+      "kind": "current_applicability_of_retained_complete_measurement",
+      "original_signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/6001abc247ee0fc6698bbeaff48d4e3cc6f6e7d5d008a03c7cf3c6f21a6a50ea"
+    }
+  }
+}

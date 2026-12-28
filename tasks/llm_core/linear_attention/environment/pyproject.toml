@@ -1,0 +1,36 @@
+# Dependency manifest (uv-managed). The frozen trainer/eval (climb/) imports
+# torch + numpy + einops + the pinned reference kernel library fla
+# (flash-linear-attention 0.5.2, which pulls fla-core + transformers).
+# tilelang 0.1.12 (+ z3-solver pin per its metadata) provides the alternate
+# fla kernel backend some gated-delta backward paths need on this triton
+# (fla #640); submissions select it via the fla_tilelang declaration.
+# fla's tilelang backend needs a real nvcc (has_usable_nvcc): the image
+# base is nvidia/cuda:12.8.0-DEVEL for exactly this reason (the pip
+# nvidia-cuda-nvcc-cu12 wheel ships only ptxas).
+# torch is the CUDA-12.8 build, pinned via the explicit PyTorch index below —
+# the same torch 2.8.0/cu128 the reference rungs were signed on.
+[project]
+name = "linear-attention"
+version = "1.0.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.8.0",
+    "numpy>=1.26,<3",
+    "einops>=0.8",
+    "flash-linear-attention==0.5.2",
+    "tilelang==0.1.12",
+    "z3-solver==4.15.4.0",
+    "pyyaml>=6",
+    "pytest>=8",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.uv]
+package = false

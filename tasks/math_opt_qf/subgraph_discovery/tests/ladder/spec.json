@@ -1,0 +1,103 @@
+{
+  "baseline": {
+    "authority": "signed_release",
+    "measurement_sha256": "93d3d450fd4a23f0850999f68a4a8873e93c926a62b472f24289a7d8ecf71fa9",
+    "signature_file": "ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json",
+    "signature_sha256": "59d87062d7bb0da135250b52a40521d63ae13252557d4b02a848f802f332d372",
+    "source": "release_calibration",
+    "source_sha256": "47aa152720033a4fb87bebae9b31cb4407ee0ec2ef13c09d728ffb44555528ad",
+    "value": 0.0
+  },
+  "direction": "higher",
+  "frontierstats_problem": 7,
+  "held_out": {
+    "cases": 3963,
+    "count_contract_revision": "half-core-paper-er480-v1",
+    "evaluation_lineage": "same-root reevaluation after a runtime-driven design amendment",
+    "hidden_families": 17,
+    "macro_strata": 7,
+    "panel_version": "frontierstats-p7-conditional-localization-v5",
+    "paper_cases": {
+      "essc_er_null": 480,
+      "essc_single_community": 180
+    },
+    "reps_per_stratum": 648,
+    "scales": 3,
+    "screen_reps_per_stratum": 108,
+    "search_budgets": [
+      4
+    ],
+    "stability_cases": 63,
+    "type": "fixed_versioned_private_generator_panel"
+  },
+  "held_out_confidentiality": "fixed_versioned_private_roots_and_grader_only_truth",
+  "historical_installation_binding": {
+    "file": "ladder/current_installation_binding.json",
+    "sha256": "d161ed0c700f182df9600ce22b78af0d9daf25acf4a19dd47266ee1fab6501a3"
+  },
+  "horizon": {
+    "class": 5,
+    "gamma": 1.0,
+    "type": "theoretical_bound",
+    "value": 1.0
+  },
+  "ladder_mode": "rerun",
+  "ladder_mode_justification": "The candidate and L1/L2/L3 execute the identical complete evaluation in parallel with four CPUs per arm in a 16-CPU sandbox. Final ranking uses the signed baseline measured once during release calibration and live L1/L2/L3 measurements.",
+  "metric": "nominal_adequacy_gated_macro_jaccard",
+  "release_blocked": false,
+  "release_blocker": "",
+  "release_evidence": {
+    "audit_1": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_1-v1.json",
+      "sha256": "e06ab23a7924ef4d73f2c06a8452cc6e1be4a01e1ff42e06465108895cd13917"
+    },
+    "audit_2": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_2-v1.json",
+      "sha256": "a545e84df8ac34ac07c91cc14b7433be783c4d35fc825038c97f2a35285c005b"
+    },
+    "audit_3": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_3-v1.json",
+      "sha256": "73140e5ecea9ead2a7d5562d1c7cde08d23227b481018e036c35fd34791f06cf"
+    },
+    "audit_4": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_4-v1.json",
+      "sha256": "35314d0f34d201153f5f926301af26ae94554202a05787bba3aa04d30e0808e5"
+    },
+    "audit_5": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-audit_5-v1.json",
+      "sha256": "48552322400b8a54d847a4f340fe6f7684b14cb571431fcfd23b036293527a08"
+    },
+    "baseline": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-baseline-v1.json",
+      "sha256": "93d3d450fd4a23f0850999f68a4a8873e93c926a62b472f24289a7d8ecf71fa9"
+    },
+    "formal": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-formal-v1.json",
+      "sha256": "b64feb2d828172697965ffc3c03366361cd8ace5f49da1fd21cb4f4429fcf214"
+    },
+    "plan": {
+      "file": "ladder/artifacts/opt-subgraph-independent-v2-20c8f72194c5-plan-v1.json",
+      "sha256": "afa47453c7cddf9bdbe7d09ee0a1e5ae2e34c8b37c03690add8325ee426d1767"
+    }
+  },
+  "release_note": "Signed source/protocol provenance passed a complete final panel and five independent full audits; final scores use the measured fixed baseline and live L1/L2/L3.",
+  "release_ready": true,
+  "rerun": {
+    "baseline_mode": "fixed_signed_release",
+    "cpus_per_arm": 4,
+    "reference_python": "/opt/frontierstats-venv/bin/python",
+    "score_authority": "fixed_baseline_live_reference_reruns",
+    "signature_file": "ladder/artifacts/release-opt-subgraph-independent-v2-20c8f72194c5.json",
+    "signature_sha256": "59d87062d7bb0da135250b52a40521d63ae13252557d4b02a848f802f332d372"
+  },
+  "retired_release_evidence": {
+    "file": "ladder/artifacts/retired-v3-evidence.json",
+    "sha256": "36b2d7bba4d763b34a48c15001fb6ce24394dcc863ae2c808c386b104ae103a2"
+  },
+  "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+  "schema_version": 2,
+  "scientific_level": 3,
+  "scientific_scope": "expected_degree_dcbm_plus_one_shifted_block_geometry_and_one_scalar_attribute",
+  "tie_tolerance": 0.005,
+  "time_limit_sec": 5100
+}

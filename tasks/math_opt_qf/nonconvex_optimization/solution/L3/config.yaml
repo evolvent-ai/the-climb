@@ -1,0 +1,66 @@
+warm_steps: 14
+cache_points: 420
+pilot_length: 75
+hash_samples: 23
+ring_trim: 0.15
+source_span: 3.85
+source_bias: 0.83
+ring_samples: 55
+ring_span: 4.5
+ring_bias: 0.85
+spectral_rounds: 7
+ridge_steps: 12
+field_reserve: 560
+affine_cut: 0.003
+affine_steps: 300
+transform_cut: 0.00015
+fused_count: 64
+fused_pairs: 23
+compact_edge_options:
+  code_width: 5
+  code_length: 112
+  code_rate: 0.32
+code_width: 3
+code_length: 77
+rem_codes: 31
+guess_cut: 0.065
+ring_refit: 0
+disjoint_min: 5000
+disjoint_pools: 1
+disjoint_times: 5
+disjoint_points: 29
+tap_min_dim: 1200
+tap_count: 49
+tap_next: 35
+tap_min: 19
+tap_times: 7
+tap_tries: 9
+replay_pairs: 19
+partial_min: 12
+rough_traces: 5
+rough_length: 37
+load_noise: 3.5e-05
+null_boot: true
+jet_gain: 0.85
+levy_strobes: 8
+levy_views: 2
+levy_late_views: 1
+levy_parts: 4
+levy_finish_frac: 0.12
+trend_rays: 3
+levy_floor: 2.0e-08
+large_levy:
+  null_boot: false
+  map_groups: true
+  rough_traces: 2
+  rough_length: 29
+  tap_count: 39
+  tap_next: 32
+  tap_times: 6
+  tap_min: 17
+  tap_tries: 7
+  tap_options: 2
+  safe_tap: true
+  scout: true
+  scout_pre: 4
+  tap_polish: 25

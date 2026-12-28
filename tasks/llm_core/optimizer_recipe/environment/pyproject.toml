@@ -1,0 +1,33 @@
+# The pinned task backbone and optimizer run through the vendored official
+# Nanotron trainer. Torch 2.8.0/cu128 and the complete uv.lock define the
+# numerical runtime; new H200 measurements accompany the migration.
+[project]
+name = "optimizer-recipe"
+version = "1.0.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "torch==2.8.0",
+    "numpy==1.26.4",
+    "dacite==1.9.2",
+    "torchtyping==0.1.5",
+    "typeguard==2.13.3",
+    "safetensors==0.6.2",
+    "transformers==4.57.1",
+    "huggingface-hub==0.35.3",
+    "datasets==3.6.0",
+    "pyarrow==20.0.0",
+    "tensorboardX==2.6.4",
+    "psutil>=5.9",
+    "pyyaml>=6,<7",   # verifier ladder metas (tests/ladder/l*/meta.yaml)
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[tool.uv]
+package = false

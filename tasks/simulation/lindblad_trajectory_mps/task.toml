@@ -1,0 +1,73 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/lindblad_trajectory_mps"
+description = "Reduce the dynamical error of open-system spin-chain simulation at a frozen trajectory-MPS budget: 128 trajectory identities, bond dimension 8, macro step 0.1, fixed CPU and wall clock. Only the unravelling, the integrator/update schedule and the same-path estimator may change."
+keywords = ["open_quantum_systems", "lindblad", "quantum_trajectories", "matrix_product_states", "tdvp", "variance_reduction"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "simulation"
+difficulty = "expert"
+tags = ["physics", "numerical_methods", "monte_carlo", "tensor_networks", "variance_reduction"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-lindblad-trajectory-mps@sha256:96ffeca6bf273b61f2891dbb6cce83531f270d8b54353e1209d9036b718e8300"
+gpus = 0
+gpu_types = []
+cpus = 64
+
+memory_mb = 163840
+
+storage_mb = 4096
+build_timeout_sec = 1800
+network_mode = "public"
+
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+
+fixed = ["interface.py"]
+
+[budgets]
+
+infer_wall_sec = 1080
+oracle_timeout_sec = 1800
+max_tests = 10
+
+[[inputs]]
+name = "oqmd_hidden_panel"
+type = "task_local"
+generator = "tests/holdout.py"
+revision = "sha256:858ec9819fb43e60023b6e2d202c59fe8a9242f426be938c118146471b24e309"
+phases = ["test"]
+note = "source = fixed_holdout: six frozen feedback (loop-test) Lindblad cases spanning two Hamiltonian families, three noise groups (two cases each), three initial states, all at L=10 and T=5, with full-density numerical reference arrays computed offline by oqmd.exact and converged to about 1e-13 per output point. The hidden and public visible panels' complete tuples and seed labels are disjoint. They share L = 10, T = 5, the fixed trajectory/MPS resource budget, Hamiltonian/noise families, and local dissipative-rate family; the visible cases include nearby coupling extrapolations, and no complete parameter/noise/initial-state tuple is shared."
+
+[[inputs]]
+name = "oqmd_final_panel"
+type = "task_local"
+generator = "tests/holdout.py"
+revision = "sha256:081ccefc884f61bfb216371cc5b5afda8c2c4fc1374f6c6443a36285f6e4a5ac"
+phases = ["verifier"]
+note = "source = fixed_holdout: six frozen unseen final-scoring Lindblad cases (F1-F6) in tests/data/hidden/final_reference.json spanning both Hamiltonian families (TFIM transverse fields across [0.7, 1.4], XXX), all three noise groups (two cases each), and three initial states at L=10 and T=5, with full-density numerical reference arrays computed offline by oqmd.exact and converged to about 1e-13 per output point. Complete tuples and seed labels are disjoint from both the feedback and public visible panels."

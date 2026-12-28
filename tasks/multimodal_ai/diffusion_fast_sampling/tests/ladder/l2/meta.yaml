@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "DSS / NeuralSolver (Differentiable Solver Search; Adams-like linear-multistep)",
+    "description": "DSS / NeuralSolver (Differentiable Solver Search; Adams-like linear-multistep)",
+    "provenance": {
+      "arxiv_id": "2505.21114",
+      "authors": "S. Wang, Z. Li, Q. Zhang, T. Song, X. Li, T. Ge, B. Zheng, L. Wang",
+      "paper": {
+        "title": "Differentiable Solver Search for Fast Diffusion Sampling",
+        "authors": "S. Wang, Z. Li, Q. Zhang, T. Song, X. Li, T. Ge, B. Zheng, L. Wang",
+        "arxiv_id": "2505.21114",
+        "venue": "ICML 2025",
+        "year": 2025
+      },
+      "venue": "ICML 2025",
+      "year": 2025,
+      "code_url": "https://github.com/MCG-NJU/NeuralSolver",
+      "paper_title": "Differentiable Solver Search for Fast Diffusion Sampling"
+    }
+  },
+  "metric": {
+    "name": "fid_6nfe",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b852d3d89f15096f0112b5add7f2d19e9d056b193ab0cf99f5fbf0db32f4dc0c"
+  },
+  "score": {
+    "value": 6.99,
+    "source_sha256": "28493db235734a09e4b90dfbd72e1431df1d40107fcf4e3519a2e845e63fa17d",
+    "signature_sha256": "419d2889171306da01d29a463bd7fb0d33c4128bffd3dab2c92e2940aa31ff91",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b852d3d89f15096f0112b5add7f2d19e9d056b193ab0cf99f5fbf0db32f4dc0c",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b852d3d89f15096f0112b5add7f2d19e9d056b193ab0cf99f5fbf0db32f4dc0c",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/b852d3d89f15096f0112b5add7f2d19e9d056b193ab0cf99f5fbf0db32f4dc0c"
+    ],
+    "runs": {
+      "count": null,
+      "unit": "complete fixed-seed full-N solver evaluations"
+    }
+  },
+  "attributes": {}
+}

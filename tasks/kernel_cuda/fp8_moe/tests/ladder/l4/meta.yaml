@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "tier": "physical_bound",
+  "method": {
+    "name": "L4",
+    "description": "L4",
+    "provenance": {
+      "type": "physical_bound"
+    }
+  },
+  "metric": {
+    "name": "arithmetic_mean_flashinfer_speedup",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": null,
+    "source_definition": null
+  },
+  "score": {
+    "value": 2.690397,
+    "source_sha256": null,
+    "signature_sha256": "2d9447fbddab481c046aa9a53ff2cbe62de34b513cbc5dd9dc5ee45394ab8ef2",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/7575fa6a4a065dd58a0ced8b2259cf0ae965b69ec64458e263d6230e84bc73ae",
+    "signature_definition": "SHA256 of the original physical-bound lower_ms model rescaled against the 2026-12-07 3-seed CUDA-graphed FlashInfer latencies.",
+    "records": [],
+    "runs": {
+      "count": 3,
+      "unit": "physical-bound calibration readings (graphed FlashInfer denominator)"
+    }
+  },
+  "attributes": {
+    "class": 1,
+    "gamma": 1.0,
+    "type": "physical_bound",
+    "formula": "mean_i(flashinfer_latency_i / max(active_expert_compulsory_bytes_i/measured_hbm_bw, routed_two_gemm_flops_i/measured_fp8_throughput, pinned_launch_floor))",
+    "measured_live": false,
+    "pinned_launch_floor_ms": 0.001785,
+    "weight_policy_note": "FP8 roofline applies because spec.json permits only exact immutable-weight layout transforms (lossy NVFP4 weight compression is disallowed)."
+  }
+}

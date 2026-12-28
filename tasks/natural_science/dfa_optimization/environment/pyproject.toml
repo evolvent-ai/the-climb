@@ -1,0 +1,40 @@
+[project]
+name = "task-dfa-optimization"
+version = "0.1.0"
+description = "Agent environment for the semilocal meta-GGA density-functional design task"
+requires-python = "==3.11.*"
+
+# The version set is NOT free. Three of these pins are load-bearing and were
+# established by measurement, not by taking the newest release:
+#
+#  * pyscf 2.10.0, NOT 2.11+. With gpu4pyscf 1.5.2 the newer PySCF is a broken
+#    pair: gpu4pyscf's SCF kernel falls through to PySCF's CPU `uhf.get_occ`,
+#    which calls numpy.asarray on a device array, and EVERY open-shell single
+#    point dies. gpu4pyscf declares only `pyscf>=2.8.0`, so the resolver cannot
+#    see this. 2.10.0 and 2.8.0 were both measured clean.
+#  * numpy <2. gpu4pyscf 1.5.2 still calls `np.array(..., copy=False)`, which
+#    NumPy 2 turns into "Unable to avoid copy while creating an array as
+#    requested" on every single point.
+#  * gpu4pyscf-cuda12x 1.5.2 with cutensor. Without cutensor it silently falls
+#    back to plain cupy for tensor contractions and the whole evaluation slows
+#    down; the CUDA base image must be `-devel`, because cupy JIT-compiles
+#    kernels at import and needs the CUDA headers a runtime image omits.
+dependencies = [
+    "pyscf==2.10.0",
+    "gpu4pyscf-cuda12x==1.5.2",
+    "pyscf-dispersion==1.5.0",
+    "cutensor-cu12",
+    "numpy==1.26.4",
+    "scipy==1.13.1",
+    # For the GRADER, not the science: the shared-mode verifier runs under this same
+    # /app/.venv and reads the SIGNED tests/ladder/l*/meta.yaml. Without it verify.py's
+    # yaml import fails, every rung reads as unsigned, reference_failed goes to 1 and the
+    # reward is pinned at 0 for every submission -- invisible to an oracle smoke, because
+    # the oracle is the starter and legitimately scores 0 too.
+    "pyyaml==6.0.2",
+]
+
+[tool.uv]
+# The agent owns /app/.venv and may `uv add` into it mid-run; nothing here is
+# pinned by hash, only by version.
+package = false

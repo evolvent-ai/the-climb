@@ -1,0 +1,17 @@
+{
+  "files": {
+    "assets.json": "5ac9b6e199eec84b85fe630eb9be16d5473f7cf84e4e8f4a8f36254fbf91ec28",
+    "config.yaml": "50baf10ae677c2005a4310c536a941cadadc7621d3cbeaf8ed4e53b2cf26a99c",
+    "descriptor_names.json": "08e93b4b36cdbec64f9dda534da86cf207cbf9088b569e5e45bd4eff3edbddd5",
+    "features.py": "358f124d7b5ec54e8a19f85513171c358b1899dbf72db0598ac93053efe15692",
+    "interface.py": "f548b076d2de9c971970930586bba443c07aeae2589b6cb6aeac871939d097f1",
+    "netlsd_features.py": "a0c9b5be5502d325eb35c30996b2146d5d23e73ae8f403ac1d646047e899ea75",
+    "pyproject.toml": "ea294c156c60c9a0ca13b0209ced3d33e5ee078850cc26a2dffd8fd068f35179",
+    "solution.py": "1dbbcd3506912d737808bed41e74df40808d51275e66a1e4abf82d8da81954de",
+    "uv.lock": "683a42790daff75a56e9cd636ceb30e46461e19decf7d18b8a377b1e99c4ef21"
+  },
+  "protocol": "blind_train_final_v1",
+  "reference": "baseline",
+  "schema_version": 2,
+  "source_sha256": "1d3606e75cdc1d9afa91cc8fba6c2c2719d48b41bd374e55e612ee7bd39f92e0"
+}

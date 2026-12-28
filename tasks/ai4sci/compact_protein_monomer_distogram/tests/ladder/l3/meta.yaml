@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "se3_invariant_pair_stack_ensemble",
+    "description": "Four-member ensemble of independently trained SE(3)-invariant 12-block triangle-multiplicative pair-stack denoisers (c_z=128, 64-bin RBF, 62-bin all-atom-pair auxiliary loss, row/column-shared dropout) with heterogeneous multi-scale smoothing, orientation features, and sequence-mask augmentation.",
+    "provenance": {}
+  },
+  "metric": {
+    "name": "distogram_ce",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "SHA256 of UTF-8 JSON mapping config.yaml, model.py and train.py to their file SHA256 digests, sorted keys with comma/colon separators and no trailing newline."
+  },
+  "score": {
+    "value": 0.610222,
+    "source_sha256": "1f1de9ad95f584b1de18f149c84d2e9505450a66e13e29ed4066894b74419a09",
+    "signature_sha256": "123e24067b7f65dd1a838a871e164bccf49c1ddbdbdfd3e1ff508a02a48b68a4",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@7ce89951431e8feaceabc96fde5718d7cf3a0b9a/archives/objects/5e07403e2a6158f463745abb8104d0ed2df293e5f916040e3a321e298b4ed399",
+    "signature_definition": "SHA256 of the scoring artifact bytes.",
+    "records": [
+      "sha256:123e24067b7f65dd1a838a871e164bccf49c1ddbdbdfd3e1ff508a02a48b68a4"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete training-and-scoring evaluation"
+    }
+  },
+  "attributes": {
+    "registry_revision": "sha256:72ecddc60097a7209bb8d610a1288fdd542ad77c36635631f927417b8bd635cc",
+    "eval_npz_sha256": "3d6b474ed0f0e871a07a7cbfcd03da595237deb930f58a487832f11d714ed4b5",
+    "training_data_sha256": "c287658292453a977af5de3efa1365278fcc13a6b4f54d0f01859b2bb4b2c37b",
+    "scorer_sha256": "9bae3c7fb7586c71f4df2e717174fa1f4be1da2c8c3027c511e355d76305ad1d",
+    "hidden_crops": 576,
+    "scored_pairs": 49937368,
+    "trainable_params": 16742016
+  }
+}

@@ -1,0 +1,28 @@
+Test whether X is independent of Y conditional on Z in one exchangeable population.
+
+Input:
+- source.x, source.y, source.z: observations available for nuisance learning
+- target.x, target.y, target.z: observations defining the hypothesis
+- feature_types: all formal X, Y, and Z coordinates are continuous
+- generator_budget: maximum metered scalar draws from the fixed generator service
+- known_model_x: public ax coefficients and nonlinear flag for the exact X|Z law
+- alpha: nominal rejection level
+
+Candidate API:
+solve(instance, seed, config, generator) -> {"p_value": finite float in [0, 1]}
+
+The source and target laws are identical. The declared route is `exact`; the
+generator exposes the known, correct model-X law X|Z. This scientific Level 1
+task evaluates a standard Monte Carlo conditional randomization test over the
+disclosed simulator family. Hidden truth, DGP family, matched-pair identity, and
+suite seeds remain grader-only. The internal solution/L1--L3 files are
+algorithmic benchmark rungs, not scientific levels.
+
+You may use known_model_x to sample locally from the conditional law defined in
+conditional_generator.py. The quota counts service-returned scalars; local
+sampling remains subject to the wall-time limit. A finite Monte Carlo p-value
+uses (1 + exceedances) / (1 + draws) for service or local draws. Null and
+alternative cases share the same conditional law P(Y|Z), alternatives split
+evenly between full and one-third signal-strength bands, and valid complete
+methods are scored by power `metric = (0.55 * mean_power + 0.30 * worst_decile_power) / 0.85`
+against precomputed signed anchors.

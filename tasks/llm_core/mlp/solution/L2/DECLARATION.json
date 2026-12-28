@@ -1,0 +1,18 @@
+{
+  "config": {
+    "model": {
+      "mlp": "moa_one",
+      "mlp_hparams": {
+        "include_identity": true,
+        "down_columns": false,
+        "router_std": 0.0,
+        "down_init_scale": 0.3918917026122257
+      }
+    },
+    "seed": 1,
+    "total_tokens": 8000000000,
+    "micro_batch": 32,
+    "grad_accum": 2
+  },
+  "is_harness_receipt": false
+}

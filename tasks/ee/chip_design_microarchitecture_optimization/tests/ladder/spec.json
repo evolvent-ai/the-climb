@@ -1,0 +1,52 @@
+{
+  "metric": "score",
+  "direction": "higher",
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "Baseline, L1 and L2 retain the approved evaluator and calibration identities. L3 uses the reviewed full RTL capture and its first complete default evaluation, including all five clock outcomes and all six system workloads. Submissions are rebuilt and evaluated live.",
+  "tie_tolerance": 1e-12,
+  "tie_tolerance_mode": "absolute",
+  "required_order": [
+    "baseline",
+    "l1",
+    "l2",
+    "l3"
+  ],
+  "baseline": {
+    "method": "Multiplane",
+    "value": 1.0,
+    "normalized_value_after_valid_calibration": 1.0,
+    "release_blocked": false
+  },
+  "held_out": {
+    "source": "fixed_public_author_tests",
+    "description": "Original Gwaihir 4x4 TREE broadcast, all six transfer sizes and original verification/ROI/cycle functions. There are no additional hidden workloads or seeds. The private boundary covers execution, signed reference data, scoring implementation and complete evaluator logs."
+  },
+  "horizon": {
+    "type": "proxy",
+    "class": 6,
+    "gamma": 1.0,
+    "value": 12.0,
+    "raw_sanity_upper_bound": 27.0,
+    "strength": "weak",
+    "rationale": "12.0 is a class-6 empirical proxy (linear gamma=1.0 stretch endpoint above L3), not a proven upper bound. Only the raw 3D hypervolume sanity ceiling 27.0 (1.5^3/0.125 for nonnegative normalized costs and valid third-clock anchor at (1,1,1)) has a mathematical derivation."
+  },
+  "release_ready": true,
+  "release_blocked": false,
+  "ladder_scope": {
+    "backend": "frozen_production_backend",
+    "placement_setting": "original_implicit_default",
+    "reference_selection": "predeclared_default0",
+    "implementation_seed_sensitivity": "diagnostic",
+    "scope_adoption_sha256": "cad5bb62c194e11ba83204fdc566638d3da75a07a5e89fc4d0c3a283e490a06e"
+  },
+  "reference_binding": {
+    "evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f",
+    "calibration_sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0",
+    "historical_evaluation_sha256": "84265505a4c6c0583c9d46a6882804f75085e1c026db80319f3fcc3d2299a23f",
+    "historical_calibration_sha256": "03d8090bd45a516d80bb48cc26e2cc38786e480e4514e018933d94d1d766e1d0"
+  },
+  "l3_binding": {
+    "path": "l3/binding_20261218.json",
+    "sha256": "d3e50ffd977e744f80714d0b042ccd657ec7acffaba07a08d6f08724dfd36c76"
+  }
+}

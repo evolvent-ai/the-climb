@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "23d77f718f3cf907c9008072cf60477f7340d122",
+  "files": [
+    {
+      "path": "archives/objects/3b45b15e5cda9f1c6381df6cf174c9c6b4a21717abdc0ddd34fcb71aa2c2e09e",
+      "bytes": 11620,
+      "sha256": "3b45b15e5cda9f1c6381df6cf174c9c6b4a21717abdc0ddd34fcb71aa2c2e09e",
+      "install_path": "ladder/measured-spec.json"
+    },
+    {
+      "path": "archives/objects/cc4ac4492875d80ad0defdf96f2804d600d21fc12b25c540e2319b82c58502d9",
+      "bytes": 132,
+      "sha256": "cc4ac4492875d80ad0defdf96f2804d600d21fc12b25c540e2319b82c58502d9",
+      "install_path": "contracts/crystal.json"
+    },
+    {
+      "path": "archives/objects/8cad4f67411eac7fb0a1375acfd99956db41644f3e0810cadf070c6da08ceb73",
+      "bytes": 13457,
+      "sha256": "8cad4f67411eac7fb0a1375acfd99956db41644f3e0810cadf070c6da08ceb73",
+      "install_path": "build/prepare_reference_registry.py"
+    }
+  ]
+}

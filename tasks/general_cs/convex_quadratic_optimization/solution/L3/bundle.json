@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "files": [
+    "config.yaml",
+    "gpu_backend.py",
+    "solver.py"
+  ],
+  "shared_files": []
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "files": [
+    "candidate.py",
+    "config.yaml",
+    "local_scan.py"
+  ],
+  "shared_files": []
+}

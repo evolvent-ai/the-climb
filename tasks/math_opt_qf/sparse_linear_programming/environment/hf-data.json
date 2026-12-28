@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-data",
+      "revision": "330499165be0ec6e1fa88942e4fa9b2c26c7564d",
+      "files": [
+        {
+          "path": "tasks/sparse_linear_programming/development/pds-20.mps.gz",
+          "bytes": 1635555,
+          "sha256": "dfe0a62fb9460dd39a930086fa3ee1faba33fdd5d8612a54829ceaf82e858336",
+          "destinations": [
+            "environment/data/public/pds-20.mps.gz"
+          ]
+        },
+        {
+          "path": "tasks/sparse_linear_programming/development/pglib_opf_case10480_goc.m",
+          "bytes": 3788373,
+          "sha256": "03b99c3f95b56f394f442d0d6e9573ac1ac7fcae12f29e15981eeca7a6279f29",
+          "destinations": [
+            "environment/data/public/pglib_opf_case10480_goc.m"
+          ]
+        },
+        {
+          "path": "tasks/sparse_linear_programming/development/pglib_opf_case5658_epigrids.m",
+          "bytes": 1925825,
+          "sha256": "391206901084891e4f2c3df1ed2053154195258f9adc2475679adefb4261e97a",
+          "destinations": [
+            "environment/data/public/pglib_opf_case5658_epigrids.m"
+          ]
+        },
+        {
+          "path": "tasks/sparse_linear_programming/development/rail507.mps.gz",
+          "bytes": 1597269,
+          "sha256": "2451fe73450071ebc2b4d196c73442eb387915e2ca9950353efcb95987f49ae5",
+          "destinations": [
+            "environment/data/public/rail507.mps.gz"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "task.crystalgen_sun.score.v3",
+  "metric": "effective_novel_prototypes",
+  "direction": "higher",
+  "range": [0.0, 5120.0],
+  "decimal_places": 4,
+  "rounding": "ROUND_HALF_EVEN",
+  "prototype_symprec": 0.1,
+  "prototype_prim_tol": 0.25,
+  "prototype_fallback_prim_tol": 0.45,
+  "cov_r_comp_cutoff": 3.5,
+  "cov_r_struct_cutoff": 4.0,
+  "applies_rmsd_gate": false,
+  "applies_anti_collapse_gate": false,
+  "applies_ladder_reward": true,
+  "note": "Shared active score contract. Evaluates all five 1,024-structure generation seeds jointly (N_req = 5,120) under frozen MatterSim-v1-1M relaxation and MP2020 Alex-MP hull stability/novelty, filters out known MP-20 train prototypes (H-replaced primitive + divisor supercell StructureMatcher union species-blind spglib anonymous AFLOW prototype at symprec=0.1), deduplicates novel prototypes by anonymous AFLOW label (k=1), and computes pure smooth N_eff = n_unique_novel_proto * COV-R(passed -> R) * (1 - JSD_elem(passed || R)) with zero hard anti-collapse thresholds. Final verify.py sets R = withheld MP-20 test (9,046); loop-test sets R = MP-20 val (9,047). RMSD and legacy S.U.N. are diagnostic only."
+}

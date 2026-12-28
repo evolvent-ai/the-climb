@@ -1,0 +1,32 @@
+{
+  "code_url": "https://github.com/HKUST-SAIL/Gaussian-Splatting-with-Stochastic-Solids",
+  "code_commit": "23b418c2f0f19b30b251acad6fe13445dae968c7",
+  "arxiv_id": "2601.17835",
+  "paper_version": "v2",
+  "vendored_changes": {
+    "gaussian_renderer/__init__.py": {
+      "upstream_sha256": "5a9c34c87de59d0293c9f5bee99e815b3dacd79646c8cdbbb29a15dea56368c3",
+      "adapted_sha256": "d9ba319ff96ee741eb06e26d1977c4e8cd64ee538017078b57c0a14b64b7af0d"
+    },
+    "mesh_extract.py": {
+      "upstream_sha256": "f1066d7314a52375708b84eb2cb2da30fd2640df51d41fd65425680fa1360fde",
+      "adapted_sha256": "db8b896071757f25bd5044b1d9c65d6884db0a44a56732b6e20a82a8f2950081"
+    },
+    "render_contract.py": {
+      "upstream_sha256": null,
+      "adapted_sha256": "eeab72553e0463946b939b17d90a04e0fdf5c2203ff5be8caafa60e0e3882643"
+    },
+    "scene/dataset_readers.py": {
+      "upstream_sha256": "46b09432122a465a65b1e2bf19c3358aafd30c6a8ccea0ee5a063525c3f308f3",
+      "adapted_sha256": "45c4494bd1ee24f568ef6e3cb0d1aa36f1e29c1161a8e4969b4f217fb9833df9"
+    },
+    "utils/general_utils.py": {
+      "upstream_sha256": "b66bf390e6bd862f4e7003cf7ba37f2b4259d0287680736009b9c1593b09ed81",
+      "adapted_sha256": "23da23388fbbd1d029479b8d8aa4854f508ce11e3050dfb41e66ac53d62cbc4f"
+    }
+  },
+  "adapter": "method/bridge.py implements the fixed fit/extract/render interface.",
+  "seed": "The declared config seed controls the released RNG initialization.",
+  "extraction": "Global .00075-voxel / 32-component recipe; the native width4/8 development comparison was close, and the full same-fit audit confirmed width4 improves mean CD. Width4 is promoted to L2 and receives a new complete five-seed calibration. The native TSDF width is an ordinary human parameter, not an agent contribution.",
+  "runtime": "runtime.json pins extension sources, packages and pretrained resources."
+}

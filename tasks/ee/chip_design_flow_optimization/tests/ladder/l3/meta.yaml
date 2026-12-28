@@ -1,0 +1,47 @@
+{
+  "attributes": {
+    "measurement_evaluator_sha256": "d819b1848cba90f4e263e6ec5869cc322391eab90ffdf25174e365e4b26b35d6",
+    "measurement_receipt": "measurement.json",
+    "measurement_receipt_sha256": "e85d29e97c3e970b5617808faf368fe56dc380c65a3902cc72ae02926034a4b5",
+    "measurement_venv_sha256": "dd00b5691fa3cc053136d12924aa10f6834f84ee53b6c04b56e66820fb19f8f1"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/e85d29e97c3e970b5617808faf368fe56dc380c65a3902cc72ae02926034a4b5",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/649b3501ddceb21ce8b5baec99217c2ca48b1f91e5b6b6d9d354e9f620918c88",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/1b33eb5db6ed927ad4c63743f0aea5cb86b9a42b83f59ea0e8206b3bc50816fd",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/f944dabb304ef4c31c5c7f802c185242f5ae98097a0280c3952e2463d7425f17",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371"
+    ],
+    "signature_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/pipeline/ladder_reward.py#_signed_value",
+    "runs": {
+      "count": 1,
+      "unit": "first complete formal seed-0 search under the final profile"
+    }
+  },
+  "method": {
+    "description": "GPT-6.2 Astra multi-fidelity Gaussian-process search with per-run screening and expected hypervolume improvement.",
+    "name": "local_hv",
+    "provenance": {
+      "reviewed_source_sha256": "a0470b8fa39221f05301d93e539d6075684071d47eedbf4d6a087939ed22ece4",
+      "trial": "efXU7HM",
+      "checksum_file_sha256": "bd1377f16f514ee49717a1a37aa268160cc0a9125aa3f7158b8681672d7ba274"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "hypervolume"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/pipeline/step_1_submission.py#_capture_tree"
+  },
+  "schema_version": 1,
+  "score": {
+    "value": 234872.4338053802,
+    "source_sha256": "2312c35b0f1e9af1138dc3564d6809c7e850021d5688095b1a478ed59bef6abb",
+    "signature_sha256": "4c1000999a00fe7801773e63332c0d56dd096486d95aac757d80bd6a71b35992",
+    "eligible": true
+  },
+  "tier": "best_agent_research"
+}

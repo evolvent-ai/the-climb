@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "Depth-Routed Centered WeightNorm xIELU (DepthRoutedXIELU)",
+    "description": "Strictly single-pass depth-allocated xIELU FFN (power-profile OpenELM-style layer_idx allocation spanning widths 280..6144 across L0..29, width_multiple=8, variance-matched down-projection init sqrt(2304/w_l)) combining per-unit Weight Normalization (arXiv:1602.07868), per-channel xIELU (arXiv:2411.13010) with centered activation shift and bounded 1-D per-unit sharpness, zero-initialized rank-8 token-conditioned input gate (2*sigmoid), and zero-initialized 1-D per-channel residual damping; seed 1, micro-batch 32, grad-accum 2, 8B tokens under the +1.0% iso-parameter (+0.232% actual) and <= 1.05x single-pass MLP FLOPs (0.9985x actual) contract.",
+    "provenance": {
+      "agent": "Codex (gpt-6-astra)",
+      "model": "gpt-6-astra",
+      "date": "2026-12-20"
+    }
+  },
+  "metric": {
+    "name": "bpb_test",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3/mlp.py",
+    "source_definition": "SHA-256 of standalone solution/L3/mlp.py (depth_routed_xielu, 134,826,672 params, +0.2317% vs SwiGLU baseline, 0.9985x MLP FLOPs)."
+  },
+  "score": {
+    "value": 0.8948493396701375,
+    "source_sha256": "12e280ce0a2dd77c38184b97ef16fb4c36a3aaa389a052b1754b2254411379ba",
+    "signature_sha256": "3e0e6e1ea7a26cf15d351de2090c963586a5260bb20672675942d5e39359d372",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/c3230af67ae1c11d1c951a039e6fb68fb7175c599888e8dc3c66d7b2928e1de8",
+    "signature_definition": "SHA-256 of the single-seed (seed=1) clean content-isolated hidden-test evaluation receipt on test.bin (sha256 0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d, content_isolation_sha256 0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270).",
+    "records": [],
+    "runs": {
+      "count": 1,
+      "unit": "complete single-seed (seed=1) 8B-token single-pass calibration run on clean content-isolated hidden test slice"
+    }
+  },
+  "attributes": {
+    "declaration_sha256": "c605b6361bed08d1be4e9bb451845792ba44584115cc857ca12f094c05e25902",
+    "training": {
+      "seeds": [
+        1
+      ],
+      "complete_runs_observed": 1,
+      "aggregation": "single_seed",
+      "hardware": "8-GPU node",
+      "n_params": 134826672,
+      "param_delta_pct": 0.2317,
+      "mlp_flops_ratio": 0.9985,
+      "strict_single_pass": true,
+      "warm_step_ms_mean": 1613.51,
+      "warm_step_ms_ratio": 1.2351
+    },
+    "selection": {
+      "kind": "clean_l3_single_pass_recalibration_20261220",
+      "clean_dev_bpb": 0.8976049675838054
+    },
+    "qualification": {
+      "kind": "clean_l3_single_pass_recalibration_20261220",
+      "clean_test_sha256": "0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d",
+      "content_isolation_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270",
+      "contract_probe_passed": true,
+      "strict_checkpoint_reload": true
+    }
+  }
+}

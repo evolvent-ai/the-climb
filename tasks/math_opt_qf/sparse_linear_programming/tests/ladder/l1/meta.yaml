@@ -1,0 +1,37 @@
+{
+  "attributes": {},
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a709b297f02b26f0f39199fec2fa0037d5d0081fae2d23aeb10409c7a2779bff",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/92bdc89a8e5872ffac013fad549a3bc33133c7919754b29c39fe1d3ba01ecdd5",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/9fec4d79c4e30b4fcb23d827e580df48fb993c5595e8cbacf66d1ac859e4401b",
+      "sha256:24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07:tests/ladder/opt-lp-20261218-b4ce3845b563/calibration.json"
+    ],
+    "runs": {
+      "count": 7,
+      "unit": "three official workers and four independent audits"
+    },
+    "signature_definition": "SHA256 of the exact opt-lp-20261218-b4ce3845b563/calibration.json calibration bytes."
+  },
+  "method": {
+    "description": "hpr_lp_v0_1_0",
+    "name": "hpr_lp_v0_1_0",
+    "provenance": {}
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "certified_shifted_log_time_to_accuracy"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "Tree digest recorded in opt-lp-20261218-b4ce3845b563/calibration.json reference_sources.L1."
+  },
+  "schema_version": 1,
+  "score": {
+    "eligible": true,
+    "signature_sha256": "24ae661e34452a3c5a3163ca823ea47838b8f86560c0b23fbe72415fa5656b07",
+    "source_sha256": "64f422ac4057ee3e10c3f8937e7d4c09add2b2ed317473c208b6fd9a813b10b7",
+    "value": null
+  },
+  "tier": "second_human_sota"
+}

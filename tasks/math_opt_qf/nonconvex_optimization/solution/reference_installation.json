@@ -1,0 +1,19 @@
+{
+  "calibration_bundle_sha256": "be71415f273651ee22e1b70c0b5a9cb22e141f93c3614a4453caeb531b6aec73",
+  "changed_members": [
+    {
+      "change": "Public command name in the module documentation only.",
+      "installed_sha256": "464a78ab5c6fea6f96b38ea1b290c35b879be38c99bb9dc01903499f77268cfb",
+      "original_sha256": "734f77f4e02599162a6e17ae40bb043c3ba574e6f28c18bf5be4b97cee788b9c",
+      "path": "interface.py"
+    }
+  ],
+  "installed_bundle_sha256": "7600f1bfae196a384eb9206b8882368e9d6572f365ab03b0fa5782597b22f389",
+  "original_source": {
+    "bundle_manifest_sha256": "6d784b2091127b350585e008d14a2217e861f3d10bb991771188477aca110180",
+    "git_commit": "16f154ab527d746968f7fee10af18afb09ddbf63",
+    "git_path": "tasks/math_opt_qf/nonconvex_optimization/tests/_solution/L3"
+  },
+  "rung": "L3",
+  "schema_version": 1
+}

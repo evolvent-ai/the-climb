@@ -1,0 +1,16 @@
+{
+  "base_commit": "af2f41d27af92921bd56b310e911fb5d887d7f4d",
+  "date": "2026-10-20",
+  "equivalence_proof": "proposals/ee/rtl_flow_tuning/pilot/environment_path_rebinding_20261020.json",
+  "evaluation_sha256": "679341e8d1acfa53c369c9f72fd07a5304dff6012d1909a1afec6c6bc397d6a9",
+  "kind": "qualified_environment_path_rebinding",
+  "no_new_runtime": false,
+  "old_evaluation_sha256": "9dd0add264dabbfc80d296718f320067056081680301a29d1eb60595b14d7816",
+  "original_path": "tasks/ee/chip_design_flow_optimization/tests/ladder/baseline_measurement.json",
+  "original_sha256": "0495e4a4e173451e30fc2c14a564e3c820a1ff29c48f70ac397691b1e56f62c9",
+  "previous_evaluation_sha256": "9d29f95f0bfe60bb7120de1cbe10ab6598f46556553737eb9141f6a8ac140644",
+  "scientific_measurements_rerun": false,
+  "scope": "Parameter values, quantization, physical checks, tools/libraries, RTL, clock, budgets and reference algorithms are preserved. Installation paths, labels, temporary names and reporting keys are renamed mechanically. Full-domain configuration keys change with the adapter label; their numeric configurations and deduplication relation are preserved. Original measured values and source/environment identities remain historical observations, not new measurements of this installation.",
+  "source_sha256": "bea5c65c23dc1269b212aed9482429d279411225b64afd53e2c11235a1691f62",
+  "value": 131425.02539223572
+}

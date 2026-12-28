@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "files": [
+    "candidate.py",
+    "config.yaml"
+  ],
+  "shared_files": [
+    "background_model.py",
+    "paper_methods.py"
+  ]
+}

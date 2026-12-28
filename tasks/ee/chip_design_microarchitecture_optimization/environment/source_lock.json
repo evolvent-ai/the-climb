@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "floo_noc": {
+    "repository": "https://github.com/pulp-platform/FlooNoC",
+    "commit": "959fb172670a7910fcee94c2d82e460c07c0a24c"
+  },
+  "gwaihir": {
+    "repository": "https://github.com/pulp-platform/gwaihir",
+    "commit": "fb9ade4e1844a883985753640ed0c00bc52702c1"
+  },
+  "orfs": {
+    "repository": "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "commit": "3451ca1f56902a49baf50bb8eba345eb709cf9c8",
+    "upstream_image": "openroad/orfs@sha256:2894c8431c5b0c778ba39a25dbbf1621ad52546098c43eb211a7f1deb039af66",
+    "upstream_tag": "26Q4-124-g3451ca1f5",
+    "local_postroute_patch": {
+      "kind": "parallel post-route LEC and geometry alongside original RCX/STA",
+      "files": {
+        "final_outputs.tcl": "839e42a6773c194411451286fd426cce446c4b23ad607b04d69e9d0ccf61b87f",
+        "lec.tcl": "a36d0e9cac7be7ba6d7704ef1eab5a366519cdf8887c42bf91674dc7abeb3808",
+        "branches.py": "fe59291da6da62ee7a37f805563ac556849cbfa3bab838090bedaed947a3da0e"
+      },
+      "original_scripts_map_sha256": "49cf0c6a695d3504298a55b229b16a3d4f3d34f6aab454ac0f0d9641ffce3040",
+      "upstream_commit_unchanged": true
+    }
+  },
+  "openroad_commit": "91e5f5ff2f198fd130e8915c8ad4408b56987fa4",
+  "yosys_commit": "a5af9d690a43744bf6b2cc3dea2717c16b54621c",
+  "bender_version": "0.32.1",
+  "verilator_version": "5.052",
+  "verilator_commit": "ea338be98e1e838d3518809ce8899f85a009963c",
+  "candidate_executor": {
+    "repository_path": "infra/coresident/candidate_exec.py",
+    "sha256": "f92ae2692a79fc080d34097d224a7390ca6a7b965ca7134d0e3f2de92cc779bc",
+    "delegate_repository_path": "infra/coresident/candidate_exec_v2.py",
+    "delegate_sha256": "dd01831882f954f96e4d9e637df5ee74b7a437de222accb3317bed72cbabc68e",
+    "bubblewrap_source": {
+      "version": "0.12.0",
+      "url": "https://github.com/containers/bubblewrap/releases/download/v0.12.0/bubblewrap-0.12.0.tar.xz",
+      "sha256": "9760d007363e3abba7c747489910f9f82d9fca53ba3bd3282e396fa3c97a3314"
+    }
+  },
+  "klayout_version": "0.30.12",
+  "klayout_drc": {
+    "path": "flow/platforms/asap7/drc/asap7.lydrc",
+    "sha256": "dc78ccd8b2b30498f25ef885c2c28a9c2a565c38cb30a87460282c8a36c7765d",
+    "origin": "Pinned ORFS ASAP7 platform"
+  },
+  "uv_version": "0.9.24",
+  "python_version": "3.12.12",
+  "verilator_solver": {
+    "name": "z3",
+    "debian_version": "4.8.12-1",
+    "binary_sha256": "e555c27efbbbdd63b6cb6d54abb4a7aeabacba8184593bb917c4a7c16cb6056c"
+  },
+  "software_tools": {
+    "snitch_llvm": {
+      "version": "15.0.0-snitch-0.5.0",
+      "url": "https://github.com/pulp-platform/llvm-project/releases/download/15.0.0-snitch-0.5.0/riscv32-snitch-llvm-ubuntu2204-15.0.0-snitch-0.5.0.tar.gz",
+      "sha256": "818cdc10fbb85dc03702b801be64c7419139bf6b3ee8c2f52de2440d60054a3e",
+      "install_dir": "/opt/task-noc-snitch-llvm",
+      "evidence": "Locked snitch_cluster util/container/Dockerfile"
+    },
+    "cheshire_gcc": {
+      "version": "14.2.0-3",
+      "url": "https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack/releases/download/v14.2.0-3/xpack-riscv-none-elf-gcc-14.2.0-3-linux-x64.tar.gz",
+      "sha256": "f574415b63f12b09bdd3475223ab492a465d23810646c90c13a4c3b676c83503",
+      "install_dir": "/opt/task-noc-gcc",
+      "evidence": "Upstream release SHA256 file; original Cheshire simple_offload builds"
+    }
+  },
+  "simulation_models": {
+    "s25fs512s.v": {
+      "url": "https://freemodelfoundry.com/fmf_vlog_models/flash/s25fs512s.v",
+      "sha256": "067dbb37a2b44816441af6da698b96ab8587ee5a645800604702f731ea9172ea",
+      "license": "GPL-2.0-only; original header and COPYING.GPL-2 preserved",
+      "local_asset": "vendor/s25fs512s.v"
+    },
+    "24FC1025.v": {
+      "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/24xx1025_Verilog_Model.zip",
+      "sha256": "a81600ee6afb2ee9c4e0d67b6ab640136c7cef5f250d911d5f3bacaca80c009e",
+      "license": "Microchip/Young Engineering model terms; redistribution review pending",
+      "notice_review": "Header states use with Microchip products only and Young Engineering all rights reserved. The upstream ZIP contains three Verilog files and no separate license/readme. No redistribution permission is asserted by this task."
+    }
+  },
+  "source_provenance": {
+    "resolved": true,
+    "orfs_attested_commit": "3451ca1f56902a49baf50bb8eba345eb709cf9c8",
+    "tools_cache_attested_orfs_commit": "8ce79384e549c84befa0686594471f5787eafd51",
+    "tools_cache_image_index_digest": "sha256:6a63c1bf2de1d3dbe878a476b920a83aed91d8411ed8b958f93d81ef074293ce",
+    "evidence": "Upstream BuildKit provenance and both Git trees agree on the pinned OpenROAD and Yosys submodule commits. Runtime version strings report unknown; actual binaries are additionally SHA256-locked in the pilot tool identity."
+  },
+  "baseline_hardware_sha256": "10c4e291e3813caeb1c6d4cc16067f540c73fd38c30c6e7bde474b53f946c781",
+  "slang_frontend_commit": "3dddccd478618d68f8a5e160fb4b5783c4da35d4"
+}

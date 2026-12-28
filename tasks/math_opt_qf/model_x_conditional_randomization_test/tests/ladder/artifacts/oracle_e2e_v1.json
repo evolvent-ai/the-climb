@@ -1,0 +1,19 @@
+{
+  "correctness": 1,
+  "decision": "passed",
+  "evaluated_cases": 11280,
+  "execution_protocol": "trusted_image_reference_calibration",
+  "formal_report_sha256": "fa9445602f44d11d2acad55ec3d45a59c017286977e511eb5de207b0003c7f8f",
+  "image_digest_sha256": "5bc8bef34a8d73024a64749612abba374a811aea4f907107907fabaae56c53f9",
+  "panel_fingerprint_sha256": "dad844d2d020e74cbbb6546c106030e3e7d64874c89502be31ee8c60cd513787",
+  "reference_metrics": {
+    "L1": 0.4141544117647059,
+    "L2": 0.4454963235294118,
+    "L3": 0.8106158088235295,
+    "baseline": 0.0
+  },
+  "refs_monotonic": 1,
+  "schema_version": 1,
+  "task": "frontierstats-model-x-cit-reconstruction",
+  "task_toml_sha256": "f7121bea6521b6b4847d47e75118dd758be7060a31876ee06e057bb221338ed0"
+}

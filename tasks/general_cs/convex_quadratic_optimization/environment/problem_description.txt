@@ -1,0 +1,150 @@
+# Structured Convex QCQP
+
+Develop `/app/solver.py`. The fixed interface loads one compact case, rebuilds
+its PSD operators with `/app/problem.py`, loads editable `/app/config.yaml`,
+emits the ready marker, and then imports `/app/solver.py` and calls:
+
+```python
+def solve(
+    case: dict,
+    time_limit_s: float,
+    seed: int,
+    config: dict,
+    report_checkpoint,
+) -> numpy.ndarray:
+    ...
+```
+
+Return one finite vector of shape `(case["dimension"],)`. You may also call
+`report_checkpoint(x)` up to 12 times with vectors of that same shape. The
+return value is recorded as one additional final checkpoint. Reporting is
+optional, but the scorer can credit a quality target only after it receives a
+reported vector. Malformed checkpoints, more than 12 calls, or a malformed
+return value invalidate the run.
+
+Any numerical solver is permitted, including first-order, interior-point, and
+conic methods. Each problem has a convex quadratic objective, convex quadratic inequalities,
+and profile-specific box bounds. Objective and constraint matrices are represented as a
+diagonal plus a factor, including full-rank dense controls. `/app/problem.py` is the authoritative public
+schema and arithmetic implementation.
+
+## Instance profiles
+
+`/app/data` contains two public cases from every profile:
+
+| Profile | Variables n | Constraints m | Factor rows r | Main difficulty |
+|---|---:|---:|---:|---|
+| J-A | 131072 | 128 | 64 | wide operators, weak objective curvature and correlated active rows |
+| J-B | 65536 | 256 | 64 | many active/near-active constraints and a weak common row component |
+| J-C | 65536 | 128 | 128 | a 35% zero objective diagonal and stronger row coupling |
+| J-D | 32768 | 256 | 128 | large joint factor dimension, 30% active box bounds and six decades of row scaling |
+| J-E | 32768 | 256 | 128 | nearly dependent rows, 95% active constraints and active box bounds |
+| J-F | 65536 | 128 | 128 | an 80% zero objective diagonal and much weaker constraint curvature |
+| RAPDB-DENSE-INTERIOR | 1000 | 10 | 1000 | dense random PSD operators and an interior optimum |
+| RAPDB-DENSE-BOUND | 1000 | 10 | 1000 | dense random PSD operators and active box bounds |
+
+The six J profiles have `n*m*r = 1073741824` and box bounds `[-2,2]`.
+Their constraint factors contain 8 GiB of float64 coefficients per case.
+The joint objective/constraint factor dimension varies from 8,256 to 32,896,
+so methods face different matrix-vector and Newton factorization costs.
+The dense controls use independent orthogonal factors with a spectrum in
+`[0,100]`, one zero eigenvalue per operator, Gaussian constraint linear terms,
+and bounds `[-10,10]`. The schema's `rank` field counts factor rows; an
+operator can have a smaller mathematical rank. Hidden KKT planting certifies
+both types. Dense coefficient arrays are supplied in each dense case;
+structured cases retain their compact coefficient representation.
+
+Each private phase panel has four instances per profile: 32 cases in total.
+Loop-test (`feedback`) and final verification (`final`) use distinct fixed
+phase roots, giving separate frozen cases and candidate seeds over the same
+eight profiles. Coefficient seeds are public case data; independent planting
+seeds and KKT certificates remain grader-private.
+Compact schema 4 excludes the optimum value and zero-start score normalizer.
+Constraint scales are public problem data, defined as `row_scale + abs(rhs)`,
+and contain no certificate-derived quantities.
+
+## Wall-clock execution
+
+The cap is 120 wall-clock seconds per case on one H100 80GB, with 8 CPU
+cores and 32 GiB host memory. The grader uses float64 arithmetic. Fixed
+compact-case loading and coefficient reconstruction complete before emitting
+the ready marker and importing `solver.py`; the parent timestamps checkpoints
+relative to that ready marker so solver imports, GPU transfer, optimization,
+checkpoint transfer, and final serialization count toward the scored clock,
+while the 120-second process cap remains a hard parent-enforced guardrail.
+`time_limit_s` is the remaining wall budget when `solve` is entered; setup
+performed inside `solve` also consumes it. Reserve enough margin to return
+before it expires. A timeout receives zero for the whole case, while returning
+early is allowed.
+
+Run a public case locally with:
+
+```bash
+python /app/evaluate.py --instance /app/data/qcqp_j_b_01.npz --time-limit 120
+```
+
+The local evaluator shows objective and feasibility diagnostics for each
+reported vector, but it cannot show the private official score.
+
+## Target-hitting AUC
+
+The grader independently recomputes all quantities in float64 using its private
+copy of the case and KKT certificate:
+
+```text
+objective_gap   = max((f(x) - f*) / (1 + abs(f*)), 0)
+constraint_gap  = max_i(max(g_i(x), 0) / constraint_scale_i)
+quality_error   = max(objective_gap, constraint_gap, box_violation)
+```
+
+It converts the error to logarithmic closure from the deterministic zero-start
+error `e0` to the certified `1e-14` floor:
+
+```text
+closure(x) = clip(log(e0 / quality_error) / log(e0 / 1e-14), 0, 1)
+```
+
+There are ten closure targets `0.1, 0.2, ..., 1.0`. For target `k`, let `t_k`
+be the parent-recorded wall time when a complete reported checkpoint first
+reaches it. Under horizon `T=120`, that target contributes
+`max(0, 1 - t_k/T)`; a target never reached contributes zero. The per-case
+score is the mean of the ten contributions. This is the area under the
+observed target-attainment curve: earlier progress is rewarded, stronger final
+precision can hit more targets, and a method that cannot reach a strict target
+still receives credit for every easier target it did reach.
+
+The candidate cannot report elapsed time, objective, feasibility, closure, or
+target hits. The parent timestamps receipt of every full vector, and the
+private scorer evaluates it. Invalid output, non-finite values, crashes, and
+timeout score zero for the case. Other cases retain their earned score. Trusted
+setup, source, manifest, certificate, runner, or signature failures, and exhaustion
+of the complete evaluation budget, invalidate the entire evaluation.
+
+The eight profile scores are aggregated as
+
+```text
+0.8 * mean(profile_scores) + 0.2 * min(profile_scores)
+```
+
+so a solver cannot obtain a top score by abandoning one structural class. The
+final evaluator uses 32 fixed private cases, four per profile, and reruns
+the submitted solver. Reference anchors must be calibrated on this exact panel,
+interface, wall cap, image, and hardware.
+
+## Black-box feedback
+
+`loop-test submit` executes the complete 32-case feedback evaluation using the
+same certificate and source checks, timestamped checkpoints, private scoring,
+and aggregation as final verification, returning only
+`{"scores":{"qcqp_quality":...}}`. Final verification evaluates on the distinct
+frozen 32-case final panel and additionally applies the signed ladder. The 32
+solver caps sum to 64 minutes. Including trusted loading and scoring, the
+complete evaluation budget is 5,100 seconds; loop-test has a 5,340-second outer
+timeout and final verification has a 7,200-second limit. Faster solvers may
+finish earlier. Ten submitted calls are permitted; failed and cancelled calls
+are spent. `loop-test status` and `loop-test cancel` are free.
+
+You may edit `solver.py`, `config.yaml`, and add helper modules under `/app`.
+`loop-test` and the submitted solver use a separate environment from `/app/.venv`.
+Each scored process runs offline in a read-only, unprivileged environment with only its own
+compact case visible. The overall agent session has about 12 hours.

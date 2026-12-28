@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "purpose": "reference-source-installation",
+  "accepted_rtl_sha256": "6891676e7480686af544815808485b133fd36b05f35b139a08de7126c0b96fba",
+  "baseline_sha256": "10c4e291e3813caeb1c6d4cc16067f540c73fd38c30c6e7bde474b53f946c781",
+  "files": {
+    "hw/floo_cut.sv": "26a88b60b127979b920c3d7173ed6409efc9f0ed349d0a26eb3a8ad51a859497",
+    "hw/floo_fifo.sv": "33fdeb5164d0a67dc38354235d2fea6650773809aff2cbcb59e705ab093dc1da",
+    "hw/floo_vc_arbiter.sv": "c8e66a11859402c0e02242bc0b5959252f6539afb0983740180b322daad75248",
+    "hw/floo_wormhole_arbiter.sv": "ab4c2272e069cdf611b909b1dfbca4c55b13906c1bd4c12d6ae9ff12db1445b0",
+    "hw/floo_output_arbiter.sv": "121c6265c78d3fdaa325ea2e83e14ea7f0dc2860aa684e08c93d14aa824d4344",
+    "hw/floo_router.sv": "4ee4424bee6d5795804b28f888c1cedbfe7b1614119f137cb203853b8577a0b0",
+    "hw/floo_nw_router.sv": "e378ef36fbb91a44fe921579487c31dc7849bef0b36b4c8adec1b1502696bd0f",
+    "hw/floo_reduction_arbiter.sv": "39e12e1b60f649e57c524b31a13202f0e33de85717c34a42b4eebfa28a80de5f",
+    "hw/floo_reduction_sync.sv": "2cca2b1f9a9a18a6b7063b0628736613cafc8cfcffe30ff256c59442dc0d7ea0",
+    "hw/floo_reduction_unit.sv": "07398f70f9a6777c5766fbfcffc9bbd75ba3f00a4b5e9fdf8f7315bc19e12c03",
+    "hw/synth/floo_synth_params_pkg.sv": "7116294faf1bb29637e7bbb42c18879e7cef80bae344f5b44e286ee21830f721"
+  },
+  "scientific_approval_asserted": false,
+  "score_asserted": false
+}

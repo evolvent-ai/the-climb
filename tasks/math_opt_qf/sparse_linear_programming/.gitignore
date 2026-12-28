@@ -1,0 +1,9 @@
+tests/private/*.json
+environment/_task/
+tests/private/*.txt
+
+# Restored from immutable HF data pins by environment/download_data.py.
+/environment/data/public/pds-20.mps.gz
+/environment/data/public/pglib_opf_case10480_goc.m
+/environment/data/public/pglib_opf_case5658_epigrids.m
+/environment/data/public/rail507.mps.gz

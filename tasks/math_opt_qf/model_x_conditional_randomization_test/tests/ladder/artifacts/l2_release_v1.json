@@ -1,0 +1,59 @@
+{
+  "audit_cases_per_evaluation": 56400,
+  "audit_evaluation_count": 1,
+  "audit_metric_max": 0.4415808823529412,
+  "audit_metric_mean": 0.4415808823529412,
+  "audit_metric_min": 0.4415808823529412,
+  "audit_root_count": 5,
+  "baseline_metric": 0.0,
+  "evidence": {
+    "agent_calibration": {
+      "file": "ladder/artifacts/agent_calibration_v1.json",
+      "sha256": "bbe9db51682469114ae068e560137b99acf64ca5dfde40fa42046278041c95fe"
+    },
+    "audit_calibration": {
+      "file": "ladder/artifacts/release_audit_v1.json",
+      "sha256": "839bc4cefa15b0342370127b2210c6fa808aaf7d6f82ddc792cb5e99f204925b"
+    },
+    "fixed_calibration": {
+      "file": "ladder/artifacts/release_fixed_v1.json",
+      "sha256": "fa9445602f44d11d2acad55ec3d45a59c017286977e511eb5de207b0003c7f8f"
+    },
+    "l3_independent_review": {
+      "file": "ladder/artifacts/l3_independent_review.json",
+      "sha256": "f6ddaa9ca42fc6e8b50e96d008121e5bc628fd8889894f4d9c7e41268af195cf"
+    },
+    "nop_e2e": {
+      "file": "ladder/artifacts/nop_e2e_v1.json",
+      "sha256": "1633ca0e9849508b67e5039df8bf46a36a5b2e0cac8aacf1450c562fe570c39e"
+    },
+    "oracle_e2e": {
+      "file": "ladder/artifacts/oracle_e2e_v1.json",
+      "sha256": "f95e7ffd30149a8e3d3068a443b12e466aabd63e9098dd1fea4bf7e4cd5b02cb"
+    }
+  },
+  "execution_hashes": {
+    "baseline_source_sha256": "41bd290d6bde4b95683b580de4bc81f6a1a7b48d8f9967902aec7d5352b0cfa2",
+    "calibration_runner_sha256": "f120e8efc75231d193d28706537b23d26da5169a80498c18afb93cbf944a0d50",
+    "final_panel_loader_sha256": "35686a8f6fcce5fcedbfab0736ca097b6eecf61d24e853721564d46efb49114d",
+    "generator_revision_sha256": "e8a1675388ea396773c28e3193f1af3157ea34b4d6669cd671cb03b6e7a7a44d",
+    "handout_tree_sha256": "0676223997d3e4831c49e7df54359063dd503d5980a134e81e8902576ce6ff70",
+    "l1_source_sha256": "79dcd2c1ea1fb8dfb6a64ba0f0f1f9e5b65125deb6eb5acbb6db2e0e09187608",
+    "l2_source_sha256": "556a3babf34ca25e4f61291d557721a2220a82e8449b2d34a09de1a28557f7c2",
+    "l3_source_sha256": "0852ca1189e0b79e87be7586d98633f1faba0770636c1de0f23bcb89659f8346",
+    "ladder_spec_sha256": "35ef4189e15f6ebfaf2fe2ba76727e5f057ccb05590efbd21d85fa9cfc93c411",
+    "scoring_tree_sha256": "9a67c607c6b8249283b4456652baeee0fb18cd4117fff44939a7d921ef2b2257",
+    "validity_reference_sha256": "d34dfbbe53f98a02c8c5f395bf6be012d831c52cbc7996f85f89ac4f36cdd53c"
+  },
+  "fixed_panel_elapsed_s": 776.442978,
+  "fixed_panel_metric": 0.4454963235294118,
+  "fixed_panel_validity": 1.0,
+  "generator_revision_sha256": "e8a1675388ea396773c28e3193f1af3157ea34b4d6669cd671cb03b6e7a7a44d",
+  "image_digest_sha256": "5bc8bef34a8d73024a64749612abba374a811aea4f907107907fabaae56c53f9",
+  "panel_fingerprint_sha256": "dad844d2d020e74cbbb6546c106030e3e7d64874c89502be31ee8c60cd513787",
+  "panel_version": "frontierstats-model-x-cit-l1-final-v6",
+  "rung": "L2",
+  "schema_version": 1,
+  "source_sha256": "556a3babf34ca25e4f61291d557721a2220a82e8449b2d34a09de1a28557f7c2",
+  "validity_reference_sha256": "d34dfbbe53f98a02c8c5f395bf6be012d831c52cbc7996f85f89ac4f36cdd53c"
+}

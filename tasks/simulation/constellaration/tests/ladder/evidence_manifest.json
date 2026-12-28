@@ -1,0 +1,13 @@
+{
+  "files": [
+    {
+      "bytes": 77,
+      "install_path": "ladder/signature_contract.json",
+      "path": "archives/objects/ead08729fe3b86b0f6386e49a8f8922963191bfd67f0f4d8f6ae7b09bc4cc3fa",
+      "sha256": "ead08729fe3b86b0f6386e49a8f8922963191bfd67f0f4d8f6ae7b09bc4cc3fa"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "89d430c495811c0dc465cf3c8646455c95eb115b",
+  "schema_version": 2
+}

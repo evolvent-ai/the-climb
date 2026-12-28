@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://climb-bench.dev/schemas/frontierstats-hd-inference-solution-v1.json",
+  "title": "FrontierStats simultaneous confidence intervals",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lower", "upper"],
+  "properties": {
+    "lower": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"type": "number"}
+    },
+    "upper": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {"type": "number"}
+    }
+  }
+}

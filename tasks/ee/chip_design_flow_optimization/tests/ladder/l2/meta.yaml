@@ -1,0 +1,55 @@
+{
+  "attributes": {
+    "measurement_evaluator_sha256": "d819b1848cba90f4e263e6ec5869cc322391eab90ffdf25174e365e4b26b35d6",
+    "measurement_receipt": "measurement.json",
+    "measurement_receipt_sha256": "a95a201a2d17a806af25e1c86b1943fb0b1ca1f5f8d327c7e8dd162244cbdb47",
+    "measurement_venv_sha256": "dd00b5691fa3cc053136d12924aa10f6834f84ee53b6c04b56e66820fb19f8f1"
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a95a201a2d17a806af25e1c86b1943fb0b1ca1f5f8d327c7e8dd162244cbdb47",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/6e7fe14dc8715ca4aded485b4e2e4ddba0c4537e04165e13ec7959d5e5930cdb",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/6e7fe14dc8715ca4aded485b4e2e4ddba0c4537e04165e13ec7959d5e5930cdb",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/f4ddd8005b5dca77c17c50db6b3ef5a7a2ff0e1f7173d96ede1c1ad8cf7388d0",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/29a82fafe155417b02e30b4fd385174864eb6f47414092f75073a4e4cb7eefce",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@65fae9bb5cd8ce3a2d1b12e32a6d8897b1080199/archives/objects/a793eaa17e00e773505970fe9ebb339108649ed2f8172e6decddbd0f73f53371"
+    ],
+    "signature_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/pipeline/ladder_reward.py#_signed_value",
+    "runs": {
+      "count": 1,
+      "unit": "first complete formal seed-0 search under the final profile"
+    }
+  },
+  "method": {
+    "description": "motpe_short",
+    "name": "motpe_short",
+    "provenance": {
+      "authors": [
+        "Yoshihiko Ozaki",
+        "Yuki Tanigaki",
+        "Shuhei Watanabe",
+        "Masahiro Nomura",
+        "Masaki Onishi"
+      ],
+      "code_url": "https://github.com/optuna/optuna/tree/v4.5.0",
+      "doi": "10.1613/jair.1.13188",
+      "paper_title": "Multiobjective Tree-Structured Parzen Estimator"
+    }
+  },
+  "metric": {
+    "direction": "higher",
+    "name": "hypervolume"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "git:9f152dfe300f08949c0c011e382ec3db3c90dd3d:tasks/ee/chip_design_flow_optimization/tests/pipeline/step_1_submission.py#_capture_tree"
+  },
+  "schema_version": 1,
+  "score": {
+    "value": 213762.96929266836,
+    "source_sha256": "60be0bb2b37379d6559cdd061b3408924f53a9348cad3b1c944d9bb6dc4062ff",
+    "signature_sha256": "3053010af78218b060b901e5a9ab20794b5338b93a9fd82c4d3a9e46575a611d",
+    "eligible": true
+  },
+  "tier": "best_human_sota"
+}

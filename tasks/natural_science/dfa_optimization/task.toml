@@ -1,0 +1,115 @@
+schema_version = "3.2"
+
+# Snapshot only the SUBMISSION SOURCE: exclude the venv (its bin/python is an absolute symlink,
+# rejected by harbor's filter="data" tar), the baked visible pool, and SCF scratch (chkfiles and
+# HDF5 density-fitting tensors run to hundreds of MB each). The shared verifier scores the live
+# /app in-container, so nothing here is on the scoring path.
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".uv-cache", "**/.uv-cache", ".cache", "**/.cache", "./data", "__pycache__", "*.pyc", "*.chk", "*.h5", "*.hdf5", "*.npy", "*.npz", "tmp*"] }]
+
+[task]
+name = "tasks/dfa_optimization"
+description = "Design a semilocal meta-GGA exchange-correlation density functional: the agent submits a PySCF eval_xc kernel over the local spin densities, their reduced gradients and the kinetic-energy densities, and the grader re-runs it from source through a frozen all-electron SCF protocol, scoring per-subset mean absolute errors over a held-out set of molecular reaction energies."
+keywords = ["dft", "density_functional", "quantum_chemistry", "meta_gga", "exchange_correlation", "scf", "pyscf", "thermochemistry", "transition_metals", "gpu"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "natural_science"
+difficulty = "expert"
+tags = ["dft", "quantum_chemistry", "meta_gga", "scf", "electronic_structure", "gpu"]
+
+# The fixed interface.py loads the editable /app/metagga_functional.py and drives it through the
+# frozen protocol in dft_protocol.py; the grader re-runs that source over its own held-out pool.
+# Harbor preserves this nested metadata but does not dispatch on it — the task's fixed
+# interface/loop-test/verifier implement the declared path.
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200              # 12 h. Complete measured evaluations take roughly 32-72 min;
+                                 # local self-evaluation is unlimited and loop-test remains capped at 10.
+network_mode = "public"          # solve-time internet ON; submissions must obey the pointwise
+                                 # rho/sigma/tau contract. Numerical probes check shapes, finiteness
+                                 # and derivative consistency; the worker shares an interpreter
+                                 # with the SCF driver, so the calling signature is not isolation.
+
+[verifier]
+timeout_sec = 7200               # 2 h, including the 90 min evaluation and grader overhead.
+environment_mode = "shared"      # co-resident in the agent container; grader baked at /opt/task_grader
+network_mode = "public"          # shared reuses the agent container's public network
+
+[environment]
+# Published source image; installed files, readers, and candidate isolation checked.
+docker_image = "ghcr.io/evolvent-ai/task-dfa-optimization@sha256:5a1cea38e5ea0a541021b728555ef0f361c7098c972c06acb6c865862e799c76"
+gpus = 1
+gpu_types = ["H100"]
+cpus = 16                        # initial guesses and the DFT-D4 term are CPU-side, and the
+                                 # multi-guess solution search runs several trial SCFs per point
+memory_mb = 131072               # def2-QZVPPD reaches ~700 basis functions on the larger systems
+storage_mb = 51200               # CUDA + cupy/cutensor wheels, PySCF, and SCF scratch
+build_timeout_sec = 3600         # no large downloads at build: the data payload is in-tree
+network_mode = "public"
+# The complete-point deadline repair is validated in source and a bounded overlay.
+
+# Starts the co-resident loop-test daemon (loop_test_server.py) before agent setup; the agent reaches it
+# through the `loop-test` unix-socket client, budget enforced server-side.
+[environment.healthcheck]
+command = "env -u PYTHONPATH -u PYTHONHOME -u PYTHONSTARTUP PYTHONSAFEPATH=1 PYTHONNOUSERSITE=1 PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/cuda/bin /usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+# BOTH are the contract and BOTH are restored before scoring. interface.py owns the evaluation path
+# (load the kernel, drive the calculations, compose the reaction energies); dft_protocol.py owns the
+# injection mechanism and the frozen SCF protocol. Leaving dft_protocol.py editable would let a
+# submission rewrite the protocol it is measured under. interface.py's `selfeval` mode is also the
+# agent's unlimited local self-evaluation, so local and graded numbers share one code path.
+fixed = ["interface.py", "dft_protocol.py"]
+
+[budgets]
+infer_wall_sec = 5400            # 90 min HARD wall for ONE complete evaluation, enforced
+                                 # by tests/pipeline/step_2_runner.py. Exceeding it penalises every
+                                 # entry not reached, so a functional must be tractable as well as
+                                 # accurate; derivation in tests/ladder/spec.json wall_budget_note
+oracle_timeout_sec = 6000        # loop-test bails 60 s below this cap, leaving 540 s after the full sweep.
+                                 # Injected as TASK_ORACLE_TIMEOUT_SEC (Dockerfile matches).
+max_tests = 10                   # project-wide fixed value (task-owner ruling 2026-07-28). Each probe
+                                 # re-runs the FULL graded evaluation and BLOCKS,
+                                 # so the real constraint is the 12 h wall, not this count. Daemon-
+                                 # enforced (TASK_MAX_TESTS); must equal the Dockerfile ARG and the
+                                 # number stated in instruction.md.
+
+# --- Pinned data (PROVENANCE). Total payload is ~1.2 MB, so unlike the multi-GB vision tasks it is
+# committed IN-TREE and COPYed at build rather than fetched from a public HF dataset repo
+# (references/data-hosting.md invariant 1 targets multi-GB pools; invariants 2 and 3 still hold —
+# each pool is pinned by sha256, and visible/hidden are separated by MOUNT POINT, not by repository
+# secrecy). Upstream provenance and the regeneration recipe: scripts/natural_science/dfa_optimization/DATA.md. ---
+[[inputs]]
+name = "visible_entries"
+type = "data_pool"
+path = "environment/data"
+revision = "sha256:272a8b7a1debdef9f365dac8194067da38d3f351647d0942348da01c9e7bd208"   # sha256 over the sorted file tree
+mount = "/app/data"
+phases = ["agent", "loop-test", "verifier"]
+ported_from = "https://github.com/JiashuLiang/GSCDB @ 8f2c7e5f683824c79c7035714de215ec22d0f04a"   # GSCDB137, CC BY 4.0; see README.md
+note = "The curated release's train+dev split: 63 labelled entries over 149 structures, anonymised to opaque MOL_xxxx / ENTRY_xxxx ids with no subset names. Reaction labels are separate from the graded pool; reusable fragment structures can appear in both pools."
+
+[[inputs]]
+name = "graded_reactions"
+type = "data_pool"
+path = "tests/assets/hidden"
+revision = "sha256:aa88364ae08cc7750e3943b17fd07a190daa0282c56d4a84489bbfdc7c45ffd3"
+mount = "/opt/task_grader/assets/hidden"              # grader-only; root:0700, bwrap-masked from the jail
+phases = ["loop-test", "verifier"]                     # excludes "agent" -- held out
+note = "The same release's `test` split: 146 reactions with signed stoichiometry and reference energy differences over 287 single points, plus the nine subset labels the score is computed over. No entry here appears in the visible pool."
+
+[[inputs]]
+name = "metric_anchors"
+type = "data_pool"
+path = "tests/assets/anchors"
+revision = "sha256:3abc3a405e3e8246393418375175112ca82fd3e7da2e9cb9c93e217dfc5b511b"
+mount = "/opt/task_grader/assets/anchors"             # grader-only
+phases = ["loop-test", "verifier"]
+note = "Per-subset mean absolute errors of the two reference functionals that define the [0,1] mapping, MEASURED over the graded pool in this image's frozen environment. Regenerate: scripts/natural_science/dfa_optimization/measure_rung.py --anchors-from-sweeps."

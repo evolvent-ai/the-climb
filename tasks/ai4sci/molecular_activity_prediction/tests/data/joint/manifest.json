@@ -1,0 +1,97 @@
+{
+  "columns": [
+    "lipid_id",
+    "source_id",
+    "smiles",
+    "transfection_efficiency"
+  ],
+  "default_prediction_source": "agile",
+  "evaluation_policy": "Same checkpoint for every source; each source has weight 1/7 in mean R2; no pooled cross-source R2",
+  "files": {
+    "dev.csv": "b3c145579b70a46cd1bedae3a37c367708128aca99e306243a3f61b7ce0ae6f0",
+    "final_test.csv": "81b37982034fabad1afba61073b5c7eac72b347f3da5eaefc6e8204d3de292d5",
+    "train.csv": "97f60012d36dc694269d0c7bf96e0593e8034f93ef15fed5703b7e967db85d37"
+  },
+  "identifier_policy": "source_id + ':' + unchanged source CSV lipid_id",
+  "input_files": {
+    "dev.csv": "14049b2d849308f6d84935601fc27f63e07ec0f2775cfdfc1acc8e670d53572f",
+    "final_test.csv": "cbdfc122061529c5c8094b0881c1ee31c201b780ff3701a6dfa3f0115618e664",
+    "papers/bl_2024/dev.csv": "29db6876e83dca5dcb16fe4b6fce3c9f5ac1037a45b16300f462833501869dd4",
+    "papers/bl_2024/final_test.csv": "cc50aebb14b0830a5a9613f38f26bafea380396debac65e9630bf8e35e14a4b4",
+    "papers/bl_2024/train.csv": "15cc695c7c414f12e97caa87cf09790daf00dba7ee3e2160549b0dc4c7d1c7f7",
+    "papers/jc_2023/dev.csv": "b9cde1fc2b9333632c2a849cd4597c9fb137985adf319db5180907c330db332f",
+    "papers/jc_2023/final_test.csv": "7bfa7d2f63c15328920dca4f8e9fa017cb0f61e68a300d10dd1a94b5d3212689",
+    "papers/jc_2023/train.csv": "843b347d6a48c3d357e50fd1e4f4dea2469568dc1faf7bfd0141cb141ee4764d",
+    "papers/lm_2019/dev.csv": "311fd06f8a062e5a9887862464a27423fbd68bf935ba4fe90bd1a8660671b259",
+    "papers/lm_2019/final_test.csv": "5af3ddd13011f688e7fdccdd9c0cd3d80c707a5bb8d4e0a433a6e2de43f5e30d",
+    "papers/lm_2019/train.csv": "799c2437cb26951e9f0660bfda6ade0ff0411322e753cb34f5e21f8c4f5fe3a0",
+    "papers/lumi_2026/dev.csv": "79636da8e36565ffe6b6d2ad3bd0be226fbfe328575e65219d58c543b651fc58",
+    "papers/lumi_2026/final_test.csv": "249a55a167b122fc37dfb7ddfafda75b4810450ea30746de49dea8ae11e98056",
+    "papers/lumi_2026/train.csv": "2e72e99bc68ae762fc6c1e786aaa6cec72f429517426bca91e796910a648ad3d",
+    "papers/lx_2024/dev.csv": "9c1e7b5f1114d70eecba784ddc6e8eec4d9aa290eb5aba5542900334a950cd7a",
+    "papers/lx_2024/final_test.csv": "f436bc5651fd92f1f3f3661a53ec3ae1cf2921073cbe0e6b6d65a0444084ae42",
+    "papers/lx_2024/train.csv": "fa67a33bda6dd79aff40b1c0ec08fd433d3e7bd865855a20939f1fdf20ce453b",
+    "papers/lx_2024_2/dev.csv": "a11d5f2eb8c688630f8f3e411eac6eceb62be57fcc544aee2fa5ef234bdde7c7",
+    "papers/lx_2024_2/final_test.csv": "1e2e32220d43248276f0812fbff0c832e7dfcec8e57b217b80712f4d7fcc787a",
+    "papers/lx_2024_2/train.csv": "8a8a9e6b62ead16ddf1a592cf536ae9f69bec95182b0a106ddbf9a245a70d5be",
+    "train.csv": "a1a2550cc3d230c545bc9a240d16f6acffecbe0f2604a791a83bd79c5f5ee433"
+  },
+  "primary_metric": "Arithmetic mean of seven source-native R2 values",
+  "public_manifest_sha256": "59f67f78f038690eafe84b1b034f46f01e5c05611aa27c2a2f932ea83161485b",
+  "schema_version": 1,
+  "score_aggregation": "equal_source_mean",
+  "scoring_version": "joint_macro_r2_v1",
+  "sources": [
+    "agile",
+    "bl_2024",
+    "jc_2023",
+    "lm_2019",
+    "lumi_2026",
+    "lx_2024",
+    "lx_2024_2"
+  ],
+  "split_policy": "Unchanged v5 memberships; globally disjoint molecular connectivity",
+  "splits": {
+    "dev": {
+      "count": 669,
+      "sources": {
+        "agile": 115,
+        "bl_2024": 20,
+        "jc_2023": 36,
+        "lm_2019": 144,
+        "lumi_2026": 288,
+        "lx_2024": 25,
+        "lx_2024_2": 41
+      },
+      "unique_molecules": 669
+    },
+    "final_test": {
+      "count": 667,
+      "sources": {
+        "agile": 114,
+        "bl_2024": 20,
+        "jc_2023": 36,
+        "lm_2019": 144,
+        "lumi_2026": 288,
+        "lx_2024": 25,
+        "lx_2024_2": 40
+      },
+      "unique_molecules": 667
+    },
+    "train": {
+      "count": 3512,
+      "sources": {
+        "agile": 902,
+        "bl_2024": 92,
+        "jc_2023": 198,
+        "lm_2019": 672,
+        "lumi_2026": 1344,
+        "lx_2024": 115,
+        "lx_2024_2": 189
+      },
+      "unique_molecules": 3481
+    }
+  },
+  "target_policy": "Preserve each source's native numeric strings; no cross-source conversion",
+  "training_policy": "All train sources jointly; dev is selection-only"
+}

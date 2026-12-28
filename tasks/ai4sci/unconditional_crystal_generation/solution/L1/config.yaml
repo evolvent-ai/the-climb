@@ -1,0 +1,51 @@
+# Owner-side L1 parameters. Scientific/data-boundary invariants are repeated
+# here for review and hard-locked again in cdvae_runtime.py.
+schema: task.crystalgen_sun.l1_reference_config.v2
+
+invariants:
+  source_commit: f857f598d6f6cca5dc1ea0582d228f12dcc2c2ea
+  random_initialization: true
+  pretrained_weights: false
+  structure_only: true
+  property: scaled_lattice
+  predict_property: false
+  property_loss_weight: 0.0
+  validation_role: learning_rate_scheduler_only
+  validation_count: 9047
+  validation_sharding: exact_disjoint_rank_stride_no_padding
+  validation_aggregation: global_sample_weighted_sum_count_all_reduce
+  check_val_every_n_epoch: 5
+  checkpoint_policy: wall_clock_cutoff
+  checkpoint_monitor: wall_clock_cutoff
+  fit_budget_sec: 7200
+  fit_clock_boundary: first_synchronized_completed_optimizer_step_at_or_after_cutoff
+  gpu_contract: exactly_4_visible_cuda_devices_no_model_restriction
+  total_parameter_count: 4920414
+  trainable_parameter_count: 4920297
+  nontrainable_parameter_count: 117
+  external_graph_cache: false
+  graph_cache_policy: build_from_staged_csv_inside_outer_budget
+  external_gemnet_scales: false
+  gemnet_scale_policy: fresh_unfitted_unit_scales
+  gemnet_scale_count: 17
+  gemnet_scale_requires_grad: false
+  gemnet_scale_artifact: gemnet_scale.json
+  gemnet_scale_json: {}
+
+training:
+  devices: 4
+  max_epochs: 1000
+  teacher_forcing_max_epoch: 500
+  batch_size_per_device: 64
+  global_batch_size: 256
+  optimizer: Adam
+  learning_rate: 0.001
+  lr_scheduler: ReduceLROnPlateau
+  loader_workers: 4
+  preprocess_workers: 8
+
+generation:
+  batch_size: 1024
+  n_step_each: 100
+  step_lr: 0.0001
+  min_sigma: 0.0

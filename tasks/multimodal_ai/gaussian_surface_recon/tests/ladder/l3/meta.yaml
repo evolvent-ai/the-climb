@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tier": "agent_sota",
+  "method": {
+    "name": "GSS with complementary TSDF fusion and projective mesh refinement",
+    "description": "GSS with complementary TSDF fusion and projective mesh refinement",
+    "provenance": {
+      "arxiv_id": "2601.17835",
+      "authors": "Baowen Zhang, Chenxing Jiang, Heng Li, Shaojie Shen, Ping Tan",
+      "code_commit": "23b418c2f0f19b30b251acad6fe13445dae968c7",
+      "code_url": "https://github.com/HKUST-SAIL/Gaussian-Splatting-with-Stochastic-Solids",
+      "paper_title": "Geometry-Grounded Gaussian Splatting"
+    }
+  },
+  "metric": {
+    "name": "mean_cd",
+    "direction": "lower"
+  },
+  "reference": {
+    "path": "solution/L3",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/20b32b3a37b19de6ac4de76d8ea520146d93d5136034cdd144959ee7e06e6acb#source_sha256"
+  },
+  "score": {
+    "value": 0.445902,
+    "source_sha256": "0a499db4b46364fb28355d76102a3bf2783fbdd9b6431e5cfdbb8c920cb43ed6",
+    "signature_sha256": "e8e0dd6374befe6fd82c322d4edde7450194b0c073a0978cfc40e10f21a064d9",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/525f7743e10196dfa14bc77452165a3f7c1f2aeaf6401313c6d579d21155a63e",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/536e3d3b0422f7e69be8c4b43b7691d8a7a6af2ee40affde76f8ec5b388190ec#main",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/1f16ae87962020e0875db1f12d6a50c7840385805c75c67889d98bbdb42170e7",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/5a6d0781252c0cb438bb5d04a15b75bb58849e0e6f30a82562a11d0e865d9349"
+    ],
+    "runs": {
+      "count": 5,
+      "unit": "complete training and scoring seeds"
+    }
+  },
+  "attributes": {
+    "protocol_sha256": "6a65788df3f2814b91433a5c8151a4d8cb4f6e0a18db3711171a328ab455f422",
+    "measurement_sha256": "ce02bf927fd51b72aea0c78ec67bed6de4722e367bf32f1da66d0fd981d3487f",
+    "calibration_policy_sha256": "0b162af8bd312de48633c1bbf286cd7a6625d47ca8a4456fc82aaa406cea1b84"
+  }
+}

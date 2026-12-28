@@ -1,0 +1,174 @@
+{
+  "arxiv": "1306.3171v2",
+  "authors": "Adel Javanmard; Andrea Montanari",
+  "citations": [
+    {
+      "arxiv": "1306.3171v2",
+      "authors": "Adel Javanmard; Andrea Montanari",
+      "paper_title": "Confidence Intervals and Hypothesis Testing for High-Dimensional Regression",
+      "publication": "Journal of Machine Learning Research 15, 2869-2909 (2014)"
+    },
+    {
+      "arxiv": "1109.3714v4",
+      "authors": "Po-Ling Loh; Martin J. Wainwright",
+      "doi": "10.1214/12-AOS1018",
+      "paper_title": "High-dimensional regression with noisy and missing data: Provable guarantees with nonconvexity"
+    }
+  ],
+  "direction": "higher",
+  "method": {
+    "anchor_inclusion_probability": 1.0,
+    "coefficient_change_tolerance": 2e-07,
+    "conditional_ladder_role": null,
+    "configuration": {},
+    "contrast_directions": "all six supplied contrast loadings solved directly",
+    "covariance_stabilization": "spectral eigenvalue floor at 0.015",
+    "covariate_clipping": "observed-entry median plus or minus six scaled MADs",
+    "direction_certificate": {
+      "failure_behavior": "raise ArithmeticError on infeasibility or an invalid or excessive gap",
+      "feasibility_slack": 1e-08,
+      "maximum_primal_dual_gap": "0.00001 * max(1, primal_objective)",
+      "negative_gap_tolerance": 1e-07
+    },
+    "direction_continuation": {
+      "at_cap": "ArithmeticError; never return an uncertified primal",
+      "certificate": "fresh original G product, original clipping/recovery and all original gates",
+      "checkpoint_interval": 20,
+      "coordinate_order": "0..p-1",
+      "entry": "only finite positive original gap above tolerance with original feasibility and weak-duality healthy",
+      "evidence_scope": "one exact failed JM request repaired; same-request Direct six fast paths and saved endpoints preserved; not full qualification",
+      "maximum_sweeps": 1000,
+      "passing_fast_path": "original numerical operations and returned metadata unchanged",
+      "warm_start": "final original split L-BFGS-B dual",
+      "working_quadratic": "S=(G+G.T)/2 only in continuation updates; original G/factor certificates"
+    },
+    "direction_penalty_multiplier": 0.8,
+    "direction_program": "one full repaired-Gram minimum-variance program per supplied contrast, penalty 0.8*sqrt(log(p)/n)*L1norm(contrast)",
+    "direction_solver": "split nonnegative Gram-Lasso dual with feasible-primal recovery",
+    "direction_solver_settings": {
+      "max_function_evaluations": 6000,
+      "max_iterations": 2000,
+      "max_line_search_steps": 50,
+      "projected_gradient_tolerance": 1e-07,
+      "relative_function_tolerance_factor": 1.0
+    },
+    "interval_inflation": 2.35,
+    "main_lasso_max_iterations": 220,
+    "main_penalty_multiplier": 1.1,
+    "minimum_robust_scale": 0.25,
+    "name": "direct_loading_corrected_moment_debiased_lasso_bonferroni",
+    "non_anchor_propensity_bounds": [
+      0.35,
+      0.98
+    ],
+    "one_step_score": "raw corrected empirical moment with single-inclusion diagonal weights",
+    "penalty_rate": "sqrt(log(p) / n)",
+    "propensity_model": "ridge linear-probability fit on the three fully observed anchors",
+    "propensity_ridge": "0.08, intercept unpenalized",
+    "response_clipping": "median plus or minus six scaled MADs",
+    "score_covariance": "centered corrected score rows retaining full contrast covariance",
+    "shared_lasso_precision": {
+      "at_cap": "UNCERTIFIED_AT_CAP is recorded; no blanket all-cases certification claim",
+      "certificate": "independent curvature / KKT and objective-gap estimates recorded at checkpoints",
+      "checkpoint_block": 40,
+      "extra_sweep_cap": "4 * original iteration budget",
+      "helper_sha256": "fdd80710d3fb86294dc16e02d1a490e064a5c218234f8f2bc5394a4395d3e627",
+      "initial_main_sweeps": 220,
+      "initial_nodewise_sweeps": 140,
+      "scope": "all applicable main and nodewise fits across the three humans and candidate"
+    },
+    "simultaneous_critical_value": "two-sided Gaussian Bonferroni for all supplied contrasts",
+    "source_level_marker": 2
+  },
+  "metric": "coverage_gated_simultaneous_interval_utility",
+  "name": "direct_loading_corrected_moment_debiased_lasso_bonferroni",
+  "paper_title": "Confidence Intervals and Hypothesis Testing for High-Dimensional Regression",
+  "provenance": {
+    "artifact_sha256": "b996d61c57c5f5d6ad6fb7440f802f636249b5b216db9cd75180b19f374ff6a7",
+    "config_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "evidence": {
+      "common_minvariance_confirmation_preparation_admission": {
+        "bytes": 2370,
+        "mode": "0444",
+        "path": "jobs/issue214-quality-v2/release-review/hd-common-minvariance-repair-fresh-confirmation-admission-v1.json",
+        "sha256": "c92299668d422a0b0c8580c3ec0b2e12738c29b6769bc7901c3af0eb1dbc5909"
+      },
+      "common_minvariance_single_case": {
+        "bytes": 3605,
+        "mode": "0444",
+        "path": "jobs/issue214-quality-v2/release-review/hd-common-minvariance-repair-validation-root-result-v1.json",
+        "sha256": "85ae5d62e893daf982dc01c51cb5f36e03f26fa4826b71336de75acbc16273e1"
+      },
+      "fair_width_development": {
+        "bytes": 6196,
+        "mode": "0400",
+        "path": "jobs/issue214-quality-v2/release-review/hd-nodewise-width-development-root-result-v1.json",
+        "sha256": "76bf8eb05c28a4b93f7792264f446abcca759ac96056caad66b491d1e8ff0624"
+      },
+      "native_width_source_review": {
+        "bytes": 4618,
+        "mode": "0400",
+        "path": "jobs/issue214-quality-v2/release-review/hd-nodewise-native-width-root-source-review-v1.json",
+        "sha256": "080ca3eac579641ba6fc281eb757f6013f396c1dbec2745636ee8402bc4ce559"
+      },
+      "shared_lasso_precision": {
+        "bytes": 4845,
+        "mode": "0444",
+        "path": "jobs/issue214-quality-v2/release-review/hd-shared-lasso-precision-root-result-v1.json",
+        "sha256": "86921d210ada5d3fc0f300c1570f920c9d3a8a3cc670e46f94dd1e9cdfa2de44"
+      }
+    },
+    "source_file": {
+      "bytes": 19928,
+      "mode": "0664",
+      "path": "jobs/issue214-quality-v2/hd/native-minvariance-cd-continuation-source-v1/source/human_direct.py",
+      "sha256": "b996d61c57c5f5d6ad6fb7440f802f636249b5b216db9cd75180b19f374ff6a7"
+    },
+    "type": "clean_room_method_family_adaptation"
+  },
+  "publication": "Journal of Machine Learning Research 15, 2869-2909 (2014)",
+  "qualification": {
+    "actual_outer": {
+      "bytes": 820,
+      "path": "jobs/issue214-quality-v2/hd/nodewise-catoni-repaired-confirmation-saved-aggregate-execution-v2/actual-tool-responses/001.json",
+      "sha256": "ecb1a4e13c2423eb8eab07cabaeb32e2ea1dae8c5e4012a89096a55794517418"
+    },
+    "all_four_original_guards_required": true,
+    "case_count_per_arm": 9392,
+    "future_rung_mapping": "conditional L1=JM, L2=nodewise, L3=nodewise-Catoni; legacy source LEVEL and keys retain their original meaning",
+    "mandatory_complete_humans": [
+      "human_nodewise",
+      "human_coordinate_jm",
+      "human_direct"
+    ],
+    "private_cases": 9312,
+    "public_cases": 80,
+    "receipt": {
+      "bytes": 15668,
+      "mode": "0400",
+      "path": "jobs/issue214-quality-v2/release-review/hd-repaired-confirmation-qualified-adoption-root-result-v1.json",
+      "sha256": "41a40e972e381c24d59ba2b3c473d6c2169426c205bfd62aab71f83d99d61994"
+    },
+    "status": "qualified_repaired_independent_confirmation_release_pending",
+    "strict_gain_over_maximum_all_three_humans": 0.005,
+    "summary": {
+      "bytes": 24693,
+      "path": "jobs/issue214-quality-v2/hd/nodewise-catoni-repaired-confirmation-saved-aggregate-execution-v2/run/aggregate/results/comparison-summary.json",
+      "sha256": "3e21d69da75cf6ff8b06df2a588c8c94e45cf9e089a1bc975b876ccb0e0815bb"
+    },
+    "unordered_input_pairs_required": 6
+  },
+  "qualification_control_only": true,
+  "reconcile_note": "Complete declared direction primitives and fixed task recipes are retained. These MAR, clipping, repaired-Gram and empirical-width adaptations do not automatically inherit a complete published confidence procedure or a finite-sample simultaneous coverage guarantee. Original negative experiments remain recorded. Fresh repaired-source confirmation and formal six-panel signed release evidence are separate requirements.",
+  "release_blocked": true,
+  "score": {
+    "authority": "audit_only",
+    "image_digest": null,
+    "signature_file": null,
+    "signature_sha256": null,
+    "source_sha256": "b996d61c57c5f5d6ad6fb7440f802f636249b5b216db9cd75180b19f374ff6a7",
+    "value": null
+  },
+  "status": "qualified_source_formal_release_pending",
+  "tier": "mandatory_human_qualification_control"
+}

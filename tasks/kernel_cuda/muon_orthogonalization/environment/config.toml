@@ -1,0 +1,11 @@
+[solution]
+name = "muon-candidate"
+definition = "muon_ns_orthogonalize_bf16"
+author = "agent"
+
+[build]
+language = "python"
+source_dir = "python"
+entry_point = "kernel.py::run"
+destination_passing_style = false
+binding = "torch"

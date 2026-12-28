@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "tier": "L1",
+  "method": {
+    "name": "B97M-D4 (meta-GGA + refitted DFT-D4 dispersion)",
+    "description": "B97M-D4 (meta-GGA + refitted DFT-D4 dispersion)",
+    "provenance": {
+      "authors": "Asim Najibi, Lars Goerigk",
+      "code_url": "https://gitlab.com/libxc/libxc",
+      "doi": "10.1002/jcc.26411",
+      "paper_title": "DFT-D4 counterparts of leading meta-generalized-gradient approximation and hybrid density functionals for energetics and geometries"
+    }
+  },
+  "metric": {
+    "name": "subset_weighted_energy_accuracy",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L1",
+    "source_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/60d9ee5d972fe519e5dfca9b3ee6327b506bde6eb179a76a18c421c04bfcf236#source_sha256"
+  },
+  "score": {
+    "value": 0.677597,
+    "source_sha256": "38be9ebee9b2623b97efa64d856b9766e5f5be9466bd57877093adc7c80b934f",
+    "signature_sha256": "4399dfe4391996a47346558c055b1dc998480035afcdf4cdc3599f9049685e6a",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/a7bc60c476cbe2cf39dd6147e3b30002f4c74905d0c65b2ad5801b3e035a628a",
+    "signature_definition": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/60d9ee5d972fe519e5dfca9b3ee6327b506bde6eb179a76a18c421c04bfcf236#signature_sha256",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/22a57c5d6db4e039ac1711ded3a62dc0726a2fa05f76861a533ccf3d573cf076",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/73292e947acc2ace3ea2cc8034acc908447625d6a35973c7e9fb285c8e553a42"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete deterministic chemical single-point sweep"
+    }
+  },
+  "attributes": {}
+}

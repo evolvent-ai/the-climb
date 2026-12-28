@@ -1,0 +1,7 @@
+[
+  "definition.json",
+  "scripts/pack_solution.py",
+  "scripts/run_dev.py",
+  "scripts/profile_dev.py",
+  "scripts/muon_quality.py"
+]

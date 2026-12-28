@@ -1,0 +1,41 @@
+{
+  "schema": "task.optimizer_recipe.ladder.v1",
+  "metric": "bpb_test",
+  "direction": "lower",
+  "tie_tolerance": 0.002,
+  "tie_tolerance_policy": "FIXED-SEED (seed=1) protocol aligned with the llm_core suite: submissions train single-seed at seed 1 with the fixed data order, L2 is calibrated single-seed (seed=1), and L1/L3 retain their clean-slice historical two-seed means (measured sigma_seed ~0.00023-0.0004 << tie_tolerance = 0.002).",
+  "ladder_mode": "precomputed",
+  "eval": {
+    "protocol": "bits_per_byte",
+    "definition": "sum_nll / (ln2 * utf8_bytes_of_raw_docs); windows strided by seq_len with +1 lookahead (every token predicted exactly once except stream position 0); per-doc EOS appended; bytes count text only",
+    "test_slice": "fineweb-edu sample-10BT row-modulo candidates after exact full-document token overlap removal against all 10,066,355,165 visible training tokens and dev/test UTF-8 deduplication: 17,833 documents, 18,570,824 stream tokens, 84,753,997 UTF-8 bytes.",
+    "dev_slice_open": "fineweb-edu sample-10BT row-modulo candidates after exact full-document token overlap removal against all 10,066,355,165 visible training tokens and dev/test UTF-8 deduplication: 17,775 documents, 18,764,485 stream tokens, 85,287,314 UTF-8 bytes.",
+    "seq_len": 2048
+  },
+  "budgets": {
+    "train_tokens": 8000000000,
+    "train_wall_sec": 21600,
+    "param_budget_pct": 0.0,
+    "step_time_cap_ratio": 1.7,
+    "infer_wall_sec": 600,
+    "max_tests": 10
+  },
+  "held_out": {
+    "source": "private_pinned_image",
+    "mount": "/hidden/eval_fwedu",
+    "repo_fallback": null,
+    "note": "The current hidden slice is staged from the maintainer-private clean volume. Only dev.bin/dev_meta.json enter /data; test.bin/test_meta.json enter /hidden. The full private volume is never candidate-mounted.",
+    "identity_sha256": "0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270"
+  },
+  "horizon": {
+    "class": 6,
+    "gamma": 1.0,
+    "anchor_policy": "L4 = SmolLM2-135M released weights (identical architecture and tokenizer, 2T-token WSD-trained) scored on the clean hidden test slice via the byte-normalized --hf path. Class-6 empirical proxy: 250x the 8B token budget; its pretraining corpus includes FineWeb-Edu (optimistic bound, documented).",
+    "value": 0.86044,
+    "description": "0.86044 = pinned SmolLM2-135M released weights scored on the clean content-isolated hidden test slice (Class-6 empirical proxy, gamma = 1.0).",
+    "type": "proxy"
+  },
+  "note": "Headline bpb_test is lower-is-better. Both loop-test and final verification capture candidate source and config.yaml, train from scratch through the shared candidate executor, enforce the same budgets, and score the fresh checkpoint. Submitted checkpoints are ignored. Precomputed rung scores and their exact evidence are in l1/l2/l3/meta.yaml. Archived campaign scores and decisions are historical evidence, not current signing results.",
+  "release_ready": true,
+  "release_blocked": false
+}

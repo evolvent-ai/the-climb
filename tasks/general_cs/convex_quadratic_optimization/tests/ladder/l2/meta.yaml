@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "tier": "human_sota",
+  "method": {
+    "name": "conventional_primal_dual_mehrotra_ipm",
+    "description": "Independent infeasible-start auxiliary-slack primal-dual predictor-corrector IPM, separate Lagrangian Hessian and constraint Schur factorizations, Woodbury/primal Cholesky selection, fraction-to-boundary steps, representable strict box interior, and float64 public duality-gap stopping.",
+    "provenance": {
+      "artifact_sha256": "14b016e6aa1c4ad3fe258cd8eb6e38df21f18720c6ecf7d8e6bdc44e143bd6bf",
+      "doi": "10.1137/0802028",
+      "type": "independent_implementation_of_published_method"
+    }
+  },
+  "metric": {
+    "name": "robust_class_balanced_wall_clock_target_auc",
+    "direction": "higher"
+  },
+  "reference": {
+    "path": "solution/L2",
+    "source_definition": "Source binding from source_hashes() in infra/sign_qcqp_ladder.py, recorded in ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json sources.L2."
+  },
+  "score": {
+    "value": 0.88025087177825,
+    "source_sha256": "14b016e6aa1c4ad3fe258cd8eb6e38df21f18720c6ecf7d8e6bdc44e143bd6bf",
+    "signature_sha256": "ba8135472fedb4d94e3c8d085b5f421f6a65d2f08d45c127b9832332700adbe5",
+    "eligible": true
+  },
+  "evidence": {
+    "original": "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/944f530af8c5ef573712586ce7044f03e874e71af5ff88c17f72f05d5595a71b",
+    "signature_definition": "SHA256 of the exact ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json receipt bytes.",
+    "records": [
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/bcee38a6b785f7692fe93c548ef2a249c1786100741c0d9e87138651d636665d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@a8541927a6f7301c3923e77e0caef3a975f0f428/archives/objects/ae35a0a94774224c1b53d9af8fc26e6b89ece8a567f88a759826a4fa1e3dcf6d",
+      "hf://datasets/Jakumetsu/the-climb-bench-eval@d3afca232e2982e0bcd509e4f4ca0c66e257e342/archives/objects/3f00754c2cf2d930cc1cc48d0135368002d9f4d16e9ecb19cd8d725961e5b6c3",
+      "sha256:ba8135472fedb4d94e3c8d085b5f421f6a65d2f08d45c127b9832332700adbe5:tests/ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json"
+    ],
+    "runs": {
+      "count": 1,
+      "unit": "complete immutable-image official-panel reference measurement"
+    }
+  },
+  "attributes": {
+    "signature_file": "ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json",
+    "authority": "precomputed",
+    "status": "released",
+    "image_digest": "ghcr.io/evolvent-ai/task-convex-quadratic-optimization@sha256:b2e9115b4ab24777d7110db11008a70ebaeb2a83b4028168a2815b059d9fffd2"
+  }
+}

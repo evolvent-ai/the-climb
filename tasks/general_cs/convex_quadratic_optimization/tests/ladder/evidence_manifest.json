@@ -1,0 +1,115 @@
+{
+  "files": [
+    {
+      "bytes": 25026,
+      "install_path": "ladder/artifacts/precomputed-baseline-v2.json",
+      "path": "archives/objects/2881076563db12adb70a001cd4b7063a93e2ce48c1e22fa45a78beb4a615a8a9",
+      "sha256": "2881076563db12adb70a001cd4b7063a93e2ce48c1e22fa45a78beb4a615a8a9"
+    },
+    {
+      "bytes": 24883,
+      "install_path": "ladder/artifacts/precomputed-l1-v2.json",
+      "path": "archives/objects/df4c708b2707b2b201d297573e764c34b16935b9899b483b32cb2a23b0ae2f53",
+      "sha256": "df4c708b2707b2b201d297573e764c34b16935b9899b483b32cb2a23b0ae2f53"
+    },
+    {
+      "bytes": 24970,
+      "install_path": "ladder/artifacts/precomputed-l2-v2.json",
+      "path": "archives/objects/88b97fc591bb148bd3337662d74f59bdefc2be66f14cb9f15131844aa292495a",
+      "sha256": "88b97fc591bb148bd3337662d74f59bdefc2be66f14cb9f15131844aa292495a"
+    },
+    {
+      "bytes": 26318,
+      "install_path": "ladder/artifacts/precomputed-l3-v2.json",
+      "path": "archives/objects/bc97f4b11a6155ff3ae94926cadc0987787378028576397a7ef9709a9ed796e5",
+      "sha256": "bc97f4b11a6155ff3ae94926cadc0987787378028576397a7ef9709a9ed796e5"
+    },
+    {
+      "bytes": 41054,
+      "install_path": "ladder/artifacts/quality-v2-qcqp-v7-portable-dispatch-v6-exact-h100-v2-baseline-v2.json",
+      "path": "archives/objects/2935e8583678f687834cd5e6cb226eb7547b876c68fbef557efb46eb67a3e214",
+      "sha256": "2935e8583678f687834cd5e6cb226eb7547b876c68fbef557efb46eb67a3e214"
+    },
+    {
+      "bytes": 43369,
+      "install_path": "ladder/artifacts/quality-v2-qcqp-v7-portable-dispatch-v6-exact-h100-v2-l1-v2.json",
+      "path": "archives/objects/a242e18d2c771bbb8a2b53a3a451f9c08a415537b0b7c11d83111ed9a21c8815",
+      "sha256": "a242e18d2c771bbb8a2b53a3a451f9c08a415537b0b7c11d83111ed9a21c8815"
+    },
+    {
+      "bytes": 44325,
+      "install_path": "ladder/artifacts/quality-v2-qcqp-v7-portable-dispatch-v6-exact-h100-v2-l2-v2.json",
+      "path": "archives/objects/ae35a0a94774224c1b53d9af8fc26e6b89ece8a567f88a759826a4fa1e3dcf6d",
+      "sha256": "ae35a0a94774224c1b53d9af8fc26e6b89ece8a567f88a759826a4fa1e3dcf6d"
+    },
+    {
+      "bytes": 44434,
+      "install_path": "ladder/artifacts/quality-v2-qcqp-v7-portable-dispatch-v6-exact-h100-v2-l3-v2.json",
+      "path": "archives/objects/08a2b331ee044e55ce8e0b3dc62741072cf78d77114b3c306b6b8deb44c9c5c3",
+      "sha256": "08a2b331ee044e55ce8e0b3dc62741072cf78d77114b3c306b6b8deb44c9c5c3"
+    },
+    {
+      "bytes": 2329,
+      "install_path": "ladder/artifacts/release-quality-v2-qcqp-v7-portable-dispatch-v6-exact-h100-v2.json",
+      "path": "archives/objects/bcee38a6b785f7692fe93c548ef2a249c1786100741c0d9e87138651d636665d",
+      "sha256": "bcee38a6b785f7692fe93c548ef2a249c1786100741c0d9e87138651d636665d"
+    },
+    {
+      "bytes": 756,
+      "install_path": "ladder/artifacts/release-signing-v1.json",
+      "path": "archives/objects/db7b5c36e9d4ca873618ae2b671e6cb77af6621c4b0d4f6ac66823f065aa0aa0",
+      "sha256": "db7b5c36e9d4ca873618ae2b671e6cb77af6621c4b0d4f6ac66823f065aa0aa0"
+    },
+    {
+      "bytes": 1742,
+      "install_path": "ladder/artifacts/release-signing-v2.json",
+      "path": "archives/objects/90e8f06c7839a116e74d846ad8e8b2b313ff72f54d68075fd5ab2b7ab8a7d115",
+      "sha256": "90e8f06c7839a116e74d846ad8e8b2b313ff72f54d68075fd5ab2b7ab8a7d115"
+    },
+    {
+      "bytes": 133,
+      "install_path": "_solution/reference_domain.json",
+      "path": "archives/objects/b096632d945bd3269b0040847756745a993d3646bd0c5ede062c676336279042",
+      "sha256": "b096632d945bd3269b0040847756745a993d3646bd0c5ede062c676336279042"
+    },
+    {
+      "bytes": 264,
+      "install_path": "private/release_panel_v3.json",
+      "path": "archives/objects/cdb844c2390f40423a783d117d3a4ed73019264db7fec68b46f6907734a14d0c",
+      "sha256": "cdb844c2390f40423a783d117d3a4ed73019264db7fec68b46f6907734a14d0c"
+    },
+    {
+      "bytes": 45853,
+      "install_path": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-baseline-v2.json",
+      "path": "archives/objects/a80e4664c8ec7191c1968c00859247a8da5d5f645bc7e5cd0eb4064541b0f5c7",
+      "sha256": "a80e4664c8ec7191c1968c00859247a8da5d5f645bc7e5cd0eb4064541b0f5c7"
+    },
+    {
+      "bytes": 48296,
+      "install_path": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-l1-v2.json",
+      "path": "archives/objects/09be41bb77864e545587961e62165a8bef03a394723c6b9067e79d15310e08e5",
+      "sha256": "09be41bb77864e545587961e62165a8bef03a394723c6b9067e79d15310e08e5"
+    },
+    {
+      "bytes": 48998,
+      "install_path": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-l2-v2.json",
+      "path": "archives/objects/2b806c0d0cdb5c6302519b7e7d26780acd6be2ef78a99ec809768fc221b3557e",
+      "sha256": "2b806c0d0cdb5c6302519b7e7d26780acd6be2ef78a99ec809768fc221b3557e"
+    },
+    {
+      "bytes": 49097,
+      "install_path": "ladder/artifacts/opt-qp-20261218-502d3d7b9cc6-l3-v2.json",
+      "path": "archives/objects/5026ccfca2b64a21ea716bdb6e3ce9c3cd6d4d13e06d62b346e7bac6a755cc22",
+      "sha256": "5026ccfca2b64a21ea716bdb6e3ce9c3cd6d4d13e06d62b346e7bac6a755cc22"
+    },
+    {
+      "bytes": 2245,
+      "install_path": "ladder/artifacts/release-opt-qp-20261218-502d3d7b9cc6.json",
+      "path": "archives/objects/ba8135472fedb4d94e3c8d085b5f421f6a65d2f08d45c127b9832332700adbe5",
+      "sha256": "ba8135472fedb4d94e3c8d085b5f421f6a65d2f08d45c127b9832332700adbe5"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "46f2a7891af9902c4d7f3d8194ac97f4dc957117",
+  "schema_version": 2
+}

@@ -1,0 +1,47 @@
+{
+  "calibration_image_digest_sha256": "ba0fbf70ae98d96b57de810bf5eb88487f815ec728711400a8f2c538189bef91",
+  "direction": "higher",
+  "frontierstats_scope_level": 2,
+  "held_out": {
+    "alt_reps_per_formal_family": 64,
+    "formal_families": 20,
+    "loop_test_panel_policy": "fresh_private_per_call",
+    "null_reps_per_formal_family": 500,
+    "release_audit_manifest_sha256": "d1d8671070e4a3fa7f84ef53b3350162a1bfa9d597a3df61ecd228de1f4ad2b1",
+    "release_audit_roots": 5,
+    "release_audit_version": "frontierstats-covariate-shift-cit-l2-audit-v4-independent-seeds",
+    "release_panel_blocks": 5,
+    "release_panel_fingerprint_sha256": "5944431c5bdde5d1cc789d7f7d0f893762a8455eeacd27f07450fcd02840986f",
+    "release_panel_policy": "fixed_private_versioned",
+    "release_panel_version": "frontierstats-covariate-shift-cit-l2-final-v4",
+    "reps_per_stress_truth": 0,
+    "stress_families": 0,
+    "suite_version": "frontierstats-covariate-shift-cit-l2-v2-independent-seeds",
+    "type": "generated_matched_pairs"
+  },
+  "held_out_confidentiality": "fixed_private_versioned_panel_root_parameters_pairing_and_truth",
+  "horizon": {
+    "class": 5,
+    "gamma": 1.0,
+    "type": "theoretical_bound",
+    "value": 1.0
+  },
+  "ladder_mode": "precomputed",
+  "ladder_mode_justification": "Candidate source is evaluated once on the fixed 11,280-case panel. Baseline and L1-L3 anchors are measured on the identical panel and bound by signed release receipts; scientific or source changes require recalibration and re-signing.",
+  "metric": "route_validity_gated_cit_utility",
+  "release_blocked": false,
+  "release_blocker": "",
+  "release_ready": true,
+  "rung_semantics": "algorithmic_reference_anchors_not_scientific_difficulty_levels",
+  "schema_version": 1,
+  "test_oracle": {
+    "rung_anchors": {
+      "L1": 0.6067302563891511,
+      "L2": 0.6614136392649058,
+      "L3": 0.9200230279454921,
+      "baseline": 0.0
+    }
+  },
+  "tie_tolerance": 0.01,
+  "time_limit_sec": 5400
+}

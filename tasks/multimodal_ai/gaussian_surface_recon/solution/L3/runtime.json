@@ -1,0 +1,23 @@
+{
+  "packages": [],
+  "repositories": {
+    "gss": {
+      "url": "https://github.com/HKUST-SAIL/Gaussian-Splatting-with-Stochastic-Solids.git",
+      "commit": "23b418c2f0f19b30b251acad6fe13445dae968c7"
+    }
+  },
+  "extensions": [
+    {
+      "repository": "gss",
+      "path": "submodules/diff-gaussian-rasterization",
+      "rename": [
+        "diff_gaussian_rasterization",
+        "diff_geometry_rasterization"
+      ]
+    },
+    {
+      "repository": "gss",
+      "path": "submodules/warp-patch-ncc"
+    }
+  ]
+}

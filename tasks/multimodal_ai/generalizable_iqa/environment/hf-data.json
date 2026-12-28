@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-data",
+      "revision": "8c6509703ab98b2b829f90a4fe13441213d9fc41",
+      "files": [
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/participant/38c57327eb1fdd4bd6a43b38d4e96fe585f85865/visible/train/koniq/images.npy",
+          "bytes": 3807990987,
+          "sha256": "20739a305766e1966cfafb9eb61d2f1ed39ff08fe662e772d35706a2e7def718",
+          "destinations": [
+            "visible/train/koniq/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/participant/38c57327eb1fdd4bd6a43b38d4e96fe585f85865/visible/train/koniq/labels.npy",
+          "bytes": 28312,
+          "sha256": "738b2341a1694134bcae01f4db95f1c6fcd31a773ff32dcdba04dc079bf88474",
+          "destinations": [
+            "visible/train/koniq/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/participant/38c57327eb1fdd4bd6a43b38d4e96fe585f85865/visible/train/koniq/names.txt",
+          "bytes": 105540,
+          "sha256": "beaf692769839b33fc9c107a6b22e14d63f89525d261441ee413da72449a7aeb",
+          "destinations": [
+            "visible/train/koniq/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/participant/38c57327eb1fdd4bd6a43b38d4e96fe585f85865/visible/val/koniq/images.npy",
+          "bytes": 540789638,
+          "sha256": "018454d374729da3494bf147744c3c0d7fc61a6e07eb46af6b8fc019667bcc09",
+          "destinations": [
+            "visible/val/koniq/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/participant/38c57327eb1fdd4bd6a43b38d4e96fe585f85865/visible/val/koniq/labels.npy",
+          "bytes": 4128,
+          "sha256": "b9d74cd24bf8b7520507c4590edfce2952fc1f6056302497e321a6fc620d9d5f",
+          "destinations": [
+            "visible/val/koniq/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/participant/38c57327eb1fdd4bd6a43b38d4e96fe585f85865/visible/val/koniq/names.txt",
+          "bytes": 14999,
+          "sha256": "2058d0ad9902d5f27e731ef395cf0c19532d912a7166e08f5ad5eaf6f94f8d07",
+          "destinations": [
+            "visible/val/koniq/names.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "repo_id": "Jakumetsu/the-climb-bench-eval",
+      "revision": "604d8701c824314cd7d4c56dcbba82fd3aceb5de",
+      "files": [
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/agiqa/images.npy",
+          "bytes": 19951254,
+          "sha256": "366fb31cd20b02ff61ceee41e2ce51ea853a9c491b3d548e30be65f29ba7f6db",
+          "destinations": [
+            "hidden/agiqa/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/agiqa/labels.npy",
+          "bytes": 2516,
+          "sha256": "6bc16b93cf8786ec044dd60c70c5072e363b68b9d949fc22522d84b8ebbf13ed",
+          "destinations": [
+            "hidden/agiqa/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/agiqa/names.txt",
+          "bytes": 13578,
+          "sha256": "921021b87c2ac7fb793e676158195869217e370a14f75daf3e90730d2d4a8707",
+          "destinations": [
+            "hidden/agiqa/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/csiq/images.npy",
+          "bytes": 70843116,
+          "sha256": "4a47cf658d56b12d12a5030dadbbe8f03f65899f454f86d039b4ea55aa2fe7e3",
+          "destinations": [
+            "hidden/csiq/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/csiq/labels.npy",
+          "bytes": 824,
+          "sha256": "519ad1e814963c02a7cc3571cfd4ec8332ebd8f7bc3c9ffa2a181963de99f378",
+          "destinations": [
+            "hidden/csiq/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/csiq/names.txt",
+          "bytes": 3676,
+          "sha256": "a954e24f4ab0ad9451eca80e28178bc2adae66ffb201e729f60e0ccf71d379e3",
+          "destinations": [
+            "hidden/csiq/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/kadid/images.npy",
+          "bytes": 121813046,
+          "sha256": "fac90cae167cc9b570faeb5063a193d1850ee7674049a920a1a984d14167272a",
+          "destinations": [
+            "hidden/kadid/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/kadid/labels.npy",
+          "bytes": 1728,
+          "sha256": "5796a71171f26f8aa2e9b30aab58f08465467a1e0ef8e9e0822aac1dddc6db27",
+          "destinations": [
+            "hidden/kadid/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/kadid/names.txt",
+          "bytes": 5600,
+          "sha256": "ba6dc250b0e608111b9ed7587a4bda713a34a9de98f219cca343963279888885",
+          "destinations": [
+            "hidden/kadid/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/koniq/images.npy",
+          "bytes": 216772821,
+          "sha256": "e95badb89841e2868bd4930163581042a09dfb60de09afa4138293e99277f45e",
+          "destinations": [
+            "hidden/koniq/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/koniq/labels.npy",
+          "bytes": 1736,
+          "sha256": "828e2971ba6c86378a1e76541c59cdf2ba9c35983b6689466f614060959f4066",
+          "destinations": [
+            "hidden/koniq/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/koniq/names.txt",
+          "bytes": 6009,
+          "sha256": "223d6ce1ffef9d1c219ff57d9a627d0cd40466bca5fa1f46c34d4a441c45430d",
+          "destinations": [
+            "hidden/koniq/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/livew/images.npy",
+          "bytes": 46715211,
+          "sha256": "c0795d5b38808be71ef1f7655fba5e21d0bb6ba1b45692646f7bcbb3836d1384",
+          "destinations": [
+            "hidden/livew/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/livew/labels.npy",
+          "bytes": 1060,
+          "sha256": "d8e8e4e23dae5af982273507112f140ba7e60eac63764f3234674ccf706dbf5f",
+          "destinations": [
+            "hidden/livew/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/livew/names.txt",
+          "bytes": 1869,
+          "sha256": "18a1dcbde3e3a4db6f0552ec642677038ab8c0397e1553e0a09494cfdf5b5b5c",
+          "destinations": [
+            "hidden/livew/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/pipal/images.npy",
+          "bytes": 119317014,
+          "sha256": "bc73ab62d949943d95a1f2aa880f237a5984702fd853d2ae20d73f90a6494d89",
+          "destinations": [
+            "hidden/pipal/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/pipal/labels.npy",
+          "bytes": 3840,
+          "sha256": "d2b21c067cd503fa6f4afa2c975795dbea971393dbf0a4cb81439a5874edd757",
+          "destinations": [
+            "hidden/pipal/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/pipal/names.txt",
+          "bytes": 14848,
+          "sha256": "b43f55416a4e00908e80221336ca3176b4e07e8fa9f10f4b148056d9bf3fd133",
+          "destinations": [
+            "hidden/pipal/names.txt"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/spaq/images.npy",
+          "bytes": 30562278,
+          "sha256": "ee919dcf2bb3502eeb6277eb4529cc41c87671bd3d89028ded26a612cfd17771",
+          "destinations": [
+            "hidden/spaq/images.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/spaq/labels.npy",
+          "bytes": 1908,
+          "sha256": "87c526eeed79f48c437b560aeef5885960f4c3610afe16edf4408155731d356a",
+          "destinations": [
+            "hidden/spaq/labels.npy"
+          ]
+        },
+        {
+          "path": "resources/multimodal_ai/generalizable_iqa/grader/60548ebb9f6f1144e1fdb7406ab66c592b680298/hidden/spaq/names.txt",
+          "bytes": 4450,
+          "sha256": "ee0a39b83daa8a328050983ce8fd50571f5e0e90891a42d18e9dd6fb5e400bb5",
+          "destinations": [
+            "hidden/spaq/names.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "files": [
+        {
+          "bytes": 5608799013,
+          "destinations": [
+            "source-archives/koniq10k_1024x768.zip"
+          ],
+          "path": "resources/multimodal_ai/generalizable_iqa/source-archives/ea73b96de191c4fd5168699abb9d3ae5ec0c459881e413b28fc0c32537ed7592/koniq10k_1024x768.zip",
+          "sha256": "ea73b96de191c4fd5168699abb9d3ae5ec0c459881e413b28fc0c32537ed7592"
+        }
+      ],
+      "repo_id": "Jakumetsu/the-climb-bench-eval",
+      "revision": "dfe3a8fe3944a52fe6cd46ab4cfa23c37a0e90f0"
+    }
+  ]
+}

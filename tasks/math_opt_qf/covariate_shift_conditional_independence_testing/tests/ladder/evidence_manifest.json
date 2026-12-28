@@ -1,0 +1,61 @@
+{
+  "files": [
+    {
+      "bytes": 4797,
+      "install_path": "ladder/artifacts/agent_calibration_v1.json",
+      "path": "archives/objects/8bc48720c086803aae201bdc28e31a5d5ba5811ce709d9834c93244d3e50e8ee",
+      "sha256": "8bc48720c086803aae201bdc28e31a5d5ba5811ce709d9834c93244d3e50e8ee"
+    },
+    {
+      "bytes": 2985,
+      "install_path": "ladder/artifacts/l1_release_v1.json",
+      "path": "archives/objects/d6af3733ad14fd08f861437fa73c9aae0194f23a5f6be18539624a65719d44cb",
+      "sha256": "d6af3733ad14fd08f861437fa73c9aae0194f23a5f6be18539624a65719d44cb"
+    },
+    {
+      "bytes": 2987,
+      "install_path": "ladder/artifacts/l2_release_v1.json",
+      "path": "archives/objects/4d0f0ee28e991fe6c679f0fafe1b9edd4d6a0840c73843d594502659fd4872f4",
+      "sha256": "4d0f0ee28e991fe6c679f0fafe1b9edd4d6a0840c73843d594502659fd4872f4"
+    },
+    {
+      "bytes": 2643,
+      "install_path": "ladder/artifacts/l3_independent_review.json",
+      "path": "archives/objects/6eb761f04919772abfdfefe6460a0d069603afb5154abe466a037855b06a6436",
+      "sha256": "6eb761f04919772abfdfefe6460a0d069603afb5154abe466a037855b06a6436"
+    },
+    {
+      "bytes": 3163,
+      "install_path": "ladder/artifacts/l3_release_v1.json",
+      "path": "archives/objects/320dfbdfe017e62ea7281d808c87ae0fb7e7dc3dc28ab21208d09beb6d03eccb",
+      "sha256": "320dfbdfe017e62ea7281d808c87ae0fb7e7dc3dc28ab21208d09beb6d03eccb"
+    },
+    {
+      "bytes": 1568,
+      "install_path": "ladder/artifacts/nop_e2e_v1.json",
+      "path": "archives/objects/057260854ee0b19b8eb5c5dc68640813bd6ad3919f34871b602a942d4ea941c4",
+      "sha256": "057260854ee0b19b8eb5c5dc68640813bd6ad3919f34871b602a942d4ea941c4"
+    },
+    {
+      "bytes": 756,
+      "install_path": "ladder/artifacts/oracle_e2e_v1.json",
+      "path": "archives/objects/49ff8f28490fd64efbcfde21683a235a87cf92610c6b0cda5c2517d11a32a48f",
+      "sha256": "49ff8f28490fd64efbcfde21683a235a87cf92610c6b0cda5c2517d11a32a48f"
+    },
+    {
+      "bytes": 25973,
+      "install_path": "ladder/artifacts/release_audit_v1.json",
+      "path": "archives/objects/ad47be8c5eaf5d4d43cd5585cf91be318c16be2610b2affc131167e4a8b5af76",
+      "sha256": "ad47be8c5eaf5d4d43cd5585cf91be318c16be2610b2affc131167e4a8b5af76"
+    },
+    {
+      "bytes": 6167,
+      "install_path": "ladder/artifacts/release_fixed_v1.json",
+      "path": "archives/objects/eb1e2b555c06b9ee01713db5f0fc48318d8b476824d4e30325c1b8b610eb2a75",
+      "sha256": "eb1e2b555c06b9ee01713db5f0fc48318d8b476824d4e30325c1b8b610eb2a75"
+    }
+  ],
+  "repository": "Jakumetsu/the-climb-bench-eval",
+  "revision": "ad89ae89bf3109a4b31cf00014854d49ef7755cb",
+  "schema_version": 2
+}
