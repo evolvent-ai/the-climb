@@ -34,7 +34,7 @@ dependencies = []
 modal = ["modal>=1.4.3,<2"]
 
 [project.urls]
-Homepage = "https://the-climb-c78.pages.dev/"
+Homepage = "https://the-climb-bench.ai/"
 Repository = "https://github.com/evolvent-ai/the-climb"
 Issues = "https://github.com/evolvent-ai/the-climb/issues"
 
