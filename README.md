@@ -6,6 +6,8 @@
     </picture>
   </a>
 
+<h1 align="center">The Climb: Benchmarking AI&nbsp;Agents<br> on Research Hill&nbsp;Climbing</h1>
+
 <p>
   <a href="https://the-climb-bench.ai/"><img src="docs/assets/badges/website.svg" alt="Website" height="28"></a>
   <a href="https://the-climb-bench.ai/#/leaderboard"><img src="docs/assets/badges/leaderboard.svg" alt="Leaderboard" height="28"></a>
