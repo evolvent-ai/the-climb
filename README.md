@@ -2,7 +2,7 @@
   <a href="https://the-climb-bench.ai/">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/the-climb.png">
-      <img src="docs/assets/the-climb.gif" width="100%" alt="The Climb — Benchmarking AI agents as independent researchers">
+      <img src="docs/assets/the-climb.gif" width="100%" alt="The Climb: Benchmarking AI Agents on Research Hill Climbing">
     </picture>
   </a>
 
