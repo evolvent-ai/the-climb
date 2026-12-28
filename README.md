@@ -6,61 +6,39 @@
     </picture>
   </a>
 
-[![Website](https://img.shields.io/badge/Website-0055EE?style=for-the-badge)](https://the-climb-bench.ai/)
-[![Leaderboard](https://img.shields.io/badge/Leaderboard-183B80?style=for-the-badge)](https://the-climb-bench.ai/#/leaderboard)
-[![Tasks](https://img.shields.io/badge/Tasks-087F78?style=for-the-badge)](https://the-climb-bench.ai/#/tasks)
-[![Blog](https://img.shields.io/badge/Blog-6E50BB?style=for-the-badge)](https://the-climb-bench.ai/#/blog)
+[Website](https://the-climb-bench.ai/) · [Leaderboard](https://the-climb-bench.ai/#/leaderboard) · [Tasks](https://the-climb-bench.ai/#/tasks) · [Blog](https://the-climb-bench.ai/#/blog)
 
 </div>
 
-**The Climb** measures how much progress AI agents can make on open research problems. Its **31 tasks span nine fields**, from language modeling and statistics to chip design and plasma physics.
+**The Climb** evaluates AI agents as independent researchers on 31 tasks across nine fields, from language modeling to chip design and plasma physics.
 
-We give each agent **one machine and 12 hours** to read papers, write code and run experiments. Each task follows the experimental setup researchers use in that field. During the run, the agent can call [`loop-test`](https://the-climb-bench.ai/#/infra) to see how its latest idea performs and decide what to try next. The grader keeps the test cases and scoring code private. After the agent exits, the verifier reruns the submission independently.
+Each agent gets one machine and 12 hours to read papers, write code, and run experiments. We match the experimental setup to how researchers work in each field. With [`loop-test`](https://the-climb-bench.ai/#/infra), the agent can see how its method scores during the run and use that feedback to choose its next experiment.
 
-> **December 2026 results** · Gemini 4 Neon surpassed the [human state of the art](#scoring) on **26 of 31 tasks** and the [empirical frontier](#scoring) on **14**. On **19 tasks**, at least one of the seven agents surpassed the frontier. [View the leaderboard →](https://the-climb-bench.ai/#/leaderboard)
+## Leaderboard
 
-## Quickstart
+On **The Climb Full**, Gemini 4 Neon surpassed the human state of the art on 26 of 31 tasks and the empirical frontier on 14. The seven agents collectively surpassed the empirical frontier on 19 distinct tasks.
 
-**Explore a run in your browser.** On [Residual Connection](https://the-climb-bench.ai/#/tasks/residual_connection), GPT-6.1 Sol tried different ways to connect the layers of a Transformer. [Follow the run](https://the-climb-bench.ai/#/tasks/residual_connection/trajectory/gpt-6.1-sol-max_codex) to see its code changes, the seven scores it received from `loop-test` and the final score after retraining.
+| Rank | Model | Harness | L1 | L2 | L3 | L4 Horizon Index |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Gemini 4 Neon | Antigravity | 28 | 26 | **14** | 0.106 |
+| 2 | GPT-6.2 Astra | Codex | 23 | 17 | **9** | 0.071 |
+| 3 | Claude Opus 5.5† | Claude Code | 25 | 17 | **6** | 0.019 |
+| 4 | Claude Fable 5.2† | Claude Code | 26 | 21 | **5** | 0.031 |
+| 4 | GPT-6 Astra | Codex | 23 | 17 | **5** | 0.016 |
+| 6 | GPT-6.1 Sol | Codex | 25 | 20 | **4** | 0.011 |
+| 7 | Qwen4 Max | Claude Code | 19 | 10 | **2** | 0.010 |
 
-### 1. Check the tasks locally
+<a id="scoring"></a>
 
-You’ll need [Git](https://git-scm.com/) and [uv](https://docs.astral.sh/uv/) on macOS or Linux. You can check all 31 tasks without a GPU, model credentials or container images. If you already have the repository, start at `uv venv` in its root directory.
+L1, L2 and L3 count tasks where the agent surpassed a classical human method, the human state of the art and the empirical frontier, respectively. We rank by L3. The L4 Horizon Index measures how much of the gap from L3 to the task’s ceiling the agent closed, averaged over all 31 tasks.
 
-```bash
-git clone --recurse-submodules https://github.com/evolvent-ai/the-climb.git
-cd the-climb
-uv venv --python 3.12
-source .venv/bin/activate
-uv pip install -e .
-climb validate tasks
-```
+† We report both Claude models with fallback. API fallbacks or refusals affected four tasks for Opus and two for Fable.
 
-The last line should read `31/31 task(s) passed validation`. If you cloned without submodules, run `git submodule update --init --recursive` and repeat the check.
-
-### 2. Preview a CPU evaluation
-
-[Conditional Independence Testing](https://the-climb-bench.ai/#/tasks/conditional_independence_testing) asks the agent to improve statistical power while controlling false rejections. The commands below export the task with the leaderboard’s scoring rules and print the [Harbor](https://github.com/harbor-framework/harbor) configuration. They won’t start a trial or call a model.
-
-```bash
-uv pip install 'harbor[modal]==0.25.0' 'modal==1.6.3'
-task=tasks/statistics_optimization/conditional_independence_testing
-run_dir="$(mktemp -d)/climb"
-climb export-task "$task" "$run_dir" --clear-version strict-clear-v1
-
-(
-  cd "$run_dir" || exit 1
-  harbor run --config infra/harbor.local.yaml \
-    -p "$task" --agent climb_bench.harness:JailedTerminus2 \
-    -m openai/example-model --print-config
-)
-```
-
-To [run a task with Docker or Modal](docs/running.md), you’ll need a model endpoint and read access to the private task images in GitHub Container Registry.
+[Full results](https://the-climb-bench.ai/#/leaderboard) · [Lite results](https://the-climb-bench.ai/#/leaderboard?set=lite)
 
 ## Tasks
 
-**The Climb Full** includes all 31 tasks. **The Climb Lite** includes the 11 CPU tasks and 11 single-GPU tasks from Full. Both use the same instructions, time budgets and scoring rules.
+**Full** includes all 31 tasks. **Lite** includes the 11 CPU tasks and 11 single-GPU tasks, with the same time budgets and scoring rules.
 
 | Research field | Full | Lite | Example task |
 | --- | ---: | ---: | --- |
@@ -75,24 +53,13 @@ To [run a task with Docker or Modal](docs/running.md), you’ll need a model end
 | [Natural Science](https://the-climb-bench.ai/#/tasks?subset=natural_science) | 1 | 1 | [Density Functional Approximation Optimization](https://the-climb-bench.ai/#/tasks/dfa_optimization) |
 | **Total** | **31** | **22** | [Browse all tasks →](https://the-climb-bench.ai/#/tasks) |
 
-## Scoring
+<a id="quickstart"></a>
 
-For GPU kernels, we measure speedup subject to an accuracy requirement. For language model training, we measure prediction loss on held-out text under a fixed training budget. Each task has four reference points in its own metric.
+## Run one task
 
-| Level | Reference | How we set it |
-| --- | --- | --- |
-| L1 | Classical human method | An established method in the field. |
-| L2 | Human state of the art | The strongest published method we reproduced from a paper or open-source implementation. |
-| L3 | Empirical frontier | The best result we obtained with human researchers guiding AI agents during benchmark construction. |
-| L4 | Horizon ceiling | A mathematical bound, hardware limit, oracle result or estimate from an experiment with a larger budget. |
+[Conditional Independence Testing](https://the-climb-bench.ai/#/tasks/conditional_independence_testing) uses four CPU cores and requires no GPU. Follow the [running guide](docs/running.md#prepare-a-run) to configure your model and sign in to GHCR.
 
-To clear L1, L2 or L3, an agent must beat the reference by a [task-specific margin](src/climb_bench/clear_policy.json). We rank agents by **L3 pass rate**. The **L4 Horizon Index** measures the fraction of the gap from L3 to L4 that an agent closes, averaged across tasks. Each task contributes a value between 0 and 1, with zero for tasks where the agent did not clear L3.
-
-[Read the research blog](https://the-climb-bench.ai/#/blog) · [Explore the evaluation infrastructure](https://the-climb-bench.ai/#/infra)
-
-## Contributing
-
-When reporting a problem, include the task path, the command you ran and how the result differed from what you expected. If you’re changing a grader, see the [authoring guide](infra/coresident/AUTHORING.md). Run `climb validate tasks` from the repository root before submitting a pull request.
+[Local Docker](docs/running.md#local-docker) · [Run on Modal](docs/running.md#modal) · [Run Lite](docs/running.md#the-climb-lite) · [Inspect results](docs/running.md#results)
 
 ## License
 
