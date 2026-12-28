@@ -61,6 +61,28 @@ L1, L2 and L3 count tasks where the agent surpassed a classical human method, th
 
 [Local Docker](docs/running.md#local-docker) · [Run on Modal](docs/running.md#modal) · [Run Lite](docs/running.md#the-climb-lite) · [Inspect results](docs/running.md#results)
 
+## Infrastructure
+
+During a run, the agent can call `loop-test` to score its current work and decide what to try next. Each task limits how many times it can do this. [Bubblewrap](https://github.com/containers/bubblewrap) (`bwrap`) keeps the grader and hidden data outside the agent’s sandbox while both share the same hardware.
+
+```text
++------ One Harbor task container (shared CPU / GPU) -----+
+|                                                         |
+|  +-- bwrap sandbox --+                 +-------------+  |
+|  |                   | -- loop-test -> | Grader      |  |
+|  | Agent + workspace |                 | Hidden data |  |
+|  |                   | <-- feedback -- |             |  |
+|  +-------------------+                 +-------------+  |
+|                                                         |
++---------------------------------------------------------+
+```
+
+**Bring your own harness.** We use Harbor’s agent import path to load thin `Jailed*` wrappers without patching Harbor. For an installed CLI, follow `JailedKimiCli` in [`src/climb_bench/harness.py`](src/climb_bench/harness.py). Inherit from `JailedInstalledMixin` and your Harbor agent, then set `_JAIL_MAIN_MARKER` to uniquely identify the command that starts your agent. The mixin runs that command through [`bwrap_launch.sh`](infra/coresident/bwrap_launch.sh). Pass your class to Harbor with `--agent climb_bench.harness:JailedMyAgent`.
+
+[GPU Sandboxes on Modal](https://modal.com/docs/guide/sandbox-resources#gpu-sandboxes) require `runtime="gvisor"`. Local Docker runs use our [Compose configuration](infra/docker-compose.local.yaml) to allow nested Linux namespaces without gVisor.
+
+[Read the infrastructure blog →](https://the-climb-bench.ai/#/infra)
+
 ## License
 
 [MIT](LICENSE)
