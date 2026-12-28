@@ -1,0 +1,81 @@
+schema_version = "3.2"
+artifacts = [
+  { source = "/app/source", destination = "submission-source", exclude = [".venv", "**/.venv"] },
+  { source = "/var/lib/task-provider-evidence", destination = "provider-evidence" },
+  { source = "/var/lib/task/evaluations", destination = "loop-test-evaluations" },
+  { source = "/var/log/loop-test.log", destination = "loop-test.log" },
+]
+
+[task]
+name = "tasks/sparse_linear_programming"
+description = "Improve a basic GPU LP solver for certified time-to-accuracy on hidden large sparse instances."
+keywords = ["linear_programming", "gpu", "cuda", "sparse_linear_algebra", "scientific_computing", "numerical_optimization"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "statistics_optimization"
+difficulty = "expert"
+tags = ["optimization", "linear_programming", "cuda", "h100", "source_optimization"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+gpus = 1
+gpu_types = ["H100!"]
+cpus = 32
+memory_mb = 65536
+storage_mb = 65536
+build_timeout_sec = 3600
+network_mode = "public"
+docker_image = "ghcr.io/evolvent-ai/task-sparse-linear-programming@sha256:e311c9638d087083b4a4ee7dce6a3a986e19e7c6ad0a61a9b1f00400f53762e8"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 180
+start_period_sec = 10
+retries = 3
+
+[files]
+fixed = ["task_candidate_adapter.c", "build_candidate.py"]
+
+[budgets]
+agent_wall_sec = 43200
+build_wall_sec = 300
+infer_wall_sec = 60  # Each LP is tested once at the formal 1e-6 accuracy target.
+max_tests = 10
+
+[[inputs]]
+name = "sparse_lp_generated_v3"
+type = "synthetic_generator"
+generator = "tests/provision_fresh_suite.py"
+revision = "a10ebae0b02623b95d4a79a8b415ef69898c9e7f970d44290f4e0f9f56412b1b"
+phases = ["loop-test", "verifier"]
+note = "Four structural profiles; private seeds never enter the candidate namespace."
+
+[[inputs]]
+name = "pglib_opf_v23_07_dc_lp"
+type = "public_dataset"
+registry = "https://github.com/power-grid-lib/pglib-opf"
+revision = "v23.07@dc6be4b2f85ca0e776952ec22cbd4c22396ea5a3"
+phases = ["agent", "loop-test", "verifier"]
+note = "CC-BY-4.0 PGLib cases transformed into static and ramped multi-period DC dispatch LPs with compact convex-cost epigraphs."
+
+[[inputs]]
+name = "mittelmann_continuous_lp"
+type = "public_dataset"
+registry = "https://plato.asu.edu/ftp/lptestset/"
+revision = "f198e41495509439046d07557beb2d0385f239a32eb594ff1688fc6b357b1492"
+phases = ["agent", "loop-test", "verifier"]
+note = "Railway set-cover relaxations and patient-distribution transport LPs; source and lossless MPS hashes are pinned in environment/data/source_manifest.json."

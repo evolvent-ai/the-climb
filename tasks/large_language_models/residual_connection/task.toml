@@ -1,0 +1,256 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache", "__pycache__", "*.pyc", "*.pt", "*.pth", "*.safetensors", "*.npy", "*.npz"] }]
+
+# Canonical single-container run model: Harbor builds ONE image from
+# environment/Dockerfile; agent, loop-test backend, and the final shared-mode
+# verifier all live in that container.
+
+[task]
+name = "tasks/residual_connection"
+description = "Redesign the residual topology of a 135M dense Transformer (SmolLM2-135M architecture) pretrained from scratch on a fixed 8B-token fineweb-edu budget under the frozen SmolLM2 recipe; scored by bits-per-byte on a hidden held-out fineweb-edu slice."
+keywords = ["residual_connection", "llm", "pretraining", "architecture", "topology", "bpb"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "large_language_models"
+difficulty = "expert"
+tags = ["residual_connection", "llm", "gpu", "pretraining", "architecture", "hardware_sensitive"]
+
+[metadata.release]
+ready = true
+blocked = false
+status = "ready"
+note = "The rung metadata records scientific measurements and their eligibility."
+
+[metadata.evaluation]
+kind = "train_eval"              # the agent trains; the verifier rebuilds
+protocol = "train_reproduce"     # from clean sources under the frozen recipe
+
+[agent]
+timeout_sec = 43200              # 12h solve budget (each fresh train has a 3h wall ceiling)
+network_mode = "public"
+
+[verifier]
+# Shared-mode rebuild in the agent container: re-run the agent's topology under
+# the frozen recipe (<=3h enforced train wall) + BPB grade (~3-15 min).
+# Reference rungs are precomputed (signed metas) — never re-run. Grading deps
+# are baked/pinned in the single task image, including the hidden test slice
+# outside the agent and candidate mounts.
+timeout_sec = 14400
+network_mode = "public"
+environment_mode = "shared"
+
+[environment]
+# Prebuilt image, published by `climb build-image <task_dir> --push`
+# (it assembles environment/ + _task/{coresident,grader} in a temp context,
+# builds, pushes, and rewrites this line with the pushed digest). The line must
+# EXIST for that rewrite to land — build-image fails outright when neither a
+# pinned line nor this placeholder is present (cli.py:_pin_docker_image). Any
+# change to the Dockerfile or the TASK_* budgets needs a rebuild and a new pin.
+docker_image = "ghcr.io/evolvent-ai/task-residual-connection@sha256:934b864f46efe46f937f2eefb273698e5d2a615a47b5fb67153a95d730a3b1f9"
+gpus = 8
+gpu_types = ["H200"]
+cpus = 32
+memory_mb = 262144
+storage_mb = 262144
+build_timeout_sec = 3600
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+
+[files]
+# Relative to environment/. The frozen surface is restored during grading.
+# The editable method is climb/topology.py; config.yaml declares its recipe.
+fixed = [
+  "climb/__init__.py",
+  "climb/config.py",
+  "climb/data.py",
+  "climb/eval_bpb.py",
+  "climb/model.py",
+  "climb/nanotron_backend.py",
+  "climb/train.py",
+  "interface.py",
+  "vendor/nanotron/LICENSE",
+  "vendor/nanotron/PATCHES.md",
+  "vendor/nanotron/SOURCE_MANIFEST.json",
+  "vendor/nanotron/UPSTREAM_COMMIT",
+  "vendor/nanotron/src/nanotron/__init__.py",
+  "vendor/nanotron/src/nanotron/config/__init__.py",
+  "vendor/nanotron/src/nanotron/config/config.py",
+  "vendor/nanotron/src/nanotron/config/lighteval_config.py",
+  "vendor/nanotron/src/nanotron/config/models_config.py",
+  "vendor/nanotron/src/nanotron/config/parallelism_config.py",
+  "vendor/nanotron/src/nanotron/config/utils_config.py",
+  "vendor/nanotron/src/nanotron/constants.py",
+  "vendor/nanotron/src/nanotron/data/__init__.py",
+  "vendor/nanotron/src/nanotron/data/clm_collator.py",
+  "vendor/nanotron/src/nanotron/data/dataloader.py",
+  "vendor/nanotron/src/nanotron/data/dataloader_builder.py",
+  "vendor/nanotron/src/nanotron/data/nanoset.py",
+  "vendor/nanotron/src/nanotron/data/nemo_dataset/Makefile",
+  "vendor/nanotron/src/nanotron/data/nemo_dataset/__init__.py",
+  "vendor/nanotron/src/nanotron/data/nemo_dataset/blendable_dataset.py",
+  "vendor/nanotron/src/nanotron/data/nemo_dataset/dataset_utils.py",
+  "vendor/nanotron/src/nanotron/data/nemo_dataset/helpers.cpp",
+  "vendor/nanotron/src/nanotron/data/nemo_dataset/indexed_dataset.py",
+  "vendor/nanotron/src/nanotron/data/processing.py",
+  "vendor/nanotron/src/nanotron/data/s3_utils.py",
+  "vendor/nanotron/src/nanotron/data/samplers.py",
+  "vendor/nanotron/src/nanotron/data/sft_processing.py",
+  "vendor/nanotron/src/nanotron/data/tokenized_bytes.py",
+  "vendor/nanotron/src/nanotron/data/utils.py",
+  "vendor/nanotron/src/nanotron/distributed.py",
+  "vendor/nanotron/src/nanotron/eval/README.md",
+  "vendor/nanotron/src/nanotron/eval/__init__.py",
+  "vendor/nanotron/src/nanotron/eval/evaluation_tasks.py",
+  "vendor/nanotron/src/nanotron/eval/one_job_runner.py",
+  "vendor/nanotron/src/nanotron/eval/upload_to_wandb.py",
+  "vendor/nanotron/src/nanotron/fp8/__init__.py",
+  "vendor/nanotron/src/nanotron/fp8/constants.py",
+  "vendor/nanotron/src/nanotron/fp8/dtypes.py",
+  "vendor/nanotron/src/nanotron/fp8/kernel.py",
+  "vendor/nanotron/src/nanotron/fp8/linear.py",
+  "vendor/nanotron/src/nanotron/fp8/meta.py",
+  "vendor/nanotron/src/nanotron/fp8/parameter.py",
+  "vendor/nanotron/src/nanotron/fp8/tensor.py",
+  "vendor/nanotron/src/nanotron/fp8/utils.py",
+  "vendor/nanotron/src/nanotron/generation/__init__.py",
+  "vendor/nanotron/src/nanotron/generation/decode.py",
+  "vendor/nanotron/src/nanotron/generation/generate_store.py",
+  "vendor/nanotron/src/nanotron/generation/sampler.py",
+  "vendor/nanotron/src/nanotron/helpers.py",
+  "vendor/nanotron/src/nanotron/logging/__init__.py",
+  "vendor/nanotron/src/nanotron/logging/base.py",
+  "vendor/nanotron/src/nanotron/logging/logmixin.py",
+  "vendor/nanotron/src/nanotron/logging/timers.py",
+  "vendor/nanotron/src/nanotron/metrics_logging.py",
+  "vendor/nanotron/src/nanotron/models/__init__.py",
+  "vendor/nanotron/src/nanotron/models/base.py",
+  "vendor/nanotron/src/nanotron/models/llama.py",
+  "vendor/nanotron/src/nanotron/models/qwen.py",
+  "vendor/nanotron/src/nanotron/models/starcoder2.py",
+  "vendor/nanotron/src/nanotron/nn/__init__.py",
+  "vendor/nanotron/src/nanotron/nn/activations.py",
+  "vendor/nanotron/src/nanotron/nn/attention.py",
+  "vendor/nanotron/src/nanotron/nn/flex_attention.py",
+  "vendor/nanotron/src/nanotron/nn/layer_norm.py",
+  "vendor/nanotron/src/nanotron/nn/llama3_ring_attention.py",
+  "vendor/nanotron/src/nanotron/nn/moe.py",
+  "vendor/nanotron/src/nanotron/nn/ring_attention.py",
+  "vendor/nanotron/src/nanotron/nn/ring_attention_lucidrain.py",
+  "vendor/nanotron/src/nanotron/nn/rotary.py",
+  "vendor/nanotron/src/nanotron/optim/__init__.py",
+  "vendor/nanotron/src/nanotron/optim/base.py",
+  "vendor/nanotron/src/nanotron/optim/clip_grads.py",
+  "vendor/nanotron/src/nanotron/optim/gradient_accumulator.py",
+  "vendor/nanotron/src/nanotron/optim/inherit_from_other_optimizer.py",
+  "vendor/nanotron/src/nanotron/optim/named_optimizer.py",
+  "vendor/nanotron/src/nanotron/optim/optimizer_from_gradient_accumulator.py",
+  "vendor/nanotron/src/nanotron/optim/zero.py",
+  "vendor/nanotron/src/nanotron/parallel/__init__.py",
+  "vendor/nanotron/src/nanotron/parallel/context.py",
+  "vendor/nanotron/src/nanotron/parallel/data_parallel/utils.py",
+  "vendor/nanotron/src/nanotron/parallel/parameters.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/README.md",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/__init__.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/block.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/context_manager.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/engine.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/functional.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/p2p.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/state.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/tensor_pointer.py",
+  "vendor/nanotron/src/nanotron/parallel/pipeline_parallel/utils.py",
+  "vendor/nanotron/src/nanotron/parallel/sharded_parameters.py",
+  "vendor/nanotron/src/nanotron/parallel/tensor_parallel/__init__.py",
+  "vendor/nanotron/src/nanotron/parallel/tensor_parallel/distributed_differentiable_primitives.py",
+  "vendor/nanotron/src/nanotron/parallel/tensor_parallel/enum.py",
+  "vendor/nanotron/src/nanotron/parallel/tensor_parallel/functional.py",
+  "vendor/nanotron/src/nanotron/parallel/tensor_parallel/nn.py",
+  "vendor/nanotron/src/nanotron/parallel/tied_parameters.py",
+  "vendor/nanotron/src/nanotron/parallel/utils.py",
+  "vendor/nanotron/src/nanotron/random.py",
+  "vendor/nanotron/src/nanotron/s3_checkpoints/__init__.py",
+  "vendor/nanotron/src/nanotron/s3_checkpoints/fsspec.py",
+  "vendor/nanotron/src/nanotron/s3_checkpoints/s3_mover.py",
+  "vendor/nanotron/src/nanotron/sanity_checks.py",
+  "vendor/nanotron/src/nanotron/scaling/parametrization.py",
+  "vendor/nanotron/src/nanotron/serialize/__init__.py",
+  "vendor/nanotron/src/nanotron/serialize/main.py",
+  "vendor/nanotron/src/nanotron/serialize/metadata.py",
+  "vendor/nanotron/src/nanotron/serialize/optimizer.py",
+  "vendor/nanotron/src/nanotron/serialize/random.py",
+  "vendor/nanotron/src/nanotron/serialize/utils.py",
+  "vendor/nanotron/src/nanotron/serialize/weights.py",
+  "vendor/nanotron/src/nanotron/trainer.py",
+  "vendor/nanotron/src/nanotron/utils.py",
+  "vendor/nanotron/upstream-pyproject.toml",
+]
+
+[budgets]
+# Agent-visible == verifier-enforced. instruction.md restates these numbers.
+train_tokens = 8000000000        # exact token budget, fixed order (enforced by climb/data.py + meta check)
+train_wall_sec = 10800           # 3h ceiling aligned with 2.1x (~993 ms) warm-step cap
+param_budget_pct = 3.0           # total params <= baseline + 3% (admits paper-faithful mHC at 135M)
+infer_wall_sec = 900             # one black-box call: load ckpt + ~21M-token BPB + causality checks
+max_tests = 10                   # black-box test calls; dev self-eval is local and unmetered
+oracle_timeout_sec = 12600  # full fresh training plus scoring (10800 + 900 + 900s grace)
+                                 # infer_wall_sec (900) so the graceful in-call path is
+                                 # reachable. Baked into the image as TASK_ORACLE_TIMEOUT_SEC.
+
+# ladder_mode lives in tests/ladder/spec.json: precomputed (signed metas) — each
+# reference rung is a full 8xH200 pretraining run, too costly to co-run.
+
+# --- Pinned inputs ---------------------------------------------------------
+# Release images bake the manifest-checked /data train/dev pool and the
+# grader-only /hidden test slice. Shared executors expose /data read-only to
+# training, and never bind /hidden into the agent or candidate sandbox.
+# [[inputs]] records provenance and placement; stock Harbor does not mount it.
+# Private HF inputs are verified and installed during image construction.
+[[inputs]]
+name = "fwedu_train_shards"
+type = "data_pool"
+registry = "resconn_fwedu_v0"
+revision = "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+mount = "/data/fwedu_train"
+phases = ["agent", "loop-test", "verifier"]
+modal_volume = "resconn-data"
+modal_mount = "/data/fwedu_train"
+volume_subpath = "/fwedu_train"
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-data"
+source_revision = "fd43e75be2dce7554a9761c6535bfa2203f9883c"
+source_prefix = "resources/llm_core/fwedu_train/9a714b38cb5df3abfcfe8a7f6cc79887685f76994fd7148e4861f3834f41b716"
+note = "The 53 original training shards and manifest are fetched from their immutable HF mirror during image construction. Their exact bytes and upstream scientific source identity are unchanged."
+
+[[inputs]]
+name = "fwedu_hidden_test"
+type = "data_pool"
+registry = "resconn_fwedu_clean_hidden_v1"
+revision = "sha256:0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d"
+mount = "/hidden"
+phases = ["loop-test", "verifier"]
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-eval"
+source_revision = "9120a38549b90bcc66acc65036bb3859db9cea9e"
+source_prefix = "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/evaluation"
+note = "Pinned private HF evaluation files are installed only under /hidden/eval_fwedu during image construction."
+
+[[inputs]]
+name = "fwedu_clean_dev"
+type = "data_pool"
+registry = "resconn_fwedu_clean_dev_v1"
+revision = "sha256:9e5873da3e5ceb790555f518aeac6f837acbb51579bc39c75a589cab693f0ffa"
+ported_from = "FineWeb-Edu held-out candidates cleaned against all visible training shards and deduplicated across dev/test."
+mount = "/data/eval_fwedu"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-data"
+source_revision = "1f935d9eaffdabc2755ab2f5ccc1b6c12b9b2ec2"
+source_prefix = "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/development"
+note = "Pinned private HF development files are installed under /data/eval_fwedu during image construction; exact train-overlap and cross-split deduplication identities are retained."

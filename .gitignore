@@ -36,10 +36,10 @@ jobs/
 scratch/
 
 # Maintainer-only CIT panel roots; public commitments live outside private/.
-tasks/math_opt_qf/conditional_independence_testing/tests/private/
+tasks/statistics_optimization/conditional_independence_testing/tests/private/
 # Conformal Selection release inputs are distributed only in the protected image.
-tasks/math_opt_qf/conformal_selection/tests/private/*
-!tasks/math_opt_qf/conformal_selection/tests/private/README.md
+tasks/statistics_optimization/conformal_selection/tests/private/*
+!tasks/statistics_optimization/conformal_selection/tests/private/README.md
 
 # --- Reference material (not redistributed) ---
 # Local mirrors of other benchmark repos used for design comparison.

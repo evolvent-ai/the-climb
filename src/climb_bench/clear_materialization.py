@@ -125,7 +125,7 @@ exit "$SCIENCE_RC"
 '''.replace("TASK_LITERAL", shlex.quote(task)).replace("GRADER_LITERAL", shlex.quote(grader_dir))
        .replace("LOG_ASSIGNMENT", log_assignment)).encode()
     if task not in {
-        "tasks/math_opt_qf/conformal_selection",
+        "tasks/statistics_optimization/conformal_selection",
         "tasks/ee/chip_design_microarchitecture_optimization",
     }:
         return wrapper

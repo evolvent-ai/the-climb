@@ -56,7 +56,7 @@ jobs:
         run: |
           case "$TASK_DIR" in
             tasks/simulation/constellaration) ;;
-            tasks/math_opt_qf/model_x_conditional_randomization_test|tasks/math_opt_qf/covariate_shift_conditional_independence_testing|tasks/math_opt_qf/conditional_independence_testing) ;;
+            tasks/statistics_optimization/model_x_conditional_randomization_test|tasks/statistics_optimization/covariate_shift_conditional_independence_testing|tasks/statistics_optimization/conditional_independence_testing) ;;
             tasks/ai4sci/unconditional_crystal_generation) ;;
             tasks/kernel_cuda/sparse_paged_attention) ;;
             tasks/kernel_cuda/fp8_moe) ;;
@@ -65,8 +65,9 @@ jobs:
             tasks/multimodal_ai/diffusion_fast_sampling|tasks/multimodal_ai/generalizable_iqa) ;;
             tasks/multimodal_ai/gaussian_surface_recon) ;;
             tasks/natural_science/dfa_optimization) ;;
-            tasks/llm_core/linear_attention|tasks/llm_core/mlp|tasks/llm_core/optimizer_recipe|tasks/llm_core/residual_connection|tasks/llm_core/speculative_decoding) ;;
-            tasks/math_opt_qf/sparse_linear_programming) ;;
+            tasks/large_language_models/linear_attention|tasks/large_language_models/mlp|tasks/large_language_models/optimizer_recipe|tasks/large_language_models/residual_connection|tasks/large_language_models/speculative_decoding) ;;
+            tasks/statistics_optimization/sparse_linear_programming) ;;
+            tasks/statistics_optimization/high_dimensional_inference|tasks/statistics_optimization/subgraph_discovery) ;;
             tasks/ee/chip_design_flow_optimization) ;;
             tasks/ee/chip_design_microarchitecture_optimization) ;;
             tasks/ai4sci/protein_inv_fold) ;;
@@ -74,7 +75,7 @@ jobs:
             tasks/ai4sci/molecular_activity_prediction) ;;
             tasks/simulation/lindblad_trajectory_mps) ;;
             tasks/ai4sci/compact_protein_monomer_distogram) ;;
-            tasks/general_cs/convex_quadratic_optimization|tasks/math_opt_qf/nonconvex_optimization|tasks/math_opt_qf/conformal_selection) ;;
+            tasks/computer_science/convex_quadratic_optimization|tasks/statistics_optimization/nonconvex_optimization|tasks/statistics_optimization/conformal_selection) ;;
             *) echo "::error::Unsupported task_dir: $TASK_DIR"; exit 1 ;;
           esac
           if [ -n "$TASK_BUILD_TARGET" ]; then
@@ -84,11 +85,11 @@ jobs:
               exit 1
             fi
             case "$TASK_DIR" in
-              tasks/ee/chip_design_flow_optimization|tasks/math_opt_qf/sparse_linear_programming) ;;
+              tasks/ee/chip_design_flow_optimization|tasks/statistics_optimization/sparse_linear_programming) ;;
               *) echo "::error::runtime target is supported only for Flow and sparse LP"; exit 1 ;;
             esac
           fi
-          if [ "$TASK_DIR" = tasks/math_opt_qf/sparse_linear_programming ]; then
+          if [ "$TASK_DIR" = tasks/statistics_optimization/sparse_linear_programming ]; then
             if [ "$TASK_BUILD_ONLY" != true ]; then
               echo "::error::sparse LP requires build_only=true and separate scientific qualification"
               exit 1
@@ -123,7 +124,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
 
       - name: Restore FrontierStats covariate-shift CIT L2 private final panel
-        if: inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing'
+        if: inputs.task_dir == 'tasks/statistics_optimization/covariate_shift_conditional_independence_testing'
         env:
           TASK_PRIVATE_PANEL: ${{ secrets.TASK_FRONTIERSTATS_COVARIATE_SHIFT_CIT_L2_FINAL_PANEL_V1 }}
         run: |
@@ -134,7 +135,7 @@ jobs:
           python "$TASK_DIR/tests/final_panel.py"
 
       - name: Restore FrontierStats model-X CIT L1 audit roots
-        if: inputs.task_dir == 'tasks/math_opt_qf/model_x_conditional_randomization_test'
+        if: inputs.task_dir == 'tasks/statistics_optimization/model_x_conditional_randomization_test'
         env:
           TASK_PRIVATE_AUDIT_ROOTS: ${{ secrets.TASK_FRONTIERSTATS_MODEL_X_CIT_L1_AUDIT_ROOTS_V1 }}
         run: |
@@ -144,7 +145,7 @@ jobs:
           chmod 600 "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
 
       - name: Restore FrontierStats covariate-shift CIT L2 audit roots
-        if: inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing'
+        if: inputs.task_dir == 'tasks/statistics_optimization/covariate_shift_conditional_independence_testing'
         env:
           TASK_PRIVATE_AUDIT_ROOTS: ${{ secrets.TASK_FRONTIERSTATS_COVARIATE_SHIFT_CIT_L2_AUDIT_ROOTS_V1 }}
         run: |
@@ -154,7 +155,7 @@ jobs:
           chmod 600 "$RUNNER_TEMP/frontierstats_cit_audit_roots.json"
 
       - name: Restore conditional-independence testing audit roots
-        if: inputs.task_dir == 'tasks/math_opt_qf/conditional_independence_testing'
+        if: inputs.task_dir == 'tasks/statistics_optimization/conditional_independence_testing'
         env:
           TASK_PRIVATE_AUDIT_ROOTS: ${{ secrets.TASK_FRONTIERSTATS_CIT_AUDIT_ROOTS_V11 }}
         run: |
@@ -180,10 +181,10 @@ jobs:
           build_target_args=()
           needs_private_data=false
           case "$TASK_DIR" in
-            tasks/llm_core/linear_attention|tasks/llm_core/mlp|tasks/llm_core/optimizer_recipe|tasks/llm_core/residual_connection)
+            tasks/large_language_models/linear_attention|tasks/large_language_models/mlp|tasks/large_language_models/optimizer_recipe|tasks/large_language_models/residual_connection)
               needs_private_data=true
               ;;
-            tasks/ai4sci/compact_protein_monomer_distogram|tasks/ai4sci/molecular_activity_prediction|tasks/llm_core/speculative_decoding|tasks/math_opt_qf/sparse_linear_programming)
+            tasks/ai4sci/compact_protein_monomer_distogram|tasks/ai4sci/molecular_activity_prediction|tasks/large_language_models/speculative_decoding|tasks/statistics_optimization/sparse_linear_programming)
               needs_private_data=true
               ;;
           esac
@@ -204,7 +205,7 @@ jobs:
             'import sys; from climb_bench.image_names import image_name; print(image_name(sys.argv[1]))' \
             "$task_name")
           tag="ghcr.io/evolvent-ai/task-${image_name}:${GITHUB_SHA}"
-          if [ "$TASK_DIR" = tasks/math_opt_qf/sparse_linear_programming ]; then
+          if [ "$TASK_DIR" = tasks/statistics_optimization/sparse_linear_programming ]; then
             umask 077
             token_file="$RUNNER_TEMP/sparse_hf_token"
             trap 'rm -f "$token_file"' EXIT
@@ -238,7 +239,7 @@ jobs:
             "${build_secrets[@]}" "${build_args[@]}" "${build_target_args[@]}"
 
       - name: Upload sparse LP build metadata
-        if: ${{ always() && inputs.task_dir == 'tasks/math_opt_qf/sparse_linear_programming' }}
+        if: ${{ always() && inputs.task_dir == 'tasks/statistics_optimization/sparse_linear_programming' }}
         uses: actions/upload-artifact@v4
         with:
           name: sparse-lp-build-metadata
@@ -247,7 +248,7 @@ jobs:
           retention-days: 30
 
       - name: Calibrate FrontierStats CIT on immutable image
-        if: ${{ !inputs.build_only && (inputs.task_dir == 'tasks/math_opt_qf/model_x_conditional_randomization_test' || inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing' || inputs.task_dir == 'tasks/math_opt_qf/conditional_independence_testing') }}
+        if: ${{ !inputs.build_only && (inputs.task_dir == 'tasks/statistics_optimization/model_x_conditional_randomization_test' || inputs.task_dir == 'tasks/statistics_optimization/covariate_shift_conditional_independence_testing' || inputs.task_dir == 'tasks/statistics_optimization/conditional_independence_testing') }}
         env:
           MODAL_TOKEN_ID: ${{ secrets.TASK_MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.TASK_MODAL_TOKEN_SECRET }}
@@ -261,9 +262,9 @@ jobs:
           fixed=/tmp/frontierstats_cit_fixed_calibration.json
           audit=/tmp/frontierstats_cit_audit_calibration.json
           case "$TASK_DIR" in
-            tasks/math_opt_qf/model_x_conditional_randomization_test) panel_filename=release_panel_v6.json ;;
-            tasks/math_opt_qf/covariate_shift_conditional_independence_testing) panel_filename=release_panel_v4.json ;;
-            tasks/math_opt_qf/conditional_independence_testing) panel_filename=release_panel_v10.json ;;
+            tasks/statistics_optimization/model_x_conditional_randomization_test) panel_filename=release_panel_v6.json ;;
+            tasks/statistics_optimization/covariate_shift_conditional_independence_testing) panel_filename=release_panel_v4.json ;;
+            tasks/statistics_optimization/conditional_independence_testing) panel_filename=release_panel_v10.json ;;
             *) echo "::error::Unsupported CIT task: $TASK_DIR"; exit 1 ;;
           esac
           # Keep original archive inputs outside the checkout. Image preparation
@@ -317,7 +318,7 @@ jobs:
           PY
 
       - name: Upload redacted FrontierStats CIT calibration
-        if: ${{ !inputs.build_only && (inputs.task_dir == 'tasks/math_opt_qf/model_x_conditional_randomization_test' || inputs.task_dir == 'tasks/math_opt_qf/covariate_shift_conditional_independence_testing' || inputs.task_dir == 'tasks/math_opt_qf/conditional_independence_testing') }}
+        if: ${{ !inputs.build_only && (inputs.task_dir == 'tasks/statistics_optimization/model_x_conditional_randomization_test' || inputs.task_dir == 'tasks/statistics_optimization/covariate_shift_conditional_independence_testing' || inputs.task_dir == 'tasks/statistics_optimization/conditional_independence_testing') }}
         uses: actions/upload-artifact@v4
         with:
           name: frontierstats-cit-formal-calibration

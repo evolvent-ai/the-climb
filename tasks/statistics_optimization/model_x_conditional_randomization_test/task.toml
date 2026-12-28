@@ -1,0 +1,92 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/model_x_conditional_randomization_test"
+description = "Reconstruct a standard model-X CRT for identical source and target populations with a known correct conditional generator."
+keywords = ["statistical_simulation", "conditional_independence", "model_x", "conditional_randomization_test", "reconstruction"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "statistics_optimization"
+difficulty = "hard"
+tags = ["frontierstats", "statistics", "conditional_independence", "continuous_score"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[metadata.frontierstats]
+problem_number = 1
+scientific_level = 1
+scientific_scope = "identical_source_target_continuous_known_correct_model_x_crt"
+ladder_semantics = "algorithmic_reference_anchors"
+scientific_claim = "simulation-calibrated validity and power over the disclosed DGP family; no distribution-free finite-sample theorem"
+implemented_frontier = "matched pairs; identical source and target populations; continuous variables; known exact model-X generator; standard Monte Carlo CRT"
+held_out_semantics = "fixed_private_versioned_final_panel; fresh loop-test parameters and pairing; evaluator family source is public under The Climb honest-evaluation model"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[environment]
+gpus = 0
+gpu_types = []
+cpus = 4
+memory_mb = 16384
+storage_mb = 8192
+build_timeout_sec = 1800
+network_mode = "public"
+docker_image = "ghcr.io/evolvent-ai/task-model-x-conditional-randomization-test@sha256:eeca90a7ad5bd8548deca9abe1e9bb0aac38033df983269b93c3958232d684ce"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = [
+  "interface.py",
+  "conditional_generator.py",
+  "contract.py",
+  "evaluate.py",
+  "simulator.py",
+  "metrics.py",
+  "problem_description.txt",
+]
+
+[budgets]
+infer_wall_sec = 5400
+oracle_timeout_sec = 420
+max_tests = 10
+
+[[inputs]]
+name = "frontierstats_model_x_cit_l1_generator"
+type = "synthetic_generator"
+generator = "tests/hidden_generator.py"
+revision = "sha256:e8a1675388ea396773c28e3193f1af3157ea34b4d6669cd671cb03b6e7a7a44d"
+phases = ["loop-test", "verifier"]
+note = "Loop-test uses fresh grader-side pairing and parameters. Final is generated from a separate fixed private five-block root. The formal nonlinear model-X route is public; truth, roots, parameters, and candidate seeds remain grader-only."
+
+[[inputs]]
+name = "frontierstats_model_x_cit_l1_final_v6"
+type = "private_fixed_panel"
+generator = "tests/final_panel.py"
+revision = "sha256:dad844d2d020e74cbbb6546c106030e3e7d64874c89502be31ee8c60cd513787"
+phases = ["verifier"]
+note = "Maintainer-owned post-freeze 256-bit root artifact, absent from Git and restored only into the private digest-pinned grader image. The public revision is its one-way fingerprint; every participant receives the same 11,280-case five-block final panel."
+
+[[inputs]]
+name = "frontierstats_cit_v2_validity_reference"
+type = "fixed_evaluation_contract"
+generator = "solution/build_validity_contract.py"
+revision = "sha256:44ca85b80073d45053ad0f4a6d193d186a9e38b1514b5cdda76aa70acefbea5b"
+phases = ["verifier"]
+note = "Frozen 204-entry exact-uniform contract. Each group/threshold allowance is derived from its declared null sample size using a Bonferroni binomial acceptance quantile and Clopper-Pearson upper envelope; no ladder score or final-panel realization is used."

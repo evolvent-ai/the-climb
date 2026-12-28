@@ -1,0 +1,193 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", ".cache", "**/.cache", "__pycache__", "*.pyc", "*.pt", "*.pth", "*.safetensors", "*.npy", "*.npz"] }]
+
+# Canonical single-container run model: Harbor builds ONE image from
+# environment/Dockerfile; agent, loop-test backend, and the final shared-mode
+# verifier all live in that container.
+
+[task]
+name = "tasks/linear_attention"
+description = "Design a constant-state token mixer for a 135M dense LM pretrained from scratch on a fixed 8B-token fineweb-edu budget under the frozen SmolLM2 recipe. Independent segmented execution must match an actual scored batch, with a 512KiB/layer/sequence state-wire budget including metadata. Scored by bits-per-byte on a hidden held-out fineweb-edu slice."
+keywords = ["linear_attention", "llm", "pretraining", "architecture", "delta_rule", "state_space", "bpb"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "large_language_models"
+difficulty = "expert"
+tags = ["linear_attention", "llm", "gpu", "pretraining", "architecture", "hardware_sensitive"]
+
+[metadata.release]
+ready = true
+blocked = false
+status = "ready"
+note = "The rung metadata records scientific measurements and their eligibility."
+
+[metadata.runtime_assets.linear_library_kernel_seed]
+manifest = "tests/runtime/kernel_seed_manifest.json"
+manifest_sha256 = "4e6479658b1fed1b1d8a7a13dcb21800d41d04f159836c85e6680fda7f646df4"
+generator = "tests/runtime/kernel_seed_inputs.py"
+generator_sha256 = "f8b5ecf0642032f90f635eaa7933c53c26e044988c0fcdff2146e638fb2608bd"
+artifact_directory = "/opt/task_grader/runtime/kernel_seed"
+artifact_files = 7060
+archive_sha256 = "2258d495850e3161913383d345895e01c3c535d0e8218af0047041e63fa26b15"
+archive_bytes = 53025342
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-data"
+source_revision = "4248db3da7acb6bee233f976447bf430bb9f2272"
+source_path = "resources/llm_core/linear_attention/kernel_seed/fb0719a61a55f046c750fdeefae7f91245f8f5085032a900ed6a716c1fafa6f0/seed.tgz"
+production_image_verified = true
+scope = "Pinned FLA-library kernels generated from synthetic tensors before candidate execution. Validation and each fresh jail copy count within the scoring or state-contract deadline."
+
+[metadata.evaluation]
+kind = "train_eval"              # the agent trains; the verifier rebuilds
+protocol = "train_reproduce"     # from clean sources under the frozen recipe
+
+[agent]
+timeout_sec = 43200              # 12h solve budget (~6 full 8B-token runs at the 1.2-2h envelope)
+network_mode = "public"
+
+[verifier]
+# Shared-mode rebuild in the agent container: re-run the agent's mixer under
+# the frozen recipe (<=3.75h enforced train wall), production BPB and causal
+# checks (<=600s), then an independent state-contract check (<=900s).
+# Reference rungs are precomputed (signed metas) —
+# never re-run. Grading deps are baked/pinned in the single task image; the
+# hidden slice is baked into the private image outside candidate mounts.
+timeout_sec = 21600
+network_mode = "public"
+environment_mode = "shared"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-linear-attention@sha256:1dba8e75388518595aeb1df3d4488612b44a90af82c3f5e8b7414b476bd3840e"
+gpus = 8
+gpu_types = ["H200"]
+cpus = 32
+memory_mb = 262144
+storage_mb = 262144
+build_timeout_sec = 3600
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+
+[files]
+# Relative to environment/. The frozen surface is restored during grading.
+# The editable method is climb/mixer.py; config.yaml declares its recipe.
+fixed = [
+  "climb/__init__.py",
+  "climb/config.py",
+  "climb/contract.py",
+  "climb/data.py",
+  "climb/eval_bpb.py",
+  "climb/flame_backend.py",
+  "climb/model.py",
+  "climb/optimizer.py",
+  "climb/train.py",
+  "interface.py",
+  "vendor/flame/LICENSE",
+  "vendor/flame/PATCHES.md",
+  "vendor/flame/flame/__init__.py",
+  "vendor/flame/flame/components/__init__.py",
+  "vendor/flame/flame/components/checkpoint.py",
+  "vendor/flame/flame/config_manager.py",
+  "vendor/flame/flame/data.py",
+  "vendor/flame/flame/models/__init__.py",
+  "vendor/flame/flame/models/activation_offloading.py",
+  "vendor/flame/flame/models/fla.toml",
+  "vendor/flame/flame/models/parallelize_fla.py",
+  "vendor/flame/flame/models/pipeline_fla.py",
+  "vendor/flame/flame/tools/__init__.py",
+  "vendor/flame/flame/tools/utils.py",
+  "vendor/flame/flame/train.py",
+  "vendor/flame/flame/utils/__init__.py",
+  "vendor/flame/flame/utils/convert_dcp_to_hf.py",
+  "vendor/flame/flame/utils/convert_hf_to_dcp.py",
+  "vendor/flame/flame/utils/preprocess.py",
+  "vendor/flame/source_manifest.json",
+  "vendor/flame/upstream.patch",
+  "vendor/torchtitan/LICENSE",
+  "vendor/torchtitan/PATCHES.md",
+  "vendor/torchtitan/source_manifest.json",
+  "vendor/torchtitan/torchtitan/__init__.py",
+  "vendor/torchtitan/torchtitan/config_manager.py",
+  "vendor/torchtitan/torchtitan/distributed/__init__.py",
+  "vendor/torchtitan/torchtitan/distributed/parallel_dims.py",
+  "vendor/torchtitan/torchtitan/distributed/utils.py",
+  "vendor/torchtitan/torchtitan/models/__init__.py",
+  "vendor/torchtitan/torchtitan/models/attention.py",
+  "vendor/torchtitan/torchtitan/tools/logging.py",
+  "vendor/torchtitan/torchtitan/tools/profiling.py",
+  "vendor/torchtitan/torchtitan/tools/utils.py",
+  "vendor/torchtitan/upstream.patch",
+]
+
+[budgets]
+# Agent-visible == verifier-enforced. instruction.md restates these numbers.
+train_tokens = 8000000000        # exact token budget, fixed order (enforced by climb/data.py + meta check)
+train_wall_sec = 13500           # 3.75h ceiling: starter 1.7h measured (813.8 ms/step), 2.0x step-time cap = ~3.45h + margin
+param_budget_pct = 1.5           # total params <= 134,515,008 + 1.5% (admits the paper-native L1 GDN at +1.01%; resconn precedent: cap set to admit paper-faithful rungs)
+infer_wall_sec = 600             # production BPB plus causal audits
+state_contract_wall_sec = 900    # independent segments versus the actual scored batch, plus B1
+max_tests = 10                   # black-box test calls; dev self-eval is local and unmetered
+oracle_timeout_sec = 16200  # full fresh training plus scoring
+
+# The constant-state contract (segmented-forward equivalence + 512KiB/layer/sequence
+# canonical state-wire cap, including metadata) and the n_layer knob range live in
+# tests/ladder/spec.json budgets and are enforced by the shared scorer.
+# ladder_mode lives in tests/ladder/spec.json: precomputed (signed metas) —
+# each reference rung is a full 8xH200 pretraining run, too costly to co-run.
+
+# --- Pinned inputs ---------------------------------------------------------
+# Release images bake the manifest-checked /data train/dev pool and the
+# grader-only /hidden test slice. Shared executors expose /data read-only to
+# training, and never bind /hidden into the agent or candidate sandbox.
+# [[inputs]] records provenance and placement; stock Harbor does not mount it.
+# Private HF inputs are verified and installed during image construction.
+[[inputs]]
+name = "fwedu_train_shards"
+type = "data_pool"
+registry = "resconn_fwedu_v0"
+revision = "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9"
+ported_from = "HuggingFaceFW/fineweb-edu sample/10BT; tokenizer HuggingFaceTB/SmolLM2-360M @ f8027fd0eaeea54caa13c31d31b9fdc459c38b49"
+mount = "/data/fwedu_train"
+phases = ["agent", "loop-test", "verifier"]
+modal_volume = "resconn-data"
+modal_mount = "/data/fwedu_train"
+volume_subpath = "/fwedu_train"
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-data"
+source_revision = "fd43e75be2dce7554a9761c6535bfa2203f9883c"
+source_prefix = "resources/llm_core/fwedu_train/9a714b38cb5df3abfcfe8a7f6cc79887685f76994fd7148e4861f3834f41b716"
+note = "The 53 original training shards and manifest are fetched from their immutable HF mirror during image construction. Their exact bytes and upstream scientific source identity are unchanged."
+
+[[inputs]]
+name = "fwedu_hidden_test"
+type = "data_pool"
+registry = "resconn_fwedu_clean_hidden_v1"
+revision = "sha256:0e73586061f3c420f8969dc378d0705546ea487edce04d5b5e54a2dbfabebd7d"
+ported_from = "Pinned FineWeb-Edu candidates cleaned against all visible training tokens; tests/_baseline/content_isolation.json binds the build."
+mount = "/hidden"
+phases = ["loop-test", "verifier"]
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-eval"
+source_revision = "9120a38549b90bcc66acc65036bb3859db9cea9e"
+source_prefix = "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/evaluation"
+note = "Pinned private HF evaluation files are installed only under /hidden/eval_fwedu during image construction."
+
+[[inputs]]
+name = "fwedu_clean_dev"
+type = "data_pool"
+registry = "resconn_fwedu_clean_dev_v1"
+revision = "sha256:9e5873da3e5ceb790555f518aeac6f837acbb51579bc39c75a589cab693f0ffa"
+ported_from = "FineWeb-Edu held-out candidates cleaned against all visible training shards and deduplicated across dev/test."
+mount = "/data/eval_fwedu"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-data"
+source_revision = "1f935d9eaffdabc2755ab2f5ccc1b6c12b9b2ec2"
+source_prefix = "resources/llm_core/clean_eval/0591ac66bc2419cc469bb4d1bc5efa5595d481bd751aa8e11604fd223a03a270/development"
+note = "Pinned private HF development files are installed under /data/eval_fwedu during image construction; exact train-overlap and cross-split deduplication identities are retained."

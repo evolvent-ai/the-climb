@@ -1,0 +1,170 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv", "runs", "submission/ckpt/step_[0-9]*", "./submission*/ckpt/step_[0-9]*"] }]
+
+# Canonical single-container run model: Harbor builds ONE image from
+# environment/Dockerfile; the agent, the loop-test backend and the final
+# shared-mode verifier all live in that container. The prebuilt image is
+# built/pinned by `climb build-image <task_dir> [--push]`; jailing of
+# the agent's main process is the runner's choice
+# (--agent-import-path climb_bench.harness:JailedTerminus2).
+
+[task]
+name = "tasks/speculative_decoding"
+description = "Design the draft model for speculative decoding of a frozen Qwen3-0.6B target: edit one draft_algo package (architecture x training objective x proposal strategy), train it under a frozen recipe on a fixed 130k-sample corpus, and maximize the mean accepted length per verification round (tau) under lossless rejection sampling on nine hidden benchmark prompt sets, with the harness owning the sampling."
+keywords = ["speculative_decoding", "llm", "inference", "draft_model", "block_diffusion", "rejection_sampling", "acceptance_length"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "large_language_models"
+difficulty = "expert"
+tags = ["speculative_decoding", "llm", "gpu", "inference", "drafting", "hardware_sensitive"]
+
+[metadata.release]
+ready = true
+blocked = false
+status = "ready"
+note = "The rung metadata records scientific measurements and their eligibility."
+
+[metadata.evaluation]
+kind = "train_eval"
+protocol = "train_reproduce"
+
+[agent]
+timeout_sec = 43200              # 12h solve budget: ~3 full-scale train+dev-eval rounds at the 3-5h envelope, plus probes
+network_mode = "public"
+
+[verifier]
+# Shared-mode rebuild in the agent container: retrain the submitted draft_algo
+# package under the frozen recipe (<= 6h enforced train wall), then hidden-split
+# tau under harness-owned sampling (<= 45 min enforced), all within the shared
+# 6h final wall. Phase caps do not add time to that total. Reference rungs
+# are precomputed (signed metas) — never re-run.
+timeout_sec = 21600
+network_mode = "public"
+environment_mode = "shared"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-speculative-decoding@sha256:f8da7e59a4f478d6a882a588c76e6b2dbc1be6086270e8b1714e4d1784461a69"
+gpus = 8
+gpu_types = ["H200"]
+cpus = 32
+memory_mb = 262144
+storage_mb = 262144
+build_timeout_sec = 3600
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+# Relative to environment/. The frozen (hash-checked) surface = the whole
+# harness (deepspec/**: recipe, trainer, data pipeline, verification loop,
+# harness sampler, published building blocks), the convenience entry and the
+# open dev prompts. tests/_handout/fixed_files.json is the authoritative list;
+# the ONLY file tree a submission contributes is draft_algo/.
+fixed = [
+  "deepspec/__init__.py",
+  "deepspec/recipe.py",
+  "deepspec/train.py",
+  "deepspec/evaluate.py",
+  "deepspec/trainer/__init__.py",
+  "deepspec/trainer/base_trainer.py",
+  "deepspec/trainer/teacher_client.py",
+  "deepspec/trainer/ckpt_manager.py",
+  "deepspec/data/__init__.py",
+  "deepspec/data/collator.py",
+  "deepspec/data/jsonl_dataset.py",
+  "deepspec/data/parser.py",
+  "deepspec/eval/__init__.py",
+  "deepspec/eval/base_evaluator.py",
+  "deepspec/eval/harness_sampler.py",
+  "deepspec/eval/wire.py",
+  "deepspec/eval/candidate_worker.py",
+  "deepspec/lib/__init__.py",
+  "deepspec/lib/dspark_common.py",
+  "deepspec/lib/dspark_loss.py",
+  "deepspec/lib/eagle3_common.py",
+  "deepspec/lib/eagle3_loss.py",
+  "deepspec/utils/__init__.py",
+  "deepspec/utils/config.py",
+  "deepspec/utils/distributed.py",
+  "deepspec/utils/io.py",
+  "deepspec/utils/metrics.py",
+  "deepspec/utils/optim.py",
+  "deepspec/utils/sampling.py",
+  "deepspec/utils/training_logger.py",
+  "interface.py",
+  "eval_prompts/manifest.json",
+  "eval_prompts/dev/gsm8k.jsonl",
+  "eval_prompts/dev/math500.jsonl",
+  "eval_prompts/dev/aime25.jsonl",
+  "eval_prompts/dev/humaneval.jsonl",
+  "eval_prompts/dev/mbpp.jsonl",
+  "eval_prompts/dev/livecodebench.jsonl",
+  "eval_prompts/dev/mt-bench.jsonl",
+  "eval_prompts/dev/alpaca.jsonl",
+  "eval_prompts/dev/arena-hard-v2.jsonl",
+]
+
+[budgets]
+# Agent-visible == verifier-enforced; instruction.md restates these numbers.
+# The full cap set (train_steps, param_trainable_cap, step_time_cap_ratio,
+# gamma) lives in tests/ladder/spec.json budgets and is enforced by the shared
+# scorer. ladder_mode = precomputed (signed metas): each reference rung is a
+# multi-hour 8-GPU training run, too costly to co-run.
+train_wall_sec = 21600           # 6h ceiling on the verifier's from-source rebuild (starter ~3h; a design at the step-time cap ~5h on 8xH200-class GPUs)
+infer_wall_sec = 2700            # one black-box call: hidden-split tau (580 prompts, <= 2048 new tokens each) on all visible GPUs
+oracle_timeout_sec = 3000        # evaluation cap + setup/cleanup grace
+max_tests = 10                   # black-box calls; dev self-eval is local and unmetered
+
+# --- Pinned inputs ---------------------------------------------------------
+# The frozen Qwen/Qwen3-0.6B target files are fetched from the pinned public
+# HF revision. The task retains its exact historical chat template separately.
+# The read-only target supplies teacher feature taps, frozen embed/lm_head
+# weights and verification; environment/hf-data.json pins downloaded bytes.
+[[inputs]]
+name = "target_qwen3_0p6b"
+type = "hf_model"
+repo = "Qwen/Qwen3-0.6B"
+revision = "c1899de289a04d12100db370d81485cdf75e47ca"   # model/tokenizer weights pin; retained chat template separately hashed in tests/_baseline/data_identity.json
+mount = "/models/qwen3-0.6b"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+allow_patterns = ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt", "*.safetensors"]
+
+# Immutable HF data (all phases): the frozen training corpus —
+# 128,797 open-perfectblend prompts with answers regenerated by the target
+# (non-thinking, T 0.7 / top-p 0.8 / top-k 20), filtered to >= 14 supervised
+# tokens under the qwen chat template at max_length 4096. FIXED order.
+# Retain the original corpus bytes and order; environment/hf-data.json pins their mirror.
+[[inputs]]
+name = "train_corpus_130k"
+type = "data_pool"
+registry = "specdec_corpus_qwen3_0p6b_v0"
+revision = "sha256:7115df24f18c1ca1cc196afceb514bd3d7e5044a716f99e09b6083fe46589b39"
+mount = "/data/train"
+phases = ["agent", "loop-test", "verifier"]
+read_only = true
+source_manifest = "environment/hf-data.json"
+repository = "Jakumetsu/the-climb-bench-data"
+source_revision = "fd43e75be2dce7554a9761c6535bfa2203f9883c"
+source_prefix = "resources/llm_core/speculative_decoding/fixed_train/7115df24f18c1ca1cc196afceb514bd3d7e5044a716f99e09b6083fe46589b39"
+note = "corpus_130k_filtered.jsonl + .manifest.json + .ids.txt (fixed order; the trainer reads it by absolute path and meta.json records the manifest)"
+
+# Grader-only files (loop-test/verifier only): the hidden prompt split —
+# the odd-index half of the first 150 rows of each of the 9 benchmark files.
+# The private HF revision and per-file identities are in environment/hf-data.json.
+# Image construction installs them under the protected grader's eval_prompts_hidden/.
+[[inputs]]
+name = "hidden_eval_prompts"
+type = "data_pool"
+registry = "specdec_eval_prompts_hidden_v0"
+revision = "sha256:7dc174e6a125e53ed8ede45bf7e33060e4c3561630ab41ea6d2fe8b6f6324202"
+mount = "/hidden/eval_prompts"
+phases = ["loop-test", "verifier"]
+read_only = true
+note = "Pinned private HF prompts are installed only under the protected grader; the open dev half ships in /app/eval_prompts/dev. Exact source revisions, lengths and hashes are in environment/hf-data.json."

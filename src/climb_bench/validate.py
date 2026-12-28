@@ -28,16 +28,16 @@ from .source_materialization import has_locked_materialization
 KNOWN_SUBSETS = {
     # AI
     "kernel_cuda",
-    "llm_core",
+    "large_language_models",
     "multimodal_ai",
     "ai4sci",
     "brave_ai",
     # General
     "natural_science",
     "ee",
-    "general_cs",
+    "computer_science",
     "simulation",
-    "math_opt_qf",
+    "statistics_optimization",
 }
 
 # v3.1 required files, relative to the task dir. The co-resident grader lives

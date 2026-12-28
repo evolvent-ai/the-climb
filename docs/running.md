@@ -13,11 +13,11 @@ Start in the repository root with the virtual environment from the [quickstart](
 3. Set `MODEL` in your shell to a model your endpoint serves, using Harbor’s `openai/<model-id>` format. The `openai/example-model` value in the quickstart is only for inspecting the configuration.
 4. Check that your GitHub account can read the task’s private package in [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry). For a classic personal access token, use the `read:packages` scope.
 
-The example below uses [Conditional Independence Testing](../tasks/math_opt_qf/conditional_independence_testing/instruction.md). Its [task configuration](../tasks/math_opt_qf/conditional_independence_testing/task.toml) requests 4 CPUs, 16 GiB of memory and 8 GiB of storage. To try another task, change `task` before exporting.
+The example below uses [Conditional Independence Testing](../tasks/statistics_optimization/conditional_independence_testing/instruction.md). Its [task configuration](../tasks/statistics_optimization/conditional_independence_testing/task.toml) requests 4 CPUs, 16 GiB of memory and 8 GiB of storage. To try another task, change `task` before exporting.
 
 ```bash
 repo="$PWD"
-task=tasks/math_opt_qf/conditional_independence_testing
+task=tasks/statistics_optimization/conditional_independence_testing
 release="$repo/../climb-release"
 climb export-task "$task" "$release" --clear-version strict-clear-v1
 ```

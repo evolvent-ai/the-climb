@@ -141,7 +141,7 @@ def _copy_checked(source: Path, target: Path, digest: str) -> None:
     temporary.replace(target)
 
 
-MODEL_X = "tasks/math_opt_qf/model_x_conditional_randomization_test"
+MODEL_X = "tasks/statistics_optimization/model_x_conditional_randomization_test"
 # Independent of the co-delivered catalog and manifest. Rotate only when the
 # reviewed public signature and science table is replaced by the release owner.
 _MODEL_X_APPROVAL_SHA256 = "f78e2f797b714d3af2b7f9f8eb0902ebb672881ef8cae8a61ec07601c6d3182d"
@@ -599,22 +599,22 @@ _FEEDBACK_SPEC_SUCCESSORS = {
     "tasks/ai4sci/phase_space_sampling": (
         "0062bfd2b95b377fe48c6fc1ebcc9906287eadf6a403db50976ab55f183ace5b",
         "8f541ca8bf266355ad4a66dc74fb1fba54814c5473913e1b221700488f922d68"),
-    "tasks/math_opt_qf/conditional_independence_testing": (
+    "tasks/statistics_optimization/conditional_independence_testing": (
         "63f8aa5c635bb72b8223774af584c2ad51360b2b58319f5584d0b6ae38610051",
         "c2d788cf3bd741f4766b4e4711bfd91a575de83146b4f0b795a5c82f208da60b"),
-    "tasks/math_opt_qf/conformal_selection": (
+    "tasks/statistics_optimization/conformal_selection": (
         "8c65a6cdb03e6209245f0fb16abb13d6214fe1ee3a53503b55e0b9c1c2ba2e81",
         "ea864fb11cd65c95596870d865dce8815c7194b2a76a4ac67aea65405fe56828"),
-    "tasks/math_opt_qf/subgraph_discovery": (
+    "tasks/statistics_optimization/subgraph_discovery": (
         "6d3c4eddc75cd202ebd508107374b96427407639c6328a4972a98adfde940474",
         "8663e5936be774c39c8719f0f60efdb93a385886c672d83ea8a137577c168814"),
-    "tasks/math_opt_qf/sparse_linear_programming": (
+    "tasks/statistics_optimization/sparse_linear_programming": (
         "4b36d3af9a3acc10481e1f6e071684fdc73d3a4c5d98d4b242424d7e6225f072",
         "08a8aceef8eff90ccd7bd5897f778bf22c57b1bb88889a8f4c0d9cf4c1b7c4cf"),
-    "tasks/math_opt_qf/high_dimensional_inference": (
+    "tasks/statistics_optimization/high_dimensional_inference": (
         "a6101dda58823e13227f31897d3b8d77b1cadd005e719e05056f82d9cfe7c13a",
         "e2e42c2c78392d47ab9567729484012c16cb4425adebe1943cb4d85742155d9c"),
-    "tasks/math_opt_qf/nonconvex_optimization": (
+    "tasks/statistics_optimization/nonconvex_optimization": (
         "7fa4e40e05645b02f95472af0e451112e8d9529083c48faa004523665f8d23e5",
         "1776e9b99ff34f6c55946757de23f112a41f4c2a625bde1a8e4d5fed09f62b54"),
     "tasks/ee/chip_design_microarchitecture_optimization": (
@@ -635,31 +635,31 @@ _FEEDBACK_SPEC_SUCCESSORS = {
     "tasks/kernel_cuda/sparse_paged_attention": (
         "12c053d04e160f556c5e4bc05b95df4fbe84baa3cd5d65ec4e206d3b2cc35e3d",
         "f648ae3709c45c78fa0bcb5c7c7dca32c5cf5cfa444f76cb2b983ca49625160c"),
-    "tasks/llm_core/linear_attention": (
+    "tasks/large_language_models/linear_attention": (
         "259116752f9ffd1d282490e612e1df063ed4478b66759d2045ab57985449c905",
         "c9603bcfaecbb11eb5f8d61b0d59b3818218257609eb9b69fb3a71c45c5ec131"),
-    "tasks/llm_core/mlp": (
+    "tasks/large_language_models/mlp": (
         "def8c67a3650ba47aa6666e400ce00b74e9d76f832860b796f7667f883a28799",
         "05f0a3d99f369f29bc48f23a7cbac786f57928470a8249cc0fe74269ec6cadab"),
-    "tasks/llm_core/optimizer_recipe": (
+    "tasks/large_language_models/optimizer_recipe": (
         "90a57b74a16f1b49cc44bfb8cd8d94f8073881013263d7c8dce4eb3329b7d69f",
         "07cfd2d8a7f478ca3625211bd1d729003ce8f44a0a2aa056951a13540e8947c7"),
-    "tasks/llm_core/residual_connection": (
+    "tasks/large_language_models/residual_connection": (
         "f9ee957736e7c41df1a379bd3cc84ffabf7e022ba3a347cbd632ccb64ed84b00",
         "a2b3032708e6604ec20dcf2ef281cf46a071986101e204c7375ba32527323ee8"),
-    "tasks/llm_core/speculative_decoding": (
+    "tasks/large_language_models/speculative_decoding": (
         "98f2da1bda4aa9d1266d0dcaba575cf1e366b5c54ca83c8d6eb5d49946add656",
         "b0ac1327bd5d5a7be33c2e17276393dd6e3f8deae92912bca576fc8e2e7b1645"),
     "tasks/ai4sci/unconditional_crystal_generation": (
         "801232076bb4ec24e4ade181a87a654594169d3ef1f6d4305112e04cd1d4889f",
         "bef56cda967ec4ea73237e9ac1603b0c2b6efe0885feb1a75bd62a9d2347d84b"),
-    "tasks/general_cs/convex_quadratic_optimization": (
+    "tasks/computer_science/convex_quadratic_optimization": (
         "b1ddb23f0188301bf99684b73c97e5187f9be2287e7c632dc24e14bc1679e63e",
         "4e4086681ee5a3216b4b095179372e725b2beb9d794075c05afd22ec2e7e0860"),
-    "tasks/math_opt_qf/covariate_shift_conditional_independence_testing": (
+    "tasks/statistics_optimization/covariate_shift_conditional_independence_testing": (
         "7f3a1d66ff8decd7413550bd824810b0d225a5f0f34a4ac9f2e3e45f4e302c25",
         "f7c92045e23514b0fe23e8fd12f74ddcfa3908a55f29d1f178639b3d549dd4f9"),
-    "tasks/math_opt_qf/model_x_conditional_randomization_test": (
+    "tasks/statistics_optimization/model_x_conditional_randomization_test": (
         "4c559f8bdc6b23a4922150535c83e620029edede4f5ef3a02cc7b63fc68ee6bf",
         "2593f8ac66cc73a490d39795873a563f8184b878d3e183e471263c4fca8cc0a8"),
     "tasks/simulation/lindblad_trajectory_mps": (

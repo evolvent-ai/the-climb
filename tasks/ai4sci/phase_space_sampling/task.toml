@@ -71,7 +71,7 @@ fixed = [
 # Nominal budgets; interface.py describes the parent elapsed-time acceptance.
 train_wall_sec = 7200            # Nominal 2h budget ACROSS both GPUs for one training run, everything
                                  # included (adaptive-grid warm-up, matrix-element evaluations,
-                                 # network training). Precedent for the key: tasks/llm_core/
+                                 # network training). Precedent for the key: tasks/large_language_models/
                                  # residual_connection and tasks/ai4sci/protein_inv_fold.
 sample_wall_sec = 7200           # 2h for the sample phase: 4,194,304 events with their log density,
                                  # both GPUs available, matrix element absent. The L3 reference

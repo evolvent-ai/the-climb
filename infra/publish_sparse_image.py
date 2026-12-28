@@ -19,7 +19,7 @@ import tomllib
 
 
 REPOSITORY = Path(__file__).resolve().parents[1]
-TASK = REPOSITORY / "tasks/math_opt_qf/sparse_linear_programming"
+TASK = REPOSITORY / "tasks/statistics_optimization/sparse_linear_programming"
 IMAGE_REPOSITORY = "ghcr.io/evolvent-ai/task-sparse-linear-programming"
 IMMUTABLE_IMAGE = re.compile(re.escape(IMAGE_REPOSITORY + "-runtime@sha256:") + r"[0-9a-f]{64}")
 
@@ -76,14 +76,14 @@ def publish(stage: str, runtime_image: str, token_file: Path, tag: str, receipt_
     if tag != expected_tag:
         raise ValueError("image tag must bind the sparse build stage and immutable source commit")
     subprocess.run(["git", "-C", str(REPOSITORY), "diff", "--quiet", "HEAD", "--",
-                    "infra", "src/climb_bench", "tasks/math_opt_qf/sparse_linear_programming"], check=True)
+                    "infra", "src/climb_bench", "tasks/statistics_optimization/sparse_linear_programming"], check=True)
     if (token_file.is_symlink() or not token_file.is_file() or token_file.stat().st_size > 4096
             or token_file.stat().st_mode & 0o077 or token_file.resolve().is_relative_to(REPOSITORY)):
         raise ValueError("HF credential must be an ephemeral private file outside the checkout")
     if receipt_path.exists():
         raise ValueError("build receipt already exists")
     receipt = {"schema_version": 1, "complete": False, "phase": "preparation", "stage": stage,
-               "source_commit": commit, "task_tree": git_value("rev-parse", "HEAD:tasks/math_opt_qf/sparse_linear_programming"),
+               "source_commit": commit, "task_tree": git_value("rev-parse", "HEAD:tasks/statistics_optimization/sparse_linear_programming"),
                "coresident_tree": git_value("rev-parse", "HEAD:infra/coresident"),
                "metadata_sha256": digest(REPOSITORY / "src/climb_bench/metadata.py"),
                "tag": tag, "runtime_image": runtime_image or None,

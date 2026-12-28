@@ -21,7 +21,7 @@ We give each agent **one machine and 12 hours** to read papers, write code and r
 
 ## Quickstart
 
-**Explore a run in your browser.** On [Residual Connection](tasks/llm_core/residual_connection/instruction.md), GPT-6.1 Sol tried different ways to connect the layers of a Transformer. [Follow the run](https://the-climb-c78.pages.dev/#/tasks/residual_connection/trajectory/gpt-6.1-sol-max_codex) to see its code changes, the seven scores it received from `loop-test` and the final score after retraining.
+**Explore a run in your browser.** On [Residual Connection](tasks/large_language_models/residual_connection/instruction.md), GPT-6.1 Sol tried different ways to connect the layers of a Transformer. [Follow the run](https://the-climb-c78.pages.dev/#/tasks/residual_connection/trajectory/gpt-6.1-sol-max_codex) to see its code changes, the seven scores it received from `loop-test` and the final score after retraining.
 
 ### 1. Check the tasks locally
 
@@ -40,11 +40,11 @@ The last line should read `31/31 task(s) passed validation`. If you cloned witho
 
 ### 2. Preview a CPU evaluation
 
-[Conditional Independence Testing](tasks/math_opt_qf/conditional_independence_testing/instruction.md) asks the agent to improve statistical power while controlling false rejections. The commands below export the task with the leaderboard’s scoring rules and print the [Harbor](https://github.com/harbor-framework/harbor) configuration. They won’t start a trial or call a model.
+[Conditional Independence Testing](tasks/statistics_optimization/conditional_independence_testing/instruction.md) asks the agent to improve statistical power while controlling false rejections. The commands below export the task with the leaderboard’s scoring rules and print the [Harbor](https://github.com/harbor-framework/harbor) configuration. They won’t start a trial or call a model.
 
 ```bash
 uv pip install 'harbor[modal]==0.25.0' 'modal==1.6.3'
-task=tasks/math_opt_qf/conditional_independence_testing
+task=tasks/statistics_optimization/conditional_independence_testing
 run_dir="$(mktemp -d)/climb"
 climb export-task "$task" "$run_dir" --clear-version strict-clear-v1
 
@@ -64,14 +64,14 @@ To [run a task with Docker or Modal](docs/running.md), you’ll need a model end
 
 | Research field | Full | Lite | Example task |
 | --- | ---: | ---: | --- |
-| [Statistics & Optimization](tasks/math_opt_qf/) | 8 | 8 | [Sparse Linear Programming](tasks/math_opt_qf/sparse_linear_programming/instruction.md) |
+| [Statistics & Optimization](tasks/statistics_optimization/) | 8 | 8 | [Sparse Linear Programming](tasks/statistics_optimization/sparse_linear_programming/instruction.md) |
 | [AI for Science](tasks/ai4sci/) | 5 | 2 | [Unconditional Crystal Generation](tasks/ai4sci/unconditional_crystal_generation/instruction.md) |
-| [Large Language Models](tasks/llm_core/) | 5 | 0 | [Residual Connection](tasks/llm_core/residual_connection/instruction.md) |
+| [Large Language Models](tasks/large_language_models/) | 5 | 0 | [Residual Connection](tasks/large_language_models/residual_connection/instruction.md) |
 | [GPU Kernels](tasks/kernel_cuda/) | 4 | 4 | [FP8 MoE](tasks/kernel_cuda/fp8_moe/instruction.md) |
 | [Multimodal AI](tasks/multimodal_ai/) | 3 | 2 | [Diffusion Fast Sampling](tasks/multimodal_ai/diffusion_fast_sampling/instruction.md) |
 | [Electrical Engineering](tasks/ee/) | 2 | 2 | [Chip Design Flow Optimization](tasks/ee/chip_design_flow_optimization/instruction.md) |
 | [Simulation](tasks/simulation/) | 2 | 2 | [ConStellaration](tasks/simulation/constellaration/instruction.md) |
-| [Computer Science](tasks/general_cs/) | 1 | 1 | [Convex Quadratic Optimization](tasks/general_cs/convex_quadratic_optimization/instruction.md) |
+| [Computer Science](tasks/computer_science/) | 1 | 1 | [Convex Quadratic Optimization](tasks/computer_science/convex_quadratic_optimization/instruction.md) |
 | [Natural Science](tasks/natural_science/) | 1 | 1 | [Density Functional Approximation Optimization](tasks/natural_science/dfa_optimization/instruction.md) |
 | **Total** | **31** | **22** | [Browse all tasks →](https://the-climb-c78.pages.dev/#/tasks) |
 

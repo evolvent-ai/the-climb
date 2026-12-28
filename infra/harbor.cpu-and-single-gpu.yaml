@@ -17,19 +17,19 @@ tasks:
   - path: tasks/ai4sci/molecular_activity_prediction
   - path: tasks/ee/chip_design_flow_optimization
   - path: tasks/ee/chip_design_microarchitecture_optimization
-  - path: tasks/general_cs/convex_quadratic_optimization
+  - path: tasks/computer_science/convex_quadratic_optimization
   - path: tasks/kernel_cuda/fast_hadamard_transform
   - path: tasks/kernel_cuda/fp8_moe
   - path: tasks/kernel_cuda/muon_orthogonalization
   - path: tasks/kernel_cuda/sparse_paged_attention
-  - path: tasks/math_opt_qf/conditional_independence_testing
-  - path: tasks/math_opt_qf/conformal_selection
-  - path: tasks/math_opt_qf/covariate_shift_conditional_independence_testing
-  - path: tasks/math_opt_qf/high_dimensional_inference
-  - path: tasks/math_opt_qf/model_x_conditional_randomization_test
-  - path: tasks/math_opt_qf/nonconvex_optimization
-  - path: tasks/math_opt_qf/sparse_linear_programming
-  - path: tasks/math_opt_qf/subgraph_discovery
+  - path: tasks/statistics_optimization/conditional_independence_testing
+  - path: tasks/statistics_optimization/conformal_selection
+  - path: tasks/statistics_optimization/covariate_shift_conditional_independence_testing
+  - path: tasks/statistics_optimization/high_dimensional_inference
+  - path: tasks/statistics_optimization/model_x_conditional_randomization_test
+  - path: tasks/statistics_optimization/nonconvex_optimization
+  - path: tasks/statistics_optimization/sparse_linear_programming
+  - path: tasks/statistics_optimization/subgraph_discovery
   - path: tasks/multimodal_ai/diffusion_fast_sampling
   - path: tasks/multimodal_ai/generalizable_iqa
   - path: tasks/natural_science/dfa_optimization

@@ -1,0 +1,79 @@
+schema_version = "3.2"
+artifacts = [{ source = "/app", exclude = [".venv", "**/.venv"] }]
+
+[task]
+name = "tasks/conformal_selection"
+description = "Select discoveries with FDR control under unknown covariate shift."
+keywords = ["statistical_simulation", "conformal_inference", "multiple_testing", "fdr_control", "covariate_shift", "discovery"]
+
+[metadata]
+author = "The Climb"
+primary_subset = "statistics_optimization"
+difficulty = "expert"
+tags = ["frontierstats", "statistics", "conformal", "continuous_score", "discovery"]
+
+[metadata.evaluation]
+kind = "eval_only"
+protocol = "source_rerun"
+
+[metadata.frontierstats]
+problem_number = 3
+scientific_level = 2
+scientific_scope = "weighted_conformal_selection_under_unknown_covariate_shift"
+ladder_semantics = "algorithmic_reference_anchors"
+held_out_semantics = "separate deterministic protected panel roots for loop-test feedback and final verification"
+active_label_protocol = "disabled; label_budget is identically zero"
+
+[agent]
+timeout_sec = 43200
+network_mode = "public"
+
+[verifier]
+timeout_sec = 7200
+environment_mode = "shared"
+network_mode = "public"
+
+[verifier.env]
+# Final evaluation uses the same immutable grader as loop-test.
+TESTS_DIR = "/opt/task_grader"
+
+[environment]
+docker_image = "ghcr.io/evolvent-ai/task-conformal-selection@sha256:2a58b2981c3d25703677a8cfaa67e50b150a629ec05302b0b719d6e44887b36e"
+gpus = 0
+gpu_types = []
+cpus = 16
+memory_mb = 65536
+storage_mb = 8192
+build_timeout_sec = 1800
+network_mode = "public"
+
+[environment.healthcheck]
+command = "/usr/local/bin/task_healthcheck.sh"
+interval_sec = 5
+timeout_sec = 90
+start_period_sec = 5
+retries = 3
+
+[files]
+fixed = [
+  "interface.py",
+  "contract.py",
+  "evaluate.py",
+  "simulator.py",
+  "metrics.py",
+  "protocol.py",
+  "problem_description.txt",
+]
+
+[budgets]
+infer_wall_sec = 6900
+oracle_timeout_sec = 7140
+max_tests = 10
+
+[[inputs]]
+name = "frontierstats_conformal_quality_v2"
+type = "synthetic_generator"
+generator = "tests/hidden_generator.py"
+revision = "sha256:25fc941182ca37328ad08220876d9899227c99f6e4a35322b5dc430a1ef48a9d"
+phases = ["loop-test", "verifier"]
+note = "Public DGP core plus undisclosed nonlinear/heteroskedastic/skewed conditional laws and undisclosed covariate-shift mechanisms with separate deterministic feedback and final panel roots."
