@@ -18,19 +18,19 @@ Each agent gets one machine and 12 hours to read papers, write code, and run exp
 
 On **The Climb Full**, Gemini 4 Neon surpassed the human state of the art on 26 of 31 tasks and the empirical frontier on 14. The seven agents collectively surpassed the empirical frontier on 19 distinct tasks.
 
-| Rank | Model | Harness | L1 | L2 | L3 | L4 Horizon Index |
-| ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 1 | Gemini 4 Neon | Antigravity | 28 | 26 | **14** | 0.106 |
-| 2 | GPT-6.2 Astra | Codex | 23 | 17 | **9** | 0.071 |
-| 3 | Claude Opus 5.5† | Claude Code | 25 | 17 | **6** | 0.019 |
-| 4 | Claude Fable 5.2† | Claude Code | 26 | 21 | **5** | 0.031 |
-| 4 | GPT-6 Astra | Codex | 23 | 17 | **5** | 0.016 |
-| 6 | GPT-6.1 Sol | Codex | 25 | 20 | **4** | 0.011 |
-| 7 | Qwen4 Max | Claude Code | 19 | 10 | **2** | 0.010 |
+| Rank | Model | Harness | L1 | L2 | L3 | L3 Pass Rate | L4 Horizon Index |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Gemini 4 Neon | Antigravity | 28 | 26 | 14 | **45.2%** | 0.106 |
+| 2 | GPT-6.2 Astra | Codex | 23 | 17 | 9 | **29.0%** | 0.071 |
+| 3 | Claude Opus 5.5† | Claude Code | 25 | 17 | 6 | **19.4%** | 0.019 |
+| 4 | Claude Fable 5.2† | Claude Code | 26 | 21 | 5 | **16.1%** | 0.031 |
+| 4 | GPT-6 Astra | Codex | 23 | 17 | 5 | **16.1%** | 0.016 |
+| 6 | GPT-6.1 Sol | Codex | 25 | 20 | 4 | **12.9%** | 0.011 |
+| 7 | Qwen4 Max | Claude Code | 19 | 10 | 2 | **6.5%** | 0.010 |
 
 <a id="scoring"></a>
 
-L1, L2 and L3 count tasks where the agent surpassed a classical human method, the human state of the art and the empirical frontier, respectively. We rank by L3. The L4 Horizon Index measures how much of the gap from L3 to the task’s ceiling the agent closed, averaged over all 31 tasks.
+L1, L2 and L3 count tasks where the agent surpassed a classical human method, the human state of the art and the empirical frontier, respectively. We rank agents by their L3 pass rate across all 31 tasks. The L4 Horizon Index measures how much of the gap from L3 to the task’s ceiling the agent closed, averaged over all 31 tasks.
 
 † We report both Claude models with fallback. API fallbacks or refusals affected four tasks for Opus and two for Fable.
 
