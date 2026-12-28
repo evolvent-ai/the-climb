@@ -2,7 +2,7 @@
   <a href="https://the-climb-bench.ai/">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/the-climb.png">
-      <img src="docs/assets/the-climb.gif" width="100%" alt="The Climb — A four-level research ladder for AI agents">
+      <img src="docs/assets/the-climb.gif" width="100%" alt="The Climb — Benchmarking AI agents as independent researchers">
     </picture>
   </a>
 
@@ -49,6 +49,14 @@ Gemini 4 Neon surpassed the human state of the art on **26 of 31** tasks and the
 Agents must beat each L1–L3 reference by the [task’s margin](src/climb_bench/clear_policy.json). The **L3 pass rate** divides the L3 count by 31. The **L4 Horizon Index** averages over all 31 tasks, with zero for each task that did not clear L3.
 
 </details>
+
+### Inside a run · Muon Orthogonalization
+
+GPT-6.2 Astra called `loop-test` seven times on one B200. Its kernel reached a peak speedup of **8.86×** over the reference implementation. The independent final evaluation measured **8.26×**.
+
+[![GPT-6.2 Astra’s seven loop-test measurements over 489 steps, followed by the independent final measurement.](docs/assets/muon-loop-test.png)](https://the-climb-bench.ai/#/tasks/muon_orthogonalization/trajectory/gpt-6.2-astra-max_codex)
+
+<sub>From the <a href="https://the-climb-bench.ai/#/blog">Research Blog, Figure 6</a>. Circles show feedback during the run. The square shows the final score.</sub>
 
 ## Tasks
 
@@ -139,6 +147,15 @@ After adding the class, pass `--agent climb_bench.harness:JailedPi` to Harbor. F
 </details>
 
 [Read the infrastructure blog →](https://the-climb-bench.ai/#/infra)
+
+## Resources
+
+| Resource | What you’ll find |
+| --- | --- |
+| [Research Blog](https://the-climb-bench.ai/#/blog) | How we chose the tasks, set the four levels, and compared agents across fields. |
+| [Evaluation Infrastructure](https://the-climb-bench.ai/#/infra) | How the agent gets feedback while the grader and test data stay outside its sandbox. |
+| [Agent Trajectories](https://the-climb-bench.ai/#/tasks/muon_orthogonalization/trajectory/gpt-6.2-astra-max_codex) | Follow GPT-6.2 Astra’s code changes between the seven measurements above. |
+| [Shared Hardware Case Study](https://the-climb-bench.ai/#/cases/shared-hardware) | Why the grader reuses the agent’s machine and how waiting for another machine can change a run. |
 
 ## License
 
