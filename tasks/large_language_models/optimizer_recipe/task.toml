@@ -62,7 +62,7 @@ network_mode = "public"
 environment_mode = "shared"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-optimizer-recipe@sha256:fba9677d4a2615aecc6d814151ad7e26e82dd32a4e444f139a82640445ffdc5c"
+docker_image = "ghcr.io/evolvent-ai/the-climb/optimizer-recipe@sha256:fba9677d4a2615aecc6d814151ad7e26e82dd32a4e444f139a82640445ffdc5c"
 gpus = 8
 # H200 signatures and any reused historical measurements are identified per
 # rung in tests/ladder/l*/meta.yaml. Final runtime gates are recorded separately.

@@ -26,7 +26,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-molecular-activity-prediction@sha256:39c02e574ab074bbd6965eadba92f781132e889c14f674a01e90a9411f3a58a0"
+docker_image = "ghcr.io/evolvent-ai/the-climb/molecular-activity-prediction@sha256:39c02e574ab074bbd6965eadba92f781132e889c14f674a01e90a9411f3a58a0"
 gpus = 1
 gpu_types = ["H200"]
 cpus = 32

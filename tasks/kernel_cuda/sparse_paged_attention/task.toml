@@ -23,7 +23,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-sparse-paged-attention@sha256:e7fd99f47135cc5d1e8254e3dfda638b0223445ea3c8d4e8c16c6e1b92b9210d"
+docker_image = "ghcr.io/evolvent-ai/the-climb/sparse-paged-attention@sha256:e7fd99f47135cc5d1e8254e3dfda638b0223445ea3c8d4e8c16c6e1b92b9210d"
 gpus = 1
 gpu_types = ["B200"]
 cpus = 16

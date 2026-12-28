@@ -38,7 +38,7 @@ memory_mb = 65536
 storage_mb = 65536
 build_timeout_sec = 3600
 network_mode = "public"
-docker_image = "ghcr.io/evolvent-ai/task-sparse-linear-programming@sha256:e311c9638d087083b4a4ee7dce6a3a986e19e7c6ad0a61a9b1f00400f53762e8"
+docker_image = "ghcr.io/evolvent-ai/the-climb/sparse-linear-programming@sha256:e311c9638d087083b4a4ee7dce6a3a986e19e7c6ad0a61a9b1f00400f53762e8"
 
 [environment.healthcheck]
 command = "/usr/local/bin/task_healthcheck.sh"

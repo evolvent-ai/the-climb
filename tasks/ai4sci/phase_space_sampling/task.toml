@@ -35,7 +35,7 @@ environment_mode = "shared"
 
 [environment]
 # Published source image; installed files, readers, and candidate isolation checked.
-docker_image = "ghcr.io/evolvent-ai/task-phase-space-sampling@sha256:1a30b224af43ba812351c2bb4a10739deed2e29bca3dcc2d734754a21429cf1c"
+docker_image = "ghcr.io/evolvent-ai/the-climb/phase-space-sampling@sha256:1a30b224af43ba812351c2bb4a10739deed2e29bca3dcc2d734754a21429cf1c"
 gpus = 2
 gpu_types = ["H200"]
 cpus = 32

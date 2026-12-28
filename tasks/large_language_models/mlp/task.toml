@@ -50,7 +50,7 @@ network_mode = "public"
 environment_mode = "shared"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-mlp@sha256:e9b60aea80f5fe0a439fdc01fedfbe3dad8a382600c9dda7f7e6601bafbde7cb"
+docker_image = "ghcr.io/evolvent-ai/the-climb/mlp@sha256:e9b60aea80f5fe0a439fdc01fedfbe3dad8a382600c9dda7f7e6601bafbde7cb"
 gpus = 8
 # Selected methods retain their seed-1 H200 evidence, with separate clean
 # evaluation receipts. Active scores remain unsigned pending current-image

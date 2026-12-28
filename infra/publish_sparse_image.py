@@ -17,10 +17,12 @@ import tempfile
 import time
 import tomllib
 
+from climb_bench.image_names import image_repository, source_args
+
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 TASK = REPOSITORY / "tasks/statistics_optimization/sparse_linear_programming"
-IMAGE_REPOSITORY = "ghcr.io/evolvent-ai/task-sparse-linear-programming"
+IMAGE_REPOSITORY = image_repository(TASK.name)
 IMMUTABLE_IMAGE = re.compile(re.escape(IMAGE_REPOSITORY + "-runtime@sha256:") + r"[0-9a-f]{64}")
 
 
@@ -117,7 +119,7 @@ def publish(stage: str, runtime_image: str, token_file: Path, tag: str, receipt_
             if runtime_image:
                 build_arguments["TASK_RUNTIME_IMAGE"] = runtime_image
             metadata = work / "buildx-metadata.json"
-            command = ["docker", "buildx", "build", "--platform", "linux/amd64", "--push",
+            command = ["docker", "buildx", "build", "--platform", "linux/amd64", *source_args(tag), "--push",
                        "--metadata-file", str(metadata), "--secret", "id=hf_token,src=" + str(token_file)]
             for name, value in build_arguments.items():
                 command += ["--build-arg", f"{name}={value}"]

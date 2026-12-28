@@ -24,7 +24,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-fp8-moe@sha256:6ffc619846298f39af56757a981f8b6c92cb949aa7a1be88b47bf5ca66ec8973"
+docker_image = "ghcr.io/evolvent-ai/the-climb/fp8-moe@sha256:6ffc619846298f39af56757a981f8b6c92cb949aa7a1be88b47bf5ca66ec8973"
 gpus = 1
 gpu_types = ["B200"]
 cpus = 32

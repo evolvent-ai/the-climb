@@ -15,7 +15,7 @@ import tomllib
 from pathlib import Path
 
 from .aggregate import load_rewards, search_lift, summarize
-from .image_names import image_name
+from .image_names import IMAGE_NAMESPACE, image_repository, source_args
 from .reference_evidence import MANIFEST, load_reference_evidence, token_from_build_secrets
 from .validate import empty_submodules, validate_task
 
@@ -413,7 +413,7 @@ def _cmd_build_image(args: argparse.Namespace) -> int:
         return 2
     coresident_dir = repo_root / "infra" / "coresident"
 
-    tag = args.tag or f"ghcr.io/evolvent-ai/task-{image_name(task_dir.name)}:dev"
+    tag = args.tag or f"{image_repository(task_dir.name)}:dev"
 
     # Forward the caller's proxy env as docker's PREDEFINED build args (they
     # only set the RUN env during the build; docker excludes them from image
@@ -510,6 +510,7 @@ def _cmd_build_image(args: argparse.Namespace) -> int:
 
         if args.push:
             metadata_file = build_tmp / "buildx-metadata.json"
+            provenance = source_args(tag)
             build_cmd = [
                 "docker",
                 "buildx",
@@ -520,6 +521,7 @@ def _cmd_build_image(args: argparse.Namespace) -> int:
                 *proxy_args,
                 *recipe_args,
                 *toml_args,
+                *provenance,
                 "--push",
                 "--metadata-file",
                 str(metadata_file),
@@ -537,6 +539,7 @@ def _cmd_build_image(args: argparse.Namespace) -> int:
                 *proxy_args_shown,
                 *recipe_args,
                 *toml_args,
+                *provenance,
                 "--push",
                 "--metadata-file",
                 str(metadata_file),
@@ -855,7 +858,7 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument(
         "--tag",
         default=None,
-        help="image tag (default: ghcr.io/evolvent-ai/task-<task-name>:dev)",
+        help=f"image tag (default: {IMAGE_NAMESPACE}/<task-name>:dev)",
     )
     b.add_argument(
         "--push",

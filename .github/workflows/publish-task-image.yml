@@ -95,7 +95,7 @@ jobs:
               exit 1
             fi
             if [ -z "$TASK_BUILD_TARGET" ]; then
-              if ! [[ "$TASK_RUNTIME_IMAGE" =~ ^ghcr\.io/evolvent-ai/task-sparse-linear-programming-runtime@sha256:[0-9a-f]{64}$ ]]; then
+              if ! [[ "$TASK_RUNTIME_IMAGE" =~ ^ghcr\.io/evolvent-ai/the-climb/sparse-linear-programming-runtime@sha256:[0-9a-f]{64}$ ]]; then
                 echo "::error::sparse LP task layer requires an immutable neutral task_runtime_image"
                 exit 1
               fi
@@ -201,10 +201,10 @@ jobs:
           fi
           task_name=$(basename "$TASK_DIR")
           # Share the CLI's canonical repository name for new task images.
-          image_name=$(uv run python -c \
-            'import sys; from climb_bench.image_names import image_name; print(image_name(sys.argv[1]))' \
+          repository=$(uv run python -c \
+            'import sys; from climb_bench.image_names import image_repository; print(image_repository(sys.argv[1]))' \
             "$task_name")
-          tag="ghcr.io/evolvent-ai/task-${image_name}:${GITHUB_SHA}"
+          tag="${repository}:${GITHUB_SHA}"
           if [ "$TASK_DIR" = tasks/statistics_optimization/sparse_linear_programming ]; then
             umask 077
             token_file="$RUNNER_TEMP/sparse_hf_token"
@@ -215,7 +215,7 @@ jobs:
             sparse_runtime_args=()
             if [ "$TASK_BUILD_TARGET" = runtime ]; then
               sparse_stage=runtime
-              tag="ghcr.io/evolvent-ai/task-${image_name}-runtime:${GITHUB_SHA}"
+              tag="${repository}-runtime:${GITHUB_SHA}"
             else
               sparse_runtime_args+=(--runtime-image "$TASK_RUNTIME_IMAGE")
             fi

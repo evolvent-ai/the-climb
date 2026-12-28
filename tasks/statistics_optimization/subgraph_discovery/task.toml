@@ -45,7 +45,7 @@ network_mode = "public"
 TESTS_DIR = "/opt/task_grader"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-subgraph-discovery@sha256:c5aecf39e9feaf1c91f2f372677ec494ab20b63699d50cefede2103e1884986d"
+docker_image = "ghcr.io/evolvent-ai/the-climb/subgraph-discovery@sha256:c5aecf39e9feaf1c91f2f372677ec494ab20b63699d50cefede2103e1884986d"
 gpus = 0
 gpu_types = []
 cpus = 16

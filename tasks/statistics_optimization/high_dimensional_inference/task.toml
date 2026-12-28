@@ -63,7 +63,7 @@ network_mode = "public"
 TESTS_DIR = "/opt/task_grader"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-high-dimensional-inference@sha256:a55370072f02f4303ff7e7eebf59e5c48ff7cec44fd7642f33d5409a41d3cd6e"
+docker_image = "ghcr.io/evolvent-ai/the-climb/high-dimensional-inference@sha256:a55370072f02f4303ff7e7eebf59e5c48ff7cec44fd7642f33d5409a41d3cd6e"
 gpus = 0
 gpu_types = []
 cpus = 16

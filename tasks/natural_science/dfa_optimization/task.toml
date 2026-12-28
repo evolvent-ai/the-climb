@@ -40,7 +40,7 @@ network_mode = "public"          # shared reuses the agent container's public ne
 
 [environment]
 # Published source image; installed files, readers, and candidate isolation checked.
-docker_image = "ghcr.io/evolvent-ai/task-dfa-optimization@sha256:5a1cea38e5ea0a541021b728555ef0f361c7098c972c06acb6c865862e799c76"
+docker_image = "ghcr.io/evolvent-ai/the-climb/dfa-optimization@sha256:5a1cea38e5ea0a541021b728555ef0f361c7098c972c06acb6c865862e799c76"
 gpus = 1
 gpu_types = ["H100"]
 cpus = 16                        # initial guesses and the DFT-D4 term are CPU-side, and the

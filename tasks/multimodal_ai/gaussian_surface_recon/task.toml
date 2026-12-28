@@ -42,7 +42,7 @@ network_mode = "public"
 [environment]
 # Published source image; installed files, readers, and candidate isolation checked.
 # Accepted narrow runtime: scene initialization, rendering and loss/backward.
-docker_image = "ghcr.io/evolvent-ai/task-gaussian-surface-recon@sha256:38dfd19be997caa6d47cf1ff657ca08ade3664c48ed4503aeeea17eb9a58ebb1"
+docker_image = "ghcr.io/evolvent-ai/the-climb/gaussian-surface-recon@sha256:38dfd19be997caa6d47cf1ff657ca08ade3664c48ed4503aeeea17eb9a58ebb1"
 gpus = 4
 gpu_types = ["H100!"]            # strict H100 selection: Modal's plain H100 may upgrade to H200
 cpus = 32                        # 8 per concurrent scene worker (GPU training + CPU-heavy mesh eval)

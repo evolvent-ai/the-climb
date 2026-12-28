@@ -41,7 +41,7 @@ network_mode = "public"
 TESTS_DIR = "/opt/task_grader"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-compact-protein-monomer-distogram@sha256:071678c3d7991a66547e475aaa37383db3c07c3ab19c373586780975828e75b6"
+docker_image = "ghcr.io/evolvent-ai/the-climb/compact-protein-monomer-distogram@sha256:071678c3d7991a66547e475aaa37383db3c07c3ab19c373586780975828e75b6"
 build_timeout_sec = 3600
 cpus = 16
 memory_mb = 65536

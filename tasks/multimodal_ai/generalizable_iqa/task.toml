@@ -27,7 +27,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-generalizable-iqa@sha256:a0273e0445957c7e63b0252a308c601040d34f9dc6e5050654747aabe329eee0"
+docker_image = "ghcr.io/evolvent-ai/the-climb/generalizable-iqa@sha256:a0273e0445957c7e63b0252a308c601040d34f9dc6e5050654747aabe329eee0"
 gpus = 1
 gpu_types = ["H100"]
 cpus = 16

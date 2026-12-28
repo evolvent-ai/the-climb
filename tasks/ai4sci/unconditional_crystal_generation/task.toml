@@ -28,7 +28,7 @@ environment_mode = "shared"
 network_mode = "public"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-unconditional-crystal-generation@sha256:5b32c7a700f79fff825bd751e0cda8b9a430b47edd6ed73c6b9a936bd74ba72a"
+docker_image = "ghcr.io/evolvent-ai/the-climb/unconditional-crystal-generation@sha256:5b32c7a700f79fff825bd751e0cda8b9a430b47edd6ed73c6b9a936bd74ba72a"
 gpus = 4
 # Hopper (sm_90) with 141 GB HBM3e. The neural reference recipes are wall-calibrated,
 # so the SKU is part of the contract. L3 builds a deterministic train-only bank.

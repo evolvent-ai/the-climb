@@ -58,7 +58,7 @@ network_mode = "public"
 environment_mode = "shared"
 
 [environment]
-docker_image = "ghcr.io/evolvent-ai/task-linear-attention@sha256:1dba8e75388518595aeb1df3d4488612b44a90af82c3f5e8b7414b476bd3840e"
+docker_image = "ghcr.io/evolvent-ai/the-climb/linear-attention@sha256:1dba8e75388518595aeb1df3d4488612b44a90af82c3f5e8b7414b476bd3840e"
 gpus = 8
 gpu_types = ["H200"]
 cpus = 32
