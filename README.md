@@ -97,7 +97,7 @@ uv sync --extra modal
 source .venv/bin/activate
 ```
 
-**2. Configure access.** [Set up `.env` and export `MODEL`](docs/running.md#prepare-a-run). Sign in to Modal and [create the `task-ghcr` secret](docs/running.md#modal).
+**2. Configure access.** [Set up `.env` and export `MODEL`](docs/running.md#prepare-a-run), then [sign in to Modal](docs/running.md#modal). All 31 task images are public and require no GitHub credentials.
 
 **3. Launch the trial.** Add `--print-config` to preview the job without starting it.
 

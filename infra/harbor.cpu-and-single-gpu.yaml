@@ -7,7 +7,6 @@ environment:
   type: modal
   import_path: climb_bench.modal_environment:ClimbModalEnvironment
   kwargs:
-    registry_secret: task-ghcr
     sandbox_timeout_secs: 86400
 agents:
   - import_path: climb_bench.harness:JailedTerminus2

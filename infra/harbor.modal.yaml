@@ -2,7 +2,6 @@ environment:
   type: modal
   import_path: climb_bench.modal_environment:ClimbModalEnvironment
   kwargs:
-    registry_secret: task-ghcr
     # Modal hard ceiling: SandboxCreate rejects anything outside [10s, 86400s] with
     # InvalidError, BEFORE the sandbox exists (issue #68). This was 115200 (32 h),
     # which killed EVERY modal run at creation. Task budgets must fit 24 h end to end.

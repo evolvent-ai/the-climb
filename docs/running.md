@@ -24,9 +24,8 @@ You can now run `climb validate tasks` to check all 31 tasks without a GPU or mo
 
 1. Copy [`.env.example`](../.env.example) to `.env` if needed. Set `OPENAI_API_KEY` and, for a custom endpoint, `OPENAI_API_BASE`.
 2. In your shell, run `export MODEL="openai/<model-id>"` with `<model-id>` replaced by a model your endpoint serves.
-3. For local Docker, run `docker login ghcr.io` with a GitHub account that can read the private images under `ghcr.io/evolvent-ai/the-climb/`. Enter a token with `read:packages` at the password prompt. For Modal, use the [registry secret](#modal).
 
-Run these commands from the repository root. The profiles configure the execution environment. Harbor pulls the pinned image from each task’s `task.toml` and runs the task’s own verifier.
+Run the commands below from the repository root. Harbor pulls the image pinned in each task’s `task.toml`. All 31 images are public on GitHub Container Registry (GHCR), so Docker and Modal can pull them without GitHub credentials.
 
 ## Local Docker
 
@@ -42,9 +41,17 @@ harbor run -p tasks/statistics_optimization/conditional_independence_testing \
 
 The local profile loads the [Compose configuration](../infra/docker-compose.local.yaml) for the nested Bubblewrap sandbox. The agent and grader share the machine, so a mid-run `loop-test` call uses the resources already allocated to the trial.
 
+To download the image separately, use the full `docker_image` value from [`task.toml`](../tasks/statistics_optimization/conditional_independence_testing/task.toml), including its SHA-256 digest.
+
+```bash
+task=tasks/statistics_optimization/conditional_independence_testing
+image=$(awk -F'"' '/^docker_image = / {print $2; exit}' "$task/task.toml")
+docker pull "$image"
+```
+
 ## Modal
 
-Install the Modal dependencies with `uv sync --extra modal` and authenticate your Modal workspace. Create a Modal secret named `task-ghcr` with the fields `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for your GitHub username and package token. The [Modal profile](../infra/harbor.modal.yaml) reads this secret when it pulls the image. If your endpoint supports ephemeral registry credentials, see the [E-Gateway profile](../infra/harbor.egateway-modal.yaml).
+Install the Modal dependencies with `uv sync --extra modal` and authenticate your Modal workspace with `modal setup`. The [single-task](../infra/harbor.modal.yaml) and [Lite](../infra/harbor.cpu-and-single-gpu.yaml) profiles use public images by default.
 
 ```bash
 harbor run -p tasks/statistics_optimization/conditional_independence_testing \
@@ -90,3 +97,5 @@ climb build-image "$task" --tag "task-${task##*/}:dev"
 ```
 
 Modal needs an image in a registry it can read. If you publish a development build, use a registry namespace you control. A successful `climb build-image --push` updates the source task’s digest, so review the resulting diff before committing. For grader changes, see [the authoring guide](../infra/coresident/AUTHORING.md).
+
+For a private development image, set `environment.kwargs.registry_secret` in a copy of the Modal profile to the name of a Modal secret containing `REGISTRY_USERNAME` and `REGISTRY_PASSWORD`. The [E-Gateway profile](../infra/harbor.egateway-modal.yaml) supports ephemeral GHCR credentials.
